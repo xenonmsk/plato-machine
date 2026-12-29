@@ -8,7 +8,7 @@ problems=info['problems']
 totals=info['totals']
 asof=info['asOf'].replace('T',' ')[:16]+' UTC'
 repo='https://github.com/xenonmsk/plato-machine'
-release="7987c3ed8edb6f5fe8002850796e9b0e87943e1e"
+release="909cadc43afb447409efce2a5b10ea3cd012c34f"
 research=repo+f"/tree/{release}/research/"
 survey='https://arxiv.org/html/2612.31057v1#S4'
 dub='https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/'
@@ -94,7 +94,9 @@ papers=[
  ("q6/FirstSyzygy","Q6 · Related","The first alignment under different force laws","When can the order of the initial sides predict the middle body at the first alignment? The answer depends on the masses and the force law.","Analytic preprint"),
  ("dkp/Strong-fifth","Diophantine tuples","No strong fifth in the second Dujella–Kazalicki–Petričević family","An obstruction at every height in one family of rational quintuples. The wider five-by-five problem remains open in this project.","Arithmetic certificates"),
  ("pins/ExceptionalPins","Discrete geometry","Exceptional pins in dense subsets of affine lattice rectangles","How few distances can a fixed number of centres see in a common dense set? This paper treats a restricted lattice model related to Erdős #661.","Analytic preprint"),
- ("q1/response/Response","Q1 · Further results","Three endings and the scale of the least-period spectrum","Comparing three ways to end a trip raises the exponent above one quarter for the same eight-flight system. The strict gain is qualitative.","Computer-assisted")
+ ("q1/response/Response","Q1 · Further results","Three endings and the scale of the least-period spectrum","Comparing three ways to end a trip raises the exponent above one quarter for the same eight-flight system. The strict gain is qualitative.","Computer-assisted"),
+ ("q2-q5/critical/Critical","Q2–Q5 · Critical scale","Counting brake launches without an irrationality test","For masses 8, 12 and 15, all limiting coefficients of the local count lie within a short interval. Convergence to one value remains open.","Conditional analysis"),
+ ("q2-q5/conic/Conic","Q2–Q5 · Spectrum","Nine points on a translated lattice","In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.","Conditional analysis")
 ]
 def pdf(i):
     return f'https://raw.githubusercontent.com/xenonmsk/plato-machine/{release}/research/{papers[i][0]}.pdf'
@@ -256,6 +258,9 @@ page('tools/','Scientific tools',lead('Scientific tools','Explore the <em>data.<
 # Rebuild every static page and seal only public browser assets.
 import hashlib,subprocess,sys
 subprocess.run([sys.executable,'-IB',root/'data/validate_public.py',root/'data/public.json'],check=True)
+import runpy
+strings=runpy.run_path(str(root.parent/'translate.py'))
+strings['mirror'](root)
 manifest={'schema':1,'files':{}}
 for path in sorted(root.rglob('*')):
     if path.is_symlink():raise ValueError(path)

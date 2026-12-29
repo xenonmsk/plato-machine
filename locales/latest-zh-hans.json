@@ -1,0 +1,8 @@
+{
+  "Q2–Q5 · Critical scale": "Q2–Q5 · 临界尺度",
+  "Q2–Q5 · Spectrum": "Q2–Q5 · 周期谱",
+  "Counting brake launches without an irrationality test": "无需检验无理性的静止初值计数",
+  "For masses 8, 12 and 15, all limiting coefficients of the local count lie within a short interval. Convergence to one value remains open.": "当三个天体的质量分别为 8、12 和 15 时，局部计数系数的所有极限点都落在一个狭窄区间内。该系数是否收敛到唯一的值，仍是一个开放问题。",
+  "Nine points on a translated lattice": "平移格点阵上的九个点",
+  "In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.": "在文中给出的回归映射假设下，考察椭圆型周期轨道静止点附近不断缩小的初值区域。不同最小周期的个数具有二次增长指数。"
+}

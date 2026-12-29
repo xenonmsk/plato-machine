@@ -1,0 +1,77 @@
+"""Publish locale mirrors while keeping all data, files and page identifiers shared."""
+from pathlib import Path
+from html import escape,unescape
+import json, re
+from urllib.parse import urlsplit
+languages=('en','ru','zh-hans')
+missing={k:set() for k in languages}
+def tr(k,v,d):
+    if k=='en' or not re.search(r'[A-Za-z]',v):return v
+    if v in d:return d[v]
+    if re.match(r"^.+ · 20[0-9]{2}-",v) and v.split(' · ')[0] in d: return d[v.split(' · ')[0]]+' · '+v.split(' · ')[-1]
+    if v.startswith('Fig. '):return ('Рис. ' if k=='ru' else '图 ')+v[5:]
+    if v.startswith('Trisolaris · from Sofia '):return ('Trisolaris · София ' if k=='ru' else 'Trisolaris · 索非亚 ')+v.split()[-1]
+    if v.startswith("Q") and " · " in v and k!="en":
+        a,b=v.split(" · ",1)
+        if b in ("Part I","Part II","Further results","Supplement","Related"):
+            w={"Part I":("Часть I","第一部分"),"Part II":("Часть II","第二部分"),"Further results":("Дополнение","进一步的结果"),"Supplement":("Приложение","补充材料"),"Related":("Связанная задача","相关问题")}
+            return a+" · "+w[b][k=="zh-hans"]
+    if v.endswith(' · Plato machine'):return tr(k,v.removesuffix(' · Plato machine'),d)+' · Plato machine'
+    for x in ('Plato machine','Trisolaris','GitHub','MIT','PDF','JSON','OEIS ','S0','S1','S4','S8','S2','T = ','T* ','© Plato','N = ','Q1','Q2','Q3','Q4','Q5','Q6','Q7','python ','bash ','T^'):
+        if v.startswith(x) and x not in ('Plato machine',):return v
+    if v in ['Plato machine','T','T*','N','n','G','T =','OEIS','π']:return v
+    if v.startswith('Launch (x, y) ='):return d.get('Launch (x, y)','Launch (x, y)')+v[len('Launch (x, y)'):]
+    if 'research passes' in v and v[0].isdigit():return d.get('Research passes','Research passes')+' · '+v.split()[0]
+    if v.startswith('Passes over the last'):return ('Проходы за последние ' if k=='ru' else '最近研究轮次，天数 ')+v.split()[4]
+    if v.startswith('First logged '):return v.replace('First logged', d.get('First logged','First logged')).replace('Last activity',d.get('Last activity','Last activity'))
+    if v.startswith('Snapshot · '):return d.get('Snapshot','Snapshot')+v[8:]
+    if re.match(r'^S\d{4}',v) or re.fullmatch(r'[\d .·,:+-]+UTC',v):return v
+    missing[k].add(v)
+    return v
+
+def mirror(root):
+    locale=root.parent/'locales'
+    books={lang:{} for lang in languages}
+    for lang in languages[1:]:
+        for field in ('portfolio','science','ui','extra','patch','latest'):
+            p=locale/(field+'-'+lang+'.json')
+            if p.is_file():books[lang].update(json.loads(p.read_text()))
+    originals=[p for p in sorted(root.rglob('index.html')) if p.relative_to(root).parts[0] not in languages]
+    rev=json.loads((root/'data/version.json').read_text())['revision']
+    for file in originals:
+        source=file.read_text()
+        rel=file.relative_to(root)
+        slug=rel.parent.as_posix()+'/' if len(rel.parts)>1 else ''
+        base='../'*(len(rel.parts)-1) or './'
+        for lang in ('',*languages):
+            k=lang or 'en'
+            d=books[k]
+            prefix=base+('../' if lang else '')
+            def tx(v):
+                inner=unescape(v).strip()
+                if not inner:return v
+                trans=tr(k,inner,d)
+                return v if inner==trans else v[:len(v)-len(v.lstrip())]+escape(trans,quote=False)+v[len(v.rstrip()):]
+            def attr(m):
+                name,value=m.groups()
+                if name in ('placeholder','aria-label','alt','title') or (name=='content' and 'width=' not in value):
+                    value=escape(tr(k,unescape(value),d),quote=True)
+                elif lang:
+                    if name in ('data-base','src'):value='../'+value
+                    elif name=='href' and value.startswith(base) and value[len(base):].startswith(('assets/','orbits/','data/','fonts/')):value='../'+value
+                return name+'="'+value+'"'
+            parts=re.split(r'(<[^>]+>)',source)
+            for n,v in enumerate(parts):
+                parts[n]=re.sub(r'\b(placeholder|aria-label|alt|title|src|href|data-base|content)="([^"]*)"',attr,v) if n%2 else tx(v)
+            out=''.join(parts).replace('lang="en"',f'lang="{k}"').replace('<body ',f'<body data-local="{base}" ')
+            urls={ln:'https://platomachine.ru/'+ln+'/'+slug for ln in languages}
+            urls['x-default']='https://platomachine.ru/'+slug
+            out=re.sub(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{urls[lang or "x-default"]}">' + ''.join(f'<link rel="alternate" hreflang="{ln}" href="{u}">' for ln,u in urls.items()),out)
+            options=''.join(f'<a lang="{ln}" hreflang="{ln}" href="{prefix}{ln}/{slug}?v={rev}"'+(' aria-current="true"' if ln==k else '')+'>'+name+'</a>' for ln,name in zip(languages,['English','Русский','简体中文']))
+            switch=f'<details class="locale"><summary aria-label="Language">{ {"en":"EN","ru":"RU","zh-hans":"中文"}[k]} <span>⌄</span></summary><div>{options}</div></details>'
+            out=out.replace('<a class="git"', '<div class="rightnav">'+switch+'<a class="git"').replace('</button></div></header>', '</button></div></div></header>',1)
+            out=out.replace('aria-label="Language"', 'aria-label="'+{'ru':'Язык','en':'Language','zh-hans':'语言'}[k]+'"')
+            dest=root/lang/rel
+            dest.parent.mkdir(exist_ok=True,parents=True)
+            dest.write_text(out)
+    print('Localized',len(originals),'pages. Untranslated strings', {k:len(v) for k,v in missing.items()})

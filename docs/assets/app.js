@@ -1,5 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],base=document.body.dataset.base,rev=document.body.dataset.release;
+const lang=document.documentElement.lang,words=(en,ru,zh)=>lang==='ru'?ru:lang==='zh-hans'?zh:en;
 const listen=(el,fn)=>el?.addEventListener("click",fn);
 listen($(".menu"),()=>{$(".menu").setAttribute("aria-expanded",$("#nav").classList.toggle("shown"))});
 listen($("#nav"),()=>{$("#nav").classList.remove("shown"); $(".menu").setAttribute("aria-expanded",false)});
@@ -27,7 +28,7 @@ function showOrbit(){
  let render;
  try{render=window.createOrbitCinema(film)}catch{film.remove()}
  function playback(){
-   $("#toggle").setAttribute("aria-label",go?"Pause orbit":"Play orbit");
+   $("#toggle").setAttribute("aria-label",go?words('Pause orbit','Пауза','暂停'):words('Play orbit','Запустить','播放'));
    $("#toggle .pause").style.display=go?"block":"none";
    $("#toggle .play").style.display=go?"none":"block";
  }
@@ -97,8 +98,8 @@ function showOrbit(){
    id=(k+names.length)%names.length;
    const token=++seq,name=names[id];
    track=lay=null;film.style.visibility="hidden";g.clearRect(0,0,c.width,c.height);still.src=base+"orbits/"+name+".svg?v="+rev;still.hidden=false;
-   $("#tag").textContent=name.toUpperCase();$("#fig").textContent="Fig. 0"+(id+1);
-   $("#inspect").href=atlas?base+"orbits/"+name+".json?v="+rev:base+"atlas/?v="+rev+"&orbit="+name;
+   $("#tag").textContent=name.toUpperCase();$("#fig").textContent=words("Fig. 0","Рис. 0","图 0")+(id+1);
+   $("#inspect").href=atlas?base+"orbits/"+name+".json?v="+rev:(document.body.dataset.local||base)+"atlas/?v="+rev+"&orbit="+name;
    let r=await fetch(base+"orbits/"+name+".json?v="+rev);if(!r.ok)throw Error("Orbit data unavailable");
    let dto=await r.json();if(token!==seq)return;
    track=dto;let n=dto.points.length-1;
@@ -111,13 +112,13 @@ function showOrbit(){
        bounds[2]=Math.max(bounds[2],p[j]);bounds[3]=Math.max(bounds[3],p[j+1]);
      }
    }
-   $("#attribution").textContent=name.includes("_")?"Trisolaris · from Sofia "+Number(name.slice(1,5)):"Sofia seed · Hristov et al.";
+   $("#attribution").textContent=name.includes("_")?words("Trisolaris · from Sofia ","Trisolaris · София ","Trisolaris · 索非亚 ")+Number(name.slice(1,5)):words("Sofia seed · Hristov et al.","София · Христов и соавт.","索非亚 · Hristov 等");
    $("#period-label").textContent="T = "+track.period.toFixed(5);
    if(atlas){
      $("#source").textContent=track.source;$("#period").textContent=track.period.toFixed(8);
      $("#download").href=base+"orbits/"+name+".json?v="+rev;
      all("[data-track]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.track===name));
-     $("#desc").textContent=track.description;$("#orbname").textContent=track.name;
+     $("#desc").textContent=words(track.description, name.includes("_")?"Продолжение в атласе Trisolaris. Три тела равной массы.":"Три равные массы от остановки до остановки и обратно.",name.includes("_")?"Trisolaris 图集中的延拓解。三个等质量天体。":"三个等质量天体从静止出发，再次静止后沿原路返回。");$("#orbname").textContent=track.name;
      history.replaceState(null,"","?orbit="+name+"&v="+rev+location.hash);
    }
    clock=name==="s0002_15_8_-1"?.35644531:name==="s0919_9_1_1"?.35668945:.135;geom();still.hidden=true
@@ -164,3 +165,17 @@ if($("#catalog")){
   byHash();window.addEventListener("hashchange",byHash);
 }
 if(location.hostname==="platomachine.ru")fetch("/check",{cache:"no-store",credentials:"omit"}).catch(()=>{});
+const locale=$('.locale'),nav=$('#nav'),menu=$('.menu');
+if(locale){
+ const closeMenu=()=>{nav.classList.remove('shown');menu.setAttribute('aria-expanded','false')};
+ listen(menu,()=>{locale.open=false});
+ locale.addEventListener('toggle',()=>{if(locale.open)closeMenu()});
+ document.addEventListener('click',e=>{if(!locale.contains(e.target))locale.open=false;if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(locale.open)locale.querySelector('summary').focus();if(nav.classList.contains('shown'))menu.focus();closeMenu();locale.open=false}});
+ listen(locale,()=>{for(const a of locale.querySelectorAll('a')){
+   const url=new URL(a.href);
+   const orbit=new URL(location.href).searchParams.get('orbit');
+   if(orbit&&/^[sS][0-9_-]+$/.test(orbit))url.searchParams.set('orbit',orbit);
+   url.hash=location.hash;a.href=url;
+ }});
+}

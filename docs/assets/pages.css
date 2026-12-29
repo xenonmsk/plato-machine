@@ -77,3 +77,35 @@
 @media(max-width:1020px){.landplot a{font-size:10px;padding:3px}.landplot a:before{height:6px}.maplegend{gap:8px}.maplegend a{font-size:12px}}
 @media(max-width:760px){.land{width:109%;margin:8px -4.5% 0}.landplot a{padding:4px;font-size:11px;gap:2px}.landplot .ic{width:9px}.maplegend{margin-top:6px}.maplegend .micro{font-size:10px}.maplegend .micro:after{width:16px}.mgraph{top:81%}.mwalk{top:86%}}
 @media(max-width:390px){.landplot a{font-size:10px}.landplot a:before{height:5px}.landplot a .ic{display:none}}
+
+.rightnav,.locale summary,.locale a{display:flex;align-items:center}
+.rightnav{gap:22px}.locale{position:relative;z-index:4}
+.locale summary{font:13px DM,Arial,sans-serif;padding:6px;gap:4px;border:0}.locale summary span{font-size:15px;margin-top:-6px}.locale[open] summary{background:white}
+.locale>div{position:absolute;right:-6px;min-width:133px;top:100%;background:white;border:1px solid #ccc;padding:5px;box-shadow:0 6px 20px #1821220d}
+.locale a{padding:7px 13px;font-size:14px}.locale a:hover{background:#f4f4f4}.locale a[aria-current]{font-weight:660}
+html:lang(ru){--serif:Georgia,"Times New Roman",serif}
+html:lang(zh-hans){--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+html:lang(zh-hans) h1,html:lang(zh-hans) h2,html:lang(zh-hans) h3,html:lang(ru) h1,html:lang(ru) h2,html:lang(ru) h3{line-height:1.1;letter-spacing:-.035em}
+html:lang(zh-hans) h1 em{font-style:normal;font-weight:560}
+html:lang(zh-hans) .intro{line-height:1.75}
+html:lang(ru) .hero h1{font-size:clamp(40px,5.52vw,91px)}
+html:lang(ru) nav{gap:clamp(13px,2vw,36px)}
+html:lang(ru) .case .actions,html:lang(ru) .paper .group{flex-wrap:wrap}
+html:lang(ru) .grid.head{font-size:10px}
+html:lang(ru) .actions{gap:18px}
+.paper,.hero,.case,.unit,.year,.story,.lead{overflow-wrap:anywhere}
+@media(max-width:1060px){.rightnav{gap:10px}.mast nav{gap:17px}.mast nav a{font-size:14px}.mast .logo{font-size:21px;gap:7px}.mast .logo img{width:34px;height:34px}}
+@media(max-width:930px){.rightnav .git{font-size:13px}.mast nav a{font-size:13px}.mast nav{gap:10px}}
+@media(max-width:760px){.mast .logo{font-size:20px}.locale summary{padding:7px 1px}.rightnav{gap:14px}.mast .logo img{width:30px;height:30px}html:lang(ru) .hero h1{font-size:clamp(39px,10.35vw,70px)}.hero h1{overflow-wrap:normal}.mast nav.shown a{font-size:17px}html:lang(ru) .landplot a{font-size:10px}.locale{margin-left:auto}.landplot a{white-space:nowrap}}
+@media(max-width:415px){.mast .logo{font-size:19px;gap:6px}.rightnav{gap:10px}.rightnav .git{display:none}.locale summary{font-size:14px}.actions{gap:12px}.mast{height:65px}html:lang(ru) .hero .action{padding:12px 10px;font-size:14px}html:lang(ru) .hero .inline{font-size:14px}html:lang(ru) .hero .actions{gap:10px}}
+
+@media(max-width:640px){
+ html:lang(ru) #research .entry .nums:nth-child(4)::after{content:" прох."}
+ html:lang(ru) #research .entry .nums:nth-child(5)::after{content:" лемм¹"}
+ html:lang(zh-hans) #research .entry .nums:nth-child(4)::after{content:" 轮"}
+ html:lang(zh-hans) #research .entry .nums:nth-child(5)::after{content:" 引理¹"}
+ html:lang(ru) #research .tabs button{padding-inline:6px;font-size:13px}
+ html:lang(ru) .hero h1{font-size:min(11.7vw,65px)}
+ html:lang(ru) .maplegend .micro{font-size:9px}
+ html:lang(ru) .maplegend a{font-size:11px}
+}
