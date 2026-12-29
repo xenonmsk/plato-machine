@@ -1,5 +1,5 @@
 "use strict";
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],base=document.body.dataset.base;
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],base=document.body.dataset.base,rev=document.body.dataset.release;
 const listen=(el,fn)=>el?.addEventListener("click",fn);
 listen($(".menu"),()=>{$(".menu").setAttribute("aria-expanded",$("#nav").classList.toggle("shown"))});
 listen($("#nav"),()=>{$("#nav").classList.remove("shown"); $(".menu").setAttribute("aria-expanded",false)});
@@ -96,10 +96,10 @@ function showOrbit(){
  async function load(k){
    id=(k+names.length)%names.length;
    const token=++seq,name=names[id];
-   track=lay=null;film.style.visibility="hidden";g.clearRect(0,0,c.width,c.height);still.src=base+"orbits/"+name+".svg";still.hidden=false;
+   track=lay=null;film.style.visibility="hidden";g.clearRect(0,0,c.width,c.height);still.src=base+"orbits/"+name+".svg?v="+rev;still.hidden=false;
    $("#tag").textContent=name.toUpperCase();$("#fig").textContent="Fig. 0"+(id+1);
-   $("#inspect").href=atlas?base+"orbits/"+name+".json":base+"atlas/?orbit="+name;
-   let r=await fetch(base+"orbits/"+name+".json");if(!r.ok)throw Error("Orbit data unavailable");
+   $("#inspect").href=atlas?base+"orbits/"+name+".json?v="+rev:base+"atlas/?v="+rev+"&orbit="+name;
+   let r=await fetch(base+"orbits/"+name+".json?v="+rev);if(!r.ok)throw Error("Orbit data unavailable");
    let dto=await r.json();if(token!==seq)return;
    track=dto;let n=dto.points.length-1;
    values=dto.points.map((p,i)=>[i,...p]).concat(dto.detail||[]).sort((a,b)=>a[0]-b[0]);
@@ -111,16 +111,16 @@ function showOrbit(){
        bounds[2]=Math.max(bounds[2],p[j]);bounds[3]=Math.max(bounds[3],p[j+1]);
      }
    }
-   $("#attribution").textContent=name.includes("_")?"Trisolaris · from Sofia 28":"Sofia seed · Hristov et al.";
+   $("#attribution").textContent=name.includes("_")?"Trisolaris · from Sofia "+Number(name.slice(1,5)):"Sofia seed · Hristov et al.";
    $("#period-label").textContent="T = "+track.period.toFixed(5);
    if(atlas){
      $("#source").textContent=track.source;$("#period").textContent=track.period.toFixed(8);
-     $("#download").href=base+"orbits/"+name+".json";
+     $("#download").href=base+"orbits/"+name+".json?v="+rev;
      all("[data-track]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.track===name));
      $("#desc").textContent=track.description;$("#orbname").textContent=track.name;
-     history.replaceState(null,"","?orbit="+name+location.hash);
+     history.replaceState(null,"","?orbit="+name+"&v="+rev+location.hash);
    }
-   clock=.135;geom();still.hidden=true
+   clock=name==="s0002_15_8_-1"?.35644531:name==="s0919_9_1_1"?.35668945:.135;geom();still.hidden=true
  }
  new ResizeObserver(geom).observe(c);
  new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(c);
@@ -135,17 +135,32 @@ function showOrbit(){
  if(atlas)$("#plot").setAttribute("aria-pressed",true);playback();load(id);requestAnimationFrame(tick);
 }
 if($("#catalog")){
-  let rows=all("[data-orbit]");
-  function catalog(){
-    const q=$("#orbitquery").value.toLowerCase().trim(),k=$("#order").value;
-    let n=0;
-    for(let el of rows.sort((a,b)=>(k==="length"?-1:1)*(+a.dataset[k]- +b.dataset[k])||a.id.localeCompare(b.id))){
-      el.hidden=!el.id.toLowerCase().includes(q)&&el.dataset.parent!==q;
-      $("#catalog").append(el);if(!el.hidden)n++
-    }
-    $("#matches").textContent=n+" of "+rows.length;
+  let rows=all("[data-orbit]"),idx=0;
+  const pageSize=10;
+  function catalog(jump){
+    const q=$("#orbitquery").value.toLowerCase().trim(),k=$("#order").value,range=+$("#range").value;
+    let found=rows.filter(el=> {
+      let t=+el.dataset.period;
+      return (el.id.toLowerCase().includes(q)||el.dataset.parent===q)&&(!range||range===(t<1000?1:t<2000?2:3));
+    });
+    found.sort((a,b)=>(k==="length"?-1:1)*(+a.dataset[k]- +b.dataset[k])||a.id.localeCompare(b.id));
+    let pageCount=Math.ceil(found.length/pageSize);
+    if(jump)idx=Math.max(0,Math.floor(found.indexOf(jump)/pageSize));
+    const offset=idx*pageSize;
+    rows.forEach(el=>{el.hidden=true;el.open=false});
+    found.slice(offset,offset+pageSize).forEach(el=>{el.hidden=false;$("#catalog").append(el)});
+    $("#matches").textContent=found.length+' / '+rows.length;
+    $("#pagecount").textContent=(pageCount?idx+1:0)+' / '+pageCount;
+    $("#earlier").disabled=idx===0;$("#later").disabled=idx+1>=pageCount;
+    if(jump){jump.open=true;jump.scrollIntoView({block:"center"})}
   }
-  $("#order").addEventListener("change",catalog);$("#orbitquery").addEventListener("input",catalog);catalog();
-  let item=document.getElementById(location.hash.slice(1));if(item?.matches("details")){item.open=true;item.scrollIntoView()}
+  ["#order","#orbitquery","#range"].forEach(sel=>$(sel).addEventListener("input",()=>{idx=0;catalog()}));
+  for(let dir of [-1,1])listen($(dir<0?"#earlier":"#later"),()=>{idx+=dir;catalog();$(".cathead").scrollIntoView({block:"start"})});
+  function byHash(){
+    let el=rows.find(item=>item.id===location.hash.slice(1));
+    if(el){$("#orbitquery").value="";$("#range").value="0"}
+    catalog(el);
+  }
+  byHash();window.addEventListener("hashchange",byHash);
 }
 if(location.hostname==="platomachine.ru")fetch("/check",{cache:"no-store",credentials:"omit"}).catch(()=>{});

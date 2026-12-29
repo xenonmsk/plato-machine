@@ -12,7 +12,8 @@ if __name__ != "__main__" or not __debug__ or len(sys.argv) not in (2, 3):
     raise SystemExit("Usage: python3 -IB check.py FRAMES [DENSER_REPLAY]")
 
 SCALE = 10**8
-NAMES = ["s1367", "s0919", "s0002", "s0068", "s0028_10_7_1"]
+NAMES = ["s1367", "s0919", "s0002", "s0068", "s0028_10_7_1",
+         "s0002_15_8_-1", "s0068_7_3_1", "s1367_5_2_1", "s0919_9_1_1"]
 
 
 def read(folder, name):

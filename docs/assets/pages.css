@@ -55,3 +55,25 @@
 .atlas .readout{display:none}
 @media(max-width:760px){.readout{font-size:10px;margin:0}}
 .case .actions a:first-child{border-radius:2px}.tabs button{border-radius:3px}
+
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;border-bottom:1px solid}
+.pager button{display:inline-flex;align-items:center;gap:10px;font-size:15px}.pager button:disabled{opacity:.35;cursor:default}
+.scatter svg{width:100%;overflow:visible}.scatter circle{fill:#7294b3;opacity:.81;transition:all .18s}.scatter a:hover circle,.scatter a:focus-visible circle{fill:#171a1e;opacity:1;r:10px}.scatter text{font:13px var(--mono);fill:#696e73}.scatter path{stroke:#dce0e2;stroke-width:.8;fill:none}.scatter figcaption{text-align:right}.plotrow{display:grid;gap:6%;grid-template-columns:1.8fr 1fr;align-items:center;padding:45px 0}
+.prose h3{font-size:clamp(31px,2.9vw,48px)}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:23px 20px;background:#f6f7f7;border-left:2px solid #777;font:13px/1.9 var(--mono)}
+@media(min-width:1000px){.gallery{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:900px){.plotrow{display:block}.scatter{margin-bottom:32px}.gallery button{min-width:0;overflow-wrap:anywhere}.gallery .num{font-size:11px}.gallery img{height:94px}}
+@media(max-width:480px){.gallery .num{font-size:10px}.gallery img{height:84px}.gallery small{font-size:11px}.ctrl{gap:4px}.ctrl .micro b{display:none}.ctrl .micro{font-size:10px}}
+
+.land{position:relative;margin:0 -4% 0 -5%;min-width:0}.landplot{width:100%;aspect-ratio:720/498;position:relative;isolation:isolate}
+.landplot>img,#terrain{width:100%;height:100%;object-fit:contain;position:absolute;left:0;top:0;pointer-events:none;z-index:-1}
+.landplot.ready>img{visibility:hidden}
+.landplot a{padding:6px 9px;position:absolute;display:flex;gap:5px;align-items:center;transform:translate(-50%,-50%);background:rgba(255,255,255,.95);box-shadow:0 0 13px 4px white;font:400 clamp(11px,.96vw,14px)/1.35 var(--mono);letter-spacing:-.02em;white-space:nowrap}
+.landplot a:hover{color:#285ab2;text-decoration:underline}.landplot a:before{content:"";height:10px;position:absolute;top:100%;left:50%;width:1px;background:#797f82}
+.landplot a .ic{width:13px;height:13px}
+.mtile{left:20.1%;top:24.5%}.mthree{left:55.4%;top:7%}.mgraph{left:77.5%;top:78.4%}.mwalk{left:33.9%;top:83%}.landplot .mgraph:before,.landplot .mwalk:before{top:auto;bottom:100%}
+.maplegend{display:flex;align-items:center;justify-content:center;gap:15px;margin:13px 0 0;color:#525b63}.maplegend a{font-size:13px}.maplegend button{display:grid;place-items:center;width:35px;height:35px}
+#map-toggle[aria-pressed=true] .pause,#map-toggle[aria-pressed=false] .play{display:none}
+.maplegend .ic{width:15px}.maplegend .micro{display:flex;align-items:center;gap:11px}.maplegend .micro:after{content:"";width:25px;height:1px;background:#91969a}
+@media(max-width:1020px){.landplot a{font-size:10px;padding:3px}.landplot a:before{height:6px}.maplegend{gap:8px}.maplegend a{font-size:12px}}
+@media(max-width:760px){.land{width:109%;margin:8px -4.5% 0}.landplot a{padding:4px;font-size:11px;gap:2px}.landplot .ic{width:9px}.maplegend{margin-top:6px}.maplegend .micro{font-size:10px}.maplegend .micro:after{width:16px}.mgraph{top:81%}.mwalk{top:86%}}
+@media(max-width:390px){.landplot a{font-size:10px}.landplot a:before{height:5px}.landplot a .ic{display:none}}

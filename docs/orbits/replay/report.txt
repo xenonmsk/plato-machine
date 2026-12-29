@@ -1,18 +1,36 @@
 Reference export
-S1367: P=100.49739746648, detail=540, max sampled energy residual=6.55e-10, relative display discrepancy=0.000175, minimum sampled distance=0.000283
-S0919: P=95.2043680609, detail=396, max sampled energy residual=5.23e-12, relative display discrepancy=0.000181, minimum sampled distance=0.00523
-S0002: P=23.72953240144, detail=256, max sampled energy residual=1.01e-10, relative display discrepancy=6.72e-05, minimum sampled distance=0.00106
-S0068: P=60.70874020998, detail=248, max sampled energy residual=3.23e-11, relative display discrepancy=0.000138, minimum sampled distance=0.00248
+S1367: P=100.49739746648, detail=540, native energy residual=3.5e-23, binary64 residual=6.55e-10, relative display discrepancy=0.000175, minimum sampled distance=0.000283
+S0919: P=95.2043680609, detail=396, native energy residual=2.87e-24, binary64 residual=5.23e-12, relative display discrepancy=0.000181, minimum sampled distance=0.00523
+S0002: P=23.72953240144, detail=256, native energy residual=6.07e-23, binary64 residual=1.01e-10, relative display discrepancy=6.72e-05, minimum sampled distance=0.00106
+S0068: P=60.70874020998, detail=248, native energy residual=1.86e-23, binary64 residual=3.23e-11, relative display discrepancy=0.000138, minimum sampled distance=0.00248
 terminal or seam residual in source units 1.0998384202215107e-13
-S0028_10_7_1: P=513.16046233786, detail=6234, max sampled energy residual=4.52e-09, relative display discrepancy=0.000237, minimum sampled distance=0.00014
+S0028_10_7_1: P=513.16046233786, detail=6234, native energy residual=4e-22, binary64 residual=4.52e-09, relative display discrepancy=0.000237, minimum sampled distance=0.00014
+terminal or seam residual in source units 3.1265898895599946e-13
+near-pass relative discrepancy 0.00189
+S0002_15_8_-1: P=355.94300310875, detail=5428, native energy residual=2.19e-19, binary64 residual=1.03e-05, relative display discrepancy=0.000235, minimum sampled distance=6.66e-06
+terminal or seam residual in source units 1.377392637215886e-14
+S0068_7_3_1: P=424.96110231491, detail=2860, native energy residual=2.4e-22, binary64 residual=2.87e-09, relative display discrepancy=0.00024, minimum sampled distance=0.000253
+terminal or seam residual in source units 5.227702505667639e-10
+S1367_5_2_1: P=502.48698400885, detail=3584, native energy residual=6.56e-22, binary64 residual=3.01e-08, relative display discrepancy=0.000238, minimum sampled distance=5.35e-05
+terminal or seam residual in source units 7.715909676546002e-11
+S0919_9_1_1: P=856.83931253596, detail=9832, native energy residual=4.15e-24, binary64 residual=8.24e-12, relative display discrepancy=0.00024, minimum sampled distance=0.0047
 
 Halved step-size factor
-S1367: P=100.49739746648, detail=540, max sampled energy residual=6.4e-10, relative display discrepancy=0.000183, minimum sampled distance=0.000283
-S0919: P=95.2043680609, detail=396, max sampled energy residual=5.68e-12, relative display discrepancy=0.000186, minimum sampled distance=0.00522
-S0002: P=23.72953240144, detail=256, max sampled energy residual=1.23e-10, relative display discrepancy=6.62e-05, minimum sampled distance=0.00106
-S0068: P=60.70874020998, detail=248, max sampled energy residual=2.81e-11, relative display discrepancy=0.000138, minimum sampled distance=0.00248
+S1367: P=100.49739746648, detail=540, native energy residual=3.85e-23, binary64 residual=6.4e-10, relative display discrepancy=0.000183, minimum sampled distance=0.000283
+S0919: P=95.2043680609, detail=396, native energy residual=1.1e-23, binary64 residual=5.68e-12, relative display discrepancy=0.000186, minimum sampled distance=0.00522
+S0002: P=23.72953240144, detail=256, native energy residual=3.77e-23, binary64 residual=1.23e-10, relative display discrepancy=6.62e-05, minimum sampled distance=0.00106
+S0068: P=60.70874020998, detail=248, native energy residual=3.91e-24, binary64 residual=2.81e-11, relative display discrepancy=0.000138, minimum sampled distance=0.00248
 terminal or seam residual in source units 1.0998384202215107e-13
-S0028_10_7_1: P=513.16046233786, detail=6234, max sampled energy residual=4.51e-09, relative display discrepancy=0.00024, minimum sampled distance=0.000139
+S0028_10_7_1: P=513.16046233786, detail=6234, native energy residual=1.72e-22, binary64 residual=4.51e-09, relative display discrepancy=0.00024, minimum sampled distance=0.000139
+terminal or seam residual in source units 3.1265898895599946e-13
+near-pass relative discrepancy 0.00186
+S0002_15_8_-1: P=355.94300310875, detail=5436, native energy residual=1.79e-19, binary64 residual=7.98e-06, relative display discrepancy=0.000238, minimum sampled distance=6.65e-06
+terminal or seam residual in source units 1.377392637215886e-14
+S0068_7_3_1: P=424.96110231491, detail=2860, native energy residual=5.16e-23, binary64 residual=3.1e-09, relative display discrepancy=0.00024, minimum sampled distance=0.000252
+terminal or seam residual in source units 5.227702505667639e-10
+S1367_5_2_1: P=502.48698400885, detail=3584, native energy residual=2.62e-22, binary64 residual=3.38e-08, relative display discrepancy=0.000235, minimum sampled distance=5.35e-05
+terminal or seam residual in source units 7.715909676546002e-11
+S0919_9_1_1: P=856.83931253596, detail=9832, native energy residual=1.16e-23, binary64 residual=1.16e-11, relative display discrepancy=0.00024, minimum sampled distance=0.0047
 
 Comparison
 s1367 minimum on displayed linear segments 0.000281662134
@@ -24,4 +42,12 @@ s0002 minimum on displayed linear segments 0.00105547444
 s0068 minimum on displayed linear segments 0.00246856605
   max coordinate difference 1e-08
 s0028_10_7_1 minimum on displayed linear segments 0.000138717021
+  max coordinate difference 1e-08
+s0002_15_8_-1 minimum on displayed linear segments 6.6401323e-06
+  max coordinate difference 3.5e-08
+s0068_7_3_1 minimum on displayed linear segments 0.000250303622
+  max coordinate difference 1e-08
+s1367_5_2_1 minimum on displayed linear segments 5.325488e-05
+  max coordinate difference 1e-08
+s0919_9_1_1 minimum on displayed linear segments 0.00467500314
   max coordinate difference 1e-08

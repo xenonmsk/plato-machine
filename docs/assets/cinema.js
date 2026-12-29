@@ -181,10 +181,10 @@
       g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium';
       g.drawImage(plate,-canvas.width/2,-canvas.height/2);
       g.scale(px*unit,px*unit);
-      const [i,u]=lookup(t),[j,v]=lookup(fract(t-.051));
+      const [i,u]=lookup(t),[j,v]=lookup(fract(t-.012));
       const centres=paths.map(({X,Y,D,length})=>({
         x:mix(X[i],X[i+1],u),y:mix(Y[i],Y[i+1],u),
-        d:mix(D[i],D[i+1],u),p:mix(D[j],D[j+1],v)-(t<.051?length:0)
+        d:mix(D[i],D[i+1],u),p:mix(D[j],D[j+1],v)-(t<.012?length:0)
       }));
       const size=min(1.28,1/unit**.27);
       centres.forEach(({d,p},k)=>wake(g,paths[k],palette[k],d,p,t,k,size));

@@ -1,4 +1,4 @@
-"""Replay five numerical illustrations with the Trisolaris Cartesian integrator.
+"""Replay nine numerical illustrations with the Trisolaris Cartesian integrator.
 
 Adapted from the MIT-licensed Trisolaris computation by Konstantin Maltsev.
 AI assistance by Astra 6.2, Astra 6.3, Sol 6.2 and OpenAI Codex.
@@ -105,6 +105,9 @@ f.restype = C.c_int
 buf = np.empty((24001, 13), dtype=np.float64)
 
 
+energy_checks = []
+
+
 def propagate(raw):
     out = (d * 18)()
     word = C.create_string_buffer(256)
@@ -119,6 +122,11 @@ def propagate(raw):
     )
     if result:
         raise ValueError(result)
+    # Use the native compensated residual before converting positions to
+    # binary64 and subtracting two nearly equal positions in global axes.
+    scale = -(raw[26] + raw[27])
+    assert scale > 0 and 0 <= out[13] / scale < 1e-11
+    energy_checks.append(out[13] / scale)
     t = buf[: int(out[16]) + 1, 0].copy()
     data = buf[: len(t), 1::2] + 1j * buf[: len(t), 2::2]
     q, v = data[:, :3], data[:, 3:]
@@ -203,6 +211,7 @@ def child(name):
 
 
 def generate(code, turn, n=4096):
+    energy_checks.clear()
     number = int(code[1:5])
     custom = "_" in code
     t, q, v, e = child(code) if custom else parent(number)
@@ -218,7 +227,16 @@ def generate(code, turn, n=4096):
     d = q[:, [1, 2, 0]] - q
     U = np.sum(1 / abs(d), axis=1)
     energy_error = np.max(abs(vv - U + 1))
-    assert np.max(abs(q.sum(axis=1))) < 1e-9 and energy_error < 2e-6
+    # A separate conditioning-aware diagnostic on rounded samples. For
+    # U=1/|x-y| the first-order loss is bounded by (|dx|+|dy|)/|x-y|^2.
+    # The safety factor covers the coordinate rotation, scaling and energy sum.
+    # This is a sampling diagnostic, not a rigorously directed error bound.
+    mags = abs(q)
+    sensitivity = np.sum((mags + mags[:, [1, 2, 0]]) / abs(d) ** 2, axis=1)
+    limit = 1.0e-11 + 32 * np.finfo(float).eps * (vv + U + sensitivity)
+    assert np.max(abs(q.sum(axis=1))) < 1e-9
+    assert np.all(np.abs(vv - U + 1) < limit)
+    assert 0 < abs(d).min() and np.all(np.isfinite(limit))
     e1 = d / abs(d) ** 3
     acc = e1 - e1[:, [2, 0, 1]]
     # Interpolate all labels on the same time grid with endpoint q, v, a.
@@ -230,7 +248,12 @@ def generate(code, turn, n=4096):
     scale = max(np.ptp(q.real), np.ptp(q.imag))
     ticks = np.arange(n // 2 + 1, dtype=float)
     u = ticks.copy()
-    for _ in range(22):
+    # Test the original solver mesh against every candidate chord as well.
+    # This catches a sharp pass that falls between the three interior probes.
+    # Dyadic refinement preserves exact symmetry of all stored timestamps.
+    close = np.min(abs(d), axis=1)
+    near = close < 2.0e-5
+    for _ in range(36):
         z = pos(u)
         h = np.diff(u)
         tests = np.array([0.25, 0.5, 0.75])[:, None]
@@ -242,6 +265,14 @@ def generate(code, turn, n=4096):
             np.max(abs(np.diff(z, axis=0)), axis=1)
             > np.minimum(dist[1:], dist[:-1]) * 0.21
         )
+        if np.any(near):
+            sample = t[near] / (T / n)
+            seg = np.clip(np.searchsorted(u, sample, side="right") - 1, 0, len(h) - 1)
+            fraction = ((sample - u[seg]) / h[seg])[:, None]
+            chord = z[seg] + fraction * (z[seg + 1] - z[seg])
+            losses = np.max(np.abs(chord - q[near]), axis=1)
+            hidden = losses > 0.002 * close[near]
+            refine[seg[hidden]] = True
         if not refine.any():
             break
         u = np.sort(np.concatenate([u, u[:-1][refine] + h[refine] / 2]))
@@ -251,6 +282,10 @@ def generate(code, turn, n=4096):
     qres = np.stack([np.interp(t, u * (T / n), a) for a in z.T], axis=1)
     gap = np.max(abs(qres - q)) / scale
     assert gap < 0.0004
+    if np.any(near):
+        ratio = np.max(np.abs(qres[near] - q[near]), axis=1) / close[near]
+        assert ratio.max() < 0.0021
+        print(f"near-pass relative discrepancy {ratio.max():.3g}")
 
     def flatten(z):
         return np.round(np.stack([z.real, z.imag], axis=-1).reshape(-1, 6), 8)
@@ -282,7 +317,7 @@ def generate(code, turn, n=4096):
     )
     ratio = np.ptp(z.real) / np.ptp(z.imag)
     print(
-        f"{code}: P={ref}, detail={2 * len(extra)}, max sampled energy residual={energy_error:.3g}, relative display discrepancy={gap:.3g}, minimum sampled distance={abs(d).min():.3g}"
+        f"{code}: P={ref}, detail={2 * len(extra)}, native energy residual={max(energy_checks):.3g}, binary64 residual={energy_error:.3g}, relative display discrepancy={gap:.3g}, minimum sampled distance={abs(d).min():.3g}"
     )
     out = TARGET / (code.lower() + ".json")
     out.write_text(json.dumps(report, separators=(",", ":"), allow_nan=False) + "\n")
@@ -305,5 +340,9 @@ for code, turn in [
     ("S0002", 90),
     ("S0068", 42),
     ("S0028_10_7_1", 72),
+    ("S0002_15_8_-1", 29),
+    ("S0068_7_3_1", 18),
+    ("S1367_5_2_1", 8),
+    ("S0919_9_1_1", 145),
 ]:
     generate(code, turn, 8192 if "_" in code else 4096)
