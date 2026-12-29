@@ -111,6 +111,7 @@ papers=[
  ('q2-q5/separation/Separation', 'Q2–Q5', 'A shifted lattice estimate for least periods near an elliptic brake', 'An alternative lattice argument for the same growth exponent under explicit local hypotheses.', 'Conditional analysis'),
  ('bare-edges/Bare', 'Erdős #151', 'A clique transversal bound for graphs with bipartite bare edges', 'For graphs with at least 67 vertices, assume at least eight vertices lie in no triangle and the edges outside triangles form a bipartite graph. We can retain 14 vertices without retaining any entire maximal clique of size at least two. The unrestricted problem remains open.', 'Analytic preprint'),
  ('thin-shores/Thin', 'Erdős #151 · Supplement', 'Seven vertices outside triangles suffice from order 69', 'When the edges outside triangles form a bipartite graph, seven vertices in no triangle suffice from order 69. The earlier theorem for order at least 67 with eight vertices remains valid. Seven at orders 67 and 68 is not proved.', 'Analytic preprint'),
+ ('critical-primes/Critical', 'Erdős #647 · Partial theorem', 'Prescribed divisor inequalities at a critical selected-prime horizon', 'For every sufficiently large height, one family satisfies selected prime-power inequalities, any prescribed guarded sparse pattern of full passes and violations, and every late inequality from (log X)^2.99. Fourteen rough squarefree heads have at most 73 prime factors in total. The unrestricted problem remains open.', "Analytic preprint"),
  ('trisolaris/Trisolaris', 'Trisolaris', 'Trisolaris: resonant shooting and validated brake orbits in the planar three-body problem', 'The search combines a resonant shooting model, local binary regularization and interval checks. The paper describes 100 atlas entries, three additional close-encounter records and a paired timing experiment; it does not claim a complete census or general speed advantage.', 'Computational method'),
 ]
 editions=json.loads((root/'data/editions.json').read_text())
@@ -122,7 +123,8 @@ def pdf(i):
 def paper(i):
     f,ref,title,expl,kind=papers[i]
     source_root=repo+'/tree/'+paper_revision(f)+'/research/'
-    return f'''<article id="p-{f.split('/')[-1].lower()}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
+    article_id='critical-primes' if f=='critical-primes/Critical' else f.split('/')[-1].lower()
+    return f'''<article id="p-{article_id}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
 <div><h3><a href="{pdf(i)}">{title}</a></h3><p>{expl}</p></div>
 <div class="group">{link(pdf(i),'PDF')}{archive(f)}{link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
@@ -161,7 +163,7 @@ def references(key):
     return '<div class="source-links">'+''.join(f'<span><sup>[{i}]</sup> <a href="{esc(url)}">{esc(label)}</a></span>' for i,(label,url) in enumerate(row["links"],1))+'</div>'
 def statusbox(p):
     k=p['id']
-    related={'erdos-151':[next(i for i,x in enumerate(papers) if x[0]=='thin-shores/Thin'),next(i for i,x in enumerate(papers) if x[0]=='bare-edges/Bare')],'three-body-brake-infinity':[1,2,9,3,14],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
+    related={'erdos-647':[next(i for i,x in enumerate(papers) if x[0]=='critical-primes/Critical')],'erdos-151':[next(i for i,x in enumerate(papers) if x[0]=='thin-shores/Thin'),next(i for i,x in enumerate(papers) if x[0]=='bare-edges/Bare')],'three-body-brake-infinity':[1,2,9,3,14],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
     body=f'''<div class="crumb">{link('~/#research','Research index','inline','back')}{badge(p)}</div>'''+lead(esc(p["short"]),esc(p["title"]),esc(p["summary"]))
     body='<section class="questionhead">'+body+plate(k).replace('</figcaption>',note(k,'~/data/motifs.json')+'</figcaption>')+'</section>'
     body+='<div class="story"><h2>Background</h2><div><p>'+esc(p['history'])+'</p><div class="actions">'+link('https://arxiv.org/pdf/2610.27175v3#page=10' if k=='hadamard-2676' else p['source'],'Survey · page 10' if k=='hadamard-2676' else 'Original source')+(link(p['card'],'Problem card') if p['card'] and p['source']!=p['card'] else '')+'</div></div></div>'

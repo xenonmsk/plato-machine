@@ -56,3 +56,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [The triangle key](research/q1/brake-key/) extends the original two Lean modules with a formal recognition criterion and a conditional index of 208 entries. The index assumes that the input boxes represent the physical motions. It does not classify arbitrary new orbits.
 * [Clustering](research/q7/clusters/) studies event counts for a particular angular sampling law under the hypotheses of the collision profiles.
 * [Shifted lattices](research/q2-q5/separation/) provides a second route to the exponent in the nine-point paper under explicit local assumptions. The overlapping dynamical conclusion counts as one result.
+
+* [Prescribed divisor inequalities at a critical selected-prime horizon](research/critical-primes/Critical.pdf) gives a joint asymptotic partial theorem for Erdős #647; the unrestricted problem remains open. [Proof and controls](research/critical-primes/).

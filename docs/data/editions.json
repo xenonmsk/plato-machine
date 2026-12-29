@@ -86,5 +86,10 @@
     "date": "2026-12-29",
     "commit": "7f23f3543876fd507e0c24ba7fdc263463564dc5",
     "revision": "7f23f3543876fd507e0c24ba7fdc263463564dc5"
+  },
+  "critical-primes/Critical": {
+    "date": "2026-12-30",
+    "commit": "99340b865123f5011d430443404ffe6314b35779",
+    "revision": "99340b865123f5011d430443404ffe6314b35779"
   }
 }

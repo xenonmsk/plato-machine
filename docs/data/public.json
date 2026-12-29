@@ -1052,7 +1052,7 @@
       "status": "active",
       "summary": "Is there an integer n ≥ 25 such that m + τ(m) ≤ n + 2 for every positive m below n?",
       "history": "Here τ(m) counts the positive divisors of m. The boundary case n = 24 passes the test, which explains why the strict lower limit matters.",
-      "result": "A finite certificate excludes all integers from 25 through 10,708,457,760,360,359. The next integer and all larger values lie outside that certificate.",
+      "result": "A finite certificate excludes all integers from 25 through 10,708,457,760,360,359. A separate asymptotic theorem controls selected prime powers and all late divisor inequalities on actual integers at every sufficiently large height, with a prescribed sparse pattern of passes and violations. The certificate and asymptotic theorem do not resolve the remaining range.",
       "source": "https://www.erdosproblems.com/647",
       "card": "https://lefttosolve.com/p/Erdos647.erdos_647",
       "first": "2026-12-12",

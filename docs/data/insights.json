@@ -90,13 +90,13 @@
   {
     "id": "divisors-interval-witness",
     "problem": "erdos-647",
-    "date": "2026-12-29",
-    "title": "One divisor count can rule out a whole interval",
-    "kind": "External method",
-    "explanation": "If m has t positive divisors, it rules out every candidate n from m + 1 through m + t − 3. Throughout that interval, m + t exceeds n + 2. Mian and Siddique chained such intervals to certify exclusion through one billion.",
-    "scope": "The project separately records a finite exclusion through 10,708,457,760,360,359. The linked paper’s kernel check covers its own smaller range.",
-    "gap": "A full exclusion must cover every integer above 24 without gaps. A density estimate can still leave exceptions.",
-    "url": "https://arxiv.org/abs/2608.17880"
+    "date": "2026-12-30",
+    "title": "Joint divisor inequalities on the same integer",
+    "kind": "Analytic preprint",
+    "explanation": "We obtain a nonempty family at each sufficiently large height on which the selected prime-power inequalities hold and all late divisor inequalities are satisfied. Before choosing the integer, a guarded sparse pattern of full passes and strict violations may also be prescribed.",
+    "scope": "For B = log X, the selected prime horizon is exp(c√B), with fixed sufficiently small c, and every legal offset h ≥ B^2.99 passes. The fourteen normalized heads are squarefree, pairwise coprime and rough, with total prime multiplicity at most 73.",
+    "gap": "The fourteen heads are not proved simultaneously prime, and the full unselected early and middle inequalities remain uncontrolled. The original problem is open.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf"
   },
   {
     "id": "exceptional-pins-overlap",
