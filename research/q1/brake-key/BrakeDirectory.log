@@ -1,0 +1,3 @@
+'Trisolaris.BrakeClock.Directory.verified' does not depend on any axioms
+'Trisolaris.BrakeClock.Directory.fewer_bits_collide' does not depend on any axioms
+'Trisolaris.BrakeClock.Directory.pairwise_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -46,3 +46,9 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 [Binary collision curves](research/q7/growing/) describes how nearby collision histories separate on the time scale of a distant body's fall. [Distinct syzygies with identical rounded times](research/q7/times/) gives an exact arithmetic stress test for event recorders. Its large initial distance is deliberate. Two genuinely distinct physical events can be lost in a single rounded timestamp. The analytic construction and the finite numerical controls are separate.
 
 [An exact register for near-binary syzygy times](research/q7/register/) determines the timestamps for all of the first 2⁵² pairs using a short rational certificate. Over the specified range of launch distances, 309 significand bits is the sharp uniform nearest-rounding guarantee. The separate guarantee at a fixed scale is 484 bits. This is about rounding exact times in the selected family, not a floating-point integrator error bound.
+
+## Companion notes and verification
+
+* [The triangle key](research/q1/brake-key/) extends the original two Lean modules with a formal recognition criterion and a conditional index of 208 entries. The index assumes that the input boxes represent the physical motions. It does not classify arbitrary new orbits.
+* [Clustering](research/q7/clusters/) studies event counts for a particular angular sampling law under the hypotheses of the collision profiles.
+* [Shifted lattices](research/q2-q5/separation/) provides a second route to the exponent in the nine-point paper under explicit local assumptions. The overlapping dynamical conclusion counts as one result.

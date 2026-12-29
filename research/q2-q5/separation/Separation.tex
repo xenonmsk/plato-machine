@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathpazo,booktabs}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{teal}{RGB}{31,82,88}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,pdftitle={A shifted lattice estimate for least periods near an elliptic brake},pdfauthor={Plato machine}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\color{teal}PLATO MACHINE \hspace{0.7em} / \hspace{0.7em} DYNAMICS}
+\rhead{\footnotesize\color{teal}TRISOLARIS}
+\lfoot{\small\itshape A shifted lattice estimate for least periods}
+\rfoot{\thepage}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{.17em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}
+{\Large\bfseries A shifted lattice estimate for least periods\\[4pt]
+near an elliptic brake}\\[6pt]
+Plato machine \qquad 29 December 2026
+\end{center}
+\begin{abstract}
+For an analytic function of two variables with a nondegenerate
+critical point, we bound the number of near coincidences on a
+translated lattice at a shrinking scale. The estimate is
+$O_\eps(R^{2+\eps})$ for a disk of radius $R$ containing order
+$R^2$ lattice points. We use small determinants on narrow arcs
+and a separate count of rational parabolas with nearly tangential
+axis. The estimate is uniform in the translate. Given a finite normal
+form and the physical return estimates specified below, it yields
+$X^{2-o(1)}$ distinct least periods at most $X$ in a shrinking
+neighbourhood, with $X^{1-o(1)}$ at each of order $X$ clocks.
+The periods at one such clock have the same full syzygy word.
+\end{abstract}
+
+\section{The estimate}
+
+Write $|\cdot|$ for the Euclidean norm. Fix positive constants
+$c_0,c_1,L,B$ with $c_0<c_1$. All implied constants may depend
+on these constants and on the function, but not on the lattice
+translate or the parameter $q$.
+
+\begin{theorem}\label{pair}
+Let $\Psi$ be real analytic near $0\in\R^2$, with
+$\nabla\Psi(0)=0$ and invertible Hessian $A=\Psi''(0)$.
+Let $c_0R^2\le q\le c_1R^2$ and $G(z)=q^2\Psi(z/q)$.
+For every $\eps>0$, every $\xi\in\R^2$ and all sufficiently large $R$,
+\[
+ \#\{(z,z')\in(\xi+\Z^2)^2:
+     |z|,|z'|\le LR,\ |G(z')-G(z)|\le B R^{-4}\}
+       \ll_\eps R^{2+\eps}.
+\]
+The same conclusion holds for $\Psi$ of class $C^8$.
+\end{theorem}
+
+The diagonal contributes order $R^2$. Section~\ref{sharp} shows that a logarithmic loss can be necessary. The zero gradient defines the stationary case. We also treat nonzero gradients separately. The proof uses
+invertibility, with no lower bound on $|v^\mathsf{T}A v|$ for all unit
+vectors $v$. We first discuss the geometry, then apply the determinant
+method in the spirit of Bombieri and Pila \cite{BP} and count the
+resulting conics. Section~\ref{periods} states all the dynamical inputs
+required for an application.
+
+\section{Graphs of small differences}
+
+Reduce $\xi$ to $[0,1)^2$. A nonzero difference $h=z'-z\in\Z^2$
+has length at most $2LR$. Group these lengths dyadically by
+$M\le |h|<2M$, $M\ge1$. Put
+\[
+ v=h/|h|,\qquad n=Av/|Av|,\qquad \tau=Jn,\qquad
+ w=z+h/2=x\tau+y n,
+\]
+where $J$ is rotation by $\pi/2$. Define $D=\Psi'''(0)$,
+$\kappa=|D[v,\tau,\tau]|$ and
+\[
+ F(w)=\frac{G(w+h/2)-G(w-h/2)}{|h|}
+      =q\int_{-1/2}^{1/2}\nabla\Psi((w+th)/q)\cdot v\,\dd t.
+\]
+The following bounds hold in any fixed enlargement of the disk.
+All error constants are uniform in $h$. Taylor expansion and symmetry
+about the midpoint give
+\begin{align}
+ F(w)&=(Av)\cdot w+O(1),\label{mid1}\\
+ \nabla F(w)&=Av+q^{-1}D[v,w,\cdot]+O(R^{-2}),\label{mid2}\\
+ \nabla^2 F(w)&=q^{-1}D[v,\cdot,\cdot]+O(R^{-3}),\qquad
+ \|\nabla^j F\|\ll q^{1-j}\quad(1\le j\le7).\label{high}
+\end{align}
+In particular, a point with $|F|\le BR^{-4}/|h|$ has $y=O(1)$.
+For $|x|\le 2LR$, $F=0$ defines a graph $y=g(x)$ with $|g|\ll1$.
+Indeed $F_y$ is uniformly positive and one can bracket the zero at
+fixed positive and negative heights by \eqref{mid1}, using the bound
+on $F(x\tau)$. All admitted points are within $O(R^{-4}/M)$ of
+this graph in $y$. On the graph, \eqref{mid2} and \eqref{high} give
+\begin{align}
+ |g'|&\ll \kappa/R + R^{-2},\label{slope}\\
+ g''&=-D[v,\tau,\tau]/(q|Av|)+O(R^{-3}),\qquad
+ |g^{(j)}|\ll q^{1-j}\quad (1\le j\le7).\label{curve}
+\end{align}
+For \eqref{slope}, use $w=x\tau+O(1)n$ in \eqref{mid2}. For the
+higher derivative bounds, differentiate $F(x\tau+g(x)n)=0$
+successively. Each term other than $F_y g^{(j)}$ is $O(q^{1-j})$
+by induction and \eqref{high}. Any two admitted points have
+$x$-separation at least $1/2$, by the unit spacing of the lattice.
+Thus $|h|\ll R^{1/2}$ contributes $O(R^2)$ in all. We may take
+$M\gg R^{1/2}$ in what follows.
+
+\subsection{The flattest directions}
+
+Fix $C$ large enough that $\kappa>C/R$ guarantees constant sign of
+$g''$ and $|g''|\asymp\kappa/R^2$. For $\kappa\le C/R$,
+\eqref{slope} shows that the direction of every chord of admitted
+points differs by $O(R^{-2})$ from $\tau$, up to sign. This also
+accounts for the strip width, by the lower bound on chord spacing.
+
+Let $h_0$ be the primitive direction of $h$, up to sign. If at least
+two points occur, choose a shortest primitive integer vector $u$
+of length $O(R)$ within the stated angular tolerance. Every chord
+has length at least $|u|$. Hence there are $O(R/|u|)$ points and at
+most $O(R/|h_0|)$ multiples to consider. There are boundedly many
+possible $u$ directions for each $h_0$, by the determinant separation
+$\gg R^{-2}$ for distinct primitive directions. The converse is true
+because the map $v\mapsto JAv/|Av|$ has a bounded Lipschitz inverse.
+Cauchy--Schwarz and the planar sum of inverse squares give
+\[
+ \sum_{(h_0,u)} O\left(\frac{R^2}{|h_0||u|}\right)
+          \ll R^2\log(2R).
+\]
+Singletons contribute $O(R^2)$. This argument also covers a vanishing
+cubic tensor.
+
+\section{Integer minors and short arcs}
+
+Suppose $\kappa>C/R$. Any three admitted points are noncollinear.
+Indeed the second divided difference of their heights as a function
+of $x$ has the sign of $g''$ and size $\asymp\kappa/R^2$ by
+\eqref{curve}, since the errors contribute only $O(R^{-4}/M)$.
+Write $p=z-\xi\in\Z^2$.
+
+\begin{lemma}\label{rank}
+On an $x$-interval of length $H\le R$, take $N=7$ or $8$ admitted
+points. A square evaluation determinant on any $N$ distinct
+monomials of total degree at most three in the two coordinates
+of $p$, with sum of degrees $d$, has absolute value at most
+\begin{equation}\label{minor}
+ C_1 q^d\sum_{j=0}^N (R^{-6}/M)^j (H/q)^{\binom{N-j}{2}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Divide both coordinates by $q$, extracting $q^d$.
+Replacing each height by $g(x)$ changes the corresponding row by
+$O(R^{-6}/M)$ in every entry. The exact rows, as functions of $x/q$,
+have bounded derivatives through order $N-1$ by \eqref{curve}, since
+the vector in the monomials is
+$(x\tau+g(x)n-h/2-\xi)/q$. Expand in the perturbed rows. In a term
+with $j$ error rows, replace the $N-j$ exact rows by successive
+divided differences, leaving the error rows unchanged. The extracted
+Vandermonde factor is $O((H/q)^{\binom{N-j}{2}})$. The new entries are
+bounded by the derivative estimates. This proves \eqref{minor}.
+\end{proof}
+
+\subsection{Seven points for intermediate curvature}
+
+For any seven points here, the monomials through degree one have
+evaluation rank three and those through degree two have rank at least
+five. Indeed, on any five points the product of lines through two
+pairs of them isolates the fifth. Cubics give rank seven, by pairing
+the other six points for each chosen point. Extending a basis in order
+of degree gives a nonzero integer minor with $d\le 2+4+6=12$.
+
+Take
+\[
+ H=c\min(R^{6/7},R^{4/5} M^{1/15}),
+\]
+with $c>0$ sufficiently small. In \eqref{minor} the terms with
+$j=0,1,2$ are respectively
+\[
+ O(c^{21}),\qquad O(c^{15}),\qquad O(c^{10}M^{-4/3}).
+\]
+For example, use the first choice in the minimum for $j=0$
+and the second for $j=1,2$. For $j=3$ the second choice gives
+$O(c^6R^{-6/5}M^{-13/5})$, and for $j\ge4$ the terms tend to zero.
+This contradicts integrality. Thus the count per $h$ is
+\begin{equation}\label{seven}
+ O\big(R^{1/7}+R^{1/5}M^{-1/15}\big).
+\end{equation}
+
+For $C/R<\kappa<R^{-1/2}$, the directions lie in boundedly many
+arcs of total length $O(R^{-1/6})$. Indeed,
+$D[v,JAv,JAv]$ is a homogeneous cubic and $|Av|$ is bounded
+above and below. A nonzero cubic has zeros of multiplicity at most
+three on the circle. If it vanishes identically then this regime
+is empty. Counting unit squares intersecting the sectors gives
+$O(M^2R^{-1/6}+M)$ possible $h$ on the shell. Multiplying by
+\eqref{seven} and summing geometrically costs $O(R^2)$ since
+$1/7<1/6$ and $1/5-1/15<1/6$.
+
+\subsection{Eight points for the remaining directions}
+
+Let $\kappa\ge R^{-1/2}$. On each shell partition into intervals
+of length
+\[
+                   H=cR(M/R)^{1/21},
+\]
+taking $c$ sufficiently small. Every interval with at least eight
+admitted points lies on a single irreducible conic. To see this,
+suppose eight points do not lie on a conic. Their quadratic rank is six.
+Their cubic rank is eight. For a chosen point, some five of the other
+seven lie on a conic avoiding the chosen point. Indeed, otherwise fix
+four and vary the fifth. The unique conic through those four and the
+chosen point would contain all eight. Multiply such a conic by the
+line through the remaining two points. This isolates the chosen point.
+
+Consequently a nonzero integer minor exists with $d=2+6+6=14$.
+Now the terms of \eqref{minor} with $j=0,1,2$ are respectively
+\[
+ O(c^{28}(M/R)^{4/3}),\qquad O(c^{21}),\qquad
+ O(c^{15} R^{2/7}M^{-9/7}).
+\]
+The last tends to zero since $M\gg R^{1/2}$. The $j=3$ term is
+$O(c^{10}M^{-3}(M/R)^{10/21})$, and the higher terms tend to zero
+as well. Again this contradicts integrality.
+
+The unique conic through any five of the points therefore contains
+the entire interval's sample. It cannot be a pair of lines. Its
+primitive integral equation has height $R^{O(1)}$ by taking minors on
+five points. There are $O((R/M)^{1/21})$ intervals for each $h$.
+
+\section{Counting points on the conics}
+
+\subsection{Conics with nonsingular quadratic part}
+
+Such a conic contributes $O_\eps(R^\eps)$ points, uniformly here.
+We include details to track dependence on the coefficients. After
+a bounded integral change of axes we may write its equation as
+\[
+ a u^2+buv+c v^2+d u+e v+f=0,\qquad a\ne0,\quad
+ \Delta=b^2-4ac\ne0.
+\]
+Completing squares yields an injective map to integral solutions
+of $U^2-\Delta V^2=N$, where $N\ne0$ by irreducibility.
+Specifically take $E=2bd-4ae$, $U=2\Delta v+E$,
+$V=2(2au+bv+d)$, $N=E^2-4\Delta(d^2-4af)$.
+All quantities have polynomial height. A square $\Delta$ gives the
+bound by factoring. Otherwise absorb its square factor into $V$,
+leaving squarefree $d_0\ne1$, and divide by the common divisor of
+the two coordinates. There are $O_\eps(R^\eps)$ choices for this
+divisor, since its square divides $N$.
+
+For a primitive pair of norm $n_0\ne0$, its second coordinate is a
+unit modulo $|n_0|$ when $|n_0|>1$. The quotient of the two coordinates
+is a square root of $d_0$ modulo $|n_0|$. There are $O_\eps(R^\eps)$
+possibilities by the Chinese remainder theorem. At odd primes not
+dividing $d_0$ there are at most two roots modulo any prime power,
+at 2 at most four for odd $d_0$, and at a prime dividing $d_0$ there
+is no root past the first power. For $|n_0|=1$ take a single class.
+
+Two solutions in the same class have quotient in $\Z[\sqrt{d_0}]$
+of norm one, by multiplying by the conjugate and using the congruences
+in both coefficients. For $d_0<0$ there are boundedly many such units.
+For $d_0>1$ any absolute value larger than one among them is at least
+$2+\sqrt 3$, since the half-trace is an integer. Solution absolute
+values lie between $R^{-O(1)}$ and $R^{O(1)}$ by their nonzero
+norm and the bound on their conjugates. Hence each class contributes
+$O(\log R)$ points. The subpower losses can be absorbed by choosing
+the initial divisor exponents smaller.
+
+\subsection{Parabolas}
+
+The remaining conic has a nonzero singular quadratic part. In lattice
+coordinates shift the origin to one admitted point and choose a
+primitive vector $a\in\Z^2$ parallel to a nonzero row of that part.
+The quadratic term is a scalar multiple of $(a\cdot p)^2$.
+Complete $a$ to the rows $a,b$ of an integral unimodular matrix,
+with polynomially bounded entries by B\'ezout's identity.
+In the coordinates $u=a\cdot p$, $v'=b\cdot p$ the equation is
+\begin{equation}\label{par}
+ v'=\alpha u^2+\beta u,\qquad \alpha\ne0.
+\end{equation}
+The linear coefficient of $v'$ before solving cannot vanish, by
+irreducibility. The rational coefficients have height $R^{O(1)}$.
+In particular, the $u$-values of distinct points differ.
+
+Write $a_\tau=a\cdot\tau$, $a_n=a\cdot n$, and $D_*=|a_\tau|$.
+We will need
+\begin{equation}\label{trans}
+ D_*\gg |a|\kappa^2,\qquad
+ \left|\frac{u_j-u_i}{x_j-x_i}\right|\asymp D_*
+ \quad(i\ne j),\qquad
+ |\alpha|\asymp\frac{\kappa}{R^2D_*^3}.
+\end{equation}
+The first bound prevents an uncontrolled accumulation when the
+parabola points almost in the tangential direction.
+
+Order the points by $x$, and put
+\[
+ d_{ij}=\frac{u_j-u_i}{x_j-x_i},\qquad
+ c_{ijk}=y[x_i,x_j,x_k],
+\]
+using ordinary divided differences of the observed heights.
+Then $d_{ij}=a_\tau+O(|a_n|\kappa/R)$ by \eqref{slope}.
+All $c_{ijk}$ have the same sign with magnitude $\asymp\kappa/R^2$,
+and
+\begin{equation}\label{third}
+ |c_{123}-c_{124}|\ll R^{-4}|x_3-x_4|
+\end{equation}
+for any four ordered points. Indeed the third divided difference is
+$O(R^{-4})$ by \eqref{curve}. Height errors contribute at most a
+constant times their maximum to all divided differences of order at
+most three because the abscissas are at least $1/2$ apart.
+
+Taking the determinant of the two chord vectors of each triple
+in both coordinate systems and using \eqref{par} gives
+\[
+ c_{ijk}=\pm\alpha d_{ij}d_{ik}d_{jk},
+\]
+where the sign depends only on the coordinate changes. There are
+four points on which $u$ is strictly monotone in $x$. In fact the
+slopes $d$ on successive intervals are monotone by the sign of the
+second divided differences, so the increments change sign at most
+once. On these four points the ratios $d_{13}/d_{14}$ and
+$d_{23}/d_{24}$ are positive and on the same side of one.
+Their product is $c_{123}/c_{124}$. Thus \eqref{third} implies
+\[
+ |d_{13}-d_{14}|
+ \ll |d_{14}|\frac{|x_3-x_4|}{\kappa R^2}.
+\]
+The left hand side equals $|a_n c_{134}(x_3-x_4)|$, giving
+$|d_{14}|\gg |a_n|\kappa^2$. The error in
+$d_{ij}=a_\tau+O(|a_n|\kappa/R)$ is smaller by a factor
+$O(1/(R\kappa))=o(1)$. This proves the first two parts of
+\eqref{trans}, also when $a_n=0$, since $\kappa$ is bounded above.
+The area identity gives the last part.
+
+Write $\alpha=A_1/m,\ \beta=B_1/m$ with $m>0$ and
+$\gcd(A_1,B_1,m)=1$. For each prime power $p^j\parallel m$ the
+integer $u$ satisfies
+\[
+                         p^j\mid u(A_1u+B_1).
+\]
+If $p\mid A_1$ then $p^j\mid u$. Otherwise at least one factor
+vanishes modulo $p^{\lceil j/2\rceil}$, leaving at most two classes
+modulo that power. Combining the congruences leaves
+$O_\eps(R^\eps)$ classes modulo an integer at least
+$\sqrt m\ge |\alpha|^{-1/2}$. Here we used $2^{\omega(m)}
+\ll_\eps m^\eps$, with a smaller initial exponent since $m$ is
+of polynomial size. The $u$-range is $O(RD_*)$, so
+\eqref{trans} gives a per-interval bound of
+\begin{equation}\label{weight}
+ O_\eps\left(R^\eps(1+RD_*|\alpha|^{1/2})\right)
+     = O_\eps\left(R^\eps(1+\sqrt{\kappa/D_*})\right).
+\end{equation}
+
+\subsection{The angular sum}
+
+It remains to sum the extra factor in \eqref{weight}. For
+$\kappa\asymp K$ with $K\gg R^{-1/2}$, an interval with
+$\sqrt{\kappa/D_*}\ge t\ge1$ requires
+\[
+                |a|\ll \frac1{Kt^2},\qquad
+                |a\cdot\tau|\ll \frac K{t^2}.
+\]
+At dyadic length $|a|\asymp U$ there are $O(U^2)$ choices.
+For each, the direction of $h$ is confined to arcs of total width
+$O(K/(Ut^2))$ by the bounded inverse derivative of
+$v\mapsto JAv/|Av|$. Counting unit squares gives
+$O(M^2 K/(Ut^2)+M)$ choices for $h$. The geometric sum over dyadic
+$U$ bounds the number of differences having any such interval by
+\[
+ \ll\frac{M^2+M/K^2}{t^4}\ll \frac{MR}{t^4}.
+\]
+Each difference contributes $O((R/M)^{1/21})$ intervals.
+Consequently the total weight for $t$ dyadic is bounded by
+\[
+ \ll \sum_{K,M}\sum_{t\ge1\ \mathrm{dyadic}}
+                 (R/M)^{1/21} MR\, t^{-3}
+       \ll R^2\log(2R).
+\]
+The unweighted interval count is $O(R^2)$ since
+$\sum_M M^2(R/M)^{1/21}\ll R^2$ over dyadic $M$.
+Absorb the logarithms into a smaller initial subpower allowance.
+This proves Theorem~\ref{pair}.
+
+\paragraph{Extension.}
+For a fixed $\Psi$ with nonzero gradient $a_0$ at the origin the
+same estimate follows more directly. Admission forces
+$q|a_0\cdot v|\ll R$, hence $|a_0\cdot h|\ll1$.
+Only $O(R)$ integer differences lie in this strip. For each one the
+gradient estimate $\nabla F=Av+O(R^{-1})$ forces the displacement
+between any two admitted points to have normal component at most
+$O(R^{-1})$ times its length plus $O(R^{-4})$, by integration on the
+chord. The tangential spacing is then at least $1/2$, giving $O(R)$
+points. This does not require the midpoint cancellation in the main
+argument.
+
+\section{Application to distinct least periods}\label{periods}
+
+We specify the reduction independently of any particular numerical
+parent. It permits reuse of Theorem~\ref{pair} when the physical inputs
+have been checked in a different model.
+
+\begin{corollary}\label{values}
+Fix $P_*>0$, $e\ne0$, $c_1>c_0>0$ and a function $\Psi$ as in
+Theorem~\ref{pair}. Suppose that for all large $X$ a family of
+launches has the following properties with uniform constants.
+\begin{enumerate}
+\item There are $\gg X^2$ launches with integer clocks
+$c_0X\le q\le c_1X$. Each launch has a winding $z$ in a common
+translate of $\Z^2$ at that clock, with $|z|\ll\sqrt X$.
+Each $(q,z)$ has bounded multiplicity.
+\item Each has least labelled period $P\le X$, $|P-qP_*|<P_*/4$,
+and the uniform estimate
+\[
+          -2eq(P-qP_*)=q^2\Psi(z/q)+O(X^{-2}).
+\]
+All launches at a given $q$ have the same full ordered syzygy word
+over their least period.
+\end{enumerate}
+For every $\eps>0$ there are $\gg_\eps X^{2-\eps}$ distinct
+least periods separated by at least $X^{-3}$, including
+$\gg_\eps X^{1-\eps}$ values at each of $\gg X$ clocks.
+\end{corollary}
+
+\begin{proof}
+At most $O(X)$ launches occur per clock by lattice counting.
+Thus $\gg X$ clocks each contribute $\gg X$ launches, by restricting
+to a sufficiently small positive fraction of $X$ as the threshold.
+At one such clock, periods at distance at most $X^{-3}$ give
+$|G(z)-G(z')|\ll X^{-2}$.
+Taking $R=\sqrt X$ and the exponent $2\eps$ in
+Theorem~\ref{pair}, the number of these ordered pairs of launches is
+$O_\eps(X^{1+\eps})$, including repetitions of the same winding.
+Use bins of width $X^{-3}$. Cauchy--Schwarz gives
+$\gg_\eps X^{1-\eps}$ occupied bins. Select one period per bin
+of the more frequent index parity. Distinct clocks have uniform
+separation $P_*/2$, proving the assertion.
+\end{proof}
+
+The power $2$ is the ceiling imposed by the number of launches
+within this window. The estimate leaves a subpower loss and does
+not assert a positive proportion of distinct values. Under the
+hypotheses and return estimates in the companion note \cite{critical},
+Section~5, take the action dual with $\nabla\Psi(0)=0$,
+$\Psi''(0)=(2\pi)^2 T^{-1}$. For its definite twist case with
+normal form order $r\ge16$ the input error is
+$O(X^2 X^{-r/4})=O(X^{-2})$ in the displayed identity.
+The same argument applies beyond definite twist only if all of the
+physical hypotheses of Corollary~\ref{values} remain valid.
+No equal-mass specialization, effective starting threshold or
+independent certification of a parent orbit follows from this note.
+
+\section{An obstruction to removing all losses}\label{sharp}
+
+Consider $\xi=0$ and $\Psi(y)=|y|^2$. Then $G(z)=|z|^2$,
+independently of $q$. The count in Theorem~\ref{pair} has order
+$R^2\log R$. The upper bound is the estimate for the flattest
+directions, since $D=0$.
+
+For the lower bound, take a primitive vector $a$ with positive
+integer coordinates. Let $T$ run over powers of two at least two
+and restrict $T/2<\|a\|_\infty\le T$. For each $T$ there are
+$\gg T^2$ choices. Indeed, the square annulus has $3T^2/4$ points
+and at most
+\[
+ T^2\sum_{j=2}^\infty j^{-2}
+   = (\pi^2/6-1)T^2 < 3 T^2/4
+\]
+have a common divisor larger than one, by summing the counts over
+all possible divisors in the full square.
+
+Take $T\le LR/4$, and choose positive integers
+$m,n\le \lfloor LR/(2T)\rfloor$. Then
+\[
+               z=-m a+nJa,\qquad z'=m a+nJa
+\]
+are distinct integer points of equal norm at most $LR$. The ordered
+pair determines $a$ and $m$ by the primitive factorization of its
+difference, and $n$ is then fixed. Each dyadic annulus contributes
+$\gg R^2$ ordered pairs without overlap. Summation proves the lower
+bound. Thus even zero-width coincidence tests and strictly positive
+Hessians cannot yield a uniform $O(R^2)$ pair estimate.
+This elementary example is an obstruction to that specific estimate.
+It does not give a lower bound on multiplicity in a Newtonian return.
+
+\paragraph{Contributions.}
+The Plato machine project used OpenAI Codex for deriving estimates,
+testing the proof, checking exponents and drafting the manuscript.
+The determinant, congruence and angular arguments are analytic.
+The finite checks accompanying the note do not verify a dynamical
+return or replace those arguments.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{BP} E. Bombieri and J. Pila.
+\emph{The number of integral points on arcs and ovals}.
+Duke Math.\ J.\ \textbf{59} (1989), 337--357.
+\href{https://doi.org/10.1215/S0012-7094-89-05915-2}{doi:10.1215/S0012-7094-89-05915-2}.
+\bibitem{critical} Plato machine.
+\emph{Counting brake launches without an irrationality test and
+separating least periods at one symbolic word}. Research preprint,
+29 December 2026. See the dual-action formula and marked-period
+hypotheses in Section~5.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+Endpoint code matches 416
+Gap in units of 10^-12 and limiting pair (4696027, 'a01/178_99_1', 'atlas/S0060_32_25_1', 1, 1)
+Checked comparisons 86112
+Rejected alias false match
+Rejected interval unresolved cell
+Rejected order bad interval

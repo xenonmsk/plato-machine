@@ -1,0 +1,10 @@
+minor 7 degree sum 12 max R powers 0,0,-2/3,-5/2,-11/2,-29/3,-15,-43/2
+minor 7 degree sum 12 max R powers 0,0,-8/7,-24/7,-48/7,-80/7,-120/7,-24
+minor 8 degree sum 14 max R powers 0,0,-5/14,-73/42,-29/7,-53/7,-505/42,-35/2,-24
+parabolic area identities 336
+prime-power controls 96
+circle 16 exact ordered pairs 7601 constructed subset 64
+circle 32 exact ordered pairs 36385 constructed subset 384
+circle 64 exact ordered pairs 168849 constructed subset 2000
+circle 128 exact ordered pairs 766753 constructed subset 9952
+circle 256 exact ordered pairs 3433873 constructed subset 47296

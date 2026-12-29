@@ -1,0 +1,262 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{blue}{RGB}{28,80,90}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue,pdftitle={Recognizing a brake orbit from a triangle},pdfauthor={Plato machine}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\labelled}[1]{\textbf{\color{blue}#1.}\enspace}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\color{blue}PLATO MACHINE\hspace{1em} / \hspace{1em}CELESTIAL MECHANICS}
+\rhead{\footnotesize\color{blue}TRISOLARIS}
+\lfoot{\small\itshape Recognizing a brake orbit from a triangle}
+\rfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries Recognizing a brake orbit from a triangle\par}
+{\large A complete shape test and an 18-bit index for 208 catalogue entries\par}
+\smallskip
+\labelled{Abstract}For a released three-body solution, an exact triangle test
+reduces equivalence to at most twelve comparisons of pairs of real numbers.
+In four groups of numerical witnesses, one scalar at a single brake suffices
+to distinguish all 208 entries even if the observed phase is unknown.
+Truncating the scalar to 18 fractional bits succeeds, and 17 fails.
+The dynamical theorem and the finite lookup are checked in Lean. Applying
+the lookup to the catalogue depends on the supplied enclosures and their
+connection to the motions. We give two arithmetic reconstructions of its
+416 input cells.
+
+\section{Which release should be compared?}
+
+Take three unit point masses in the plane, with gravitational constant one.
+Write $q_i(t)\in\R^2$ for the position of body $i$, with $i=0,1,2$. Assume
+a classical solution on $\R$ with no collisions,
+\[
+ \ddot q_i=\sum_{j\ne i}\frac{q_j-q_i}{\|q_j-q_i\|^3}.
+\]
+A \emph{brake} is a simultaneous stop of all three bodies. Release means a
+brake at time zero. The clock always uses labelled inertial positions.
+We regard $q,p$ as equivalent if there exist a constant $s>0$, a bijection
+$F$ of the plane scaling all distances by $s^2$, a permutation $\sigma$,
+a phase $b$ and a time direction $\epsilon=\pm 1$ with
+\[
+ p_i(t)=F(q_{\sigma(i)}(b+\epsilon t/s^3)) \qquad(t\in\R).
+\]
+This is the convention used here for Question 1 in \cite{survey}.
+
+\begin{theorem}\label{two}
+Let $q,p$ be released solutions and let $T$ be the least positive period
+of $q$. Then $p$ is equivalent to $q$ if and only if its initial triangle
+is similar, allowing relabelling and reflection, to $q(0)$ or $q(T/2)$.
+\end{theorem}
+
+\labelled{The clock}The Newtonian vector field is smooth outside collisions.
+Uniqueness gives $q(2b-t)=q(t)$ at any brake $b$. Reflection at zero then
+makes $2b$ a period. Conversely, if $2b$ is a period, the velocities at $b$
+and $-b$ are equal by periodicity and opposite by reflection. Hence $b$ is a
+brake. This applies also for negative $b$.
+
+A coordinate separating two bodies has a body at its maximum with
+strictly negative acceleration in that coordinate. Thus simultaneous
+stops are isolated. The set of stops is closed, so it is finite on compact
+intervals. In particular, given any positive period, there exists a first
+later stop. Twice its time is the least positive period. Euclidean division
+now puts all periods in $T\Z$ and all brakes in $(T/2)\Z$.
+
+\newpage
+\section{From a clock to two real numbers}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+Suppose first that the two motions are equivalent. Since $p$ is even about
+zero and $F$ is injective, $q$ is even about $b$. Differentiating there
+shows that $b$ is a brake. Modulo $T$, only $0$ and $T/2$ are possible.
+
+Conversely, suppose $p(0)$ is obtained from one of the two triangles by
+a fixed similarity $F$ and permutation $\sigma$. A distance-scaling
+bijection is affine. In the plane, subtracting squared distances to
+the origin and a coordinate unit vector recovers each coordinate up to
+a constant and a factor of two. Applying this identity to $F(x)$ and
+using the preimages of those three reference points gives the affine
+formula directly.
+
+Let $A$ be the linear part of $F$. The second derivative of
+$F(q_{\sigma(i)}(b+t/s^3))$ is $s^{-6}A\ddot q_{\sigma(i)}(b+t/s^3)$.
+The Newtonian force acquires the same factor $s^{-6}A$ since the
+denominators scale by $s^6$. Thus these transformed positions solve the
+equations, with the correct initial positions and zero initial velocities.
+Uniqueness on $\R$ gives the entire second solution.
+\end{proof}
+
+\labelled{Exact finite test}For an ordered triple $x,y,z$ with $x\ne y$ put
+\[
+ C(x,y,z)=\left(\frac{\|z-x\|^2}{\|y-x\|^2},
+                   \frac{\|z-y\|^2}{\|y-x\|^2}\right).
+\]
+Translate, rotate and rescale so $x=(0,0)$ and $y=(1,0)$. If
+$C=(a,b)$, the third point has first coordinate $(a-b+1)/2$, and the
+square of its second coordinate is thereby fixed. Its remaining sign is
+absorbed by a reflection. This proof also works for collinear triangles.
+
+\begin{corollary}
+To decide equivalence, compare $C$ at the release of $p$ with its values
+on all six permutations of both brake triangles of $q$.
+\end{corollary}
+
+An equivalent test in exact arithmetic orders the side lengths as
+$0<d_1\le d_2\le d_3$ and uses $(d_1^2/d_3^2,d_2^2/d_3^2)$, by
+side-side-side similarity. A match of approximate keys is inconclusive.
+For the exclusion test below we use only
+\[
+                     m=\frac{d_2^2}{d_3^2}.
+\]
+If $p$ and $q$ are equivalent, $m$ at $p(0)$ must equal one of the two
+values at the indicated configurations of $q$. A single scalar can lose
+information. For example, sides $(0.6,0.8,1)$ and $(0.7,0.8,1)$ agree in
+$m$. The next result concerns a specified list only.
+
+\labelled{When the least clock is unnecessary}
+Suppose two distinct brake times of $q$ are observed, with different
+values of $m$. Their difference doubled gives a positive period.
+Each recorded time therefore falls into one of the two brake phases.
+Since the values differ, both phases are represented. To exclude a
+match with $p$ one then needs only a single brake of $p$, even if no
+period of either trajectory has been certified as least.
+
+In the following table 121 rows have different endpoint indices.
+For $\binom{208}{2}-\binom{87}{2}=17787$ pairs, this argument suffices
+assuming global collision-free solutions and the two recorded stops
+of each row. Repeated indices do not justify the same shortcut by
+themselves. This refinement is a hand argument.
+
+\newpage
+\section{A single measurement on the supplied list}
+
+We index every observed brake by the integer $h=\lfloor 2^{18}m\rfloor$.
+On the supplied scalene witnesses $0<m<1$. The index uses neither the
+period nor the symbolic word. The list contains the following groups.
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Source group & Rows & Input to the shape test\\
+\midrule
+A01 archive & 100 & Two normalized side pairs\\
+Five-example archive & 5 & Two normalized side pairs\\
+Multiple-parent atlas & 100 & First and last brake enclosures\\
+Close-approach examples & 3 & First and last brake enclosures\\
+\midrule
+Total & 208 & 416 endpoint values\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Conditional catalogue statement]
+For each row assume a collision-free released solution with least
+labelled period $T$ and the stated enclosures at $0,T/2$, in either
+order. The 208 motions belong to distinct equivalence classes. For an
+observation known to come from the list, either brake identifies the
+row using $h$. For the same coordinate and truncation, 18 is the least
+number of fractional bits sufficient for this purpose.
+\end{theorem}
+
+\begin{proof}
+For the two archive groups square the normalized middle-side interval.
+In the two other groups put $u=q_1-q_3$ and $v=q_2-q_3$ in the stored
+frame (using one-based labels here). Compute interval enclosures of
+$\|u\|^2,\|v\|^2,\|u-v\|^2$. Their order is strict in each box.
+The quotient of the middle by the largest then bounds $m$.
+Every interval gives one unambiguous cell. The 416 cells take 329
+different values. Each value has one owner row, verified by exact
+integer lookup. The necessary condition following Theorem~\ref{two}
+therefore excludes equivalence for every pair of distinct rows.
+
+At the second stored endpoints of \file{a01/178\_99\_1} and
+\file{atlas/S0060\_32\_25\_1} the indices are 138979 and 138978.
+They coincide after deleting the last bit. This also rules out every
+coarser truncation of the same scalar.
+\end{proof}
+
+\labelled{Tolerance}A second calculation rounds the scalar bounds
+outwards to the grid $10^{-12}$. Over the $4\binom{208}{2}=86112$
+cross-row endpoint comparisons, the smallest certified gap is
+$4696027\cdot 10^{-12}$.
+An observation of $m$ with absolute error strictly below half this
+bound identifies the owner by nearest interval. This last assertion
+uses the intervals themselves. It does not assume that rounding
+a noisy measurement always preserves its exact 18-bit index.
+
+In particular, suppose each length has relative error at most
+$\eta=5.87\cdot10^{-7}$. Sorting preserves the two componentwise bounds
+by monotonicity of order statistics. The resulting absolute error in $m$
+is bounded by
+\[
+ m\left(\frac{(1+\eta)^2}{(1-\eta)^2}-1\right)
+ \le \frac{4\eta}{(1-\eta)^2}<\frac{4696027}{2\cdot 10^{12}}.
+\]
+Thus even this level of uncertainty permits recognition on the list by
+nearest interval.
+
+\newpage
+\section{Reproduction and evidence boundaries}
+
+\labelled{Input provenance}
+The input families include seeds from the Euler catalogue of Hristov and collaborators
+\cite{euler} as starting points. The rational comparisons here operate
+on the subsequent Trisolaris witnesses \cite{data}. No new discovery
+or global novelty of particular orbits is asserted. The arithmetic uses
+the two endpoint enclosures, not intermediate samples or rounded plot
+coordinates. The first and last labelled frames may differ because
+the side test is invariant under rigid motions and relabelling.
+
+\labelled{Arithmetic}
+The Python standard-library programs accompany this note.
+\file{keys.py} uses fractions and \file{emit.py} converts each witness
+to a fixed pair of 18-bit cells. The emitter checks a digest over the
+105 input files and compares the regenerated table and Lean source
+byte for byte. In \file{recheck.py}, the reference shapes are rebuilt
+from their two normalized Cartesian coordinates. The two modern
+groups are processed on common dyadic integer grids. It recomputes
+the 416 cells, verifies the stated gap, and rejects three malformed
+controls. The two implementations use the same physical input records.
+
+\labelled{Lean}
+\file{BrakePeriods} proves the brake clock for the stated equations.
+\file{ClockSimilarity} handles phase and scale, with a
+necessary test using the potential. \file{BrakeKeyCore} proves
+Theorem~\ref{two}. \file{BrakeTriangleKey} constructs both affine frames
+and the optional reflection and verifies the finite test.
+\file{BrakeFingerprint} proves the necessary condition for the scalar
+index. \file{BrakeDirectory} verifies the integer lookup, a 17-bit
+collision and the implication from the assigned cells to pairwise
+inequivalence. Checking the interval files and converting their
+coordinates into cells is external to Lean. The project makes no
+claim to have formalized the shooting proofs or the interval extraction.
+
+\labelled{Contributions}
+The Plato machine project used OpenAI Codex for derivation, formalization,
+implementation, computational checks and writing. The contribution is
+a reproducible formal test and its finite application. The elementary
+facts about time reversal and similar triangles carry no priority claim.
+
+\begin{thebibliography}{9}\raggedright
+\small
+\bibitem{survey} I. Hristov, R. Hristova, R. Montgomery and S. Trettel.
+\emph{Surveying three-body brake orbits}, \S4.
+\href{https://arxiv.org/abs/2612.31057}{arXiv:2612.31057}.
+\bibitem{euler} I. Hristov, R. Hristova, T. Puzynina, Z. Sharipov and
+Z. Tukhliev. \emph{Numerical search for three-body periodic free-fall
+orbits with central symmetry}.
+\href{https://doi.org/10.1016/j.cnsns.2025.109066}{doi:10.1016/j.cnsns.2025.109066}.
+\bibitem{data} K. Maltsev. \emph{Trisolaris: 100 equal-mass three-body
+brake orbits}, version 1.0.0, and subsequent Trisolaris orbit atlas,
+Plato machine, 2026. Derived table in this note under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{thebibliography}
+\end{document}

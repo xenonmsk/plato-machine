@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathpazo,booktabs}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{teal}{RGB}{31,82,88}
+\usepackage[colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,pdftitle={How often do close syzygies cluster?},pdfauthor={Plato machine}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\color{teal}PLATO MACHINE \hspace{0.7em} / \hspace{0.7em} CELESTIAL MECHANICS}
+\rhead{\footnotesize\color{teal}TRISOLARIS}
+\lfoot{\small\itshape How often do close syzygies cluster?}
+\rfoot{\thepage}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{.09em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\la}{\lambda}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}
+{\Large\bfseries How often do close syzygies cluster?}\\[5pt]
+{\large Resolution thresholds in the early fall of a distant third body}\\[7pt]
+Plato machine \qquad 29 December 2026
+\end{center}
+\begin{abstract}
+We count all encounters whose two syzygies fit within a specified
+time gap, under uniform sampling of a launch angle between the
+outermost collision curves. A shrinking threshold and a growing
+number of encounters give a clipped logarithm in the probability of
+any such pair. The expected number has a different leading term.
+We compute the tail for every fixed multiplicity above one, including
+a parity correction, and obtain an inverse-multiplicity law up to a
+moving scale. A cubic profile gives the maximum and second factorial moment. This is a consequence of explicit uniform spacing and
+time estimates. It makes no assumption of independent encounters.
+\end{abstract}
+
+\section{Launch distribution and observable}
+
+Use units with gravitational constant one. Two masses $m_1>m_2>0$
+start one unit apart. In complex Jacobi coordinates take
+$q_2-q_1=e^{i\epsilon}$, with the third body of mass $m_3>0$ at $iA$
+relative to the centre of mass of this pair. All three start at rest.
+Put
+\[
+ M=m_1+m_2,\quad C=M+m_3,\quad
+ \gamma=(m_1-m_2)/M,\quad c=\sqrt{M/2},\quad \tau=\pi/(4c),
+\]
+\[
+ \delta=A^{-1},\qquad\la=\delta^{3/2},\qquad
+ a=\epsilon/(\gamma\delta),\qquad Q=7/16,\quad K=6m_3(5/16).
+\]
+For the radial equation $y''=-C/y^2$, $y(0)=1$, $y'(0)=0$,
+use a fixed cutoff $u_*$ strictly between zero and first collapse.
+Define
+\[
+ U_j(u)=\int_0^u y(v)^{-j}\dd v,\qquad
+ P(u)=U_4(u)/U_3(u),\quad P(0)=1,
+\]
+\[
+ u_i=(2i-1)\tau\la,\quad N=\max\{i:u_i\le u_*\}.
+\]
+The $i$th encounter is the $i$th consecutive regular-time window
+of length $4\tau$ in the Levi-Civita clock of the inner pair.
+Let $a_i$ be the scaled angle of the binary in that window.
+At any other angle in the range under study the two syzygies,
+or collinear configurations, are ordinary and their physical times
+differ by $G_i>0$. Extend $G_i$ by zero at the binary.
+Only gaps inside one window are counted.
+
+Choose $a$ uniformly on $[a_1,a_N]$. These are the \emph{actual}
+first and last collision angles in scaled coordinates. This choice
+matters when probabilities are very small. Let
+\begin{equation}\label{observable}
+ Z_t=\#\left\{i\le N:
+ G_i\le\frac{\gamma^3\delta^{12}}{3c^4}\,t^3\right\},
+ \qquad t>0.
+\end{equation}
+This observable concerns physical timing. A close pair need not cause
+a numerical failure. In particular, a small gap alone does not imply
+coincident rounded timestamps. For the practical issue see
+I.~Hristov, R.~Hristova, R.~Montgomery and S.~Trettel,
+\href{https://arxiv.org/abs/2612.31057}{\emph{Surveying three-body
+brake orbits}}, Appendix A.2.
+
+\section{Results}
+
+Define
+\[
+ L=Q(P(u_*)-1),\qquad H=\frac{1}{2K\tau},\qquad
+ C_0=H/L,\qquad J=(t/\la^2)^{1/3}.
+\]
+The estimates below assume exactly the uniform inputs stated in
+Section~\ref{input}. In particular $M,m_3,u_*$ may be fixed and the
+contrast may vary in $0<\gamma\le\gamma_0<1$.
+
+\begin{theorem}\label{main}
+As $\la,t\to0$ independently, writing $\log_+ s=\max(0,\log s)$,
+\begin{align}
+ \Prob(Z_t\ge1)&=C_0t\log\frac1{\max(t,\la^2)}+O(t),\label{any}\\
+ \Exp Z_t&=C_0t\left(\log\frac1{\la^2}
+             -\tfrac13\log_+\frac t{\la^2}\right)+O(t).\label{avg}
+\end{align}
+Moreover $\Prob(Z_t\ge2)=O(t)$ and
+$\operatorname*{ess\,sup}Z_t\asymp1+J$.
+\end{theorem}
+
+\begin{theorem}\label{law}
+Suppose also that $J\to\infty$. For every fixed integer $k\ge2$,
+\[
+ \lim\frac{\Prob(Z_t\ge k)}{C_0t}
+ =\log\frac{k}{k-1}
+  +\begin{cases}(k-1)^{-1}& k\text{ even},\\
+                   k^{-1}& k\text{ odd}.\end{cases}
+\]
+If $k\to\infty$ with $k=o(J)$ then
+$\Prob(Z_t\ge k)\sim 2 C_0t/k$.
+\end{theorem}
+
+\begin{corollary}
+For $t=(\la^2)^p$ with $p>0$ fixed, conditional on a positive
+count, $Z_t$ converges in probability to one. Its conditional
+expectation converges to $(2+p)/(3p)$ for $0<p<1$ and to one for
+$p\ge1$.
+\end{corollary}
+\begin{proof}
+Divide the bounds in Theorem~\ref{main} by \eqref{any}. In particular
+the conditional counts are not uniformly integrable for $0<p<1$.
+\end{proof}
+
+\section{Reduction to intervals}\label{input}
+
+The required estimates are the uniform spacing and physical-scale
+conclusions of Theorems 1 and 2 in the companion preprint
+\emph{Binary collision curves on the time scale of the outer fall}
+(Plato machine, 29 December 2026). In our notation,
+uniformly over the indicated angles and all indices in range, they give
+\begin{align}
+ a_i &= Q P(u_i)+O(\delta^2+\la u_i^3),\\
+ a_{i+1}-a_i &= Q(P(u_{i+1})-P(u_i))(1+O(\la)),\label{gap}\\
+ \frac{(3c^4G_i)^{1/3}}{\gamma\delta^4}
+ &=\frac{K}{\la}U_3(u_i)|a-a_i|(1+O(\la)).\label{time}
+\end{align}
+In the last line the relative control persists for arbitrarily small
+nonzero offsets, and both sides vanish at a binary. The argument below
+uses no information about the subsequent fall.
+
+Set $x=a-a_1$, $x_i=a_i-a_1$ and $L_\la=x_N=L+O(\la)$.
+Near zero, $P(u)=1+Cu^2/6+O(u^4)$ and $U_3(u)=u+O(u^3)$.
+Both are analytic there and $P'(u)>0$ away from zero before collapse.
+Consequently $\Delta_i=x_{i+1}-x_i\asymp i\la^2$ and, for $i\ge2$,
+$x_i\asymp i^2\la^2$. More precisely, with $B=2CQ\tau^2/3$,
+\begin{align}
+ \Delta_i&=2Bi\la^2(1+O(\la+(i\la)^2)),\label{local1}\\
+ x_i&=B i(i-1)\la^2(1+O(\la+(i\la)^2)).\label{local2}
+\end{align}
+These follow by integrating the derivative expansion in \eqref{gap}
+and summing the positive increments.
+
+By \eqref{time} it suffices to bound the number of intervals
+$[x_i-w_i,x_i+w_i]$ containing $x$, for both choices
+\[
+ w_i=\frac{t\la}{K U_3(u_i)}(1\pm C_1\la)
+     =\frac{Ht}{i-1/2}(1+O(\la+(i\la)^2)).
+\]
+Here $C_1$ is fixed and large enough to sandwich the true count.
+In either case $w_i\asymp t/i$. This argument needs no monotonicity
+of the actual gap as a function of the angle. The sum of the absolute
+errors in replacing all widths by $Ht/(i-1/2)$ is $O(t)$ since
+$\la\log N+\la^2N^2=O(1)$.
+
+\section{Probability of one hit and the expected count}
+
+Take $i_0=\lceil C_2\max(1,\sqrt t/\la)\rceil$ for a sufficiently
+large fixed $C_2$. Then $i_0=o(N)$, and beyond this cutoff the
+intervals are mutually disjoint, by $w_i\ll t/i$ and
+$\Delta_i\gg i\la^2$. They are also separated from the immediately
+preceding interval if $C_2$ is large. Their union inside the sampling
+range has length
+\[
+             2Ht\log(N/i_0)+O(t).
+\]
+Indeed their left endpoints are positive, and the last interval loses
+one half-width at the upper end. No other late interval reaches that
+end since $\Delta_{N-1}\gg\la$ and all widths for $i\ge N/2$ are
+$O(t\la)$.
+
+The union of earlier intervals has length $O(t)$. For $t\le\la^2$
+there are only boundedly many such intervals. Otherwise their centres
+and widths are $O(t)$. This proves \eqref{any}, since
+$N\asymp1/\la$, and also proves the estimate for multiple hits.
+Normalizing by $L_\la$ instead of $L$ affects the formula by $O(t)$.
+
+For the expectation we sum interval lengths with multiplicity. Before
+clipping the sum is $2Ht\log N+O(t)$. The right endpoint removes
+$O(t)$. The left removes
+\[
+ \sum_{i=1}^N(w_i-x_i)_+ = Ht\log_+ J+O(t).
+\]
+For bounded $J$ the number of affected intervals is bounded. Otherwise
+all $i\le c_2 J$ are clipped and none with $i>C_3J$ are clipped,
+for fixed $c_2>0$ small and $C_3$ large. The intermediate indices
+have total width $O(t)$, and
+$\sum_{i\le c_2J} x_i\ll\la^2 J^3=t$.
+This proves \eqref{avg} after normalization.
+
+For the essential supremum the first $c_2J$ intervals, when $J$
+is large, share a positive interval next to zero. When $J$ is bounded
+a single interval suffices for the lower bound. Beyond
+$i=\lceil\max(1,J)\rceil$ the spacing is
+$\gg\max(1,J)\la^2$ and the half-width is
+$O(t/\max(1,J))$. The maximum overlap is therefore $O(1+J)$.
+This proves Theorem~\ref{main}.
+
+\section{A variable multiplicity threshold}
+
+For either interval count $Z$ and every $x>0$,
+\begin{equation}\label{dom}
+                       Z(x)\ll 1+t/x .
+\end{equation}
+Indeed a hit with $x_i$ outside $[x/2,2x]$ forces $i\ll t/x$.
+Centres in that range have $i\asymp\sqrt{x}/\la$, widths
+$O(t\la/\sqrt x)$, and spacing $\gg\la\sqrt x$.
+The first centre is zero and is outside this range.
+
+Suppose $k\to\infty$, $k=o(J)$. For each fixed $y>0$ put
+$x=yt/k$. We claim $Z(x)/k\to 2H/y$.
+First consider the centres below $x/2$. Only $i=O_y(k)$ can
+contribute, and over that whole range $x_i/x=O_y((k/J)^3)=o(1)$.
+The width estimate now gives $(H/y+o(1))k$ hits. More explicitly,
+for every sufficiently small fixed $\eta>0$, the indices up to
+$(H/y-\eta)k$ all hit for large $k$ and none above $(H/y+\eta)k$
+can hit in this range. No centre above $2x$ hits, because it too
+would have to satisfy $i=O_y(k)$.
+
+For $x_i\in[x/2,2x]$, set $n=\sqrt{x/B}/\la$. We have
+$n/k\to\infty$. All such indices are of order $n$ and $i\la\to0$.
+If they hit then $|x_i-x|\ll t/n=o(x)$, hence $i/n\to1$
+uniformly among hits by \eqref{local2}. Throughout any fixed
+multiple of this neighbourhood $|x_i-x|\le C_4t/n$, the widths
+are $(H+o(1))t/n$ and the spacing is $(2+o(1))x/n$ by
+\eqref{local1}. Thus comparison with the two intervals about $x$ of
+radii $(H\pm\eta)t/n$ gives $(H/y+o(1))k$ hits here, since the
+integer counting error is $O(1)$. The neighbourhood is interior
+for small parameters. This proves the claim.
+
+Changing variables from $x$ to $y$ in the probability, the hit
+indicator tends to that of $0<y<2H$ except at the endpoint.
+By \eqref{dom} the indicators have uniformly bounded support for
+large $k$. Dominated convergence and $L_\la\to L$ give the
+moving-threshold conclusion of Theorem~\ref{law}.
+
+\section{The parity correction at fixed multiplicity}
+
+Now take fixed $k\ge2$, $t/\la^2\to\infty$, and put $x=yt$.
+All multiple hits occur at $x=O(t)$ by the early-union argument.
+It is enough to integrate over $y$ in a compact subinterval of
+$(0,\infty)$ and then let the lower cutoff tend to zero.
+
+For $x_i<x/2$, only boundedly many indices can contribute on such a
+compact interval. For each fixed $i$, $x_i/t\to0$ and
+$w_i/t\to H/(i-1/2)$. Thus the count there tends to
+$\lfloor H/y+1/2\rfloor$, uniformly away from the finitely many
+jump points. As before no $x_i>2x$ hits.
+
+For the central count, use the mesh of strips $[x_j,x_{j+1}]$
+meeting the compact $y$-range after division by $t$. Here
+$j\asymp\sqrt t/\la\to\infty$, and $\Delta_j/t=o(1)$ uniformly.
+On each strip let $\theta=(x-x_j)/\Delta_j$. Conditional on that
+full strip it is uniform on $[0,1]$. Only boundedly many neighbours
+of $j$ can hit in the central range by the spacing estimate. For
+every fixed bounded set of integer offsets $l$ we have uniformly
+\[
+ \frac{x_{j+l}-x_j}{\Delta_j}=l+o(1),\qquad
+ \frac{w_{j+l}}{\Delta_j}=\frac{H}{2(x_j/t)}+o(1).
+\]
+The conditional central count therefore agrees, outside a set
+of $\theta$ of length $o(1)$, with the number of integers in an
+interval centred at $\theta$ of length $H/(x_j/t)$. The assertion
+follows by removing small neighbourhoods of each of the finitely
+many boundary equalities. There is no need to assume a random phase
+at a fixed prescribed launch.
+
+Write $s=H/y$. The count of integers in a uniformly translated
+interval of length $s$ has the law of $\lfloor s+V\rfloor$ for
+$V$ uniform on $[0,1]$, by splitting $s$ into its integer and
+fractional parts. The conditional probability of at least $k$ hits
+therefore tends, in the strip sum, to
+\[
+ W_k(s)=\min(1,\max(0,\lfloor s+1/2\rfloor+s-k+1)).
+\]
+The two incomplete boundary strips have negligible length. Riemann
+summation on the compact range, with the jump points removed and
+then restored, followed by $y=H/s$, gives
+\[
+ \lim \frac{\Prob(Z_t\ge k)}{C_0t}
+                     =\int_0^\infty W_k(s)\,\frac{\dd s}{s^2}.
+\]
+For $k=2n$ the function is zero below $n-1/2$, then equals
+$s-n+1$ until $n$, and is one thereafter. For $k=2n+1$ it is zero
+below $n$, then equals $s-n$ until $n+1/2$, and is one thereafter,
+up to endpoints. Integrating gives precisely the formula of
+Theorem~\ref{law}.
+
+\section{Large clusters and their maximum}
+
+Assume $J\to\infty$ and set
+\[
+ R=\left(\frac{Ht}{B\la^2}\right)^{1/3},\qquad
+ x_0=\frac{Ht}{R}=B\la^2R^2,\qquad v_*=\sqrt[3]{4}.
+\]
+Thus $R\asymp J$ and $R\la\to0$. For integer thresholds with
+$k/R\to q>0$ we have
+\begin{align}
+ \frac{\Prob(Z_t\ge k)}{C_0t/R}
+ &\longrightarrow
+ \left[\frac{q^2}{4}+\frac2q
+             -\max\left(0,q^2-\frac1q\right)\right]_+,\label{edge}\\
+ \frac{\operatorname*{ess\,sup} Z_t}{R}&\longrightarrow v_*,
+ \qquad
+ \frac{\Exp[Z_t(Z_t-1)]}{C_0tR}
+ \longrightarrow\frac32(3v_*-1).\label{moment}
+\end{align}
+Here $[z]_+=\max(0,z)$. In particular \eqref{edge} gives a zero
+normalized limit at and above the upper endpoint.
+
+Write $Z_t(x)$ for the count at offset $x$.
+For $i/R\to v>0$ we have $x_i/x_0\to v^2$ and
+$w_i/x_0\to1/v$. Thus
+\[
+ \frac{Z_t(x_0 y)}{R}\longrightarrow
+ F(y)=\int_0^\infty \mathrm{1}_{\{|v^3-yv|\le1\}}\,\dd v
+\]
+locally uniformly for $y\ge0$. Indeed the possible $i/R$ are bounded
+on each compact $y$-interval by the bounds on centres and widths.
+The first $\eta R$ indices contribute at most $\eta$ after division.
+For the others integrate the indicators with $i=\lceil Rv\rceil$
+as step functions. Even along $y_R\to y$ the two bounding indicators
+converge except at finitely many roots. Dominated convergence gives
+the asserted limit. The same argument gives continuity of $F$, and
+the sequential statement gives compact uniformity.
+
+Up to $y_c=3/2^{2/3}$ the allowed interval ends at the unique
+positive root $v_+$ of $v^3-yv=1$, so $F=v_+$ increases from one
+to $v_*$. Above $y_c$ two positive roots $v_1<v_2$ of
+$v^3-yv=-1$ bound a forbidden interval. Their sum is $v_+$ since
+the third root is $-v_+$. Hence $F=2v_1$ decreases to zero.
+Equation~\eqref{dom} gives $Z_t(x_0y)/R\ll R^{-1}+1/y$,
+ruling out escape of the maximum to infinity. A neighbourhood of
+$y_c$ gives the matching essential lower bound. Solving $F(y)=q$
+on the two branches gives the superlevel length on the right of
+\eqref{edge}. Every level boundary has measure zero.
+The change of variables $x=x_0y$ proves \eqref{edge}.
+
+For the factorial moment use the same change of variables.
+On the support of $Z_t(Z_t-1)$ the early overlap bound gives
+$x\ll t$, hence $y\ll R$. By \eqref{dom}, $Z_t(Z_t-1)/R^2$
+is $O(y^{-2})$ there for $y\ge1$ and is bounded on compact sets.
+Its integral tends to
+\[
+ \int_0^\infty F(y)^2\,\dd y
+ =\int_0^1(q^3/2+4)\,\dd q+
+   \int_1^{v_*}(6-3q^3/2)\,\dd q
+ =\tfrac32(3v_*-1)
+\]
+by the superlevel formula. This proves \eqref{moment}. The
+distinction between the factorial and ordinary second moments matters
+if $R$ grows more slowly than $\log(1/\la)$.
+
+\paragraph{A uniform tail.}
+Write $A_k$ for the fixed-$k$ constant in Theorem~\ref{law},
+$W(q)$ for the right hand side of \eqref{edge}, and
+$\Phi(q)=qW(q)/2$ for $q>0$, $\Phi(0)=1$.
+As $J\to\infty$ the three regimes give
+\[
+ \sup_{k\ge2,\ k\in\Z}
+ \left|\frac{\Prob(Z_t\ge k)}{C_0tA_k}-\Phi(k/R)\right|\to0.
+\]
+Indeed $kA_k\to2$. Every sequence admits a subsequence with $k$
+fixed or $k\to\infty$ and $k/R$ converging in $[0,\infty]$.
+Use Theorem~\ref{law} for limit zero, \eqref{edge} for a positive
+finite limit and the maximum bound for infinity.
+
+\paragraph{Onset of overlaps.}
+If $Ht/(B\la^2)\to d\in(0,\infty)$, only boundedly many initial
+indices can overlap. In units of $Ht$ their interval centres tend to
+$i(i-1)/d$ and their radii to $1/(i-1/2)$, on the positive half-line.
+Consecutive intervals $i,i+1$ have positive limiting overlap exactly
+when $d>i^2-1/4$. Nonconsecutive intervals cannot overlap earlier.
+Hence for $d<3/4$ eventually no double hit is possible, while for
+$d>3/4$ its probability is bounded below by a positive multiple of $t$.
+At equality the normalized double-hit probability tends to zero,
+without a conclusion on exact overlap.
+
+\paragraph{Scope and contributions.}
+The distribution is uniform in the stated angle, not in an arbitrary
+shape coordinate. The estimate is for an initial segment away from
+outer collapse. No independence between different windows is assumed.
+The Plato machine project used OpenAI Codex for developing the argument,
+checking the formulas and writing. The analysis is conditional on the
+uniform physical estimates and does not replace their derivation.
+
+\end{document}

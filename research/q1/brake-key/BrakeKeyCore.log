@@ -1,0 +1,5 @@
+'Trisolaris.BrakeClock.unique_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trisolaris.BrakeClock.lift_acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trisolaris.BrakeClock.lift_release' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trisolaris.BrakeClock.from_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trisolaris.BrakeClock.at_either_brake' depends on axioms: [propext, Classical.choice, Quot.sound]
