@@ -1,0 +1,4 @@
+targeted S [0, 1, 2] Y [3] q,t 2 1 T,r 3 2 traces {3: [3, 6]}
+targeted S [0, 1, 2, 3] Y [4, 5] q,t 2 2 T,r 4 2 traces {4: [3, 12], 5: [3, 12]}
+independent literal hosts 1821 {'nonempty': 15844, 'trace_groups': 22374, 'A_inequality': 15844, 'equality_T_r': 7643, 'actual_overlap_c3': 1895, 'repeated_trace': 244}
+ALL physical trace checks passed

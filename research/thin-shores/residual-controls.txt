@@ -1,0 +1,11 @@
+connected no-isolate shape counts {1: 1, 2: 1, 3: 3, 4: 5, 5: 12}
+all no-isolate residual components [(0, 1), (1, 1), (2, 2), (3, 5), (4, 11), (5, 26)]
+exact residual upper 11 5 28 exception shapes []
+exact residual upper 10 4 21 exception shapes []
+exact residual upper 8 4 15 exception shapes [(3, 2, 3, 2, 1, [((0, 1), (0, 2), (1, 2))]), (4, 2, 4, 2, 0, [((0, 1), (0, 2), (1, 3), (2, 3))]), (4, 2, 4, 2, 1, [((0, 3), (1, 2), (1, 3), (2, 3))])]
+application 2 42 forced saturation 29 5
+application 3 37 forced saturation 24 4
+application 5 28 forced saturation 15 4
+pure total 6 max sum 73 equality splits [(2, 4)]
+pure total 7 max sum 68 equality splits [(1, 6), (2, 5), (3, 4)]
+pure total 8 max sum 65 equality splits [(0, 8), (0, 9), (0, 10), (0, 11), (0, 12), (0, 13), (1, 7), (2, 6)]

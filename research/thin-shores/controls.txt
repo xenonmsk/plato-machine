@@ -1,0 +1,7 @@
+11 5 raw bound 28 exceptional residual sizes []
+10 4 raw bound 21 exceptional residual sizes []
+8 4 raw bound 15 exceptional residual sizes [3, 4]
+2 11 29 5
+3 10 24 4
+5 8 15 4
+seven pure vertices 68 six 73
