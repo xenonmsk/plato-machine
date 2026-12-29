@@ -23,10 +23,7 @@ function showOrbit(){
  const el=$(".scene"),c=el.querySelector("canvas"),g=c.getContext("2d"),still=el.querySelector("img"),names=el.dataset.orbits.split(","),ctl=$(".scrub"),atlas=!!$("#plot");
  const param=new URLSearchParams(location.search).get("orbit");
  let id=names.indexOf(names.includes(param)?param:el.dataset.default),seq=0,clock=.135,rate=1,track,values,pos,bounds,lay,visible=true,flat=atlas,go=!matchMedia("(prefers-reduced-motion: reduce)").matches;
- const colors=["#4274da","#f37961","#26aa8d"];
- const film=document.createElement("canvas");film.setAttribute("aria-hidden","true");c.after(film);
- let render;
- try{render=window.createOrbitCinema(film)}catch{film.remove()}
+ const colors=["#335d91","#222831","#66727d"];
  function playback(){
    $("#toggle").setAttribute("aria-label",go?words('Pause orbit','Пауза','暂停'):words('Play orbit','Запустить','播放'));
    $("#toggle .pause").style.display=go?"block":"none";
@@ -37,7 +34,7 @@ function showOrbit(){
    const w=c.clientWidth,h=c.clientHeight,r=Math.min(2,window.devicePixelRatio||1);
    if(!w||!h)return;
    c.width=Math.round(w*r);c.height=Math.round(h*r);
-   let k=Math.min((w-25)/(bounds[2]-bounds[0]),(h-20)/(bounds[3]-bounds[1]));
+   let k=Math.min((w-50)/(bounds[2]-bounds[0]),(h-48)/(bounds[3]-bounds[1]));
    pos=values.map(a=>a.map((x,j)=>j===0?x:j%2?w/2+(x-(bounds[0]+bounds[2])/2)*k:h/2-(x-(bounds[1]+bounds[3])/2)*k));
    lay=document.createElement("canvas");lay.width=c.width;lay.height=c.height;
    const ctx=lay.getContext("2d");ctx.scale(r,r);
@@ -46,12 +43,12 @@ function showOrbit(){
      for(let j=0;j<Math.max(w,h);j+=30){ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j,h);ctx.moveTo(0,j);ctx.lineTo(w,j);ctx.stroke()}
    }
    for(let j=0;j<3;j++){
-     ctx.beginPath();ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.68:.71;ctx.lineWidth=w>550?1.45:1.18;ctx.lineJoin="round";
+     ctx.beginPath();ctx.setLineDash(flat?[[],[5,3],[2,3]][j]:[]);ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.66:.52;ctx.lineWidth=w>550?.94:.77;ctx.lineJoin="round";
      for(let i=0;i<pos.length&&pos[i][0]<=.500001;i++)ctx.lineTo(pos[i][2*j+1],pos[i][2*j+2]);
      ctx.stroke();
    }
    g.setTransform(r,0,0,r,0,0);
-   if(render){try{render.setTrack(track,values,bounds)}catch{render=null;film.remove()}}
+
    draw()
  }
  function point(t){
@@ -59,32 +56,52 @@ function showOrbit(){
    while(lo+1<hi){let m=(lo+hi)>>1;if(pos[m][0]<=t)lo=m;else hi=m}
    let a=pos[lo],b=pos[hi],u=(t-a[0])/(b[0]-a[0]);return a.map((x,j)=>x+u*(b[j]-x));
  }
+ function strokeAt(t,v) {
+   // The endpoints and every interior vertex are on the same sampled path.
+   let hi=pos.length-1,lo=0;
+   while(lo+1<hi){let j=(lo+hi)>>1;if(pos[j][0]<=t)lo=j;else hi=j}
+   const l=pos[lo],r=pos[hi],u=(t-l[0])/(r[0]-l[0]);
+   g.lineTo(l[v]+(r[v]-l[v])*u,l[v+1]+(r[v+1]-l[v+1])*u);
+   return lo+1;
+ }
  function draw(){
    if(!lay)return;
-   let w=c.clientWidth,h=c.clientHeight;
-   c.style.opacity=render&&!flat?'0':'1';film.style.visibility=render&&!flat?'visible':'hidden';
-   if(render&&!flat){render.draw(clock)}
-   else{
-   g.clearRect(0,0,w,h);g.drawImage(lay,0,0,w,h);g.lineCap='round';
+   const w=c.clientWidth,h=c.clientHeight;
+   g.clearRect(0,0,w,h);g.save();
    if(!flat){
-     let a=point(clock-.052);
-     for(let i=1;i<=115;i++){
-       let b=point(clock-.052*(1-i/115));
-       g.globalAlpha=.02+.88*(i/115)**1.8;g.lineWidth=1+(i/115)*1.9;
-       for(let j=1;j<=5;j+=2){
-         g.beginPath();g.strokeStyle=colors[j>>1];g.moveTo(a[j],a[j+1]);g.lineTo(b[j],b[j+1]);g.stroke()
-       }a=b
+     let a=clock*Math.PI*2;
+     g.translate(w*.5,h*.5);
+     g.rotate(.043*Math.sin(a));g.scale(1+.016*Math.cos(a*2),.968+.023*Math.cos(a));
+     g.translate(-w*.5,-h*.5);
+   }
+   g.drawImage(lay,0,0,w,h);g.lineCap="round";
+   const P=point(clock);
+   for(let j=0;j<3;j++){
+     const v=j*2+1;
+     g.strokeStyle=colors[j];g.lineJoin="round";
+     // Work along the true timeline, including extra close-approach nodes.
+     const arc=(a,b)=>{
+       g.beginPath();
+       for(let i=strokeAt(a,v);i<pos.length&&pos[i][0]<b;i++)g.lineTo(pos[i][v],pos[i][v+1]);
+       strokeAt(b,v);g.stroke()
+     };
+     let tail=Math.min(.049,5.8/track.period);
+     for(let k=0;k<24;k++){
+       const u=clock-tail*(1-k/24),v1=clock-tail*(1-(k+1)/24);
+       g.globalAlpha=.12+.83*(k+1)/24;g.lineWidth=.75+k/26;
+       if(u<0){arc(1+u,Math.min(1,1+v1));if(v1>0)arc(0,v1)}else arc(u,v1);
      }
    }
-   let p=point(clock);g.globalAlpha=1;
+   g.globalAlpha=1;
    colors.forEach((color,j)=>{
-     let x=p[2*j+1],y=p[2*j+2],r=flat?4:Math.min(8.3,Math.max(5.6,w*.013));
-     let light=g.createRadialGradient(x-r*.34,y-r*.44,0,x,y,r*1.08);
-     light.addColorStop(0,"#ffffff");light.addColorStop(.27,color);light.addColorStop(.72,color);light.addColorStop(1,["#274277","#b9472e","#116b5f"][j]);
-     g.beginPath();g.fillStyle=flat?color:light;g.arc(x,y,r,0,2*Math.PI);g.strokeStyle="#fff";g.lineWidth=2.1;g.stroke();g.fill();
+     const x=P[2*j+1],y=P[2*j+2],r=flat?4.25:5.6;
+     g.beginPath();g.fillStyle=color;g.arc(x,y,r,0,Math.PI*2);g.strokeStyle="white";g.lineWidth=2;g.stroke();g.fill();
+     if(!flat){g.strokeStyle=color;g.globalAlpha=.2;g.beginPath();g.arc(x,y,r+3,0,Math.PI*2);g.lineWidth=.85;g.stroke();g.globalAlpha=1}
+     const xx=x+(x>w-32?-14:13),yy=y+(y<24?16:-9);
+     g.font='12px Ink, monospace';g.fillStyle=color;g.lineWidth=3.4;g.lineJoin='round';g.strokeStyle="white";g.strokeText(String(j+1),xx,yy);g.fillText(String(j+1),xx,yy);
    });
-   }
-   ctl.value=Math.round(clock*1e5);ctl.setAttribute("aria-valuetext",(clock*100).toFixed(1)+" percent");
+   g.restore();
+   ctl.value=Math.round(clock*1e5);ctl.setAttribute("aria-valuetext",(clock*100).toFixed(1)+"%");
    if(atlas)$("#phase").textContent=(clock*track.period).toFixed(3);
  }
  let last=0;
@@ -97,7 +114,7 @@ function showOrbit(){
  async function load(k){
    id=(k+names.length)%names.length;
    const token=++seq,name=names[id];
-   track=lay=null;film.style.visibility="hidden";g.clearRect(0,0,c.width,c.height);still.src=base+"orbits/"+name+".svg?v="+rev;still.hidden=false;
+   track=lay=null;g.clearRect(0,0,c.width,c.height);still.src=base+"orbits/"+name+".svg?v="+rev;still.hidden=false;
    $("#tag").textContent=name.toUpperCase();$("#fig").textContent=words("Fig. 0","Рис. 0","图 0")+(id+1);
    $("#inspect").href=atlas?base+"orbits/"+name+".json?v="+rev:(document.body.dataset.local||base)+"atlas/?v="+rev+"&orbit="+name;
    let r=await fetch(base+"orbits/"+name+".json?v="+rev);if(!r.ok)throw Error("Orbit data unavailable");
@@ -179,3 +196,11 @@ if(locale){
    url.hash=location.hash;a.href=url;
  }});
 }
+all(".motif").forEach(fig=>{
+ let live=false;
+ const b=fig.querySelector('button');
+ const state=()=>{const halted=b.getAttribute("aria-pressed")==="true";b.setAttribute('aria-label',halted?words('Play','Запустить','播放'):words('Pause','Пауза','暂停'));b.textContent=halted?'▷':'Ⅱ';fig.classList.toggle("is-static",halted||!live||document.hidden)};
+ listen(b,()=>{b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));state()});
+ new IntersectionObserver(e=>{live=e[0].isIntersecting;state()}).observe(fig);
+ document.addEventListener('visibilitychange',state);state();
+});

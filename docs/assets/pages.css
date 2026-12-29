@@ -116,3 +116,18 @@ html:lang(ru) .actions{gap:18px}
  .splash h1{font-size:clamp(51px,12.5vw,75px)}
 }
 body{overflow-x:clip}
+
+.questionhead{display:grid;grid-template-columns:1.06fr 1fr;gap:0 7%;align-items:center;margin-bottom:54px}
+.questionhead .crumb{grid-column:1/-1}.questionhead h1{font-size:clamp(44px,5.45vw,86px);hyphens:auto}.questionhead .lead{margin:60px 0}.motif{margin:24px 0}
+.motif svg{width:100%;max-height:302px;overflow:visible;color:#293137;background:radial-gradient(ellipse closest-side,#ecf0f480,#fff)}
+.motif polyline{stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round}.motif .light{stroke:#b8c3cb}
+.motif .blue{color:#315e99}.motif text,.motif circle{fill:currentColor}.motif text{text-anchor:middle;font:14px var(--mono);dominant-baseline:middle}.motif text.tiny{font-size:11px}
+.motif figcaption{text-align:center}.motif p{max-width:50ch;margin:8px auto;color:var(--muted);font-size:14px}.motif .actions{margin-top:8px;justify-content:center;gap:16px}.motif .inline{font-size:13px}.motif .animate{font:13px var(--mono);width:32px;height:32px;border-radius:50%;border:1px solid var(--line)}
+.equation{font:clamp(17px,1.5vw,24px) var(--serif);padding:14px 0 6px;overflow-x:auto;white-space:nowrap;max-width:100%}.motif,.questionhead .lead{min-width:0}
+.motif .traced{stroke-dasharray:1;animation:tracing 9s ease-in-out infinite}
+.motif .pulse,.motif .family{animation:emphasize 8s infinite both}.motif .g1{animation-delay:-6s}.motif .g2{animation-delay:-4s}.motif .g3{animation-delay:-2s}
+@keyframes tracing{0%{stroke-dashoffset:1;opacity:.5}52%,86%{stroke-dashoffset:0;opacity:.96}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes emphasize{0%,28%,100%{opacity:.14}8%,22%{opacity:1;stroke:#315e99}}
+.motif.is-static *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.motif *{animation:none!important}.motif .animate{display:none}.motif .family{opacity:.3}}
+@media(max-width:760px){.questionhead{display:block}.questionhead .lead{margin:33px 0}.questionhead h1{font-size:clamp(42px,11vw,68px)}.motif svg{max-height:245px}.motif math{font-size:16px}.motif figcaption{font-size:13px}}

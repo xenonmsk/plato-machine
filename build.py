@@ -8,7 +8,7 @@ problems=info['problems']
 totals=info['totals']
 asof=info['asOf'].replace('T',' ')[:16]+' UTC'
 repo='https://github.com/xenonmsk/plato-machine'
-release="8ecb83c2a85a42b6b589efe878299b410b9e190d"
+release="0cb4f045b170b0a6718c2012cb628b544cdc0527"
 research=repo+f"/tree/{release}/research/"
 survey='https://arxiv.org/html/2612.31057v1#S4'
 dub='https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/'
@@ -39,7 +39,9 @@ def page(path,title,body,descr='Open research in mathematics. Explore the three-
 <footer class="footer wrap">{logo}<div class="group">{link('~/about/','About','inline','')}{link('~/data/public.json','Research data')}{link(repo,'GitHub')}</div><div class="micro">© Plato machine · 2026 · R{rev}</div></footer></body></html>"""
     script='<script defer src="~/assets/cinema.js"></script>'
     if 'id="relief"' in text:text=text.replace(script,script.replace('cinema.js','landscape.js'))
-    elif 'data-orbits=' not in text:text=text.replace(script,'')
+    else:text=text.replace(script,'')
+    if path=="generator/":
+        text=text.replace('</head>', '<link rel="stylesheet" href="~/assets/strip.css"><script defer src="~/assets/strip.js"></script></head>')
     def versioned(m):
         attr,target=m.groups()
         if not target.startswith('~/'):
@@ -98,7 +100,11 @@ papers=[
  ("q2-q5/critical/Critical","Q2–Q5 · Critical scale","Counting brake launches without an irrationality test","For masses 8, 12 and 15, all limiting coefficients of the local count lie within a short interval. Convergence to one value remains open.","Conditional analysis"),
  ("q2-q5/conic/Conic","Q2–Q5 · Spectrum","Nine points on a translated lattice","In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.","Conditional analysis"),
  ('q7/growing/Growing', 'Q7 · Geometry', 'Binary collision curves on the time scale of the outer fall', 'When one body begins far away, the theory tracks a growing number of binary encounters up to a fixed fraction of the limiting fall time.', 'Analytic preprint'),
- ('q7/times/Times', 'Q7 · Timing', 'Distinct syzygies with identical rounded times', 'In one extreme configuration, the first 2⁵³ alignments produce only 2⁵² timestamps in both binary64 and binary128. Analytic estimates establish the count.', 'Analytic preprint')
+ ('q7/times/Times', 'Q7 · Timing', 'Distinct syzygies with identical rounded times', 'In one extreme configuration, the first 2⁵³ alignments produce only 2⁵² timestamps in both binary64 and binary128. Analytic estimates establish the count.', 'Analytic preprint'),
+ ('q1/brake-key/BrakeKeys', 'Q1', 'Recognizing a brake orbit from a triangle', 'A formal two-stop criterion and a finite index for 208 records, conditional on the physical enclosures.', 'Lean and arithmetic'),
+ ('q7/register/Registers', 'Q7', 'An exact register for near-binary syzygy times', 'In this launch family, 309 bits is the sharp uniform precision for rounding each pair to a single nearest timestamp.', 'Rational certificate'),
+ ('q7/clusters/CloseEvents', 'Q7', 'How often do close syzygies cluster?', 'The chance of a short gap and the expected number of close encounters have different leading terms under the chosen angular law.', 'Analytic preprint'),
+ ('q2-q5/separation/Separation', 'Q2–Q5', 'A shifted lattice estimate for least periods near an elliptic brake', 'An alternative lattice argument for the same growth exponent under explicit local hypotheses.', 'Conditional analysis')
 ]
 def pdf(i):
     return f'https://raw.githubusercontent.com/xenonmsk/plato-machine/{release}/research/{papers[i][0]}.pdf'
@@ -126,12 +132,15 @@ feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","
 <a href="~/about/#metrics"><h3>Inside the laboratory</h3><p>Trace {fmt(totals['attempts'])} research passes across {totals['problems']} questions. Learn how we test a claim and what a review can establish.</p></a></div></section>'''
 page('',"Charting the mathematical unknown",overview+focus+index+feature)
 page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","These are working papers by Plato machine. Each entry includes the argument and its supporting files. None has undergone external peer review.")+section("Manuscripts",link(research,"Research archive"),len(papers))+''.join(map(paper,range(len(papers))))+f'''<section class="block">{section("Reproduction kits")}
-<div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-periods','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')
+<div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-key','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')
+import runpy
+plate=runpy.run_path(str(root.parent/'figures.py'))['plate']
 insights={x["problem"]:x for x in json.loads((root/'data/insights.json').read_text())} if (root/'data/insights.json').is_file() else {}
 def statusbox(p):
     k=p['id']
-    related={'three-body-brake-infinity':[1,2,9,3],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
+    related={'three-body-brake-infinity':[1,2,9,3,14],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
     body=f'''<div class="crumb">{link('~/#research','Research index','inline','back')}{badge(p)}</div>'''+lead(esc(p["short"]),esc(p["title"]),esc(p["summary"]))
+    body='<section class="questionhead">'+body+plate(k)+'</section>'
     body+='<div class="story"><h2>Background</h2><div><p>'+esc(p['history'])+'</p><div class="actions">'+link('https://arxiv.org/pdf/2610.27175v3#page=10' if k=='hadamard-2676' else p['source'],'Survey · page 10' if k=='hadamard-2676' else 'Original source')+(link(p['card'],'Problem card') if p['card'] and p['source']!=p['card'] else '')+'</div></div></div>'
     body+='<div class="story"><h2>Our work</h2><div><p>'+esc(p['result'])+'</p>'
     if k=='three-body-brake-infinity':body+=f'<div class="actions">{link("~/three-body/","All seven questions")}{link("~/atlas/","Orbit atlas")}</div>'
@@ -168,7 +177,7 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 {''.join(report(i,questions) for i in range(7))}</section>
 <section class="block">{section("Research history")}
 {''.join(f'<div class="year"><span class="num">{esc(str(t["year"]))}</span>{link(t["url"],t["label"])}<p>{esc(t["text"])}</p></div>' for t in timeline)}
-</section><section class="block">{section('Formal verification',link(research+'q1/brake-periods','Lean sources'))}
+</section><section class="block">{section('Formal verification',link(research+'q1/brake-key','Lean sources'))}
 <div class="feature"><p>Our public Lean module verifies the link between the first positive stop and the least period under its stated assumptions. The full Newtonian existence proof in Lean remains incomplete.</p>
 <p>The interval checks in the papers are separate calculations. The period spectrum is a computer-assisted argument. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.</p></div></section>'''
 page("three-body/","The seven questions",tb)
@@ -229,7 +238,7 @@ def diagram():
     return '<figure class="scatter"><div class="micro">Sampled alignments in one period</div><svg viewBox="-16 0 760 356" aria-label="Periods versus sampled numbers of alignments in 100 records" role="group">'+xx+yy+''.join(lines)+'</svg><figcaption class="micro">Normalized period T*</figcaption></figure>'
 tool=lead('Scientific tools · Trisolaris','The orbit <em>generator</em>','Start near a known motion. Look for another triangle whose three bodies come to rest together again. Then test whether the motion is genuinely distinct.')
 tool+=f'''<div class="actions">{link(research+'generator','Get the code','action')}{link('~/atlas/#catalogue','Browse the catalogue')}</div>
-<section class="block">{section('A hundred returns',link('~/data/orbits.csv','Source data'))}
+{(root.parent/'strip.html').read_text()}<section class="block">{section('A hundred returns',link('~/data/orbits.csv','Source data'))}
 <div class="plotrow">{diagram()}<div class="prose"><h3>What the dots mean</h3><p>Each mark stands for a single motion. Select it to open the record. The horizontal coordinate is the period multiplied by the absolute energy to the power 3/2. This makes comparisons independent of scale.</p><p>The vertical coordinate counts alignments in a numerical sample. Some marks overlap. Their proximity alone cannot tell us whether two orbits are the same.</p></div></div>
 {meters(dict(a=100,b=26,c=4948,d=2),[('a','Interval inclusions'),('b','Parent orbits'),('c','Pairs separated by time'),('d','Pairs separated by shape')])}</section>
 <section class="block">{section("How a return is found")}</section>
@@ -249,7 +258,7 @@ tool+=f'''<div class="story"><h2>04 &nbsp; Compare</h2><div><p>For two pairs eve
 page('generator/','Orbit generator',tool)
 page('tools/','Scientific tools',lead('Scientific tools','Explore the <em>data.</em>','Use the same data to watch a motion, run a search or check a certificate.')+f"""<div class="story"><h2>Orbit atlas</h2><div><p>Follow three masses together or compare the 100 records by period. Move the clock back and forth to see the two stops.</p>{link('~/atlas/','Launch viewer','action')}</div></div>
 <div class="story"><h2>Trisolaris</h2><div><p>Generate a numerical return from an integer pair, then check the interval bounds and test equivalence under symmetries.</p>{link('~/generator/','Explore the generator','action')}</div></div>
-<div class="story"><h2>Formal proofs</h2><div><p>Inspect the Lean statements and replay the period and similarity lemmas with the specified toolchain.</p>{link(research+'q1/brake-periods','Open Lean files')}</div></div>""")
+<div class="story"><h2>Formal proofs</h2><div><p>Inspect the Lean statements and replay the period and similarity lemmas with the specified toolchain.</p>{link(research+'q1/brake-key','Open Lean files')}</div></div>""")
 
 # Rebuild every static page and seal only public browser assets.
 import hashlib,subprocess,sys

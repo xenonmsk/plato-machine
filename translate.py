@@ -65,7 +65,11 @@ def mirror(root):
                     elif name=='href' and value.startswith(base) and value[len(base):].startswith(('assets/','orbits/','data/','fonts/')):value='../'+value
                 return name+'="'+value+'"'
             parts=re.split(r'(<[^>]+>)',source)
+            mathmode=False
             for n,v in enumerate(parts):
+                if v.startswith("<math "):mathmode=True
+                if v=="</math>":mathmode=False
+                if mathmode or re.fullmatch(r"[A-Za-z]|R=\d|n = \d+",v.strip()):continue
                 parts[n]=re.sub(r'\b(placeholder|aria-label|alt|title|src|href|data-base|content)="([^"]*)"',attr,v) if n%2 else tx(v)
             out=''.join(parts).replace('lang="en"',f'lang="{k}"').replace('<body ',f'<body data-local="{base}" ')
             urls={ln:'https://platomachine.ru/'+ln+'/'+slug for ln in languages}
