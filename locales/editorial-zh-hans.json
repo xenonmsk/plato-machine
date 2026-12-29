@@ -26,7 +26,7 @@
   "A failure can be useful. A counterexample to an intermediate claim rules out an approach. Only an argument that reaches the original statement can settle the question.": "如果找到中间命题的反例，就可以排除依赖该命题的研究路径。只有论证最终回答了原问题，才能判定问题已解决。",
   "A lower bound on distinct least periods in a window narrower than 3.4 × 10⁻⁴¹. Each orbit has 10,906 alignments between stops. The proof separates whole families by inequalities, without timing individual orbits to 41 digits.": "这是宽度小于 3.4 × 10⁻⁴¹ 的区间内不同最小正周期值的数量下界。每条轨道在相邻两次静止之间都有 10,906 次共线。证明用不等式区分整族轨道的周期，无需把每条轨道的周期都测到 41 位精度。",
   "An escaping family keeps the same sequence of middle bodies. For each rate from 1.474 to 1.479, a continuum of distinct motions has that same average rate.": "一族逃逸运动具有完全相同的居中天体编号序列。在 1.474 至 1.479 之间任取一个平均共线频率，具有这一频率的不同运动仍与实数一样多。",
-  "At 1× one period takes 32 seconds on screen. Time uses units with G = 1. Flat view fixes the camera.": "以 1× 速度播放时，屏幕上一个周期为 32 秒。物理时间采用引力常数 G = 1 的单位制。平面视图的视角固定。",
+  "At 1× one period takes 64 seconds on screen. Time uses units with G = 1. Flat view fixes the camera.": "以 1× 速度播放时，屏幕上一个周期为 64 秒。物理时间采用引力常数 G = 1 的单位制。平面视图的视角固定。",
   "Each time they line up, write down the label of the middle body. Astronomers call this alignment a": "每当三个天体排成一条直线，就记下居中天体的编号。天文学中，这种现象称为",
   "Here T* is the energy-normalized least period. Each row has a local interval certificate. The motion in the player and the alignment words below are numerical illustrations. Select a row for the launch coordinates and a sampled block.": "T* 表示按能量归一化的最小正周期。每行都有一份局部区间验证证书。播放器中的运动与下方记录各次共线时居中天体编号的序列均为数值示例。点击任意一行，即可查看初始坐标和截取的序列片段。",
   "How many different times can it take to return? Even after fixing the number of alignments and short strings of middle bodies, the number of distinct least periods grows exponentially.": "返回所需的时间有多少种可能？即使固定共线次数和居中天体编号序列中每种短片段的出现次数，不同最小正周期值的数量仍呈指数增长。",
@@ -95,7 +95,7 @@
   "For masses 8, 12 and 15, Julien Dubiel reports a Coq proof that the periodic starts and their limits together have positive area. Our conditional estimate measures the area missed near a particular start.": "对于质量为 8、12、15 的三个天体，Julien Dubiel 报告已用 Coq 证明周期初始点及其极限点合起来占正面积。我们的条件性估计给出了特定初始点附近补集面积的上界。",
   "Coq · Enonce39.v": "Coq · Enonce39.v",
   "The cited Coq statement for equal masses gives 265 + 16n alignments between consecutive stops for every integer n ≥ 0. This distinguishes orbits. Counting distinct period values requires a separate argument.": "对每个整数 n ≥ 0，所引 Coq 命题给出一条等质量轨道，在两次相邻的静止时刻之间发生 265 + 16n 次共线。这可以区分轨道。要区分周期的数值，还需要另作论证。",
-  "First public version": "首个公开版本",
+  "Public version": "公开版本",
   "Read the statement": "阅读命题",
   "Archived version": "存档版本",
   "At energy −1 the number of distinct least periods up to T grows at least exponentially in T. For every sufficiently large integer d we find orbits with 7d alignments between stops. Their least periods differ even though the cyclic counts of all middle-body words of length at most 14⌊log₂ d⌋ agree.": "在能量为 −1 时，不超过 T 的不同最小正周期的个数随 T 至少按指数增长。对每个充分大的整数 d，我们构造了相邻两次静止之间有 7d 次共线的轨道。尽管长度不超过 14⌊log₂ d⌋ 的每个居中天体编号串在各轨道上的循环出现次数均相同，最小正周期仍各不相同。",
@@ -104,5 +104,6 @@
   "For masses 8, 12 and 15, the statement in [2] concerns a set of positive area. Our estimate describes how the area fraction varies with radius.": "对质量为 8、12、15 的情形，文献 [2] 讨论一个面积为正的集合。我们的估计描述面积占比随半径的变化。",
   "The Coq statement in Result XXXIX [2, 3] concerns the closure for masses 8, 12 and 15. It leaves open whether the periodic starts alone have positive area.": "成果 XXXIX 的 Coq 命题 [2, 3] 涉及质量为 8、12、15 时的闭包，不能据此断言周期初始点本身占正面积。",
   "The five-event rule in [2] assumes equal masses and no collision through the fifth alignment. Under those hypotheses, 1232 forces 1 next.": "文献 [2] 假设三个天体等质量，且直到第五次共线为止均无碰撞。在这些条件下，1232 之后只能是 1。",
-  "The equal-mass continuity statement in [2] assumes positive pairwise distances before total collapse. The limiting orbit here has two earlier binary collisions.": "等质量情形的连续性命题 [2] 要求总碰撞前所有两两距离均为正。本文的极限轨道此前已发生两次两体碰撞。"
+  "The equal-mass continuity statement in [2] assumes positive pairwise distances before total collapse. The limiting orbit here has two earlier binary collisions.": "等质量情形的连续性命题 [2] 要求总碰撞前所有两两距离均为正。本文的极限轨道此前已发生两次两体碰撞。",
+  "For Q2–Q5 we recomputed the consequences of four published integer tables. We did not repeat the external integration or the Rocq proof.": "对于 Q2–Q5，我们根据已公开的四份整数表重新计算了推论，未重做原始积分或复核 Rocq 证明。"
 }

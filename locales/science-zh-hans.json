@@ -6,7 +6,7 @@
   "Can a periodic orbit be stable?": "周期轨道能否稳定？",
   "Does every periodic orbit that starts from rest become unstable when we examine small perturbations to first order?": "只考虑微小扰动的一阶效应时，所有从静止出发的周期轨道是否都不稳定？",
   "Conditional analysis of the return map": "在给定假设下分析返回映射",
-  "For this orbit we check the shortest period and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.": "我们核验了这条轨道的最小正周期，并计算了两个频率如何随振幅增大而变化。所得扭转矩阵是正定的。",
+  "For this orbit we check the least period with fixed body labels and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.": "对于这条轨道，我们在天体标号固定的条件下验证了最小周期，并计算了两种频率随振幅增大的变化。所得扭转矩阵为正定矩阵。",
   "The calculation uses published interval bounds for these unequal masses. Linear stability alone does not establish nonlinear stability.": "计算使用了已公布的这组不等质量轨道的区间估计。仅凭线性稳定性无法推出非线性稳定性。",
   "Dubiel · A stable brake orbit": "Dubiel · 一条从静止出发的稳定轨道",
   "Bounded without repeating": "有界而不重复的运动",

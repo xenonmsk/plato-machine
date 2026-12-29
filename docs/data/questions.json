@@ -17,7 +17,7 @@
     "question": "Does every periodic orbit that starts from rest become unstable when we examine small perturbations to first order?",
     "globalStatus": "Reference [2] concerns linear stability for masses 8, 12 and 15. Linear stability alone does not imply nonlinear stability.",
     "ourStatus": "Conditional analysis of the return map",
-    "finding": "For this orbit we check the shortest period and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.",
+    "finding": "For this orbit we check the least period with fixed body labels and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.",
     "gap": "The calculation uses published interval bounds for these unequal masses. Linear stability alone does not establish nonlinear stability.",
     "source": "https://arxiv.org/html/2612.31057v1#Thmquestion2",
     "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L52-L60",

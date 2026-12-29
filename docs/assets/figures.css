@@ -23,17 +23,17 @@
  .motif[data-visual="a262922"] .equation math{font-size:clamp(12px,3.75vw,16px)}
 }
 @media(prefers-reduced-motion:no-preference){
- .motif .draw{stroke-dasharray:1;animation:proof-path 10s cubic-bezier(.42,0,.34,1) infinite}
- .motif .retain{animation:proof-hold 10s infinite}
- .motif .first{animation:proof-row 10s infinite}
- .motif .second{animation:proof-column 10s infinite}
- .motif .cycle{animation:proof-pair 12s infinite}
- .motif .distance{animation:proof-group 12s infinite}
- .motif .cycle.c1{animation-delay:-8s}
- .motif .cycle.c2{animation-delay:-4s}
- .motif .distance.c1{animation-delay:-9s}
- .motif .distance.c2{animation-delay:-6s}
- .motif .distance.c3{animation-delay:-3s}
+ .motif .draw{stroke-dasharray:1;animation:proof-path 20s cubic-bezier(.42,0,.34,1) infinite}
+ .motif .retain{animation:proof-hold 20s infinite}
+ .motif .first{animation:proof-row 20s infinite}
+ .motif .second{animation:proof-column 20s infinite}
+ .motif .cycle{animation:proof-pair 24s infinite}
+ .motif .distance{animation:proof-group 24s infinite}
+ .motif .cycle.c1{animation-delay:-16s}
+ .motif .cycle.c2{animation-delay:-8s}
+ .motif .distance.c1{animation-delay:-18s}
+ .motif .distance.c2{animation-delay:-12s}
+ .motif .distance.c3{animation-delay:-6s}
  .motif.is-static svg *{animation-play-state:paused}
 }
 @keyframes proof-path{0%{stroke-dashoffset:1}61%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}

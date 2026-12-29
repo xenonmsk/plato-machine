@@ -134,7 +134,7 @@ def dated_statement(key):
     if not r:return ''
     x,y=r['lines']
     href=f"{repo}/blob/{r['commit']}/{r['file']}#L{x}-L{y}"
-    return f'<div class="dateproof"><span>First public version</span> · <time>{r["date"]}</time> · <a href="{href}">Read the statement</a></div>'
+    return f'<div class="dateproof"><span>Public version</span> · <time>{r["date"]}</time> · <a href="{href}">Read the statement</a></div>'
 def references(key):
     row=bibliography[key]
     return '<div class="source-links">'+''.join(f'<span><sup>[{i}]</sup> <a href="{esc(url)}">{esc(label)}</a></span>' for i,(label,url) in enumerate(row["links"],1))+'</div>'
@@ -184,7 +184,9 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 <a href="#q6"><div class="micro">Q6 · One infinite sequence</div><div class="formula">12321(12)<sup>∞</sup></div><p>After the first five events, the pair 12 repeats forever. With the same energy and this exact sequence, our escaping motions realize every average alignment rate from 1.474 to 1.479 per unit time.</p></a></div></section>
 <section class="block" id="questions">{section("Seven questions",link(survey,'Hristov et al. · 2026'))}
 <p class="small">Git versions dated 29 December 2026. Independent verification is pending. These dates do not establish priority.</p>
-{''.join(report(i,questions) for i in range(7))}</section>
+{report(0,questions)}
+<p class="small">For Q2–Q5 we recomputed the consequences of four published integer tables. We did not repeat the external integration or the Rocq proof.</p>
+{''.join(report(i,questions) for i in range(1,7))}</section>
 <section class="block">{section("Research history")}
 {''.join(f'<div class="year"><span class="num">{esc(str(t["year"]))}</span>{link(t["url"],t["label"])}<p>{esc(t["text"])}</p></div>' for t in timeline)}
 </section><section class="block">{section('Formal verification',link(research+'q1/brake-key','Lean sources'))}
@@ -199,8 +201,8 @@ atlas=f'''<header class="lead"><div class="eyebrow">Trisolaris · Scientific too
 <div class="unit"><dt>Elapsed time</dt><dd id="phase" class="num"></dd></div>
 <div class="unit"><dt>Masses / Energy</dt><dd class="num">1 : 1 : 1 &nbsp; / &nbsp; −1</dd></div>
 <div class="unit"><dt>Origin</dt><dd class="small" id="source"></dd></div></dl>
-<div class="mini"><button data-time="0">Start</button><button data-time=".5">Second stop</button><button id="plot" aria-pressed="false">Flat view</button><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
-{sub}<p class="caption">At 1× one period takes 32 seconds on screen. Time uses units with G = 1. Flat view fixes the camera.</p>
+<div class="mini"><button data-time="0">Start</button><button data-time=".5">Second stop</button><button id="plot" aria-pressed="false">Flat view</button><select id="speed" aria-label="Playback speed" aria-describedby="speed-info"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+{sub}<p class="caption" id="speed-info">At 1× one period takes 64 seconds on screen. Time uses units with G = 1. Flat view fixes the camera.</p>
 <div class="actions"><a id="download" class="inline" download href="~/orbits/s1367.json">JSON {icon('down')}</a>{link(repo+'/blob/main/docs/orbits/CREDITS.md','Orbit data and credits')}</div></div></section>
 <section id="gallery"><div class="gallery">{gallery}</div></section>'''
 with (root/'data/orbits.csv').open() as stream: orbits=list(csv.DictReader(stream))

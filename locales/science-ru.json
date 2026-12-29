@@ -6,7 +6,7 @@
   "Can a periodic orbit be stable?": "Может ли периодическая орбита быть устойчивой?",
   "Does every periodic orbit that starts from rest become unstable when we examine small perturbations to first order?": "Все ли периодические орбиты с нулевыми начальными скоростями неустойчивы в первом приближении по малым возмущениям?",
   "Conditional analysis of the return map": "Условный результат для отображения возврата",
-  "For this orbit we check the shortest period and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.": "Для этой орбиты мы установили наименьший период и вычислили, как меняются обе частоты с ростом амплитуд колебаний. Полученная матрица кручения положительно определена.",
+  "For this orbit we check the least period with fixed body labels and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.": "Для этой орбиты мы проверили наименьший период при фиксированных метках тел и вычислили, как меняются две частоты с ростом амплитуды колебаний. Полученная матрица кручения положительно определена.",
   "The calculation uses published interval bounds for these unequal masses. Linear stability alone does not establish nonlinear stability.": "В расчёте использованы опубликованные интервальные оценки для этих неравных масс. Из одной лишь линейной устойчивости нелинейная устойчивость не следует.",
   "Dubiel · A stable brake orbit": "Дюбьель · Устойчивая орбита из состояния покоя",
   "Bounded without repeating": "Ограниченное движение без повторений",

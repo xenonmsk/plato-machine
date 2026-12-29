@@ -163,7 +163,7 @@
  function animate(time){
    if(!visible||paused||document.hidden)return;
    if(time-last>=32){
-     f=(f+Math.min(75,time-last)/10000)%1;last=time;h+=.08*(h1-h);v+=.08*(v1-v);
+     f=(f+Math.min(75,time-last)/26000)%1;last=time;h+=.08*(h1-h);v+=.08*(v1-v);
      paint();
    }
    frame=requestAnimationFrame(animate)

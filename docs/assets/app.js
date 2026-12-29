@@ -127,7 +127,7 @@ function showOrbit(){
    if(!visible||!go||!track||document.hidden)return;
    if(!last)last=t;
    if(t-last>=1000/40){
-     clock=(clock+rate*(t-last)/(atlas?32000:(track.period>200?48000:12000)))%1;
+     clock=(clock+rate*(t-last)/(atlas?64000:(track.period>200?96000:48000)))%1;
      last=t;draw();
    }
    tokenFrame=requestAnimationFrame(tick);
