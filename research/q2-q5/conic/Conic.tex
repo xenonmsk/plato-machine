@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathpazo}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nine points on a translated lattice and the separation of least brake periods},pdfauthor={Plato machine}}
+\setlength\emergencystretch{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}
+{\Large\bfseries Nine points on a translated lattice and\\[3pt]
+the separation of least brake periods}\\[9pt]
+Plato machine \qquad Research preprint\\
+29 December 2026
+\end{center}
+\begin{abstract}
+For a definite return twist we bound the number of close period
+pairs by fitting an integral conic to each short segment of a slowly
+curving graph. A six-point determinant gives a first bound. To recover the full
+growth exponent, we use nine-point determinants with a separate
+divided-difference estimate for each type of perturbation.
+Third and fourth divided differences control the parabolic case.
+The resulting lower bound for the number of distinct least periods is
+$c_\e X^{2-\e}$, with $c'_\e X^{1-\e}$ different values
+for a single full syzygy word at each of a positive proportion of
+the relevant return counts. The selected period values are separated by
+at least $X^{-5/2}$. We state the physical inputs explicitly.
+\end{abstract}
+The question here is how often two nearby periodic motions can have
+nearly equal physical times. Counting symbolic itineraries alone
+does not count their least periods. We use the finite local return
+description of \cite{atlas} to convert a coincidence of times into
+a thin strip problem for a translated lattice. The determinant
+method on short arcs goes back to Bombieri and Pila \cite{bp}.
+Here each lattice point is allowed a vertical perturbation. The
+number of exact and perturbed rows matters even in the exponent
+of the determinant bound. The main estimates are
+Theorem~\ref{th:full}, Corollary~\ref{cor:tolerance} and
+Theorem~\ref{th:spectrum}.
+
+\section{Pair estimate}
+\begin{theorem}\label{th:main}
+Let $\Psi$ be real analytic near zero in $\R^2$, with definite Hessian
+there. Fix positive constants $B_1,B_2$ and let $q\asymp R^2$,
+$G(z)=q^2\Psi(z/q)$. In a disk of radius $B_1R$ about zero, in any
+translate of $\Z^2$, the number of ordered pairs satisfying
+\[
+              |G(z')-G(z)|\le B_2R^{-4}
+\]
+is $O_\e(R^{2+1/15+\e})$ for every $\e>0$. Implicit constants may
+depend on $\Psi$, the fixed constants and the range for $q/R^2$.
+\end{theorem}
+The exponent loss from two is small. A radial quadratic on the
+untranslated lattice already admits many exact coincidences.
+Neither irrationality nor a genericity assumption enters this estimate.
+
+\subsection{Graphs and small-gradient directions}
+There are $O(R^2)$ diagonal pairs. Write $h=z'-z\ne0$,
+$v=h/|h|$ and
+\[
+ G_h(z)=\frac{G(z+h)-G(z)}{|h|}
+       =q\int_0^1 \nabla\Psi((z+th)/q)\cdot v\,\dd t.
+\]
+After changing sign if needed take $A=\Psi''(0)>0$, and put
+$D=\Psi'''(0)$, $n=Av/|Av|$, $\tau=Jn$, where $J$ is rotation
+through a right angle. All estimates hold on any constant-factor
+enlargement of the disk. In coordinates $z=x\tau+yn$ the normal
+derivative of $G_h$ is $|Av|+O(R^{-1})$, and the tangential
+derivative is $O(R^{-1})$. If the difference admits one pair,
+$G_h=0$ is a graph $y=g(x)$ on $|x|\le B_1R$, in an enlarged disk.
+Indeed correct that point by $O(R^{-4})$ in the normal direction.
+The implicit graph continues throughout this interval by its slope
+bound, moving by $O(1)$ in height. Every admitted point satisfies
+\[
+ |y-g(x)|\ll R^{-4},\qquad
+ |g'|\ll R^{-1},\qquad |g^{(j)}|\ll q^{1-j}\quad(2\le j\le5).
+\]
+The last estimates follow by implicit differentiation and induction
+from $\nabla^j G_h=O(q^{1-j})$. Distinct admitted points have
+abscissas at least $1/2$ apart by the lattice spacing.
+If $\nabla\Psi(0)\ne0$ the admitted directions satisfy
+$|\nabla\Psi(0)\cdot v|\ll R^{-1}$ by Taylor expansion. Two sectors
+of that width contain $O(R)$ integer vectors $h$ of length $O(R)$,
+by counting unit squares. Each has $O(R)$ points by spacing.
+Henceforth assume $\nabla\Psi(0)=0$.
+
+Consider the cubic
+\[
+ K(v)=D[v,JAv,JAv].
+\]
+If $D\ne0$ then $K$ is not identically zero. Indeed $v$ is a tangent
+to the ellipse $x^{\mathsf T}Ax=\text{constant}$ at $x=JAv$, and
+the latter parametrization is invertible. If $K$ vanished identically
+then the odd cubic $D[x,x,x]$ would be constant on each such ellipse
+and therefore zero. On the unit circle the sublevel set $|K|\le t$
+is then contained in boundedly many arcs of total length $O(t^{1/3})$
+for $0<t\le1$, by factoring the one-variable cubics in slope charts.
+
+The zero-order expansion gives
+$Av\cdot(z+h/2)=O(1)$ along the graph. Consequently
+\[
+ \partial_\tau G_h(z)=q^{-1}D[v,\tau,z+h/2]+O(R^{-2})
+       =O(|K(v)|/R+R^{-2}).
+\]
+Here the normal component of $z+h/2$ is bounded. In particular, for
+$|K(v)|\le C_0/R$ the slope is $O(R^{-2})$, even when $D\ne0$.
+This also covers $D=0$.
+
+For each such $h$ with two or more points, choose a shortest
+nonzero primitive integer vector $u$ satisfying
+$|(Av)\cdot u|\le C |u|/R^2$, fixing its sign consistently.
+A primitive part of any point difference qualifies, by the slope,
+thickness and spacing. Thus $|u|\ll R$ and the number of points is
+$O(R/|u|)$. For each primitive direction $h_0$ of $h$ there are
+$O(1)$ possible directions of $u$ by the angular width $O(R^{-2})$
+and integer determinant spacing. Conversely there are $O(1)$
+directions of $h_0$ for each $u$ by invertibility of $A$. The number
+of multiples of $h_0$ is $O(R/|h_0|)$. Cauchy--Schwarz on these
+bounded-degree pairs bounds their total contribution by
+\[
+ O\left(R^2\sum_{(h_0,u)}\frac1{|h_0|\,|u|}\right)
+      =O(R^2\log(2R)).
+\]
+Single-point differences cost $O(R^2)$.
+
+\subsection{Curved directions and six-point determinants}
+Take $D\ne0$ and dyadic angular groups $\delta\le|K(v)|<2\delta$
+outside $|K(v)|\le C_0/R$. Thus $R^{-1}\ll\delta\ll1$, with
+constants depending on the germ. By implicit differentiation
+\[
+ g''=-\frac{D[v,\tau,\tau]}{q|Av|}+O(R^{-3})
+      =-\frac{K(v)}{q|Av|^3}+O(R^{-3}).
+\]
+Choose $C_0$ large enough. All second divided differences of admitted
+heights have one sign and modulus comparable to $\delta/R^2$.
+Indeed this holds for the graph by the mean value theorem and the
+perturbation of a divided difference of any fixed order is
+$O(R^{-4})$ by spacing. The third divided differences are $O(R^{-4})$.
+In particular no three points are collinear.
+
+Two bounds will be used. First, over the whole graph there are
+\begin{equation}\label{eq:triangle}
+                    O(1+R^{1/3}\delta^{1/3})
+\end{equation}
+points. On intervals of length $b(R^2/\delta)^{1/3}$, the area of
+every triangle of admitted points is smaller than $1/2$ by the
+second divided difference bound for small fixed $b$.
+Integer determinant spacing and noncollinearity prove the assertion.
+
+Second, take intervals of length $L=bR^{14/15}$. The six columns
+\[
+                   1,\ x,\ y,\ x^2,\ xy,\ y^2
+\]
+on any six admitted points have zero determinant. Indeed rotations
+and translations preserve its absolute value, by the change of basis
+on polynomials of degrees at most two. Thus the determinant is an
+integer up to sign. Scale both coordinates by $1/q$, introducing an
+outside factor $q^8$. On the scaled graph the row as a function of
+$x/q$ has bounded derivatives through order five, uniformly by the
+bounds above. The row error from thickness is $O(R^{-6})$.
+With $k$ errors and $6-k$ exact rows the determinant is
+\[
+ \ll q^8 R^{-6k}(L/q)^{(6-k)(5-k)/2}.
+\]
+To see the last factor replace the exact rows by their successive
+divided differences, extracting their Vandermonde product. The exact
+divided differences are bounded, independently of how close the
+scaled abscissas are. For $k=0$ this is $O(b^{15})$. For $k\ge1$
+it is $o(1)$, the largest power of $R$ being $-2/3$ at $k=1$.
+Choose $b$ small, then $R$ large.
+
+Return now to integer coordinates in the original lattice by
+subtracting a fixed shift in a unit square. If an interval contains
+at least five points, all lie on one integral conic
+\[
+ A_1 X^2+B_1' XY+C_1 Y^2+D_1 X+E_1Y+F_1=0
+\]
+of coefficient height $R^{O(1)}$. Any five evaluation rows have
+rank five since a product of two lines pairing the other four points
+isolates each chosen one. Thus signed maximal minors of five rows
+give the conic, and vanishing six-point determinants place all the
+remaining points on it. Degenerate conics are excluded by
+noncollinearity, including pairs of complex lines.
+\subsection{Conics with nonzero quadratic discriminant}
+For clarity write the six coefficients as $a,b,c,d,e,f$ locally.
+If $\Delta=b^2-4ac\ne0$, a bounded integral unimodular substitution
+ensures $a\ne0$. For example choose the first basis vector among
+$(1,0),(0,1),(1,1)$. Complete the squares twice. The injective map
+\[
+ U=\Delta Y+bd-2ae,\qquad V=2aX+bY+d
+\]
+gives
+\[
+ U^2-\Delta V^2=N=(bd-2ae)^2-\Delta(d^2-4af).
+\]
+Here $N\ne0$ by nondegeneracy. All quantities have at most polynomial
+size in $R$. For square $\Delta$, integer factorization gives
+$O_\e(R^\e)$ solutions by the divisor bound. Otherwise the algebraic
+integer $U+V\sqrt\Delta$ has norm $N$ in a quadratic field.
+Unique factorization of ideals gives at most
+$\prod_{\ell^a\parallel |N|}(a+1)$ ideals of norm $|N|$, since
+each rational prime has at most two prime ideals above it and
+the split case maximizes the choices. Generators of a given principal
+ideal differ by units. For imaginary quadratic fields there are at
+most six units. For real quadratic fields both embedding magnitudes
+are between $R^{-O(1)}$ and $R^{O(1)}$ since their product has
+magnitude at least one. Distinct absolute values of the first embedding
+of generators of norm $N$ differ by a ratio at least
+$(3+\sqrt5)/2$ by applying the integral trace test to their quotient
+of norm one, with its sign chosen positive. This gives $O(\log R)$
+generators per ideal, hence $O_\e(R^\e)$ points per such conic.
+
+\subsection{Parabolas and the third divided difference}
+For $\Delta=0$ the integral homogeneous quadratic is an integer
+multiple of $t^2$ for a primitive integral linear form $t$.
+Complete $t$ to a unimodular integer pair $t,s$. By the elementary
+B\'ezout identity the coefficients can all be chosen of polynomial
+size. The conic is
+\begin{equation}\label{eq:parabola}
+         a t^2+b t+c s+d=0,\qquad ac\ne0,\qquad
+         \gcd(a,b,c,d)=1,
+\end{equation}
+with new integral coefficients still polynomially bounded.
+Use the original orthonormal tangent and normal coordinates $x,y$,
+so $t=ux+vy+w$ with real $u,v$ and $u^2+v^2\ge1$.
+Here $v$ is a scalar local to this subsection.
+Divide the parabola into its two branches of monotonicity of $x$
+as a polynomial in $t$. If $x$ is constant there is at most one
+point. On each other branch order the admitted points by increasing
+$x$. The values of $t$ are strictly monotone since $x$ determines
+$t$ on the branch. Change its sign along with $s$ if needed.
+
+Assume at least four points, and write
+\[
+ \eta_{ij}=\frac{t_j-t_i}{x_j-x_i}>0,\qquad
+ B_{ijk}=y[x_i,x_j,x_k],\qquad M=\max_{i<j}\eta_{ij}.
+\]
+All ordinates in these expressions are those of the admitted
+points. Comparing oriented triangle determinants in $(x,y)$ and
+$(t,s)$ gives
+\[
+ B_{ijk}=c_* \eta_{ij}\eta_{ik}\eta_{jk},
+                   \qquad |c_*|=|a/c|.
+\]
+All $\eta_{ij}$ are comparable to $M$. Indeed the slopes
+$\eta_{ij}=u+v y[x_i,x_j]$ are monotone in each index, in the
+same sense, by the sign of the second divided differences.
+For $m\ge4$ points compare the triples $(1,2,m-1)$ and
+$(2,m-1,m)$. Their common factor $\eta_{2,m-1}$ cancels, and
+the ratio between the larger and the smaller triangle products
+is at least the ratio of the extreme slopes $\eta_{12},\eta_{m-1,m}$.
+The comparison of all $|B_{ijk}|$ proves the claim.
+
+Take any four points in this order. Subtract the formula for
+$B_{123}$ from that for $B_{124}$ and divide by $x_4-x_3$. Since
+$\eta_{i4}-\eta_{i3}=v(x_4-x_3)B_{i34}$ we obtain
+\[
+ y[x_1,x_2,x_3,x_4]
+    =c_*\eta_{12}v\big(B_{134}\eta_{24}+B_{234}\eta_{13}\big).
+\]
+The two terms in parentheses have the same sign. Consequently
+\[
+ R^{-4}\gg(\delta/R^2)^2|v|/M,\qquad
+ M\gg \delta^2 .
+\]
+For the last inequality use $|v|\ge1/2$ or else
+$|u|\ge\sqrt3/2$ and $|y[x_i,x_j]|\ll1/R$.
+It follows from the triangle comparison and $|a|\ge1$ that
+\[
+                        |c|\gg R^2 M^3/\delta .
+\]
+
+The integral parameter $t$ lies in an interval of length at most
+$ML$. The congruence $at^2+bt+d=0\bmod |c|$ places it in
+$O_\e(R^\e)$ residue classes with modulus at least $\sqrt{|c|}$.
+Here is a uniform proof. At a prime power $\ell^j\parallel |c|$,
+if $\ell\mid a$ then either there are no roots by primitivity
+or the linear term is a unit and there is one simple lift.
+Otherwise $(2at+b)^2=b^2-4ad\bmod\ell^j$.
+If the right side vanishes, the square root is a multiple of
+$\ell^{\lceil j/2\rceil}$. If its valuation is smaller than $j$,
+it must be even, say $2i$, and after removing $\ell^i$ from the
+square root there are at most four unit roots modulo $\ell^{j-2i}$
+because two roots of the
+same unit square have product of difference and sum divisible by
+the modulus, with greatest common divisor dividing two at this prime.
+For odd primes they are equal up to sign. At 2 one may lose one
+power of 2 before the same conclusion holds. Thus the root lies
+in at most four classes modulo $\ell^{\lceil j/2\rceil}$.
+Passing back to $t$ costs at most a factor two at $\ell=2$, since a
+residue for $2at+b$ modulo $2^{\lceil j/2\rceil}$ admits at most
+two classes of $t$ modulo that same modulus when $a$ is odd.
+The Chinese remainder theorem and the divisor bound, with polynomial
+height of $c$, prove the assertion.
+
+Hence this branch contributes at most
+\[
+  O_\e\left(R^\e\left(1+\frac{ML}{\sqrt{|c|}}\right)\right)
+       = O_\e\left(R^\e\left(1+\frac{L}{R\sqrt\delta}\right)\right).
+\]
+Branches with at most three points also satisfy the bound.
+No bound on the eccentricity of the parabola has been assumed.
+
+\subsection{Summing the two estimates}
+Over $O(R^{1/15})$ intervals the bound per difference is
+$O_\e(R^\e(R^{1/15}+\delta^{-1/2}))$. The number of differences
+in a dyadic group is $O(R^2\delta^{1/3}+R)=O(R^2\delta^{1/3})$.
+For $\delta\ge R^{-2/5}$ use the conic bound. After extracting
+$R^{2+\e}$ the dyadic sum is
+\[
+   \ll \sum_{\delta\ge R^{-2/5}}
+        \left(R^{1/15}\delta^{1/3}+\delta^{-1/6}\right)
+        \ll R^{1/15}.
+\]
+For $\delta<R^{-2/5}$ use \eqref{eq:triangle}. After extracting $R^2$
+the sum is $\ll\sum(\delta^{1/3}+R^{1/3}\delta^{2/3})\ll R^{1/15}$.
+Together with the small-gradient estimate this proves
+Theorem~\ref{th:main}.
+
+\section{Recovering the full exponent}
+We give two additional refinements. The first produces a common conic
+on each of only boundedly many pieces of the entire arc, by a cubic
+determinant test stable under vertical errors. The second improves
+the bound for parabolas by using a fourth divided difference. We
+also give an alternative argument that counts primitive axes.
+
+\begin{theorem}\label{th:full}
+In Theorem~\ref{th:main} the number of ordered pairs is
+$O_\e(R^{2+\e})$. The power 2 of the diagonal count is thus attained
+up to an arbitrarily small loss.
+\end{theorem}
+\begin{proof}
+Only the curved directions outside $|K(v)|\le C_0/R$ require work.
+We keep all the graph and divided-difference estimates in Section 1.
+By the same implicit differentiation argument, $|g^{(j)}|\ll q^{1-j}$
+also for $6\le j\le8$.
+
+\paragraph{Nine points.}
+Use intervals of length $bR$ for a sufficiently small fixed $b>0$.
+Consider all ten columns of monomials of total degree at most three.
+For any nine points omit one of the cubic columns. In the original
+coordinate directions the resulting determinant is integral.
+Indeed shifting the translated lattice back to $\Z^2$ adds only lower
+degree columns, all of which are present. Scale coordinates by
+$1/q$, extracting $q^{17}$ from the determinant. In the original
+coordinate directions the scaled points are
+\[
+ t_i\tau + (f(t_i)+\eta_i)n,\qquad
+ t_i=x_i/q,\quad f(t)=g(qt)/q,\qquad |\eta_i|\ll R^{-6}.
+\]
+Here $n$ is the unit normal of Section 1. The derivatives of $f$
+through order eight are bounded. Write the row vector of the
+nine scaled monomials as
+\[
+ \sum_{j=0}^3\eta_i^j V_j(t_i).
+\]
+All $V_j$ have bounded derivatives through order eight. By
+multilinearity, take $k_j$ rows of each type $j$, with
+$\sum_j k_j=9$. Remove the scalars $\eta_i^j$ \emph{before} applying
+divided differences to all rows within each type separately.
+The contribution to the unscaled determinant is bounded by
+\[
+ C R^{34-6\sum_j j k_j}
+             (b/R)^{\sum_j\binom{k_j}{2}}.
+\]
+The minimum of $6\sum_j j k_j+\sum_j\binom{k_j}{2}$ is 34.
+Indeed for successive rows of type $j$ the marginal costs are
+$6j,6j+1,\ldots$. The nine cheapest costs are
+$0,1,2,3,4,5,6,6,7$ with the last cost available twice.
+In the equality cases $(k_0,k_1,k_2,k_3)=(8,1,0,0),(7,2,0,0)$
+the power of $b$ is 28 or 22. Thus the finitely many possible terms
+sum to less than one for small $b$ and then large $R$. Each of the
+four indicated minors vanishes.
+
+If there are fewer than ten points the required local bound is
+automatic. Otherwise, if the first six columns have rank below six,
+all points lie on an integral conic as in Section 1. In the remaining
+case the first six columns are independent. Rank at least nine of
+all ten columns would extend those six by three cubic columns,
+contradicting the minor test. Thus there are two independent cubic
+polynomials vanishing on all the points. Without a common component
+they have at most nine common points by the projective plane
+B\'ezout theorem over $\mathbb C$. For a common factor of degree one,
+take the whole greatest common divisor. At most two points are on
+the line, and at most four remain by the same theorem for the coprime
+quotients. A common factor of degree three contradicts independence.
+A common quadratic factor leaves at most one point off the conic
+since the quotient lines are distinct. At least nine points remain on
+the conic, which cannot be a pair of lines. Five of the remaining points determine it over the
+rationals with integral coefficients of polynomial height by the
+same minor construction as before.
+
+\paragraph{A fourth divided difference.}
+Return to the notation of the parabolic argument in Section 1, in
+particular $M$ is the maximum secant slope for the increasing
+parameter $t$, and $v$ is its scalar coefficient of the normal
+coordinate. We now use intervals $L=bR$.
+For the sharper bound, suppose the branch contains at least nine
+admitted points. Choose the first, third, fifth, seventh and ninth,
+and renumber these five in order. The gap between successive chosen
+abscissas is $\gg (R^2/\delta)^{1/3}$. Indeed the intervening point
+gives a triangle with doubled area at least one, and the second
+divided difference bounds this doubled area by $O(\delta/R^2)$ times
+the cube of the span. Hence, writing $B_{i_1\cdots i_j}$ for the
+divided difference of the admitted heights at the indicated nodes,
+\[
+ |B_{12345}|\ll R^{-6}+R^{-4}(R^2/\delta)^{-4/3}\ll R^{-6}.
+\]
+The first term uses the fourth derivative of the graph. In the
+perturbation term each coefficient has a product of four gaps in
+its denominator.
+
+Put $H_0=\delta/R^2$. Below, when $v=0$ the lower bound for $M$
+already follows from $|u|\ge1$, so take $v\ne0$.
+The triangle and four-node identities give uniformly
+\[
+ |c_*|\asymp H_0/M^3,\qquad
+ |B_{ijk}|\asymp H_0,\qquad
+ |B_{ijkl}|\asymp H_0^2|v|/M .
+\]
+The triple signs are those of $c_*$ and the four-node signs those
+of $v$. Subtract the four-node identities at $1235$ and $1234$
+and divide by $x_5-x_4$. This gives
+\[
+ B_{12345}=c_*\eta_{12}v
+ \big(B_{1345}\eta_{25}+B_{134}vB_{245}
+        +B_{2345}\eta_{13}\big).
+\]
+All three summands in parentheses have sign that of $v$, so
+\[
+  R^{-6}\gg H_0^3 v^2/M^2,\qquad M\gg\delta^{3/2},
+\]
+using $|v|\ge1/2$ or the elementary bound from $|u|$ as before.
+The resulting bound per branch on each piece is
+$O_\e(R^\e(1+\delta^{-1/4}))$, also valid for at most eight points.
+The dyadic loss is summable against $\delta^{1/3}$.
+
+Indeed each difference has only $O(1)$ intervals, and each interval
+at most two branches and one point off a conic, or a bounded number
+of points. The number of differences in a group is
+$O(R^2\delta^{1/3})$ as before. The required sum is at most
+\[
+ C_\e R^{2+\e}
+     \sum_{R^{-1}\ll\delta\ll1,\ \delta\ {\rm dyadic}}
+              (\delta^{1/3}+\delta^{1/12})=O_\e(R^{2+\e}).
+\]
+\end{proof}
+
+\subsection{Alternative to the fourth-difference step}
+An angular counting argument gives another route using only third
+differences on the algebraic branches. All terms except
+large parabolic branches contribute $O_\e(R^{2+\e})$ as before.
+For $\delta<R^{-1/2}$ we may use \eqref{eq:triangle} alone.
+The dyadic sum is bounded by
+\[
+  C R^2\sum_{\delta\le R^{-1/2}}
+        (\delta^{1/3}+R^{1/3}\delta^{2/3})=O(R^2).
+\]
+Now take $\delta\ge R^{-1/2}$. On every parabolic branch with at
+least four points, Section 1 gives
+\[
+ M\gg\delta^2\,\|(u,v)\|,\qquad
+ \#\text{points}\ll_\e R^\e(1+\sqrt{\delta/M}).
+\]
+For the first bound in this homogeneous version, when
+$|v|\ge\|(u,v)\|/2$ use the third difference. Otherwise all the
+slopes $u+v y[x_i,x_j]$ have magnitude $\gg\|(u,v)\|$.
+We need only consider $M\le\delta$.
+
+Write $w\in\Z^2$ for the primitive coefficient vector of the linear
+form $t$ in the original coordinates. Use dyadic parameters
+$m\le |w|<2m$ and $l\le M<2l$. Then
+\[
+  1\le m\ll 1/\delta,\qquad \delta^2m\ll l\le\delta .
+\]
+By the tangential gradient estimate of Section 1, $|g'|\ll\delta/R$.
+The point errors are $O(R^{-4})$ and the projected gaps at least
+$1/2$. Therefore, writing $\tau=\tau(h)=JAh/|Ah|$, we have
+\begin{equation}\label{eq:angle}
+      \frac{|w\cdot\tau(h)|}{|w|}\ll\frac{l}{m}+\frac{\delta}{R}.
+\end{equation}
+This is necessary for any such branch. Directions are taken modulo
+sign. The possible $h$ in a group already lie in boundedly many
+arcs of total width $O(\delta^{1/3})$. The map
+$h/|h|\mapsto Ah/|Ah|$ on the circle and its inverse are uniformly
+Lipschitz. Since $l/m\le\delta$, \eqref{eq:angle} confines $w$
+to boundedly many arcs of total width $O(\delta^{1/3})$ as well.
+By integer determinant spacing there are
+$O(1+m^2\delta^{1/3})$ primitive $w$ in the specified dyadic range.
+For each such $w$, applying \eqref{eq:angle} in reverse gives sectors
+for the original vector $h$ of width $O(l/m+\delta/R)$ and radius
+$O(R)$. Counting unit squares bounds the number of these $h$,
+including all their possible multiplicities, by $O(R^2l/m+R)$.
+
+There are only $O(1)$ intervals and branches per $h$. Overcounting
+the possible pairs $(w,h)$ therefore gives a contribution
+\[
+ \ll_\e R^\e(1+m^2\delta^{1/3})
+                  (R^2l/m+R)\sqrt{\delta/l}
+\]
+per dyadic group. The term with $R^2$ after removing $R^{2+\e}$
+is at most a constant times
+$\delta/m+m\delta^{4/3}\ll1$, by $l\le\delta$.
+For the term with $R$, use $l\gg\delta^2m$. It costs
+\[
+ \ll_\e R^{1+\e}
+       (\delta^{-1/2}m^{-1/2}+\delta^{-1/6}m^{3/2})
+ \ll_\e R^{1+\e}\delta^{-5/3}
+ \ll_\e R^{11/6+\e}.
+\]
+There are $O((1+\log R)^3)$ dyadic groups. Take a smaller initial
+$\e$ to absorb them. This proves the other version of the estimate.
+
+\subsection{A wider tolerance}
+\begin{corollary}\label{cor:tolerance}
+Theorem~\ref{th:full} remains true with pair tolerance $B_2R^{-3}$.
+\end{corollary}
+\begin{proof}
+Use dyadic ranges $H\le|h|<2H$. The graph thickness is now
+$O(R^{-3}/H)$. The slope and spacing bounds continue to hold.
+For $H<R^{1/2}$ the elementary estimate $O(R)$ per difference
+sums to $O(R^2)$, so take $H\ge R^{1/2}$. For the directions
+with $|K|\le C_0/R$ the improved slope argument still applies.
+In the remaining directions the thickness is $o(R^{-3})$.
+Thus the second divided differences satisfy the same comparisons
+as before and no three points are collinear.
+
+Set $a=\min(1,H/R)$ and partition into intervals of length
+$bRa^{1/8}$ for small fixed $b$. The nine-point determinant now
+has scaled errors $O(R^{-6}/a)$. For
+$j_*=\sum j k_j$ and $p=\sum\binom{k_j}{2}$ its summands are bounded by
+\[
+ C b^p R^{34-6j_*-p} a^{p/8-j_*}.
+\]
+Since $a\ge R^{-1/2}$, a bound for the exponent of $R$ is
+\[
+ \max\{34-6j_*-p,\ 34-11j_*/2-17p/16\}.
+\]
+The first expression is nonpositive by the nine-row count.
+The second is strictly negative. Indeed the nine least marginal
+costs of $88j_*+17p$ are
+$0,17,34,51,68,85,88,102,105$ with sum $550>544$.
+Thus every interval has the same conic conclusion. In the
+fourth-difference argument on each long branch, use again the
+first, third, fifth, seventh and ninth points. The errors in third
+and fourth divided differences on these five are bounded respectively
+by
+\[
+ O(R^{-7/2}R^{-2})=o(R^{-4}),\qquad
+ O(R^{-7/2}R^{-8/3})=o(R^{-6}),
+\]
+using the gaps $\gg R^{2/3}$. It suffices to apply the third and
+fourth identities to those five for the bound $M\gg\delta^{3/2}$,
+since all slopes on the entire branch are comparable by the
+second-difference argument. This gives the same point count per
+branch as in Theorem~\ref{th:full}.
+
+The number of differences in this group is
+$O(H^2\delta^{1/3}+H)=O(H^2\delta^{1/3})$ since
+$H\ge R^{1/2}$ and $\delta\gg R^{-1}$.
+Summing over $\delta$ costs $O_\e(H^2 a^{-1/8} R^\e)$,
+including the number of pieces per graph. This is summable over
+dyadic $H\ll R$ with total $O_\e(R^{2+\e})$.
+\end{proof}
+
+\section{Application to least periods}
+Use the setting of \emph{Density and local counts near an elliptic
+brake orbit} (hereafter the Note), in particular the marked
+full least-period return, the distinct opposite shape assumption,
+finite nonresonance, exact reversible normal form and physical
+interpretation of the mark. The counting argument uses only
+Sections 1, 2 and 4 of the Note.
+
+\begin{theorem}\label{th:spectrum}
+Assume the hypotheses of the Note's Theorem 2, with a definite
+signed twist and $r\ge16$. For sufficiently large $X$, in a window of
+radius $O(X^{-1/4})$ about this brake, at least
+$c_\e X^{2-\e}$ distinct values of the least labelled inertial period
+below $X$ occur, separated by at least $X^{-5/2}$.
+For at least $cX$ integers $q\asymp X$, there are at least
+$c'_\e X^{1-\e}$ such values at that single return count in a bounded
+time interval, with the same exact full syzygy word in one least
+period. The word can depend on $q$. The constants can depend on
+the physical return and $\e>0$.
+\end{theorem}
+\begin{proof}
+At energy $-e<0$, use $\rho=X^{-1/4}$ and a fixed small square
+$[a,2a]^2$, $a>0$, in the real linear modal coordinates divided
+by $\rho$. Restrict discrete least periods to
+$c_1X\le q\le c_2X$, $0<c_1<c_2<1/P_*$, where $P_*$ is the
+parent's least labelled period. The full count of initial conditions
+in this range is $\asymp X^2$, by the discrete count before converting
+the physical cap in the Note. Each $q$ contributes $O(X)$ by its
+cell bound. Thus at least $cX$ such $q$ contribute $\gg X$ each.
+The physical period $P$ is less than $X$ throughout. Taking $a$
+small, the uniform quartic shift gives $|P-qP_*|<P_*/4$ in the
+window, so different $q$ have a uniform separating gap.
+
+In radians, write $H(0)=0$ and $\nabla H(I)=\Omega(I)-\theta$
+for the radial nonlinear part, with physical signed actions
+$I_j=\sigma_j|w_j|^2$. Set $\alpha=\theta/(2\pi)$ and let $k\in\Z^2$
+be the angular winding over $q$ returns in the lifts near $\theta$.
+The modes stay away from zero on the scaled square, since the actions
+vary by $O(q\rho^{r+2})=o(\rho^2)$ in unscaled units, and the real
+coordinates differ from the linear ones by $O(\rho^2)$.
+The angular error beyond the radial rotation per step is $O(\rho^r)$.
+Consequently $|k-q\alpha|\ll\sqrt X$. Define $y=k/q-\alpha$ and
+\[
+ \nabla H(I_y)=2\pi y,\qquad
+ \Psi(y)=2\pi y\cdot I_y-H(I_y).
+\]
+Invertibility of $T=\nabla^2H(0)$ gives analyticity throughout a
+neighbourhood of zero, including action signs that are physically
+inaccessible. The Hessian at zero equals $(2\pi)^2T^{-1}$.
+Averaging the phase equation yields
+$I_i=I_y+O(q\rho^{r+2}+\rho^r)$ for all action vectors on the cycle,
+where $i$ now denotes the step index.
+
+Keeping the whole radial primitive in Section 4 of the Note gives
+\[
+ 2e(P-qP_*)=\sum_{i=0}^{q-1}
+     \left(H(I_i)-I_i\cdot\nabla H(I_i)\right)+O(q\rho^{r+2}).
+\]
+Indeed the radial change of the one-form $-I\cdot\dd\varphi$ is
+$\dd(H-I\cdot\nabla H)$, and the actual pullback error integrates
+to $O(\rho^{r+2})$ per step. The remaining exact primitive telescopes.
+The gradient of the summand is $O(\rho^2)$.
+After multiplying by $q$, the substitution of $I_y$ for all $I_i$
+costs $O(q^2\rho^2(q\rho^{r+2}+\rho^r))$. Thus $q\asymp\rho^{-4}$
+implies
+\[
+      -2eq(P-qP_*)=q^2\Psi((k-q\alpha)/q)+O(q^2\rho^r)
+                 =q^2\Psi((k-q\alpha)/q)+O(X^{-2}).
+\]
+For a fixed $k$, in each sign chamber the initial squared scaled
+amplitudes lie in a ball of radius
+$O(q\rho^r+\rho^{r-2})=o((q\rho^2)^{-1})$ by the estimate on $I_i$.
+Thus each $k$ allows only boundedly many launches by the cell lemma,
+uniformly at the chosen clocks.
+
+Now take $R=\sqrt X$. Any period pair at this clock differing
+by at most $X^{-5/2}$ belongs to the close pairs of
+Corollary~\ref{cor:tolerance} for the translated lattice $\Z^2-q\alpha$.
+Including bounded multiplicities and taking the corollary with $2\e$
+gives $O_\e(X^{1+\e})$ such ordered pairs of launches, including
+self-pairs. Partition the period axis into half-open intervals of
+length $X^{-5/2}$. If $n_j$ are their populations at one of the
+chosen clocks, then $\sum n_j\gg X$ and $\sum n_j^2\ll_\e X^{1+\e}$.
+Cauchy--Schwarz forces $\gg_\e X^{1-\e}$ occupied bins.
+Choose one point from each occupied bin of the more populous
+index parity. This guarantees the required separation.
+Summing over the chosen clocks gives $\gg_\e X^{2-\e}$.
+The upper bounds $O(X)$ per clock and $O(X^2)$ overall on
+launches show that both growth exponents are sharp in this window.
+
+Finally the parent has only simple syzygies. In Jacobi vectors
+$x,y$ a collinearity has $y=\lambda x$ with $x\ne0$.
+A vanishing area derivative would require
+$x\times\dot y=\lambda x\times\dot x$.
+Zero angular momentum, with positive Jacobi masses, then forces
+both velocities parallel to the common line. Uniqueness contradicts
+the noncollinear brake. Thus there are finitely many simple crossings
+on the compact marked flight, none at its endpoints.
+The ordered list of middle bodies is constant on nearby flights by
+transversality and clearance. Rotation in the lift preserves this list.
+Every selected launch at the same clock has the same concatenated word
+through its physical least period by the mark lemma of the Note.
+\end{proof}
+
+\paragraph{Scope.}
+This argument is independent of the KAM and critical-window parts of
+the Note. For the application to masses $(8,12,15)$ it retains the
+continuous-enclosure assumptions of the Note's Section 6. The
+lower bound concerns period values for a fixed labelled triple in a
+shrinking launch window. The equal-mass problem remains outside
+this assertion. A single prescribed word independent of $X$ is
+also outside its scope. No explicit
+range of validity for finite $X$ is provided.
+
+\paragraph{Disclosure.}
+Plato machine is the project name. OpenAI Codex contributed to
+derivation, programming, critical reading and writing.
+The accompanying arithmetic checks test finite identities.
+The asymptotic results require the mathematical proofs above.
+This manuscript has not undergone external peer review.
+\begin{thebibliography}{9}
+\bibitem{atlas} Plato machine,
+\href{https://github.com/xenonmsk/plato-machine/tree/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q2-q5}{\emph{Density and local counts near an elliptic brake orbit}},
+research preprint (2026), Sections 1, 2, 4 and 6.
+\bibitem{bp} E. Bombieri and J. Pila,
+\href{https://doi.org/10.1215/S0012-7094-89-05915-2}{\emph{The number of integral points on arcs and ovals}},
+Duke Mathematical Journal \textbf{59} (1989), 337--357.
+\bibitem{external} J. Dubiel's project with Claude,
+\href{https://github.com/Dubrzr/three-body-proofs/tree/879664f1fc103bd498d3247795922cd072b199a4/results/37-a-trio-that-never-separates/coq}{\emph{Three-body proofs}, Result XXXVII}, external orbit and jet inputs for \cite{atlas}.
+\end{thebibliography}
+\end{document}

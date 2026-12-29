@@ -1,0 +1,11 @@
+Underlying four-table implication and transcript checked.
+Direct sine brackets passed.
+Coordinate 1 cover radius times 10^27 below 1272
+Coordinate 2 cover radius times 10^27 below 985
+Two independent short vectors certify torus covering and finite nonresonance.
+Ideal C in 739421.5047869669111153160007892 739421.5047869669111153160011227
+Error below 0.0000000000000000000248982659
+Lower and upper limits in 739421.504786966911115315975 739421.504786966911115316027
+Critical distinct-value count lower coefficient exceeds 184443.68
+Critical multiplicity threshold can exceed 247851.41
+All bounds conditional on the flight enclosures and analytic deductions.

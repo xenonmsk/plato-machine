@@ -21,6 +21,13 @@ Start with [seven questions of Hristov, Hristova, Montgomery and Trettel](https:
 
 [Three endings and the scale of the least-period spectrum](research/q1/response/Response.pdf) · [Checks and assumptions](research/q1/response/). This supplement to Parts I and II proves a strict gain in the exponential rate for the same subsystem. The improvement is qualitative and uses the same eight-flight inputs.
 
+## Periods near an elliptic brake
+
+These two supplements assume the return hypotheses in [BrakeAtlas](research/q2-q5/). The application to masses 8, 12 and 15 uses [Dubiel’s supplied interval data](https://github.com/Dubrzr/three-body-proofs/tree/879664f1fc103bd498d3247795922cd072b199a4/results/37-a-trio-that-never-separates). The bounds on counts are asymptotic.
+
+* [Critical windows](research/q2-q5/critical/) bound subsequential limits without assuming rational independence. Existence of one limit remains open.
+* [Nine lattice points](research/q2-q5/conic/) gives a lower bound of order $X^{2-\varepsilon}$ on different least periods in a shrinking window. At a positive proportion of return counts, one full syzygy word accounts for at least order $X^{1-\varepsilon}$ such values. The word can change with the return count.
+
 ## Instruments and other problems
 
 - [Trisolaris](research/generator/) includes a 100-orbit catalogue, interval witnesses and reproduction code. The [five animations](docs/orbits/CREDITS.md) illustrate separate trajectories. Their samples are numerical.

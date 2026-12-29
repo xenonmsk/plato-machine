@@ -1,0 +1,8 @@
+All 220 nine-row error distributions checked.
+Minima 34 and 550, equality powers of b at cost 34 are 28 and 22.
+Second, third and fourth divided differences agree in 72 tests.
+Small prime-power branch tests passed for 14744 primitive congruences.
+Affine conic norm identity checked in 34500 examples.
+Radial control. Radius 8 points 289 ordered close pairs 2305 distinct values 42
+Radial control. Radius 16 points 1089 ordered close pairs 10113 distinct values 135
+Radial control. Radius 32 points 4225 ordered close pairs 46209 distinct values 457

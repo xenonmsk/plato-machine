@@ -1,0 +1,770 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathpazo}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Plato machine},pdftitle={Counting brake launches without an irrationality test and separating least periods at one symbolic word}}
+\setlength\emergencystretch{1.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\varepsilon}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\fine}{\mathfrak F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\area}{\operatorname{area}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\begin{center}
+{\Large\bfseries Counting brake launches without an irrationality test\\[4pt]
+and separating least periods at one symbolic word}\\[8pt]
+Plato machine \qquad Research preprint 1\\
+29 December 2026
+\end{center}
+\begin{abstract}
+In a square of radius $X^{-1/2}$ near an elliptic parent, we bound the
+launch count divided by $X$ above and below to within $2.5\cdot10^{-20}$
+of the ideal coefficient using only finite spectral data.
+The estimate applies conditionally on the physical enclosures of
+the $(8,12,15)$ example and needs no rational independence.
+It concerns limiting bounds and gives no effective starting scale.
+We also remove the power-law restriction on the approach to the
+critical window from above. A separate argument for definite twist
+gives at least a constant times $X^{19/10}$ distinct least labelled
+periods below $X$, with a positive proportion of return counts each
+supporting order at least $X^{9/10}$ distinct values for one exact word.
+All of these arguments use the finite normal form, without KAM theory.
+\end{abstract}
+
+\section{Setting and conclusions}
+
+Use the notation of \emph{Density and local counts near an elliptic
+brake orbit} (hereafter the Note), Sections 1, 2 and 4. Assume a collision-free
+elliptic brake of least labelled period $P_*$ with distinct opposite
+rest shapes and simple multipliers, an analytic reversible symplectic
+return, finite nonresonance through $r+1$ with $r\ge3$, and a nonsingular
+twist $T$ with nonzero diagonal. Normalized frequencies are
+$\alpha=\theta/(2\pi)$. The signed actions are $I_j=\sigma_j|w_j|^2$,
+$\sigma_j=\pm1$. Real $w$ marks rest and $z=w+O(|w|^2)$ on this plane
+is the linear coordinate for the observation window.
+The normalization and mark are the same throughout. No arithmetic
+assumption of infinite order is made.
+
+For $D=[-1,1]^2$ define
+\[
+ B=\frac{T\diag(\sigma)}{2\pi},\quad
+ A=|\det B|,\quad L=|B_{11}|+|B_{22}|,\quad W=\sum_{i,j}|B_{ij}|,
+ \qquad S=1/P_* .
+\]
+Write $N_X=N(X,D,X^{-1/2})$ for the number of brake launches in
+this square of least labelled period at most $X$. As in the Note,
+opposite launches are counted when both lie in the window.
+Our comparison constant is
+\[
+ C_*=\frac{4AS^3}{3\zeta(3)}+\frac{LS^2}{\zeta(2)}.
+\]
+The two summands describe full-mode and near-axis launches, respectively.
+
+\begin{theorem}\label{th:bound}
+For the physical enclosures of Section 6 of the Note, assuming their
+stated interpretation, we have
+\[
+ \limsup_{X\to\infty}\left|\frac{N_X}{X}-C_*\right|
+              < 2.5\cdot10^{-20}.
+\]
+In particular both lower and upper limits of $N_X/X$ are between
+$739421.504786966911115315975$ and $739421.504786966911115316027$.
+We do not claim their equality without further hypotheses.
+\end{theorem}
+
+\begin{theorem}\label{th:slow}
+For any such return and any bounded Jordan window $D$ we have the bulk
+formula of the Note,
+\[
+ \frac{N(X,D,\rho)}{X^3\rho^4}
+       \longrightarrow \frac{J(D)}{3\zeta(3)P_*^3},
+ \qquad J(D)=4A\int_D|u_1u_2|\dd u,
+\]
+whenever $X\rho^2\to\infty$ and $X^2\rho^{r+2}\to0$.
+In particular $\rho=X^{-1/2}\sqrt{M(X)}$ is allowed with $M$ tending
+to infinity arbitrarily slowly.
+\end{theorem}
+
+\begin{theorem}\label{th:values}
+Suppose $r\ge16$ and $T$ is definite. For each sufficiently large $X$
+there are at least $cX^{19/10}$ distinct least labelled period
+\emph{values} below $X$ in a window of radius $O(X^{-1/4})$.
+They can be chosen pairwise separated by $X^{-3}$. For at least $c'X$
+integers $q\asymp X$, at least $c''X^{9/10}$ separated values occur
+at that $q$ in an interval of bounded length, with exactly the same
+full ordered list of middle labels in a least period.
+The constants are positive and local. The motions stay away from
+collision.
+\end{theorem}
+
+The final corollary also gives a linear lower bound on the number of
+distinct least periods in the critical square.
+The $(8,12,15)$ case does not settle an equal-mass question.
+Theorem~\ref{th:values} uses no acceleration or clearance estimates
+from the equal-mass hyperbolic construction.
+
+\section{Two integer witnesses and a coupling}
+
+Let $H$ be the closure of the subgroup generated by $\alpha$ in
+$\T^2=\R^2/\Z^2$, equipped with uniform probability measure.
+The script \texttt{independent.py} replays the four integer tables
+using the Note's arithmetic and checks two angle intervals directly
+by the monotonicity of $2\cos(2\pi x)$ for $0<x<1/2$.
+It supplies two integer rows $(d_i,a_i,b_i)$ such that the vectors
+\[
+ u_i=d_i\alpha-(a_i,b_i)\in\R^2\qquad(i=1,2)
+\]
+have respective component signs $(+,+)$ and $(+,-)$. In particular
+they are linearly independent in $\R^2$, and their images modulo
+$\Z^2$ belong to $H$. Throughout the angle intervals
+\[
+ \eta=1.272\cdot10^{-24},\qquad
+ \max_{j=1,2}\ \tfrac12\big(|u_{1j}|+|u_{2j}|\big)<\eta .
+\]
+For the last test both absolute values use the same argument
+$\alpha_j$. Their sum is convex, so endpoints suffice.
+Also $|u_{i1}|+|u_{i2}|<10^{-23}$. If $k\cdot\alpha$ is integral
+for some $k\in\Z^2$ with $\|k\|_\infty\le10^{23}$, then both
+$k\cdot u_i$ are integers strictly smaller than one in absolute value.
+Thus both are zero and $k=0$.
+
+Every torus point lies within sup distance $\eta$ of $H$. Indeed
+choose a representative in $[0,1)^2$, express it in the basis
+$u_1,u_2$, and round its two coefficients to the nearest integers.
+This gives a measurable choice after resolving ties consistently.
+Couple a uniform point on $\T^2$ to its rounded point and add
+to both an independent uniform point of $H$. The first marginal
+remains uniform on the torus, the second is uniform on $H$ by
+translation invariance, and the displacement bound is unchanged.
+
+The pair $(q/X,q\alpha\bmod\Z^2)$ is equidistributed in the limit,
+with Lebesgue measure in $q/X$ on each fixed bounded positive
+interval and uniform probability on $H$. Indeed for each integer
+character the average over any such interval of positive length is
+one if its value on $\alpha$ is one, and tends to zero otherwise
+by the geometric sum. These are the integrals on $H$ by density
+of the powers and translation invariance. Subdivision in time and
+uniform trigonometric approximation prove the assertion for continuous
+tests. This argument includes a finite subgroup or a disconnected
+subgroup. It asserts no independence over the rationals.
+
+
+\section{Uniform estimates at a resonant critical phase}
+Set $\rho=X^{-1/2}$. Remove the parent. Write $f_X(q)$ for the
+number of real launches in the scaled square fixed at the clock $q$.
+At $s=q/X$ in a fixed compact subinterval of $(0,\infty)$ and
+$v=\{q\alpha\}$ we use the scaled half-flight equations of Section 4
+of the Note. On a fixed bounded complex neighbourhood, after component
+signs they differ by $o(1)$ from
+\[
+ g_j(u)=u_j\sin\!\left(\pi\left(v_j+s\sum_i B_{ji}u_i^2\right)\right)=0,
+ \qquad j=1,2.
+\]
+This also holds along any convergent sequence of parameters using
+continuous lifts of the phases. The observation squares in the $u$
+coordinates converge to the fixed square, because $u=w/\rho$ and the
+scaled linear observation differs by $O(\rho)$.
+
+For a set $K$ write $n(K;v)=\#((K+v)\cap\Z^m)$ in the appropriate
+dimension. Put
+\[
+ Q=sB[0,1]^2,\qquad E_j=sB e_j[0,1],\qquad
+ U_j=sB_{jj}[0,1].
+\]
+A superscript $\circ$ on $Q,U_j$ denotes interior.
+At each limiting $(s,v)$ the following functions bound the sequential
+upper and lower limits of $f_X(q)$, respectively.
+\begin{align}
+ F^+ &=4n(Q;v)+2\sum_j n(U_j;v_j),\label{eq:upper}\\
+ F^- &=4n(Q^\circ;v)+2\sum_j
+            \big(n(U_j^\circ;v_j)-n(E_j;v)\big).\label{eq:lower}
+\end{align}
+
+For the lower bound, the four sign choices at interior points of $Q$
+give simple zeros. Each interior hit of $U_j$ gives two simple axial
+zeros unless the other sine vanishes, in which case the hit is on
+$E_j$. Simplicity gives persistence as real roots. For the upper
+bound it is essential to retain multiplicities, including at the origin.
+Near a zero each sine is either a unit or a unit times an affine expression
+in the squares. The two equations thus split locally into amplitude and
+phase factors. Intersections of the two amplitudes have multiplicity
+one, an amplitude and the opposite phase give at most two roots counted
+with multiplicity per interval hit, and two phases give four roots
+counted with multiplicity per parallelogram hit. To verify additivity,
+use generic linear coordinates and the product over roots of one
+equation in the transverse variable, as in Lemma~4 of the Note
+(the cell-count lemma). The order of that product in the other variable
+adds on multiplying either input. For an amplitude and the other phase,
+restriction to the amplitude axis is a polynomial of degree two
+with nonzero leading coefficient. For two phases, invertibility of $B$
+gives two separate prescribed squares. Equivalently perturb the two
+phase constants slightly. The four sign choices then separate and
+conservation of the local count follows by the same contour product.
+For clarity, the local product order bounds the number of distinct
+nearby intersections even at a multiple projected root. For any nearby
+system, isolate the different transverse roots over that projected value
+in disjoint circles. Each circle containing a common zero contributes
+a holomorphic factor vanishing there to positive order. The total order
+is conserved on the outer contour. This bounds all the real roots
+accumulating here by the stated sum of intersection multiplicities.
+One exact parent must be subtracted, cancelling the amplitude-amplitude
+contribution. These arguments include corner hits.
+
+The functions $F^+,F^-$ are upper and lower semicontinuous,
+respectively, on compact time intervals. Thus after summing and dividing
+by $X$ the upper and lower bounds are their time integrals averaged
+over $H$. One justification is to dominate $F^+$ by continuous
+majorants decreasing to it. The sequential bound and compactness show
+that each majorant plus an arbitrarily small positive constant bounds
+all sufficiently large samples. Use equidistribution, then bounded
+convergence. The lower bound is analogous. The cell estimate in the
+Note bounds each $f_X(q)$ uniformly through $q\le CX$, so the lower
+time endpoint may be sent to zero.
+
+The coupling bounds the mean closed count by the volume after enlargement
+by $[-\eta,\eta]^m$, and the mean open count from below by the volume
+after erosion. This follows by inclusion at every coupled shift and
+integrating over a uniform torus translate. The enlargement of $Q$ adds
+$2\eta s W+4\eta^2$ to area. Erosion loses at most $2\eta s W$.
+Indeed adding successively two coordinate segments increases area by
+their lengths times the corresponding transverse widths. Erosion
+decreases it by at most those amounts, since the widths cannot grow.
+The segment $E_j$ has enlarged area
+$2\eta s \|B e_j\|_1+4\eta^2$. The one-dimensional errors for $U_j$
+are at most $2\eta$. As a result the limiting fixed counts have upper
+and lower integral bounds given by
+\begin{equation}\label{eq:error}
+ 4As^2+2Ls\ \pm\big(12\eta Ws+9\eta\big).
+\end{equation}
+Here $16\eta^2+8\eta\le9\eta$.
+\section{Removing repetitions and proving the critical bounds}
+
+\paragraph{A small-clock estimate.}
+For $0<s\le 10^{-6}$ in the application, all three principal
+image widths are below one. In \eqref{eq:upper} each count is at most
+one, so $f_X(q)\le8$ asymptotically on compact subintervals of this
+range. We need a bound tending to zero after averaging.
+For a nonparent fixed launch choose a coordinate of largest initial
+modulus. Across $O(X)$ steps all moduli change by $O(X|w|^{r+1})=o(|w|)$
+uniformly. This follows directly by iterating the normal form and
+bootstrapping the norm below twice its initial size.
+The selected mode stays nonzero. In this example the two diagonal entries
+are positive and each exceeds the absolute off-diagonal entry.
+The twist correction to that mode's angle therefore has a fixed
+strict sign of magnitude comparable to $|w|^2$ throughout the orbit,
+since the additive phase errors are $O(|w|^r)$ and the higher radial
+terms are $O(|w|^4)$. Choose the lifted increments near $2\pi\alpha_j$. If $k$ is its integer winding in $q$ steps, then
+\begin{equation}\label{eq:gap}
+             0<|\alpha_j-k/q|\le3000/X.
+\end{equation}
+For this upper bound use the maximum row sum of $B$, below 2500,
+and $|w_j|\le (1+o(1))X^{-1/2}$ initially.
+Consequently at least one coordinate has
+$0<\|q\alpha_j\|_{\R/\Z}\le3000s$ for small clocks.
+For irrational $\alpha_j$ the projection of uniform measure on $H$
+is uniform on the circle. For rational $\alpha_j$ it is uniform on a
+finite subgroup and the zero atom is excluded. In either case the
+probability of this event per coordinate is at most $6000s$.
+Time averaging is valid also in the second case, since zero is isolated
+in that projection and the endpoints of the moving intervals have zero
+joint measure with respect to time and phase.
+The averaged upper bound is thus $96000s$.
+As $A<1700000$ and $L<3000$, the ideal nonnegative expression
+$4As^2+2Ls$ is smaller still. Hence the error in \eqref{eq:error}
+can be replaced by $10^5s$ on this range. This step prevents a
+harmonic divergence in the following estimate.
+
+\paragraph{A uniform sieve tail.}
+Count clocks up to $YX$ with fixed $Y>0$. First require that no
+prime $\le D_0$ divide the repeat multiplicity.
+For any divisor $a$ of the product of these primes the term in
+inclusion--exclusion is the sum of $f_X(q)$ up to $(Y/a)X$.
+The radius remains $X^{-1/2}$. All counts refer to the same marks
+and all launches stay in the patch through any fixed multiple of $X$
+returns, by the estimates of the Note.
+The excess over primitive counts is bounded by the number of
+launch-clock pairs whose multiplicity exceeds $D_0$.
+The winding in \eqref{eq:gap} is a multiple of this multiplicity.
+Indeed the same nonzero mode traces the same angular increments
+on each repetition. Thus $k/q$ reduces to denominator
+$b\le YX/D_0$. The minimum possible $b_{\min}$ tends to infinity,
+also for rational frequencies, by the \emph{strict} left inequality
+of \eqref{eq:gap}. Indeed a bounded denominator gives a finite set of candidates in a bounded interval, with a fixed positive distance to the nearest one distinct from the frequency. Take $b_{\min}=+\infty$ if there are no such denominators. In $B_0\le b<2B_0$ there are $O(1+B_0^2/X)$ possible distinct
+fractions by separation of reduced fractions. Each permits at most
+$YX/B_0$ clocks. Since the number of roots per clock is uniformly
+bounded, summing dyadically over both coordinates costs
+$O_Y(X/b_{\min}+X/D_0)$. The excess divided by $X$ vanishes upon taking
+$X\to\infty$, then $D_0\to\infty$.
+
+\paragraph{Error summation.}
+By the absolutely convergent Euler products the inclusion--exclusion sum
+of ideal terms tends to $4AY^3/(3\zeta(3))+LY^2/\zeta(2)$. For $Y$ near $S$ take $D_1=10^{28}$.
+For each integer $a\le D_1$ integrate \eqref{eq:error} up to $Y/a$.
+For larger $a$ use the small-clock error $10^5 s$.
+Summing absolute errors over all positive integers is an upper bound
+for every finite sieve. This gives
+\[
+ 6\eta W Y^2\zeta(2)+9\eta Y(1+\log D_1)+50000Y^2/D_1.
+\]
+Physical-period membership can be sandwiched between the discrete
+caps at $Y=S\pm\varepsilon$ since all nearby return times tend uniformly
+to $P_*$. Let $\varepsilon\to0$ and add back the single parent at cost
+$O(1)$ before division by $X$. This proves Theorem~\ref{th:bound} by
+\texttt{independent.py}, using $W<3500$. The elementary arithmetic uses
+$\pi=4(\arctan(1/2)+\arctan(1/3))$ with alternating remainders,
+$\zeta(2)=\pi^2/6$, and
+\[
+ \zeta(3)=\sum_{j=1}^\infty 2^{-j}
+ \left(\frac{\log^2 2}{2j}+
+       \frac{\log 2+H_{j-1}}{j^2}+\frac{1}{j^3}\right),
+ \qquad H_m=\sum_{k=1}^m\frac1k.
+\]
+Indeed split the integral of $\log^2 x/(2(1-x))$ at $1/2$.
+On the left sum the geometric expansion, and on the right use
+the coefficient $2H_{j-1}/j$ of $u^j$ in $\log^2(1-u)$ with
+$u=1-x$. The tail beyond $N$ is at most $4\cdot 2^{-N}$.
+The logarithm is enclosed by the series $\sum_{j\ge1}2^{-j}/j$.
+The ideal coefficient uses the original grid values for $T$ and $P_*$,
+without rounding to the shorter displayed intervals of the Note.
+
+
+\section{An arbitrarily slow transition from the bulk}
+
+Write $M=X\rho^2$. The complex estimates of the Note through $q\le CX$
+only require $X^2\rho^{r+2}\to0$ and $X\rho^r\to0$ here, the latter
+following from the former and $M\to\infty$. They give the same
+fixed-clock estimates
+\[
+ f_X(q)=O((1+q\rho^2)^2),\quad
+ f_X(q)=J(D)(q\rho^2)^2+o((q\rho^2)^2)\quad(q\rho^2\to\infty).
+\]
+As before remove the parent. For a fixed finite sieve, summing and
+dividing by $XM^2$ gives the ideal bulk leading term times the finite
+Euler product, by bounded convergence of the corresponding step
+functions in $q/X$.
+
+We bound the large repeats without summing a constant error over
+divisors. For least clock $d\le CX/D_0$ with $d\rho^2\ge1$, the count
+of repeated pairs is
+\[
+ O\left(\sum_{d\le CX/D_0}(X/d)(d\rho^2)^2\right)
+       =O(XM^2/D_0^2).
+\]
+Consider $d\rho^2<1$. Discard, for an upper estimate on the excess,
+the part with $q\rho^2<1$ or some $|w_j|/\rho\le\epsilon$ at the
+actual repeated clock $q$. Its entire population is
+$O(\epsilon^2 XM^2+XM+X)$ by the cell lemma.
+For the rest both coordinates stay of size comparable with $\rho$
+through every repetition, with constants allowed to depend on $\epsilon$.
+Choose $j$ for which $|(TI)_j|$ is largest initially.
+Invertibility gives $|(TI)_j|\gg_\epsilon\rho^2$ and the sign persists,
+as the drift is $o(\rho^2)$ and phase errors are $o(\rho^2)$.
+Both winding fractions in turns lie within $O_\epsilon(\rho^2)$ of
+the corresponding $\alpha_i$, and the selected one is unequal to
+$\alpha_j$. The selected reduced denominator $b$ is at most $d<1/\rho^2$.
+
+For $B_0\le b<2B_0$ there are $O_\epsilon(1+B_0^2\rho^2)$ possibilities
+for the reduced fraction and $O(X/B_0)$ possible multiples per fraction.
+After dyadic summation this gives $O_\epsilon(X)$ incidences of a
+fraction with a clock, since the largest denominator is at most
+$1/\rho^2$. At each incidence the other integer winding has
+$O_\epsilon(M)$ choices.
+Each winding vector costs only a bounded number of launches there,
+uniformly in $q$. Indeed in each sign quadrant the map
+$u_i^2\mapsto q\Omega(I)/(2\pi)$ has inverse Lipschitz bound
+$O(1/(q\rho^2))$, with the notation of the Note.
+At the fixed point its distance to the actual winding vector is
+$O_\epsilon(q\rho^r+q^2\rho^{r+2})=o(1)$.
+Consequently the possible squared amplitudes occupy a bounded number
+of cells, and each contains boundedly many roots. This bounds the
+remaining excess by $O_\epsilon(XM)$. Let $X$ grow, $\epsilon$ shrink
+and the sieve level grow. The physical cap comparison then proves
+Theorem~\ref{th:slow}.
+\section{Different least periods with one exact syzygy word}
+
+The remaining proof uses the definiteness of the twist.
+Take $\rho=X^{-1/4}$ and a small square $D=[a,2a]^2$,
+where $a>0$ will be fixed. Restrict discrete least clocks to
+$c_1 X\le q\le c_2 X$ for fixed $0<c_1<c_2<S$.
+The bulk count in this interval is $\asymp X^2$, with $O(X)$
+launches at each $q$. The full physical period is at most $X$
+for large $X$. For $a$ sufficiently small the period differs
+from $qP_*$ by less than $P_*/4$, by the uniform quartic shift of
+the Note. In particular all period intervals for distinct $q$
+are separated by at least $P_*/2$.
+
+\subsection{A dual action for the winding}
+
+Remove a constant and the linear term from the normal form Hamiltonian
+to obtain a function $H$ with $\nabla H=\Omega-\theta$ and $H(0)=0$.
+Put $y=k/q-\alpha$, where $k\in\Z^2$ is the winding vector over $q$
+returns. Define $I_y$ by $\nabla H(I_y)=2\pi y$ in a neighbourhood
+of zero and set
+\[
+ \Psi(y)=2\pi y\cdot I_y-H(I_y),\qquad
+ \Psi''(0)=(2\pi)^2 T^{-1}.
+\]
+This is an analytic function even for $y$ corresponding to inadmissible
+action signs. The fixed square stays off the two axes in scaled
+coordinates. All actions through $q$ steps differ from the initial
+ones by $O(q\rho^{r+2})$, since the drift per step in scaled products
+is $O(\rho^r)$. The phase errors beyond the radial form are $O(\rho^r)$
+per step. Thus
+\[
+ k-q\alpha=O(\sqrt X),\qquad
+ I_i=I_y+O(q\rho^{r+2}+\rho^r)\quad(0\le i<q),
+\]
+where $I_i$ now denotes the action vector at step $i$.
+
+Keep the entire radial primitive in the proof of the physical time formula in
+Section 4 of the Note. The signed primitive of the canonical form in the polar
+chart is $-I\cdot\dd\varphi$. The pullback error of this form is
+$O(|w|^{r+1})$, so integration along a radius and telescoping give
+\[
+ 2e(P-qP_*)=
+ \sum_{i=0}^{q-1}\big(H(I_i)-I_i\cdot\nabla H(I_i)\big)
+                 +O(q\rho^{r+2}).
+\]
+The gradient of the expression in parentheses is $O(\rho^2)$.
+As $q\asymp X=\rho^{-4}$, it follows that
+\begin{equation}\label{eq:leg}
+ -2eq(P-qP_*)=q^2\Psi((k-q\alpha)/q)+O(q^2\rho^r)
+                  =q^2\Psi((k-q\alpha)/q)+O(X^{-2}).
+\end{equation}
+The last estimate uses $r\ge16$. Each integer winding pair allows
+boundedly many launches at a given $q$, by the cell argument in
+the preceding section.
+
+\subsection{A close-pair bound on a translated lattice}
+
+Here is a counting argument that works for every shift of the lattice.
+Set $R=\sqrt X$ in this section.
+
+\begin{lemma}\label{lem:pairs}
+Let $\Psi$ be a fixed real analytic function near the origin with
+definite Hessian there, $q\asymp R^2$ and $G(z)=q^2\Psi(z/q)$.
+For fixed $B_1,B_2>0$ and $R$ sufficiently large, at most
+$O(R^{11/5})$ ordered pairs $z,z'$ in any translate of $\Z^2$ within
+the disk of radius $B_1 R$ satisfy
+\[
+                       |G(z')-G(z)|\le B_2 R^{-4}.
+\]
+The implicit constant is independent of the translation.
+The argument uses a local determinant estimate on short arcs.
+For background see E.~Bombieri and J.~Pila,
+\href{https://doi.org/10.1215/S0012-7094-89-05915-2}{The number of integral points on arcs and ovals},
+Duke Math.~J. 59 (1989), 337--357.
+\end{lemma}
+\begin{proof}
+We may negate $\Psi$ so $A_0=\Psi''(0)$ is positive definite.
+There are $O(R^2)$ diagonal pairs. Fix a nonzero integer difference
+$h=z'-z$ of length $O(R)$, and write $v=h/|h|$.
+Use
+\[
+ G_h(z)=\frac{G(z+h)-G(z)}{|h|},\qquad
+ \nabla G_h=A_0 v+O(R^{-1}),\qquad
+ G_h''=q^{-1}\big(\Psi'''(0)[v,\cdot,\cdot]+O(R^{-1})\big).
+\]
+Both estimates hold uniformly on any fixed enlargement by a constant
+factor of the initial disk. They follow by integrating derivatives of
+$\Psi$ over $z+th$, $0\le t\le1$. If $\Psi'''(0)=0$, the first
+derivative error improves to $O(R^{-2})$.
+
+Let $J$ denote rotation by a right angle,
+$n=A_0v/|A_0v|$ and $\tau=Jn$.
+Write $z=x\tau+yn$. If any point is admitted for $h$, then throughout
+$|x|\le B_1R$ the equation $G_h=0$ gives a graph $y=g(x)$ lying
+in an enlarged disk, with
+\[
+ |g'|=O(R^{-1}),\qquad
+ g''=-\frac{\Psi'''(0)[v,\tau,\tau]}{q|A_0v|}+O((qR)^{-1}).
+\]
+Indeed the normal derivative is bounded below, and following the
+implicit graph from an admitted point corrected in the normal direction
+moves it by $O(1)$ over the whole tangential width. All admitted points
+lie within $O(R^{-4})$ of this graph in the normal direction.
+
+\paragraph{Directions of controlled curvature.}
+First suppose the symmetric tensor $D=\Psi'''(0)$ is nonzero.
+The homogeneous cubic $K(v)=D[v,JA_0v,JA_0v]$ is then nonzero as
+a polynomial. If it vanished identically, the derivative of
+$D[x,x,x]$ along the tangent to every ellipse $x^{\mathsf T}A_0 x=c$
+would vanish. In fact $x=JA_0v$ has $v$ tangent to that ellipse,
+and this parametrizes all $x$. The odd cubic would be constant
+on a centrally symmetric ellipse, hence zero everywhere.
+Exclude directions with $|K(v)|\le C_3/R$ for a sufficiently large
+fixed constant $C_3$. Outside them $g''$ has constant sign and
+\[
+                         cR^{-3}\le |g''|\le CR^{-2}.
+\]
+No three admitted lattice points are collinear. Indeed, any two have
+tangential separation at least $1/2$, by the lattice spacing, the
+slope bound and the strip thickness. At three ordered abscissas the
+middle height of the graph differs from the chord by at least
+$cR^{-3}/8$, since the chord error has magnitude at least half the
+lower curvature bound times the product of the two adjacent gaps.
+An $O(R^{-4})$ perturbation of the three heights cannot cancel this
+error.
+
+We use five points and the quadratic monomials. Implicit differentiation
+gives
+\[
+                 |g'''|\ll R^{-4},\qquad |g^{(4)}|\ll R^{-6}.
+\]
+Indeed $G_h(z)=q\int_0^1 \nabla\Psi((z+th)/q)\cdot v\,\dd t$,
+so $\|\nabla^jG_h\|\ll q^{1-j}$ for $1\le j\le4$.
+In the equation differentiated $j$ times, divide by the normal
+derivative, which is bounded away from zero. All other terms are
+$O(q^{1-j})$ by induction, using the bounded first derivative of
+the graph.
+
+Fix a small constant $b>0$ and an interval of length
+$L=bR^{4/5}$ in the tangential coordinate. Put the origin on the
+graph at its left endpoint, and subtract the tangent slope from the
+heights by a shear. The resulting coordinates $(x,y)$ are obtained
+from the original translated lattice by an affine transformation
+whose linear part and inverse are bounded independently of $h$.
+For each admitted point write
+\[
+ x=L t,\qquad y=(L^2/R^2) V,\qquad \epsilon=L/R^2 .
+\]
+Taylor's formula gives
+\[
+ 0\le t\le1,\qquad
+ V=a_2t^2+\epsilon a_3t^3+O(\epsilon^2),\qquad |a_2|+|a_3|\ll1 .
+\]
+The two coefficients are common to the interval. Indeed the fourth-order
+remainder is $O(R^{-6}L^4)$ before scaling. The original thickness
+contributes $O(R^{-2}L^{-2})=o(\epsilon^2)$ afterwards for each fixed
+$b$. The constants in the displayed bound can thus be taken independently
+of $b$ for $R$ sufficiently large depending on $b$.
+
+Suppose there are five admitted points in the interval. Form the matrix
+whose rows are their evaluations of
+\[
+                      1,\ x,\ y,\ x^2,\ xy,\ y^2.
+\]
+Use the three five-column minors obtained by omitting one quadratic
+column. In the following table the first factor comes from the column
+scales, the second from the determinant on $1,t,V,t^2,tV,V^2$ with the
+corresponding omission.
+\[
+\begin{array}{c|cc}
+\text{omitted}&\text{scale}&\text{scaled determinant}\\ \hline
+x^2 & L^{10}/R^8 & O(1)\\
+xy  & L^9/R^6 & O(\epsilon)\\
+y^2 & L^8/R^4 & O(\epsilon^2)
+\end{array}
+\]
+In the last two rows subtract $a_2t^2$ from $V$. In the last row,
+the first-order term of this residual and the leading term of $tV$
+are multiples of the same column $t^3$, so the first-order determinant
+vanishes. No division by $a_2$ is needed.
+
+Each minor is therefore $O(L^{10}/R^8)=O(b^{10})$. All three include
+every column of degree at most one. Consequently translations leave
+these minors unchanged, and undoing a bounded invertible linear map
+with bounded inverse combines them with bounded coefficients, by
+multilinearity on the linear and quadratic columns. In the original
+integer coordinates they are integers. Choosing $b$ sufficiently small
+forces all three to vanish. This is impossible. The first three columns
+have rank three by noncollinearity. All six columns have rank five,
+since for each of the five points a product of two lines pairing the
+other four vanishes at precisely those four. Hence two quadratic
+columns extend the first three to rank five.
+
+There are at most four points per interval, or $O(R^{1/5})$ points
+per difference. This contributes $O(R^{11/5})$ ordered pairs.
+
+
+\paragraph{Exceptional directions.}
+The excluded directions lie in a bounded number of arcs of total
+length $O(R^{-1/3})$ since a nonzero cubic has root multiplicities
+at most three. Counting the unit squares meeting the corresponding
+sectors shows there are $O(R^{5/3})$ such $h$. If at least two points
+are admitted, an integer vector $u$ parallel to their difference obeys
+\begin{equation}\label{eq:near}
+       |(A_0v)\cdot u|\le C|u|/R
+\end{equation}
+by the gradient bound and the integrated difference of $G_h$.
+Let $m(h)$ be the minimum length of a nonzero primitive integer
+vector satisfying \eqref{eq:near}, when at least two points are admitted.
+The admitted points are separated by at least $m(h)$, hence by
+$m(h)/2$ in tangential coordinate, giving $O(1+R/m(h))$ points.
+For $m(h)\ge\sqrt R$ this costs $O(R^{13/6})$ in total.
+
+For $L\le m(h)<2L$, $L\le\sqrt R$, the possible directions of a
+shortest $u$ lie in a bounded number of arcs of total length
+$O(R^{-1/3})$ by \eqref{eq:near} and invertibility of $A_0$.
+Primitive directions of length below $2L$ have angular separation
+$\gg L^{-2}$ up to sign by the integer determinant.
+Thus there are $O(1+L^2R^{-1/3})$ options. For each, $h$ lies in
+two sectors of width $O(1/R)$ and radius $O(R)$, giving $O(R)$
+integer possibilities. The dyadic sum is
+\[
+ \sum_{L\le\sqrt R,\ L=2^j,\ j\ge0}
+        O\left(\frac{R^2}L+R^{5/3}L\right)=O(R^{13/6}).
+\]
+Singletons cost only $O(R^2)$. Since $13/6<11/5$, this completes the nonzero cubic case.
+
+\paragraph{Vanishing cubic tensor.}
+Now \eqref{eq:near} holds with $C/R^2$ instead of $C/R$.
+Write $h$ as a multiple of a primitive direction $h_0$.
+If it has more than one admitted point, take a shortest qualifying
+primitive $u$, with $|u|=O(R)$. For every $h_0$ at most a bounded
+number of $u$ directions qualify, by the $R^{-2}$ angular width and
+determinant separation. The converse bound holds with $u$ fixed
+by invertibility of $A_0$. Using $O(R/|h_0|)$ multiples and
+$O(R/|u|)$ points, Cauchy--Schwarz gives
+\[
+ O\left(R^2\sum_{(h_0,u)}
+                  \frac1{|h_0||u|}\right)=O(R^2\log(2R)),
+\]
+since each nonzero integer vector of length $O(R)$ appears in only
+boundedly many direction pairs and their inverse squares sum to
+$O(\log(2R))$. This is within the claimed bound.
+\end{proof}
+
+\subsection{From close pairs to physical labels}
+
+Apply Lemma~\ref{lem:pairs} to the translate $\Z^2-q\alpha$.
+By \eqref{eq:leg}, pairs of periods differing by at most $X^{-3}$
+satisfy its tolerance. For a fixed clock, bounded multiplicity per
+winding gives $O(X^{11/10})$ such ordered pairs of launches, including
+self-pairs. Since the population in the chosen range is $\asymp X^2$
+and each clock contributes $O(X)$, at least $cX$ clocks each contribute
+at least $c' X$ launches. At each such clock partition the real axis
+into half-open bins of length $X^{-3}$. By Cauchy--Schwarz at least
+a constant times $X^2/X^{11/10}=X^{9/10}$ bins are occupied.
+Taking alternate bin indices by parity and one value from each gives
+the desired separation. The clock intervals are disjoint with uniform
+gaps, so the global bound follows.
+
+Every syzygy on the collision-free parent is transverse.
+For example in Jacobi coordinates $x,R_0$, at a collinearity set
+$R_0=\lambda x$. If also the area derivative vanishes then
+$x\times\dot R_0=\lambda x\times\dot x$. Zero angular momentum with
+positive Jacobi masses forces both velocities along the common line.
+Uniqueness would contradict the noncollinear rest.
+Thus the parent's compact marked flight has a finite sequence of
+simple crossings, all away from the two endpoints.
+Every sufficiently nearby flight has exactly the same ordered list
+of middle labels. Joining $q$ such flights preserves the labels,
+including across the physical rotation of consecutive markers.
+The physical period is least by the mark lemma of the Note.
+Consequently every launch selected at that clock has the same
+ordered syzygy word over a least physical period. This proves
+Theorem~\ref{th:values}.
+
+\section{Distinct period values already in the critical square}
+
+\begin{corollary}
+Under the input conditions of Theorem~\ref{th:bound} and at the same
+energy, for all sufficiently large $X$ the critical square contains
+at least $184440\,X$ distinct least period values below $X$ separated
+by at least $c/X$ for some $c>0$.
+For a positive proportion of the possible clocks, at least $247800$
+of these distinct values occur at that one clock, with identical raw
+syzygy word and in an interval of width $O(X^{-1})$.
+\end{corollary}
+
+\begin{proof}
+Use the critical model of Section 3 for the square, with
+$\varepsilon\le s=q/X\le S+o(1)<1$. Put
+$Q(y)=y^{\mathsf T} T^{-1}y$ and take representatives
+$v=\{q\alpha\}\in [0,1)^2$.
+All target vectors $k=v+s B(u_i^2)_i$ at a full two-mode model root
+lie in the integer box $[-3000,3000]^2$, by the absolute row-sum
+bound. The same box suffices at any axial root for which the
+inactive phase also vanishes. Write $M_0=6001^2$ for the size of this box.
+
+Declare bad the following phases in the closed unit square, projected
+to the torus.
+\begin{enumerate}
+\item distance at most $2\eta$ from the sides,
+\item distance at most $\eta$ from any of the $2M_0$ straight lines
+$k-v\in\R B e_j$,
+\item distance at most $\eta$ from any of the at most $M_0^2/2$
+straight lines $Q(k-v)=Q(k'-v)$ with $k\ne k'$.
+\end{enumerate}
+These are ordinary Euclidean distances before projection. The last
+equations define lines since $T$ is nonsingular.
+The uniform measure on $H$ of this closed bad set is below $10^{-7}$.
+Indeed, couple to uniform torus area as in Section 2. The seam event
+costs at most $12\eta$. Otherwise there is no wrap across a side in
+the coupling, and proximity to a line forces the uniform sample within
+$3\eta$ of that line, costing at most $6\sqrt2\eta<9\eta$ by slicing.
+Use
+\[
+   \big(12+9(2M_0+M_0^2/2)\big)\eta<10^{-7}.
+\]
+
+The upper fixed count through $s\le1$ is asymptotically bounded by
+$4(A+W+1)+2L+4<7000000$ on the compact clock range. This follows
+from \eqref{eq:upper} by disjoint unit lattice squares and unit
+intervals. Consequently the upper limit of the loss from deleting bad clocks,
+divided by $X$, is less than one. Clocks below
+$\varepsilon X$ cost $O(\varepsilon X)$ and can be removed separately.
+
+On the closure of the remaining parameters all nonparent model roots
+in the closed square are simple. An axial root with vanishing
+inactive sine would be in the second bad condition, and the parent
+is simple by the first. Thus even counting roots on the boundary,
+each axial root lifts to at most one real root nearby, and each
+two-mode integer target to at most four. These upper bounds are
+uniform by compactness and the simple-root argument of the Note,
+using a slightly larger parameter box around each limiting root.
+Roots approaching the axes cost at most $2Ls+4$ per clock in the
+limiting upper bound, by counting the one-dimensional phase intervals
+including endpoints. In particular, their total cost divided by $X$
+has upper limit at most $LS^2+4S<1648$. Equivalently one can first
+take a fixed small neighbourhood of the axial roots, since on this
+good compact set the other roots are uniformly away from the axes.
+
+For a two-mode root the leading action relation is
+$T p(u)=2\pi(k-v)/s$, with $p(u)=(\sigma_i u_i^2)_i$.
+By the uniform quartic shift law in the Note, valid also at the
+bounded critical scale by its action calculation, this gives
+\[
+ q(P-qP_*)=-\frac{\pi^2}{e}Q(k-v)+o(1).
+\]
+The formula applies to the actual roots by the same compactness
+argument. Distinct $k$ give quadratic values separated by a fixed
+positive amount since the good set stays a positive distance from
+the third collection of lines. Hence the corresponding periods are
+separated by $c/X$, and different clocks are separated by at least
+$P_*/2$ for large $X$. At most four launches have to be grouped at
+a given integer target. The estimate
+\[
+ (739421-1-1648)/4>184440
+\]
+allows a sufficiently small fixed $\varepsilon$ and proves the
+first assertion. Finally $S<0.7442$ and
+$247800\cdot0.7442<184440$. The uniform per-clock bound therefore
+forces a positive proportion of clocks to reach the stated multiplicity.
+The word assertion follows as in Theorem~\ref{th:values}.
+\end{proof}
+\paragraph{Verification boundary.}
+Plato machine is a collective project name. AI systems including
+OpenAI Codex developed the argument, arithmetic checks and manuscript.
+This paper is a supplement to the Note. No external peer review,
+formal proof or priority is claimed.
+It assumes the Note's normal-form and marked-orbit estimates.
+The physical numerical application also needs the exact continuous
+enclosures and their interpretation stated there. The applications use Julien Dubiel's project,
+\href{https://github.com/Dubrzr/three-body-proofs/tree/879664f1fc103bd498d3247795922cd072b199a4/results/37-a-trio-that-never-separates/coq}{Result XXXVII}.
+We rechecked the arithmetic implications of four integer tables,
+including angle witnesses, without repeating the physical integration
+or the upstream Rocq verification. The results address a fixed mass
+triple and a local family, with no global classification.
+\end{document}
