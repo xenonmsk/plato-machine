@@ -1,0 +1,224 @@
+\section{A strict gain over the two-column count}\label{sec:gain}
+
+The three-column argument below is purely metric and entropic.
+It does not require a linear dependence between the columns.
+All entropies in this section use natural logarithms.
+For a real random variable $A$ write $A_j=\lfloor 2^j A\rfloor$.
+
+\begin{lemma}[Three measurements]\label{entropy}
+Fix $0<\alpha\le 1/2$, $C\ge1$ and $\sigma>0$.
+Let $(X,Y,Z)$ be a random triple on a finite probability space, and
+write $U=X-Z$. Suppose on the support
+\[
+ X-Y=\phi(U),\qquad
+ \alpha\le \frac{\phi(u)-\phi(v)}{u-v}\le1-\alpha\quad(u\ne v)
+\]
+and every finite chain of support values $u_0,\ldots,u_m$ of $U$
+satisfies
+\begin{equation}\label{chain}
+ |u_m-u_0|\le C\max_{j<m}|u_{j+1}-u_j|.
+\end{equation}
+Consider a sequence of such triples with the same constants, at
+depths $n\to\infty$, and assume $H(X_0)=o(n)$.
+Suppose that each pair of the three quantized variables at depth $n$
+recovers the entire outcome of entropy $H_*\ge\sigma n$.
+Then for a constant $\varepsilon>0$ depending only on the fixed
+constants, eventually
+\[
+ \max\{H(X_n),H(Y_n),H(Z_n)\}\ge H_*/2+\varepsilon n .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose on the contrary that along a sequence all three entropies are
+at most $H_*/2+o(n)$. Since each pair has joint entropy $H_*$,
+each individual entropy is $H_*/2+o(n)$ and every pair has mutual
+information $o(n)$. In fact it suffices to have small mutual
+information for the two pairs containing $X$ and an entropy lower
+bound $H(X_n)\ge \sigma n/2-o(n)$.
+
+Fix a large integer $\ell$ independent of $n$. Choose $j$ uniformly
+from $\{0,\ldots,n-\ell\}$, independently of the outcome, and write
+$k=j+\ell$. At this scale consider the following random replacement,
+first with $B=Y$, then also with $B=Z$. Keep $B_k$ and the parent
+$X_j$. Draw a new child index $X_k'$ according to the original law
+of $X_k$ given $X_j$, using fresh randomness. If $(X_k',B_k)$ occurs,
+draw an original outcome conditional on this pair. Otherwise enter
+a failure state, retained forever. The scale $j$ is kept throughout.
+
+Starting with the original law at this $j$, the total variation distance
+from the original law after one replacement, including the failure
+state, is at most
+\[
+ \left(\tfrac12 I(X_k;B_k\mid X_j)\right)^{1/2}.
+\]
+Indeed the new law of the pair is the product of its conditional
+marginals over each parent $X_j$. The parent is determined by the child index
+of $X$, both before and after the replacement. The relative
+entropy of the original pair law against the new pair law is precisely
+the conditional mutual information. Use Pinsker's inequality and
+then apply the same conditional sampling kernel to both laws.
+For completeness the inequality follows by grouping the points where
+the first mass exceeds the second and taking the complement. The
+log-sum inequality reduces the bound to binary relative entropy,
+whose second derivative in its first argument is at least four.
+
+As $X_j$ is a function of $X_k$ and $B_j$ of $B_k$,
+\[
+ I(X_k;B_k\mid X_j)
+ = I(X_k;B_k)-I(X_j;B_k)
+ \le I(X_k;B_k)-I(X_j;B_j).
+\]
+The sum over $j$ telescopes to at most $\ell I(X_n;B_n)$.
+Thus the one-step distance, averaged over $j$, tends to zero.
+For any fixed number of alternating replacements, the probability of
+ever failing tends to zero. Indeed on the joint space of scale and
+outcome, total variation is nonincreasing under each transition.
+At each step add the error incurred by applying that transition to
+the original joint law. The cemetery state has zero original mass.
+
+On the other hand,
+\[
+ \frac1{n-\ell+1}\sum_{j=0}^{n-\ell}H(X_{j+\ell}\mid X_j)
+ \ge \frac{\ell(H(X_n)-H(X_0))-\ell^2\log 2}{n-\ell+1}.
+\]
+This follows by telescoping the differences of entropies and using
+the bound $\log 2$ per level. Consequently with probability bounded
+below the chosen parent has conditional child entropy at least
+$\sigma\ell/4$, since it is at most $\ell\log 2$.
+Set $p_0=2^{-2\ell}$. Children of conditional mass below $p_0$
+contribute at most $2\ell(\log 2)2^{-\ell}$ to this entropy, by
+monotonicity of $-p\log p$ near zero. If the other children had
+indices of span less than $8/\alpha$, their contribution would be at
+most $\log(1+\lceil8/\alpha\rceil)+1$. Fix $\ell$ large enough for
+the resulting contradiction. Thus on these parents two children,
+called low and high, have conditional mass at least $p_0$ apiece and
+index difference $h\ge8/\alpha$. Choose them deterministically for
+each such parent.
+
+Start in the low child. Ask for the high child while keeping $Y_k$,
+then the low child while keeping $Z_k$, and repeat for $m$ cycles.
+The probability that the parent is suitable and all requested
+child draws, including the initial one, agree with this prescription
+is at least a positive constant times $p_0^{2m+1}$ for fixed $m$.
+One may generate all child draws in advance since the parent never
+changes before failure. For all sufficiently large $n$ there is
+therefore a trajectory satisfying the prescription without failure.
+
+Measure distances along this trajectory in units $2^{-k}$.
+In the first replacement $X-Y$ increases by between $h-2$ and
+$h+2$, so $U$ increases by at least $(h-2)/(1-\alpha)$ and at most
+$(h+2)/\alpha$. In the second replacement $U=X-Z$ decreases by
+at most $h+2$ and at least $h-2$. Thus the net increase per cycle is
+at least
+\[
+ \frac{h-2}{1-\alpha}-(h+2)\ \ge\ \alpha h/2 .
+\]
+No single jump exceeds $2h/\alpha$. Taking a fixed integer
+$m>4C/\alpha^2$ contradicts \eqref{chain}. This excludes any sequence
+with vanishing gain relative to $n$, proving the assertion.
+\end{proof}
+
+One quantitative version follows from the same proof. Write
+$G=H_{\max}-H_*/2$, where
+$H_{\max}=\max\{H(X_n),H(Y_n),H(Z_n)\}$. If
+$G<\sigma n/8$, then $H(X_n)\ge3\sigma n/8$ and
+$I(X_n;B_n)\le 2G$ for either choice of $B$.
+With $\ell$ chosen as in the proof, the mean child entropy is
+eventually at least $5\sigma\ell/16$. Thus the probability of a
+suitable parent is at least $q_0=\sigma/(16\log 2)$.
+The path contradiction shows that the requested choices must
+entail failure. Consequently
+\[
+ q_0 p_0^{2m+1}\le {\mathbb P}(\text{failure})
+   \le 2m\sqrt{\ell G/(n-\ell+1)}.
+\]
+For $n$ sufficiently large a valid gain in the lemma is therefore
+\[
+ \varepsilon=\min\left\{\frac{\sigma}{8},
+       \frac{q_0^2 p_0^{4m+2}}{8m^2\ell}\right\}.
+\]
+The separation of scales can make this extremely small. In particular
+we do not report this expression as an effective numerical improvement
+for observable periods.
+
+\subsection*{The three physical endings}
+Use three words read inwards to the join
+\[
+ a=\mathtt{01000},\qquad b=\mathtt{00100},\qquad
+ c'=\mathtt{00010}.
+\]
+They are ordered $a\prec b\prec c'$. For each row $u$ ending in $0$,
+let $X=P(u,a)$, $Y=P(u,b)$ and $Z=P(u,c')$. Fix the length and
+axis of the rows, and use the same axis for the three columns.
+For distinct rows $u,v$ with longest common suffix $w$, the differences
+of each of $X-Y$, $Y-Z$ and $X-Z$ have the same sign by strict Monge.
+By Lemma~\ref{dist:scales} their absolute values are all comparable
+to $D(w)$ since the column suffixes are fixed. Thus $U=X-Z$ determines
+the row and both component differences. Both slopes, for $X-Y$ and
+$Y-Z$ as functions of $U$, are bounded below by a fixed positive
+constant. Since they sum to one they are also bounded away from one.
+
+For any chain with distinct endpoint rows, let $w$ be the longest
+common suffix of those endpoints. Take the \emph{first} step leaving
+the cylinder
+of the first endpoint through $|w|+1$ places. Its common suffix $w'$
+is a suffix of $w$, so $D(w)\lesssim D(w')$ by concatenation.
+This proves \eqref{chain} with uniform $C$.
+
+\begin{theorem}[Prescribed composition, strict entropy gain]\label{profilegain}
+Fix $p\in(0,1)$, $c>0$, and integers $k=k_d$ with $k/d\to p$.
+There exists $\epsilon(p,c)>0$ such that the conclusion of the
+prescribed-composition theorem of Part~II holds with the lower count
+replaced by
+\[
+ \exp\bigl(d(\tfrac14\min\{H(p),1/c\}+\epsilon(p,c))\bigr)
+\]
+for all sufficiently large $d$. Here $H(p)$ is binary entropy in nats.
+The separation $\xi_d=135000^{3-\lceil d/2\rceil}$, width estimate and
+both kinds of raw count constraints are unchanged. In particular, at
+$p=1/2,\ c=1/\log 2$ the exponent $d/4-o(d)$ in base two can be
+increased to $(1/4+\epsilon')d$ for some $\epsilon'>0$.
+\end{theorem}
+
+\begin{proof}
+Take the same parity choices $(\iota,\jmath,f)$ as Part~II,
+with $N=(d+\iota+\jmath)/2$. Put $L=N-5$ and use
+\[
+ u=fv0,\qquad |v|=L-2,\qquad |v|_1=(k+\iota f)/2-1-f .
+\]
+The first and last bits of all endings are zero, and each contains
+one unit of weight, as in the original construction. The reflected
+words thus have length $d$ and weight $k$. The dictionary argument of
+Part~II, Section~4, applies verbatim with this $L$ and exclusion of
+imprimitive words for three endings. The possible excluded prefixes
+still have length $\lfloor d/4\rfloor+1$ and number at most
+$\exp(d\min\{H(p),1/c\}/4+o(d))$ per divisor and ending.
+There remain $J\ge\exp(d\min\{H(p),1/c\}/2-o(d))$ rows with common
+end bits and ordinary tables as in that argument. Each of the three
+columns gives a common table internally, which suffices since only
+one column will be selected.
+
+Take the uniform measure on these rows. A distinct pair has at least
+two discrepancies and the same first bit, so the common suffix length
+is at most $L-3$. The three column suffix lengths are at most two.
+Hence the power of $\lambda$ in the strict Monge bound is at most
+$N-8\le\lceil d/2\rceil-7$. As
+$(2/5)(140\cdot10^{-12})^2\,135000^4>2$, every pairwise column
+difference separates the rows by more than $2\xi_d$.
+
+Use $n=\lceil\log_2(1/\xi_d)\rceil$. Each pair of depth-$n$ bins
+recovers the row. The integer parts have entropy $O(\log d)$ by the
+time bounds and $\log J$ grows at least linearly in $n$.
+Lemma~\ref{entropy} gives one column with at least
+$\exp((\log J)/2+\varepsilon n)$ occupied bins.
+Greedily selecting the least remaining period and discarding all
+periods less than $\xi_d$ above it costs at most three bins per
+selection, since each bin has width greater than $\xi_d/2$.
+Absorb constants and $o(d)$ by reducing the gain. More explicitly, with $\nu=\log_2 135000$ and
+$\mathfrak h=\min\{H(p),1/c\}$ we have $n/d\to\nu/2$.
+One may use $\sigma=\mathfrak h/(2\nu)$ and
+$\epsilon(p,c)=\varepsilon\nu/4$.
+The recognition and width results of Part~II apply to every selected
+orbit.
+\end{proof}

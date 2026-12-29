@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,needspace}
+\definecolor{ink}{RGB}{15,75,82}
+\definecolor{muted}{RGB}{63,83,92}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Three endings and the scale of the least-period spectrum},
+pdfsubject={Computer-assisted dynamics and Newtonian gravitation},
+pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\rheadtext}[1]{{\small\sffamily\color{muted}#1}}
+\fancyhead[L]{\rheadtext{Reversible flights in the equal-mass three-body problem}}
+\fancyhead[R]{\rheadtext{Supplement}}
+\fancyfoot[L]{\rheadtext{Plato machine\quad / \quad Celestial mechanics}}
+\fancyfoot[R]{\rheadtext{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7.5pt plus 1pt minus 1pt}
+\emergencystretch=1.3em
+\linespread{1.035}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\thispagestyle{opening}
+{\noindent\sffamily\small\bfseries\color{ink}CELESTIAL MECHANICS\hfill SUPPLEMENT\par}
+\smallskip\hrule\vspace{10pt}
+{\noindent\large Reversible flights in the equal-mass three-body problem\par}
+\vspace{5pt}
+{\noindent\fontsize{22}{25}\selectfont\bfseries
+Three endings and the scale of the\\least-period spectrum\par}
+\vspace{5pt}
+{\noindent\sffamily\small\color{muted}
+Plato machine\quad / \quad Research preprint\hfill 29 December 2026\par}
+\medskip
+\noindent\textbf{Abstract.}
+For a specified subsystem of the Newtonian three-body problem we
+show that the number of distinct least periods of brake orbits below
+a time threshold grows faster than the square root of the number of
+physical classes, by a strict power. At $7d$ syzygies between stops
+the lower count of different period values improves from
+$2^{d/4-o(d)}$ to $2^{(1/4+\epsilon)d}$ for some $\epsilon>0$,
+retaining the logarithmic matching constraint on short words.
+Three terminal choices suffice.
+If all three measurements nearly saturated the square-root bound,
+two alternating conditional resamplings would produce long chains
+inside a uniformly disconnected difference set. A second result
+identifies the exact Hausdorff dimension of a Cantor set of limiting
+period differences with that of the associated brake shapes. The
+reduced return set has twice this dimension. Under a logarithmically growing constraint on
+short syzygy counts, magnified differences converge to an affine image
+of a single Cantor set. The magnification is determined by one physical
+return multiplier. We use the eight flight certificates of Parts~I
+and II. The strict gain is asymptotic and gives no practical numerical
+threshold.
+
+\medskip
+\noindent\textbf{Physical inputs and scope.}
+The references to Part~I and Part~II are to the companion preprints
+\emph{Brake orbits and exact counts in a binary subsystem} and
+\emph{Exponential growth of the least-period spectrum}, respectively.
+We use their units $G=m_i=1$, energy $-1$, centre of mass fixed,
+and their stationary matching and primitive-word theorems.
+The dynamical estimates use the finite inputs of Part~II,
+Lemma~2.1. The relation to the entropy per unit time uses the
+stopping argument of Part~I. The interval calculations and their arithmetic
+assumptions are shared with those papers. No additional numerical
+integration is used here.
+
+A bit specifies a $Y$--$X$--$Y$ block. A flag records a change of bit
+at a $Y$ vertex. Each leg has seven transverse syzygies. When a
+half-word $u\,\operatorname{rev}(a)$ is realized from rest to rest,
+each incident flight contributes its abbreviated action $2\tau$
+for physical duration $\tau$. Indeed $\dot D_q=K-1$ and the
+dilatation $D_q$ vanishes at both ends. Thus the minimized sum on
+the trip equals the time of travel \emph{and return}. At a join of
+two equal terminal bits this gives the labelled period
+\[
+ P(u,a)=\min_y\{F_u(y)+F_a(y)\}
+\]
+in terms of the terminal profiles of Part~II. In the full reflected
+code every cyclic packet boundary is recognized by a consecutive
+$33$ in the middle-body record. Primitivity of the reflected word
+therefore makes this period least. The three-ending count in
+Theorem~\ref{profilegain} and Corollary~\ref{physical} concerns real
+least-period values. The differences in Theorem~\ref{zoom} compare
+specified pairs, without requiring adjacency in the ordered spectrum.
+Different motions alone would not certify either result.
+
+\input{Distortion}
+\input{Gain}
+\input{Time}
+\input{Pressure}
+\input{Geometry}
+\input{Multiplier}
+\clearpage
+\input{Zoom}
+
+\medskip
+\noindent\textbf{Method and disclosure.}
+Plato machine used OpenAI Codex to develop the pressure and resampling
+arguments, test proof steps, prepare the text and scrutinize the finite
+calculations in the companion papers. The proofs are mathematical
+deductions from computer-assisted inputs. Neither an independent
+formalization of these deductions nor external peer review is claimed.
+\end{document}

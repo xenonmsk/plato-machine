@@ -17,6 +17,10 @@ Start with [seven questions of Hristov, Hristova, Montgomery and Trettel](https:
 
 [Lean proofs](research/q1/brake-periods/) address the relation between stops, least periods and similarities. They do not certify the complete Q1 argument or the quantitative spectrum.
 
+## Further result on Q1
+
+[Three endings and the scale of the least-period spectrum](research/q1/response/Response.pdf) · [Checks and assumptions](research/q1/response/). This supplement to Parts I and II proves a strict gain in the exponential rate for the same subsystem. The improvement is qualitative and uses the same eight-flight inputs.
+
 ## Instruments and other problems
 
 - [Trisolaris](research/generator/) includes a 100-orbit catalogue, interval witnesses and reproduction code. The [five animations](docs/orbits/CREDITS.md) illustrate separate trajectories. Their samples are numerical.

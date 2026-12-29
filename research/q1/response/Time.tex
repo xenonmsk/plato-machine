@@ -1,0 +1,62 @@
+\subsection*{Comparison with the entropy in physical time}
+
+Write $D_{\rm sub}(T)$ for the number of \emph{different least
+labelled periods} at most $T$ in the brake subsystem of Part~I.
+Let $M(T)$ count the corresponding physical classes and $h$ be the
+entropy per unit physical time in its symmetry quotient. These are
+quantities for the same eight sheets at energy $-1$.
+
+\begin{cor}\label{physical}
+For some $\epsilon>0$ and all sufficiently large $T$,
+\[
+ D_{\rm sub}(T)\ \ge\ M(T)^{1/2+\epsilon},
+ \qquad
+ \liminf_{T\to\infty}\frac{\log D_{\rm sub}(T)}T>h/4 .
+\]
+For any fixed $0<c<1/\log 2$ this lower count can be obtained,
+after decreasing $\epsilon$ if necessary, at a single count $7d$
+between brakes with common binary and raw tables as in
+Theorem~\ref{profilegain}, through binary depth $\lfloor c\log d\rfloor$.
+\end{cor}
+
+\begin{proof}
+Let $a_0=18.8344$, $b_0=18.835$ be the lower and upper bounds on the
+physical time between successive $Y$ markers. For a word $w$, Part~I
+defines $t(w)$ by minimizing the sum of these times over extensions of
+the word, with variation at most a constant $V$. Its finite stopping
+argument gives $\asymp e^{hS}$ words crossing a threshold $S$, with
+$t(w)\le S+V+b_0$. Each extension therefore takes at most $S+2V+b_0$
+for those blocks.
+
+Take $S=T/2-2V-7b_0$. For each stopping word $w$, use row $u=w0$
+and any of the three endings above, with two $Y$ axes. The half-trip
+is an extension by six whole blocks, hence has time at most $T/2$.
+Here we use the two-sided coding of the reflected word, so that the
+bound on extension times applies even at the first and last symbols
+of $w$. The full period is twice that time.
+
+Write $N=|w|+6\le T/(2a_0)$ and $d=2N$. For each length and ending,
+a nonprimitive reflected word is determined by a divisor $e\le N$
+and at most $\lceil e/2\rceil$ bits, by reflection at the initial
+$Y$. Distinct stopping words at each length yield distinct indexed
+words. Thus at most $O(T^2 2^{T/(4a_0)})$ rows are inadmissible
+across the three endings. This is $o(e^{hT/2})$ since
+$h\ge(\log 2)/b_0$ and $b_0<2a_0$.
+
+Keep a largest class at one length with common first and last
+$\ell+1$ bits in the row and common ordinary counts of factors of
+length $\ell+1$, where $\ell=\lfloor c\log d\rfloor$. The
+number of such classes, including the length choice, is at most
+\[
+ O(T)\,2^{2(\ell_{\max}+1)}(1+T)^{2^{\ell_{\max}+1}}=\exp(o(T)),
+ \qquad \ell_{\max}=\lfloor c\log (T/a_0)\rfloor.
+\]
+Weight is then fixed. Every stopping length is comparable to $T$ by
+the two time bounds. We have $\log J=hT/2+o(T)$ rows. For distinct
+rows the common suffix length is at most $|u|-3$ by the weight and
+first-bit constraints. Thus the same dyadic argument as for
+Theorem~\ref{profilegain} yields a column with
+$\exp(hT/4+\epsilon_1 T)$ separated least periods for some
+$\epsilon_1>0$ and all large $T$. Since $M(T)\asymp e^{hT/2}$ by
+Part~I, a smaller positive $\epsilon$ gives both claims.
+\end{proof}

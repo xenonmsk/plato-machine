@@ -1,0 +1,48 @@
+\section{An exact dimension formula for response differences}
+Fix distinct columns $a,b$ with the same initial axis, length and terminal
+bit $0$. For an infinite row read outwards from a terminal $0$, write $u_n$
+for its innermost $n$ bits in the trip order. Fix the row axis. Use a fixed ordinary terminal flag on both sides.
+The map
+\[
+ \Phi(\omega)=\lim_{n\to\infty}(P(u_n,a)-P(u_n,b))
+\]
+exists uniformly. Indeed the upper estimate of Lemma~\ref{dist:scales}
+also works for rows of unequal lengths with a common terminal word.
+At the first shared bit the two gradients have bounded difference,
+by compactness of the finitely many leg sheets. Every vector of bounded
+norm is a difference of two uniformly bounded vectors of $K'$,
+so the seed upper estimate follows from \eqref{dist:compare} by linearity.
+Thus two truncations agreeing for $r$ terminal bits differ in response
+by $O(\delta^{r-1})$. For distinct infinite rows with exact common part $w$
+(in trip order), taking equal lengths to infinity yields
+\[
+ |\Phi(\omega)-\Phi(\omega')|\asymp D(w).
+\]
+
+Ahlfors regularity of dimension $s$ means that a finite measure on
+the set has mass comparable to $r^s$ in every sufficiently small ball
+of radius $r$ centred on the set. This image is Ahlfors regular of dimension $s$, where
+$s$ is the unique zero of
+\[
+ p(t)=\lim_{n\to\infty}n^{-1}\log\sum_{|w|=n}D(w)^t .
+\]
+To see this, the logarithms of the sums are additive up to bounded error
+for fixed $t$. Adding and subtracting the error bound gives subadditive
+and superadditive sequences, so the limit exists and the logarithms
+equal $np(t)+O_t(1)$. The exponential bounds on $D$ give continuous
+strict decrease, with $p(0)=\log2$ and eventual negativity.
+Give rows of length $N$ ending in $0$ weights proportional to $D(w)^s$,
+extending each arbitrarily to an infinite row. For $N\ge |w|$ the mass of
+each terminal cylinder $w$ ending in $0$ is comparable to $D(w)^s$
+by concatenation and boundedness above and below of the sums at $s$.
+The same holds for a weak limit on the compact sequence space.
+
+Stop on each branch at the first cylinder with $D(w)\le r<1$.
+Its scale is comparable to $r$ by concatenation with one letter.
+Distinct stopped cylinders have images separated by at least $c r$
+since their common part has scale above $r$. Each image has diameter
+at most $C r$ by concatenation. A ball of radius $r$ meets only boundedly
+many such images, and a ball centred on the image contains the cylinder
+through its centre stopped instead at $r/(1+C)$. The pushed-forward
+measure thus gives all such balls mass comparable to $r^s$.
+The same proof applies upon fixing any longer terminal word ending in $0$.

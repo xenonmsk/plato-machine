@@ -1,0 +1,98 @@
+\subsection*{The same pressure in the physical section}
+
+\begin{theorem}\label{dimensions}
+Let $s$ be the zero just obtained. The ordinary brake sets $C_0,C_1$
+of Part~II are Ahlfors $s$-regular in shape coordinates. The set $K_Y$
+of reduced $Y$ phases is Ahlfors $2s$-regular, and the corresponding
+reduced flow set is Ahlfors $(1+2s)$-regular. In particular their
+Hausdorff and box dimensions are respectively $s,2s,1+2s$.
+The Cantor set of physical limiting differences in Part~II, Theorem~6.1,
+has dimension exactly $s$ and is bi-Lipschitz equivalent to either
+brake set. One has
+\[
+ \frac{\log 2}{\log(1/\lambda)}
+ \ \le s\le\
+ \frac{\log 2}{\log(1/\delta)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix the central pair of
+bits $(s_{-1},s_0)$. Use the past and future profiles at $Y_0$
+of Part~II, Theorem~6.2, with the right flag at the common cut
+inherited from this central pair. For the future, reverse its finite
+prefix to point towards the cut. In each direction the terminal
+gradients converge uniformly on the common rectangle as the prefixes
+grow. This follows from the upper comparison for unequal lengths above,
+applied to gradients at a common terminal shape, also for the switch flag.
+Write $g_-,g_+$ for these limiting gradients. They are $1.15$-Lipschitz
+and $1.13$-strongly monotone by passage to the limit in the profile
+bounds. At the coded centre
+\[
+       g_-(y)=p,\qquad g_+(y)=-p .
+\]
+In detail, fixing the true central shape and freeing the distant end
+changes the first neighbouring vertex by $O(\delta^{N-2})$ for a prefix
+of length $N$, since all but the far block have the same templates.
+The first derivative of the adjacent block therefore converges to
+the corresponding incoming or reversed outgoing momentum.
+
+Compare two such codes. If the pasts agree on a longest common word
+$w_-$, in order towards the join, the past gradients at a common
+argument differ in norm by $\asymp D(w_-)$. This follows by taking
+equal lengths to infinity in the last gradient comparison in the
+proof of Lemma~\ref{dist:scales}. The estimate applies also to the
+future gradients with their own longest common word $w_+$.
+For identical sides use scale zero. Then
+\begin{equation}\label{phase}
+  |y-\widetilde y|+|p-\widetilde p|
+      \asymp\max\{D(w_-),D(w_+)\}.
+\end{equation}
+Indeed the lower bound follows by inserting a common argument in each
+gradient comparison and using Lipschitz continuity. For the upper
+bound, apply strong monotonicity of $g_-+g_+$ to the difference
+of its values at the two centres. This bounds the shape discrepancy,
+and either gradient then bounds the momentum discrepancy.
+
+The one-sided scale in \eqref{phase} has the same cylinder measure
+estimates as the response. Terminal bit $1$ works as well as $0$ by
+concatenation. The product of two such measures gives the asserted
+estimate on the fixed-pair patch. One way to see the upper mass
+estimate is to stop cylinders independently on each side. By
+\eqref{phase} a ball of radius $r$ meets boundedly many products of
+cylinders stopped at scale $r$, using Euclidean packing for their
+separated representatives. For the lower estimate stop on both sides
+at a sufficiently small fixed multiple of $r$. A finite union of these
+compact regular patches is regular by summing their measures. For any
+ball meeting a patch one may centre a ball of twice the radius at a
+point of that patch for the upper estimate.
+
+Taking the past equal to the reflected future gives precisely the
+ordinary brake set with its one free side. Prepending any fixed
+terminal prefix in the outward reading modifies the common scale by
+bounded factors. Hence the identification with the response set,
+including any prescribed $0^R$ cylinder, is bi-Lipschitz. For the
+physical interpretation in Part~II use its two specific reversed
+endings $\alpha_R,\beta_R$ and the common-table realization there.
+
+At a $Y$ section the dilatation is transverse. The reduced flow and
+a small time coordinate therefore give a smooth local product chart,
+with bounded derivative and inverse derivative on smaller patches.
+The section is at scalene noncollinear configurations. Transport along
+the flown segment of bounded length preserves these local coordinates
+by the smooth flow, also through a configuration that is collinear
+but free of collisions. In a labelled rotational quotient no stabilizer
+arises along that segment since the nonzero velocities or positions
+fix planar rotations. If one also quotients by reflection and
+permutation, the discrete action is free on any coded phase. A
+stabilizer would persist under inverse flow to a scalene, noncollinear
+marker, where it is trivial. On the compact union this gives the
+same local metric estimates. The flow set is covered by finitely many
+images of compact marker patches times closed time intervals, with
+bi-Lipschitz charts. Equivalently, push forward the regular section
+measure times Lebesgue measure on $[-1,b_0+1]$, $b_0=18.835$.
+The upper estimate follows by the finite chart cover. Every phase has
+a preimage with time in $[0,b_0]$, giving the lower estimate by a
+product neighbourhood. Finally the bounds on $s$ follow from the
+exponential bounds on $D$.
+\end{proof}

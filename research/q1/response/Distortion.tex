@@ -1,0 +1,163 @@
+\section{A scale for a common terminal word}\label{dist:section}
+
+We use the endpoint chart, finite flight inequalities, profiles and
+ordering of Part~II. Read each word from its outer brake towards the
+join. All constants in $\asymp$ below are independent of the words,
+lengths, axes, terminal shapes and choices of the admissible flags.
+Set $\kappa=2.924\cdot10^{-5}$, $\delta=\kappa/2.26$ and
+$\lambda=1/135000$.
+
+\begin{lemma}\label{dist:scales}
+There are positive scales $D(w)$ on binary words with
+$D(\varnothing)=1$ and
+\[
+ \lambda^{|w|-1}\le D(w)\le\delta^{|w|-1}\quad (|w|\ge1),
+ \qquad D(xy)\asymp D(x)D(y).
+\]
+Take distinct rows $u,v$ of equal length and distinct columns $a,b$
+of equal length, fixing the initial axis within each pair. All four
+words end in the same bit at an ordinary $Y$ join. Write $w,z$ for the
+longest common suffixes of the row and column pairs respectively.
+For the period function of Part~II,
+\[
+ \Delta(u,v;a,b):=
+ |P(u,b)+P(v,a)-P(u,a)-P(v,b)|\asymp D(w)D(z).
+\]
+The upper bound holds for any shared suffixes, also if two rows or
+two columns coincide. Primitivity is required only for interpreting
+each period as a least period.
+\end{lemma}
+
+\begin{proof}
+Write $n=|w|\ge1$. At the $Y$ immediately after the first bit of
+$w$, start with a prefix profile $F_1$, or a convex combination
+of the two profiles ending there in the row comparison. Propagate by
+\[
+ F_i(z)=\min_y\{F_{i-1}(y)+V_i(y,z)\},\qquad 2\le i\le n ,
+\]
+where $V_i$ eliminates the intervening $X$. All minimizers are unique
+and interior by the convexity and face signs of Part~II. In particular,
+at the first new vertex the outgoing contribution pairs with either
+incoming gradient with the required sign, even at a switch. Convex
+combination preserves this sign. Thereafter the incoming gradient is
+again the gradient of the last leg at a minimizing shape. The bounds
+$1.13 I<F_i''<1.15 I$ persist by the Schur complement argument,
+using $V_i''>1.13 I$ and $(V_i)_{zz}<1.15 I$.
+
+Fix the terminal point $y_n$ and trace minimizers backwards to $y_1$.
+Put $S_i=F_i''(y_i)$. At $(y_{i-1},y_i)$ write
+\[
+ B_i=S_{i-1}+(V_i)_{yy},\qquad M_i=-(V_i)_{zy},\qquad
+ T_i=M_i B_i^{-1},\qquad
+ S_i=(V_i)_{zz}-M_i B_i^{-1}M_i^{\mathsf T}.
+\]
+Thus $2.26 I<B_i<2.30 I$ and $\|M_i\|<\kappa$.
+The cone estimate of Part~II sends vectors of positive second
+component and slope $|v_1|/v_2\le1/6$ into the same cone under $T_i$,
+multiplying the second component by at least $\lambda$.
+For the larger closed cone
+$K=\{v: |v_1|\le v_2/5\}$, every $T_i$ sends $K$ into
+$K'=\{v: |v_1|\le v_2/6\}$ with $(T_i v)_2\ge 7\cdot10^{-6}v_2$.
+Indeed $\|B_i^{-1}-I/2.28\|<.004$ gives
+$(B_i^{-1}v)_2\ge.43v_2$ and slope below $1/4$ for $v\ne0$.
+In the positive matrix bound of Part~II one may therefore use
+$23/24$ in place of $29/30$, giving the lower multiplier
+\[
+ .43\,\frac{23}{24}
+ \begin{pmatrix}.005&.025\end{pmatrix}
+ \frac{1}{2168}\begin{pmatrix}38&6\\6&58\end{pmatrix}
+ \begin{pmatrix}.005\\.025\end{pmatrix}>7\cdot10^{-6}.
+\]
+The last transpose of the mixed leg derivative gives the narrower cone.
+
+Define $e=(0,1)^{\mathsf T}$. For $D(w)$ choose ordinary flags on
+the exterior sides, a free left $Y$, and the centre of the terminal
+$Y$ rectangle. Use the profile of the first whole block as $F_1$
+and put
+\[
+ D(w)=e^{\mathsf T}T_n\cdots T_2e
+\]
+with the empty product equal to the identity. The bounds on $D(w)$
+follow from the narrow cone and $\|T_i\|\le\delta$.
+
+We next prove that for every admissible chain over $w$ and $h\in K'$,
+\begin{equation}\label{dist:compare}
+ e^{\mathsf T}T_n\cdots T_2 h\asymp D(w)h_2 .
+\end{equation}
+For two chains with the same $V_i$ for $2\le i\le n$, let
+$d_i=|y_i-\widetilde y_i|$. At $2\le i<n$ the gradient in $y_i$
+of the sum of adjacent block costs vanishes on both chains.
+Integrate its derivative on the line segment between the chains.
+The diagonal block is at least $2.26 I$ and the neighbouring blocks
+have norm at most $\kappa$, so
+\[
+ 2.26d_i\le\kappa(d_{i-1}+d_{i+1}).
+\]
+Summing yields $\sum_i d_i=O(1)$ since the end diameters are bounded.
+Only finitely many smooth $V_i$ on compact rectangles occur, so all
+their second derivatives have a common finite Lipschitz constant.
+The Schur formula, using the inverse difference identity for the two
+$B_i$, gives
+\[
+ \|S_i-\widetilde S_i\|
+ \le\delta^2\|S_{i-1}-\widetilde S_{i-1}\|+C(d_{i-1}+d_i).
+\]
+The initial Hessians are uniformly bounded. As $\delta<1$, summation
+and the formula for $T_i$ give
+$\sum_{i=2}^n\|T_i-\widetilde T_i\|=O(1)$.
+
+Write $v\le_K v'$ if $v'-v\in K$. For $v\in K$ the two margins
+$(T_i v)_2/5\pm(T_i v)_1$ are at least
+$7\cdot10^{-6}v_2/30$. Consequently
+\[
+ \widetilde T_i v\le_K
+ (1+C'\|T_i-\widetilde T_i\|)T_i v .
+\]
+The reverse comparison holds with the same constant. Each map
+preserves the cone order. Multiplying the comparisons therefore costs
+at most $\exp(C'\sum_i\|T_i-\widetilde T_i\|)$, uniformly bounded.
+Also $h_2e/6\le_K h\le_K 2h_2 e$ for $h\in K'$.
+This proves \eqref{dist:compare} when the $V_i$ agree.
+An exterior left flag changes only the initial profile.
+A different right flag can change the last $V_n$. Compare the chains
+up to $n-1$ with arbitrary ends, then use the two absolute cone
+bounds on the final factor in each chain. For $n=1$ the assertion
+holds directly.
+
+For nonempty $x,y$, cut the product for $xy$ just after the last bit
+of $x$. The first part is a product for $x$ with inherited terminal
+point and flag. The first factor for $y$ changes the second component
+by a factor between $\lambda$ and $\delta\sqrt{37}/6$.
+The remaining factors are a product for $y$ whose initial profile is
+the whole prefix up to and including the first bit of $y$.
+Applying \eqref{dist:compare} twice proves the concatenation bound.
+
+Finally order the rows $u\prec v$ and interpolate at the first common
+bit, taking $F_1(t)=(1-t)F_1^v+tF_1^u$ for $0\le t\le1$.
+At any fixed terminal point the parameter derivative of the gradient
+is exactly
+\[
+ \partial_t\nabla F_n(t,y_n)
+   = T_n\cdots T_2\,(\nabla F_1^u-\nabla F_1^v)(y_1),
+\]
+where the chain is evaluated for that $t$. Indeed at a single step
+differentiate stationarity at fixed $z$ to obtain
+$\partial_t y=-B_i^{-1}\partial_t\nabla F_{i-1}(t,y)$,
+where the derivative on the right holds $y$ fixed. Differentiating
+$\nabla_z V_i(y,z)$ gives the stated transfer. By the seed estimate
+of Part~II the initial difference lies in $K'$ with second component
+between $140\cdot10^{-12}$ and $175\cdot10^{-12}$, since the preceding
+bits differ. Integrate in $t$ and use \eqref{dist:compare}. Thus the
+terminal gradient difference lies in $K'$ with second component
+comparable to $D(w)$ uniformly over the terminal rectangle.
+The same conclusion holds for the columns with $D(z)$.
+
+In the two-parameter interpolation of the four joined minima in
+Part~II, the negative mixed derivative is $g^{\mathsf T}B^{-1}h$
+for the two ordered gradient differences at the common minimizer,
+where $2.26 I<B<2.30 I$. This lies between
+$(2/5)g_2h_2$ and $g_2h_2$ by the cone estimate and norm bound.
+Integration proves the asserted comparison. Extending a common suffix
+on the left increases its scale by at most a fixed factor by
+concatenation and $D\le1$. This proves the last assertion.
+\end{proof}

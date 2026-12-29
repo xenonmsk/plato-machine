@@ -1,0 +1,286 @@
+\section{A limiting spectrum under magnification}\label{sec:zoom}
+
+Let $d,k$ be even, with $d\to\infty$, $k/d\to p\in(0,1)$.
+Fix $c>0$, put $R=\lfloor c\log d\rfloor$ and
+$\mathfrak h=\min\{H(p),1/c\}$. Use two $Y$ axes and columns
+read towards the join
+\[
+ a_R=0^R1\,0^R1^R0^{R+1},\qquad
+ b_R=0^{R+1}1^R0^R1\,0^R .
+\]
+They are reversals. They differ from the columns in Theorem~6.1
+of Part~II. Here the two limiting responses will be opposite edges
+of a gap in a Cantor set.
+
+\begin{theorem}\label{zoom}
+There is a number $\Lambda\in[\lambda,\delta]$ determined by the
+all-zero trajectory as its larger stable multiplier on the reduced
+return section, and a compact Ahlfors $s$-regular Cantor set
+$\mathcal D_*$ meeting both signs and bounded away from zero, with
+the following property. For all sufficiently large $d$ as above one
+can choose a collection of rows $u$ for which all periods
+$P(u,a_R)$ and $P(u,b_R)$ are least, with the prescribed $7d$ syzygies
+between brakes, weight $k$, one common cyclic binary table through
+length $R+1$, and common cyclic and ordinary raw counts through
+length $14R$. For
+\[
+ \mathcal D_{d,k}
+ =\left\{\frac{P(u,a_R)-P(u,b_R)}{\Lambda^{2R-2}}\right\}_{u}
+\]
+one has, for some $\zeta>0$,
+\[
+ d_{\rm H}(\mathcal D_{d,k},\mathcal D_*)=O(d^{-\zeta}),\qquad
+ \lim_{d\to\infty}d^{-1}\log\#\mathcal D_{d,k}
+       =\mathfrak h/2 .
+\]
+Each sign separately has that counting exponent. In particular the
+unscaled absolute gaps are uniformly comparable to
+$d^{-2c\log(1/\Lambda)}$. No shift of the difference set is needed.
+The limiting set and scale are independent of $c,p$.
+\end{theorem}
+
+\subsection*{Propagation along the zero orbit}
+Let $V(y,z)$ be the ordinary zero block with zero exterior flags.
+It is symmetric. Its free minimum is at $(y_*,y_*)$ by uniqueness.
+At that point define
+\[
+ A=V_{yy}=V_{zz},\qquad M=-V_{zy}=M^{\mathsf T}.
+\]
+For a finite prefix ending in an ordinary zero, let $F_1$ be its
+terminal profile. Append $j-1$ ordinary zeros, writing the new
+profile as $F_j$. Thus $F_{j+1}(z)=\min_y(F_j(y)+V(y,z))$. Set
+\[
+ g_j=\nabla F_j(y_*),\qquad S_j=F_j''(y_*).
+\]
+The third derivatives of all finite profiles are uniformly bounded.
+For a minimization adding a block, let $y=y(z)$ be the minimizer.
+Then $\|D y\|\le\delta$ by the mixed derivative bound. The third
+derivative in direction $h$ of the new profile is the third derivative
+of the unminimized sum evaluated three times on $(Dy\,h,h)$.
+Terms containing a second derivative of $y$ vanish by differentiated
+stationarity, and the term with the third derivative vanishes by
+stationarity. The corresponding trilinear identity follows by
+polarization. Thus at each step the previous bound is multiplied by
+at most $\delta^3$ and a bounded contribution added from the finite
+list of smooth blocks. The initial one-block profiles belong to a
+finite list.
+
+The matrix map $S\mapsto A-M(A+S)^{-1}M^{\mathsf T}$ takes
+$1.13 I\le S\le1.15 I$ into itself by the Schur bound. Its
+contraction factor is at most $\delta^2$, so it has a unique fixed
+point $S_*$. Define
+\[
+ T_*=M(A+S_*)^{-1}.
+\]
+This matrix has a simple positive dominant eigenvalue $\Lambda$.
+In the basis of the two extreme rays of $K$ it has strictly positive
+entries by the larger cone estimate. The two-by-two characteristic
+formula gives distinct real eigenvalues, the positive one strictly
+larger in modulus, with eigenvector in the interior of $K$.
+Normalize that vector $v_*$ to have second component one. It
+belongs to $K'$, and the narrow cone and norm estimates give
+$\lambda\le\Lambda\le\delta$.
+
+At fixed $z=y_*$, stationarity gives
+$y-y_*=-\overline B^{-1}g_j$ for the minimizer in the update
+from $j$ to $j+1$. The bar indicates the average of
+$F_j''+V_{yy}$ along the segment between $y_*$ and $y$ at fixed $z$.
+Thus $g_{j+1}=\overline M\,\overline B^{-1}g_j$, with $\overline M$
+the analogous average of $-V_{zy}$. This gives
+$|g_j|\le C\delta^{j-1}$, uniformly in the initial prefix. The Schur
+formula and the uniform third derivative bound give
+\[
+ \|S_{j+1}-S_*\|\le\delta^2\|S_j-S_*\|+C|g_j|.
+\]
+Consequently $S_j-S_*=O(\delta^{j-1})$, with fixed constants
+allowed to absorb a factor $1/\delta$. In the gradient recursion
+we therefore have
+\[
+ g_{j+1}=T_*g_j+O(\delta^{2j-2}).
+\]
+Since $\delta^2<\lambda$, diagonalization gives, uniformly in the
+starting prefix,
+\begin{equation}\label{amp}
+ \Lambda^{1-j}g_j = \mathcal A\,v_*+O(\tau^j),
+ \qquad 0<\tau<1.
+\end{equation}
+Indeed the component along $v_*$ after division is a convergent
+geometric-tail sum. The complementary component decays geometrically
+by convolution. One may take any $\tau$ exceeding both
+$\delta^2/\Lambda$ and the ratio of the smaller eigenvalue modulus
+to $\Lambda$, below one. Here $\mathcal A$ depends on the prefix
+and is uniformly bounded.
+
+We also have
+\begin{equation}\label{zerod}
+ D(0^j)\asymp\Lambda^{j-1}.
+\end{equation}
+In the defining chain take the end at $y_*$, which changes the
+product by bounded factors by \eqref{dist:compare}. Every vertex is
+then $y_*$. The matrices are $M(A+S_i)^{-1}$ for the all-zero
+prefixes and differ summably from $T_*$. The cone comparison in
+Lemma~\ref{dist:scales} applies to this constant product as well.
+It gives \eqref{zerod} by acting on $v_*$, comparable in cone
+order to $(0,1)^{\mathsf T}$.
+In physical terms $\Lambda$ is the larger stable multiplier of
+the all-zero $Y$ return. The all-zero optimum has the same $Y$
+shape at both ends and uses two copies of a single leg with
+opposite orientations. Reflection at its $X$ stop retraces that
+leg. Thus one $Y$ return is one least labelled period $P_0$
+by the reflection and packet argument of Part~I, Section~4,
+including its $d=1$ case. In \eqref{physicalpressure} the matrix
+recursion is constant, with $S_i=S_*$ and $T_i=T_*$. The backward
+return on the unstable graph has shape matrix $T_*^{\mathsf T}$.
+Time reversal at this brake conjugates this linear action to the
+forward return on the stable graph. Hence the slow stable decay
+rate in physical time is $\log(1/\Lambda)/P_0$ and the magnification
+in Theorem~\ref{zoom} uses precisely this multiplier.
+
+\subsection*{The one-sided response amplitude}
+Write a row as $u=w0^R$ and read $w$ backwards, starting next to
+the run $0^R$. For each finite $w$, denote by $\mathcal A(w)$
+the coefficient in \eqref{amp} with initial profile for $w0$.
+All words here start at an ordinary $Y$. If two finite words
+agree in a suffix $z$ (possibly empty), the unequal-length gradient
+estimate, concatenation and \eqref{zerod} give
+\[
+ |\mathcal A(w)-\mathcal A(\widetilde w)|\le C D(z).
+\]
+Indeed apply the estimate at $y_*$ with common suffix $z0^j$
+and divide by $\Lambda^{j-1}$ before passing to the limit.
+For distinct words of equal length and an exact common suffix $z$
+the reverse inequality holds up to a constant. The sign is determined
+by the first discrepancy read backwards. Thus on infinite sequences
+$\gamma$ read outwards from the zero run there is a continuous
+amplitude $\mathcal A_\infty(\gamma)$, obtained by the limits of
+these finite amplitudes on reversed prefixes. It is strictly
+decreasing in lexicographic order, with
+\[
+ |\mathcal A_\infty(\gamma)-\mathcal A_\infty(\gamma')|
+    \asymp D(z)
+\]
+for their exact common part, written as $z$ in trip order. It follows
+that its image $\mathcal A_*$ is an Ahlfors $s$-regular Cantor set by
+the same stopping argument as before. In particular, putting
+\[
+ A_a=\mathcal A_\infty(01^\infty),\qquad
+ A_b=\mathcal A_\infty(10^\infty)
+\]
+gives $A_a>A_b$ and
+$\mathcal A_*\cap(A_b,A_a)=\varnothing$. Both endpoints belong to
+the image. The columns $a_R,b_R$, after removing their last $R$
+zeros, have amplitudes converging respectively to $A_a,A_b$ with
+error $O(\delta^{R-1})$.
+
+\subsection*{Taking the difference before rescaling}
+
+For any such row or column $u$, let $m_u=\min F_u$ denote its
+free action. When $u=w0^R$ the Taylor expansion at $y_*$ gives
+\begin{equation}\label{mfree}
+ m_u=F_u(y_*)-\tfrac12 g_u^{\mathsf T}S_*^{-1}g_u
+                  +O(\Lambda^{2R-2}\tau^R),
+ \qquad g_u=\nabla F_u(y_*).
+\end{equation}
+Increase $\tau$ above $\delta$ if necessary. Indeed $g_u=O(\Lambda^{R-1})$
+by \eqref{amp} and the minimizer lies within $O(|g_u|)$ of $y_*$
+by strong convexity. Taylor expansion of stationarity and value,
+using the Hessian estimate and bounded third derivatives, gives
+\eqref{mfree}. For the joined minimum the gradient is the sum and
+the reference Hessian is $2S_*$. Subtracting the two free minima
+therefore gives
+\[
+ P(u,a_R)-m_u-m_{a_R}
+ =\tfrac14(g_u-g_{a_R})^{\mathsf T}S_*^{-1}(g_u-g_{a_R})
+       +O(\Lambda^{2R-2}\tau^R).
+\]
+The same holds for $b_R$. Reversal gives $m_{a_R}=m_{b_R}$
+exactly. This equality removes the full additive background, including
+the costs of the long columns. It follows that
+\begin{align}
+ \Lambda^{2-2R}\bigl(P(u,a_R)-P(u,b_R)\bigr)
+      &=\Psi(\mathcal A(w))+O(\tau^R), \label{zoomuniform}\\
+ \Psi(x)&=\tfrac14 v_*^{\mathsf T}S_*^{-1}v_*
+             \big((x-A_a)^2-(x-A_b)^2\big). \nonumber
+\end{align}
+The function $\Psi$ is affine with nonzero slope and its zero is
+strictly in the omitted interval. Thus
+$\mathcal D_*=\Psi(\mathcal A_*)$ is regular of dimension $s$, has
+both signs and avoids a whole neighbourhood of zero.
+
+\subsection*{A common table reaching every small cylinder}
+
+It remains to impose primitivity and all the count restrictions
+simultaneously at low entropy cost. Put
+$q=\lfloor(\log_2 d)/2\rfloor$.
+Use an inventory consisting of one copy of
+\[
+        0^{R+1}v0^R \quad\text{for every }v\in\{0,1\}^q.
+\]
+Its total length is $O(\sqrt d\log d)=o(d)$. Fix an ordering and for
+each desired last piece move that piece to the end. There are $2^q$
+choices of order. The initial and final $R$ bits and the ordinary
+counts through length $R+1$ of the inventory string are independent
+of this choice. Every crossing window sees only zeros. Within each
+column the two runs of ones have lengths $1,R$ and at least $R$
+zeros separate them and surround them on the outside. No window of
+length at most $R+1$ meets both runs. Hence the two columns have
+identical ordinary counts to that depth, and start and end with at
+least $R$ zeros.
+
+Form $u$ by concatenating a variable core and one inventory string.
+The length of the core is $d/2-(4R+2)$ minus the inventory length.
+Its weight is $k/2-(R+1)$ minus the inventory weight. These choices
+are feasible for large $d$, with core length $d/2-o(d)$ and weight
+fraction tending to $p$. Use the tile construction of Part~II,
+Section~4 on the core alone. Fix tile weights differing by at most
+one and restrict their dictionaries as in that section. This gives
+$\exp(d\mathfrak h/2+o(d))$ cores. Insist on common first and last
+$R+1$ bits and ordinary counts through length $R+1$. As there are
+$o(d)$ possible $(R+1)$-factors among the cores by the tile estimate,
+this loses $o(d)$ in the logarithm.
+
+Discard any core for which any of the $2^{q+1}$ choices of inventory
+and column gives an imprimitive reflected word. For each choice and
+divisor the first $\lfloor d/4\rfloor+1$ bits determine a bad word.
+These bits are all in the core and the tile dictionaries give at most
+$\exp(d\mathfrak h/4+o(d))$ possibilities. The polynomial number of
+choices and divisors does not affect negligibility. The remaining
+cores, combined with every indicated ordering and both columns, have
+common ordinary binary counts through $R+1$ in their half-words.
+Only $R$ boundary bits are needed at a join. The same statement
+holds for cyclic counts after reflection and hence for the two raw
+tables by the packet decomposition. Since both axes are of type $Y$,
+no end packet is truncated. The physical periods are least by Part~II.
+
+All distinct rows give different signed differences by strict Monge.
+For each target last piece and either column the number of available
+cores is $\exp(d\mathfrak h/2+o(d))$. After removing the terminal $0^R$
+from a row, its first $q$ letters read backwards can be specified
+arbitrarily by choosing that last piece. Thus every infinite amplitude
+can be approximated to $O(\delta^{q-1})$, and conversely any row
+amplitude is this close to one on the infinite space. By
+\eqref{zoomuniform} the Hausdorff error is
+$O(\tau^R+\delta^{q-1})=O(d^{-\zeta})$ with
+\[
+ \zeta=\min\left\{c\log(1/\tau),\,
+                 \frac{\log(1/\delta)}{2\log 2}\right\}>0 .
+\]
+Choosing cylinder prefixes on opposite sides of the omitted interval
+gives the count for each sign. This proves Theorem~\ref{zoom}.
+
+\begin{cor}
+Let $N_r(E)$ denote the least number of intervals of radius $r$
+covering $E$. For some $C_0>0$, simultaneously on
+$C_0d^{-\zeta}\le r\le1$,
+\[
+             N_r(\mathcal D_{d,k})\asymp r^{-s}.
+\]
+\end{cor}
+\begin{proof}
+Ahlfors regularity gives the bounds for the limiting set, by a maximal
+separated set for the upper estimate and total mass for the lower one.
+Take $C_0$ at least twice the constant in the Hausdorff estimate.
+A cover of the limiting set by balls of radius $r/2$ gives a cover
+of the finite set at radius $r$, and a cover of the latter at
+radius $r$ gives a cover of the former at radius $2r$.
+\end{proof}

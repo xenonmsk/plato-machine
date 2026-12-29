@@ -1,0 +1,50 @@
+\subsection*{A pressure measurable on the return map}
+
+The pressure in this section also has an interpretation without
+any choice of the reference boundary profiles. Let $F$ denote the
+reduced $Y$ return of Part~I and $E^u$ its two-dimensional
+backward-contracting bundle. These are derivatives on the physical
+section with the time of return varied to hit that section.
+For every orbit segment carrying a word $w$ of $n$ successive blocks
+we claim that
+\begin{equation}\label{physicalpressure}
+  \big\|DF^{-n}|_{E^u(\text{end})}\big\|\asymp D(w).
+\end{equation}
+Consequently in the pressure sum one may replace $D(w)$ by the
+supremum of this operator norm over the cylinder. One can also use
+the forward stable norm on the reversed word by time reversal.
+
+Indeed write $A_i=(V_i)_{yy}$, $C_i=(V_i)_{zz}$ and
+$M_i=-(V_i)_{zy}$ along the segment and its infinite past, numbering
+blocks by the index of their final vertex. Set
+\[
+ B_i=S_{i-1}+A_i,\qquad S_i=C_i-M_iB_i^{-1}M_i^{\mathsf T},
+ \qquad T_i=M_iB_i^{-1}.
+\]
+There is a unique solution of this recursion on the whole past
+with $1.13 I\le S_i\le1.15 I$. Start at a distant vertex with any
+matrix in these bounds. Each step preserves the interval by the
+Schur inequality and contracts differences by $\delta^2$.
+For a variation $z_i$ of the final shape set
+$z_{i-1}=T_i^{\mathsf T}z_i$. The two linearized momenta given by the
+generating action are then
+\[
+ -A_i z_{i-1}+M_i^{\mathsf T}z_i=S_{i-1}z_{i-1},
+ \qquad -M_i z_{i-1}+C_i z_i=S_i z_i.
+\]
+The physical derivative interpretation follows from the local
+inverse for the passage graph in Part~II, Section~6.
+This two-dimensional graph is backward-contracting, since
+$\|T_i\|\le\delta$. It therefore equals $E^u$.
+
+The earlier comparison \eqref{dist:compare} also holds with this
+initial Hessian on this stationary chain. Its proof requires only
+interior stationarity, the uniform bounds on the initial Hessian and
+the displayed recursion. The omitted first factor $T_1$ changes a
+positive second component in the narrow cone by bounded factors.
+Hence $\|T_n\cdots T_1\|\asymp D(w)$, with the lower bound by
+applying the product to $(0,1)^{\mathsf T}$ and the upper bound by
+writing each basis vector as a difference of bounded vectors of $K'$.
+Transposition reverses the product, as required for the backward
+shape variation. The phase and shape norms on the graph are uniformly
+comparable. This proves \eqref{physicalpressure}.

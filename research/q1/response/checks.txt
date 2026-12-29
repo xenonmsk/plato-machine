@@ -1,0 +1,4 @@
+Cone and depth estimates passed
+Pressure bounds 0.05867649343061922 0.061583863300728126
+Parity, reflection, inventory and table controls passed 1608
+Conditional pair resampling checks passed
