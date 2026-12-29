@@ -87,6 +87,27 @@ def main():
     for slug in ('en/', 'ru/', 'zh-hans/'):
         check({p[len(slug):] for p in pages if p.startswith(slug)} ==
               {p for p in pages if not p.startswith(('en/', 'ru/', 'zh-hans/'))}, slug)
+    sources = json.loads((ROOT/'data/sources.json').read_bytes())
+    questions = json.loads((ROOT/'data/questions.json').read_bytes())
+    records = json.loads((ROOT/'data/insights.json').read_bytes())
+    check(set(sources) == {q['id'] for q in questions} | {r['problem'] for r in records},
+          'missing scientific attribution')
+    check(len(sources) == len({r['id'] for r in sources.values()}), 'repeated record ID')
+    for q in questions:
+        credit = dict(sources[q['id']]['links'])
+        check(q['source'] in credit.values() and credit.get(q['citation']) == q['prior'], q['id'])
+    for slug, record in sources.items():
+        for prefix in ('', 'en/', 'ru/', 'zh-hans/'):
+            name = prefix + ('three-body/' if slug.startswith('q') else 'problems/'+slug+'/') + 'index.html'
+            if 'statement' in record:
+                source=record['statement']
+                x,y=source['lines']
+                check(0<x<=y<=len((ROOT.parent/source['file']).read_text().splitlines()),slug)
+                cite = f"/blob/{source['commit']}/{source['file']}#L{x}-L{y}"
+                check(any(url.endswith(cite) for url in pages[name].links), (name,'proof version'))
+            check('ref-'+slug in pages[name].ids, (prefix,slug))
+            check(all(url in pages[name].links for label,url in record['links']), (name, 'sources'))
+            check((ROOT/name).read_text().count('data-record="'+record['id']+'"') == 1, name)
     subprocess.run([sys.executable, '-IB', ROOT/'data/validate_public.py',
                     ROOT/'data/public.json'], check=True)
     print(len(pages), 'pages,', len(links), 'references,', len(files), 'files,', total, 'bytes')

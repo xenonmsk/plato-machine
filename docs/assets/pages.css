@@ -168,3 +168,17 @@ html:lang(ru) .questionhead .lead h1{font-size:clamp(34px,4.6vw,76px);line-heigh
  .hero .actions .action{gap:9px}
 }
 .block > .actions > .inline{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+
+.refs{font-size:14px;line-height:1.55;color:var(--muted);min-width:0}
+.case .refs{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.refs b{font-weight:560;color:#242827}
+.case .refs p,.story .refs p{font-size:14px;line-height:1.55;margin:7px 0 11px}
+.source-links{display:flex;flex-wrap:wrap;gap:5px 16px;margin-bottom:8px}
+.source-links span{min-width:0;overflow-wrap:anywhere}
+.source-links sup{font:11px var(--mono);vertical-align:baseline}
+.source-links a{text-decoration:underline;text-decoration-color:#b0b8c2;text-underline-offset:3px}
+.source-links a:hover{text-decoration-color:currentColor}
+
+.dateproof{font-size:13px;line-height:1.55;color:var(--muted);margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.dateproof a{text-decoration:underline;text-underline-offset:3px}
+.dateproof time{white-space:nowrap}

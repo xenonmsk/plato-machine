@@ -1,0 +1,408 @@
+{
+  "three-body-brake-infinity": {
+    "id": "q1-least-period-separation",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Catalogue · Hristov et al.",
+        "https://arxiv.org/abs/2308.16159"
+      ],
+      [
+        "Problem statement",
+        "https://arxiv.org/html/2612.31057v1#S4"
+      ],
+      [
+        "Reference",
+        "https://github.com/xenonmsk/plato-machine/tree/dc0cb824a988023825c1655300a7c03c6762364b/research/q1/second"
+      ],
+      [
+        "Dubiel · Result IX",
+        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/ChuteLibre9.v#L10-L16"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q1/second/BrakeII.tex",
+      "lines": [
+        102,
+        114
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "mse-3099983": {
+    "id": "dkp-strong-fifth",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://math.stackexchange.com/questions/3099983/5-times-5-square-additive-set"
+      ],
+      [
+        "Reference",
+        "https://github.com/xenonmsk/plato-machine/tree/dc0cb824a988023825c1655300a7c03c6762364b/research/dkp"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/dkp/Strong-fifth.tex",
+      "lines": [
+        27,
+        41
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "erdos-151": {
+    "id": "clique-maximal-neighbourhoods",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://www.erdosproblems.com/151"
+      ],
+      [
+        "Reference",
+        "https://www.erdosproblemaday.com/day/151-k10-the-shape-of-a-counterexample"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "green-72": {
+    "id": "grid-wavefront-bound",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=34"
+      ],
+      [
+        "Reference",
+        "https://arxiv.org/abs/2612.12629"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "a329230": {
+    "id": "grasshopper-triangular-permutation",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://oeis.org/A329230"
+      ],
+      [
+        "Reference",
+        "https://math.stackexchange.com/questions/3491464/triangular-numbers-textmod-2n-as-a-permutation-of-0-1-2-dots-2n-1"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "a269304": {
+    "id": "orbit-merger-offset",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://oeis.org/A269304"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "a262922": {
+    "id": "gcd-four-step-reset",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://oeis.org/A262922"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "mo-415350": {
+    "id": "cube-fixed-k-divisors",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://mathoverflow.net/questions/415350/simple-diophantine-equation"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "erdos-647": {
+    "id": "divisors-interval-witness",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://www.erdosproblems.com/647"
+      ],
+      [
+        "Reference",
+        "https://arxiv.org/abs/2608.17880"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "erdos-661": {
+    "id": "exceptional-pins-overlap",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://www.erdosproblems.com/661"
+      ],
+      [
+        "Reference",
+        "https://github.com/xenonmsk/plato-machine/tree/dc0cb824a988023825c1655300a7c03c6762364b/research/pins"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/pins/ExceptionalPins.tex",
+      "lines": [
+        59,
+        92
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "erdos-813": {
+    "id": "seven-vertex-exponents",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://www.erdosproblems.com/813"
+      ],
+      [
+        "Reference",
+        "https://www.erdosproblemaday.com/day/813-seven-vertices-triangle-clique-number-polynomial-saving-lean-rebuilt"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "hadamard-2676": {
+    "id": "hadamard-2676-orthogonality",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://arxiv.org/pdf/2610.27175v3#page=10"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "a077408": {
+    "id": "reverse-add-ternary-carries",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Problem statement",
+        "https://oeis.org/A077408"
+      ],
+      [
+        "Research record",
+        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ]
+    ]
+  },
+  "q1": {
+    "id": "three-body-q1",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Catalogue · Hristov et al.",
+        "https://arxiv.org/abs/2308.16159"
+      ],
+      [
+        "Hristov et al. · 18 Dec 2026",
+        "https://arxiv.org/html/2612.31057v1#Thmquestion1"
+      ],
+      [
+        "Dubiel · Result IX",
+        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/ChuteLibre9.v#L10-L16"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q1/second/BrakeII.tex",
+      "lines": [
+        102,
+        114
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "q2": {
+    "id": "three-body-q2",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Hristov et al. · 18 Dec 2026",
+        "https://arxiv.org/html/2612.31057v1#Thmquestion2"
+      ],
+      [
+        "Dubiel · A stable brake orbit",
+        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L52-L60"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q2-q5/BrakeAtlas.tex",
+      "lines": [
+        711,
+        724
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "q3": {
+    "id": "three-body-q3",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Hristov et al. · 18 Dec 2026",
+        "https://arxiv.org/html/2612.31057v1#Thmquestion3"
+      ],
+      [
+        "Dubiel · Equal masses",
+        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L173-L181"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q2-q5/BrakeAtlas.tex",
+      "lines": [
+        88,
+        108
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "q4": {
+    "id": "three-body-q4",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Hristov et al. · 18 Dec 2026",
+        "https://arxiv.org/html/2612.31057v1#Thmquestion4"
+      ],
+      [
+        "Dubiel · Orbits which never escape",
+        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L72-L80"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q2-q5/BrakeAtlas.tex",
+      "lines": [
+        711,
+        735
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "q5": {
+    "id": "three-body-q5",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Hristov et al. · 18 Dec 2026",
+        "https://arxiv.org/html/2612.31057v1#Thmquestion5"
+      ],
+      [
+        "Dubiel · Result XXXIX",
+        "https://github.com/Dubrzr/three-body-proofs/blob/2f06fe71cc1b3982dd1fc7d034fda5ecd09e3039/results/39-a-corner-full-of-refrains/coq/Total39.v#L5-L7"
+      ],
+      [
+        "Coq · Enonce39.v",
+        "https://github.com/Dubrzr/three-body-proofs/blob/2f06fe71cc1b3982dd1fc7d034fda5ecd09e3039/results/39-a-corner-full-of-refrains/coq/Enonce39.v"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q2-q5/BrakeAtlas.tex",
+      "lines": [
+        711,
+        735
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "q6": {
+    "id": "three-body-q6",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Hristov et al. · 18 Dec 2026",
+        "https://arxiv.org/html/2612.31057v1#Thmquestion6"
+      ],
+      [
+        "Dubiel · First in, first out",
+        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/38-first-in-first-out/coq/Fin38.v#L2082-L2089"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q6/Escape.tex",
+      "lines": [
+        44,
+        59
+      ],
+      "date": "2026-12-29"
+    }
+  },
+  "q7": {
+    "id": "three-body-q7",
+    "date": "2026-12-29",
+    "links": [
+      [
+        "Hristov et al. · 18 Dec 2026",
+        "https://arxiv.org/html/2612.31057v1#Thmquestion7"
+      ],
+      [
+        "Dubiel · Result XVI",
+        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/16-next-to-a-triple-collision/coq/Question7.v#L7-L11"
+      ]
+    ],
+    "statement": {
+      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+      "file": "research/q7/Q7.tex",
+      "lines": [
+        153,
+        185
+      ],
+      "date": "2026-12-29"
+    }
+  }
+}

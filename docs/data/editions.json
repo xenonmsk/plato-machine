@@ -1,0 +1,74 @@
+{
+  "dkp/Strong-fifth": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "pins/ExceptionalPins": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q1/brake-key/BrakeKeys": {
+    "commit": "0cb4f045b170b0a6718c2012cb628b544cdc0527",
+    "date": "2026-12-29"
+  },
+  "q1/first/BrakeI": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q1/response/Response": {
+    "commit": "7987c3ed8edb6f5fe8002850796e9b0e87943e1e",
+    "date": "2026-12-29"
+  },
+  "q1/second/BrakeII": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q1/second/Ranges": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q2-q5/BrakeAtlas": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q2-q5/conic/Conic": {
+    "commit": "909cadc43afb447409efce2a5b10ea3cd012c34f",
+    "date": "2026-12-29"
+  },
+  "q2-q5/critical/Critical": {
+    "commit": "909cadc43afb447409efce2a5b10ea3cd012c34f",
+    "date": "2026-12-29"
+  },
+  "q2-q5/separation/Separation": {
+    "commit": "0cb4f045b170b0a6718c2012cb628b544cdc0527",
+    "date": "2026-12-29"
+  },
+  "q6/Escape": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q6/FirstSyzygy": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q7/Q7": {
+    "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
+    "date": "2026-12-29"
+  },
+  "q7/clusters/CloseEvents": {
+    "commit": "0cb4f045b170b0a6718c2012cb628b544cdc0527",
+    "date": "2026-12-29"
+  },
+  "q7/growing/Growing": {
+    "commit": "8ecb83c2a85a42b6b589efe878299b410b9e190d",
+    "date": "2026-12-29"
+  },
+  "q7/register/Registers": {
+    "commit": "ce574f788fa9c2c382ea6b18c15a45b576c030cf",
+    "date": "2026-12-29"
+  },
+  "q7/times/Times": {
+    "commit": "8ecb83c2a85a42b6b589efe878299b410b9e190d",
+    "date": "2026-12-29"
+  }
+}

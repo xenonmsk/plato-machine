@@ -6,7 +6,8 @@ from urllib.parse import urlsplit
 languages=('en','ru','zh-hans')
 missing={k:set() for k in languages}
 def tr(k,v,d):
-    if k=='en' or not re.search(r'[A-Za-z]',v):return v
+    if k=='en':return d.get(v,v)
+    if not re.search(r'[A-Za-z]',v):return v
     if v in d:return d[v]
     captures=re.fullmatch(r'Trace ([0-9,]+) research passes across ([0-9,]+) questions\. Learn how we test a claim and what a review can establish\.',v)
     if captures:
@@ -26,7 +27,10 @@ def tr(k,v,d):
     if v in ['Plato machine','T','T*','N','n','G','T =','OEIS','π']:return v
     if v.startswith('Launch (x, y) ='):return d.get('Launch (x, y)','Launch (x, y)')+v[len('Launch (x, y)'):]
     if 'research passes' in v and v[0].isdigit():return d.get('Research passes','Research passes')+' · '+v.split()[0]
-    if v.startswith('Passes over the last'):return ('Проходы за последние ' if k=='ru' else '最近研究轮次，天数 ')+v.split()[4]
+    interval=re.fullmatch(r'Passes over the last (\d+) days, ending ([\d-]+)',v)
+    if interval:
+        days,end=interval.groups()
+        return f'Исследовательские проходы за {days} дн. по {end} включительно' if k=='ru' else f'截至 {end} 的近 {days} 天研究轮次'
     if v.startswith('First logged '):return v.replace('First logged', d.get('First logged','First logged')).replace('Last activity',d.get('Last activity','Last activity'))
     if v.startswith('Snapshot · '):return d.get('Snapshot','Snapshot')+v[8:]
     if re.match(r'^S\d{4}',v) or re.fullmatch(r'[\d .·,:+-]+UTC',v):return v
@@ -40,6 +44,8 @@ def mirror(root):
         for field in ('portfolio','science','ui','extra','patch','latest'):
             p=locale/(field+'-'+lang+'.json')
             if p.is_file():books[lang].update(json.loads(p.read_text()))
+    for lang in languages:
+        books[lang].update(json.loads((locale/('editorial-'+lang+'.json')).read_text()))
     originals=[p for p in sorted(root.rglob('index.html')) if p.relative_to(root).parts[0] not in languages]
     rev=json.loads((root/'data/version.json').read_text())['revision']
     for file in originals:
@@ -79,6 +85,8 @@ def mirror(root):
             switch=f'<details class="locale"><summary aria-label="Language">{ {"en":"EN","ru":"RU","zh-hans":"中文"}[k]} <span>⌄</span></summary><div>{options}</div></details>'
             out=out.replace('<a class="git"', '<div class="rightnav">'+switch+'<a class="git"').replace('</button></div></header>', '</button></div></div></header>',1)
             out=out.replace('aria-label="Language"', 'aria-label="'+{'ru':'Язык','en':'Language','zh-hans':'语言'}[k]+'"')
+            if slug=='three-body/':
+                out=out.replace('r^(257/2)','<i>r</i><sup>257/2</sup>')
             dest=root/lang/rel
             dest.parent.mkdir(exist_ok=True,parents=True)
             dest.write_text(out)

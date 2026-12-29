@@ -99,9 +99,10 @@ papers=[
 ]
 def pdf(i):
     return f'https://raw.githubusercontent.com/xenonmsk/plato-machine/{release}/research/{papers[i][0]}.pdf'
+editions=json.loads((root/'data/editions.json').read_text())
 def paper(i):
     f,ref,title,expl,kind=papers[i]
-    return f'''<article id="p-{f.split('/')[-1].lower()}" class="paper"><div class="micro">{ref}<br><span>{kind}</span></div>
+    return f'''<article id="p-{f.split('/')[-1].lower()}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
 <div><h3><a href="{pdf(i)}">{title}</a></h3><p>{expl}</p></div>
 <div class="group">{link(pdf(i),'PDF')}{link(research+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
@@ -127,6 +128,16 @@ page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>
 import runpy
 plate=runpy.run_path(str(root.parent/'figures.py'))['plate']
 insights={x["problem"]:x for x in json.loads((root/'data/insights.json').read_text())} if (root/'data/insights.json').is_file() else {}
+bibliography=json.loads((root/'data/sources.json').read_text())
+def dated_statement(key):
+    r=bibliography[key].get('statement')
+    if not r:return ''
+    x,y=r['lines']
+    href=f"{repo}/blob/{r['commit']}/{r['file']}#L{x}-L{y}"
+    return f'<div class="dateproof"><span>First public version</span> · <time>{r["date"]}</time> · <a href="{href}">Read the statement</a></div>'
+def references(key):
+    row=bibliography[key]
+    return '<div class="source-links">'+''.join(f'<span><sup>[{i}]</sup> <a href="{esc(url)}">{esc(label)}</a></span>' for i,(label,url) in enumerate(row["links"],1))+'</div>'
 def statusbox(p):
     k=p['id']
     related={'three-body-brake-infinity':[1,2,9,3,14],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
@@ -134,13 +145,15 @@ def statusbox(p):
     body='<section class="questionhead">'+body+plate(k)+'</section>'
     body+='<div class="story"><h2>Background</h2><div><p>'+esc(p['history'])+'</p><div class="actions">'+link('https://arxiv.org/pdf/2610.27175v3#page=10' if k=='hadamard-2676' else p['source'],'Survey · page 10' if k=='hadamard-2676' else 'Original source')+(link(p['card'],'Problem card') if p['card'] and p['source']!=p['card'] else '')+'</div></div></div>'
     body+='<div class="story"><h2>Our work</h2><div><p>'+esc(p['result'])+'</p>'
+    body+=dated_statement(k)
     if k=='three-body-brake-infinity':body+=f'<div class="actions">{link("~/three-body/","All seven questions")}{link("~/atlas/","Orbit atlas")}</div>'
     body+='</div></div>'
     if k in insights:
         t=insights[k]
         assert t['url'].startswith('https://') and re.fullmatch(r'[a-z0-9._:-]+', t['id'])
-        body+=f"""<section class="story" id="{t['id']}"><div><h2>Research insight</h2><span class="micro">{esc(t['kind'])} · {esc(t['date'])}</span></div>
+        body+=f"""<section class="story" id="{t['id']}"><div><h2>Research insight</h2><span class="micro">{esc(t['kind'])}</span><br><small class="small">Record date</small> <time class="small">{esc(t['date'])}</time></div>
 <div><h3>{esc(t['title'])}</h3><p>{esc(t['explanation'])}</p><p><b>Scope.</b> {esc(t['scope'])}</p><p><b>What remains.</b> {esc(t['gap'])}</p>{link(t['url'],'Reference')}</div></section>"""
+    body+=f'<div class="story"><h2>Related work and sources</h2><div class="refs" id="ref-{k}" data-record="{bibliography[k]['id']}">{references(k)}<p class="small">Git versions dated 29 December 2026. Independent verification is pending. These dates do not establish priority.</p></div></div>'
     if related:body+=section('Related work')+''.join(map(paper,related))
     body+=f'''<section class="block">{section('Recorded activity',link('~/about/#metrics','Counting rules'))}
     <div class="history">{spark(p,True)}<span class="small">Research passes by day · 28 days ending {esc(asof[:10])}</span></div>
@@ -150,10 +163,15 @@ def statusbox(p):
 for p in problems:statusbox(p)
 def report(ident, qs):
     row=qs[ident];i=[1,4,4,4,4,5,0][ident]
+    intro=''
+    if ident==0:
+        intro='<p class="small">A catalogue can distinguish thousands of initial triangles without settling whether there are infinitely many orbits. Even different orbits can have the same period.</p>'
     return f'''<article class="case" id="{row['id']}"><span>Q{ident+1}</span>
-<div><h3>{esc(row["title"])}</h3><p>{esc(row["question"])}</p><p class="small">{link(row['source'],'Original question')}</p></div>
-<div><p><b>Prior work.</b> {esc(row['globalStatus'])}</p><h4>{esc(row['ourStatus'])}</h4><p>{esc(row["finding"])}</p><p><b>Scope.</b> {esc(row['gap'])}</p>
-<div class="actions">{link(pdf(i),'Paper')}{link(row['prior'],row['citation'])}{link(research+papers[i][0].rsplit('/',1)[0],'Files')}</div></div></article>'''
+<div><h3>{esc(row["title"])}</h3>{intro}<p>{esc(row["question"])}</p><p class="small">{link(row['source'],'Original question')}</p></div>
+<div><h4>{esc(row['ourStatus'])}</h4>{dated_statement(row["id"])}<p>{esc(row["finding"])}</p><p><b>Scope.</b> {esc(row['gap'])}</p>
+<div class="actions">{link(pdf(i),'Paper')}{link(research+papers[i][0].rsplit('/',1)[0],'Files')}</div>
+<div class="refs" id="ref-{row['id']}" data-record="{bibliography[row['id']]['id']}"><b>Related work and sources</b><p>{esc(row['globalStatus'])}</p>
+{references(row['id'])}</div></div></article>'''
 questions=json.loads((root/'data/questions.json').read_text())
 timeline=json.loads((root/'data/timeline.json').read_text()) if (root/'data/timeline.json').exists() else []
 tb=hero(f'''<div class="eyebrow">Trisolaris</div><h1>Three bodies<br><em>at rest.</em></h1>
@@ -165,6 +183,7 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 <a href="#q1"><div class="micro">Q1 · Different periods</div><div class="formula">1.6 × 10<sup>82</sup></div><p>Our computer-assisted bound, using eight interval-verified flight families at energy −1, counts distinct least periods in a window narrower than 3.4 × 10⁻⁴¹. Each orbit has 10,906 alignments between stops. The proof separates whole families by inequalities, without timing individual orbits to 41 digits.</p></a>
 <a href="#q6"><div class="micro">Q6 · One infinite sequence</div><div class="formula">12321(12)<sup>∞</sup></div><p>After the first five events, the pair 12 repeats forever. With the same energy and this exact sequence, our escaping motions realize every average alignment rate from 1.474 to 1.479 per unit time.</p></a></div></section>
 <section class="block" id="questions">{section("Seven questions",link(survey,'Hristov et al. · 2026'))}
+<p class="small">Git versions dated 29 December 2026. Independent verification is pending. These dates do not establish priority.</p>
 {''.join(report(i,questions) for i in range(7))}</section>
 <section class="block">{section("Research history")}
 {''.join(f'<div class="year"><span class="num">{esc(str(t["year"]))}</span>{link(t["url"],t["label"])}<p>{esc(t["text"])}</p></div>' for t in timeline)}

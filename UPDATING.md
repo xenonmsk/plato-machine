@@ -32,3 +32,9 @@ For a routine statistics update the only edited inputs are the snapshot and its 
 The static reader checks the public manifest on site visits at most once per five minutes. It downloads changed assets and compares their SHA-256 digests before replacing the current snapshot. A failed integrity check leaves the preceding snapshot in place. No uploaded scripts run on the web server. Verify the publication by comparing the web and repository manifests and looking at the changed page. A Git commit alone does not prove that the website has updated.
 
 Submit corrections as [issues](https://github.com/xenonmsk/plato-machine/issues). Give a public URL, the passage or data row, and the smallest test or calculation demonstrating the issue.
+
+## Evidence and dates
+
+Use one ID per result across languages in [sources.json](docs/data/sources.json). Cite the original question and distinguish a contemporary claim from independent verification. A working paper can be useful evidence even before formal verification. Link a version of the theorem that actually supports the stated scope. Keep the public activity feed separate from edited prose.
+
+The first dated version in this public Git history is the basis of [editions.json](docs/data/editions.json). Check the exact file at that commit before adding an entry. It records neither the date of discovery nor a priority ruling. On a substantive revision, keep that link and date and cite the revision separately. Never date an external theorem by when we added a note about it. Review the three rendered editions. The editorial dictionary is applied last, using the original text as its key.

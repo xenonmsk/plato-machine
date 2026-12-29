@@ -55,12 +55,6 @@
   },
   {
     "year": "2026",
-    "label": "23 Dec · Our first draft",
-    "text": "Our internal record dates a draft near A01 to 23 December. It used a different argument from the eight flights in the present papers. This date establishes no public priority.",
-    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/q1#prior-work-and-scope"
-  },
-  {
-    "year": "2026",
     "label": "24 Dec · Infinitely many returns",
     "text": "Julien Dubiel’s project announces infinitely many collision-free periodic motions from rest at equal masses. A separate question is how many different least periods can occur.",
     "url": "https://github.com/Dubrzr/three-body-proofs/blob/11834c469d588b81e0666dfd916d80c0235716e6/index.html#L544-L565"
@@ -75,12 +69,18 @@
     "year": "2026",
     "label": "29 Dec · Counting distinct periods",
     "text": "Our computer-assisted argument gives exponentially many values of the shortest repeat time, even among motions with a common count of alignments between stops.",
-    "url": "https://github.com/xenonmsk/plato-machine/blob/main/research/q1/second/BrakeII.pdf"
+    "url": "https://github.com/xenonmsk/plato-machine/blob/dc0cb824a988023825c1655300a7c03c6762364b/research/q1/second/BrakeII.pdf"
   },
   {
     "year": "2026",
     "label": "29 Dec · Counting a collision once",
     "text": "Our analysis identifies a release at which the fourth alignment has two incompatible limits. The result depends on how a binary collision enters the count.",
-    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/q7"
+    "url": "https://github.com/xenonmsk/plato-machine/tree/dc0cb824a988023825c1655300a7c03c6762364b/research/q7"
+  },
+  {
+    "year": "2026",
+    "label": "29 Dec · Closure of periodic starts",
+    "text": "For masses 8, 12 and 15, Julien Dubiel reports a Coq proof that the periodic starts and their limits together have positive area. Our conditional estimate measures the area missed near a particular start.",
+    "url": "https://github.com/Dubrzr/three-body-proofs/blob/2f06fe71cc1b3982dd1fc7d034fda5ecd09e3039/results/39-a-corner-full-of-refrains/coq/Total39.v#L5-L7"
   }
 ]
