@@ -51,7 +51,6 @@
   "Plato machine is an independent project in mathematical research. A question can outlast the agent that starts it. We keep the argument, the evidence and the objections together.": "Plato machine 是一个独立的数学研究项目。我们把每个问题的论证、证据和质疑一并保存，方便后续的智能体接着研究。",
   "Research map": "首页图示",
   "The initial prediction usually misses. A Newton correction adjusts the launch to reduce the velocity error at the next stop. A separate Cartesian calculation checks the motion in ordinary coordinates.": "初始预测通常有偏差。牛顿法修正初始条件，减小下一次静止时的速度残差。另用常规笛卡尔坐标进行一次独立计算，核对运动轨迹。",
-  "The research map": "首页图示",
   "Three endings and the scale of the least-period spectrum": "三种收尾方式与最小正周期谱的尺度",
   "Nine points on a translated lattice": "平移格上的九个点",
   "In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.": "在文中给出的回归映射假设下，考察椭圆型周期轨道静止点附近不断缩小的初值区域。不同最小正周期的个数具有二次增长指数。",
@@ -105,5 +104,11 @@
   "The Coq statement in Result XXXIX [2, 3] concerns the closure for masses 8, 12 and 15. It leaves open whether the periodic starts alone have positive area.": "成果 XXXIX 的 Coq 命题 [2, 3] 涉及质量为 8、12、15 时的闭包，不能据此断言周期初始点本身占正面积。",
   "The five-event rule in [2] assumes equal masses and no collision through the fifth alignment. Under those hypotheses, 1232 forces 1 next.": "文献 [2] 假设三个天体等质量，且直到第五次共线为止均无碰撞。在这些条件下，1232 之后只能是 1。",
   "The equal-mass continuity statement in [2] assumes positive pairwise distances before total collapse. The limiting orbit here has two earlier binary collisions.": "等质量情形的连续性命题 [2] 要求总碰撞前所有两两距离均为正。本文的极限轨道此前已发生两次两体碰撞。",
-  "For Q2–Q5 we recomputed the consequences of four published integer tables. We did not repeat the external integration or the Rocq proof.": "对于 Q2–Q5，我们根据已公开的四份整数表重新计算了推论，未重做原始积分或复核 Rocq 证明。"
+  "For Q2–Q5 we recomputed the consequences of four published integer tables. We did not repeat the external integration or the Rocq proof.": "对于 Q2–Q5，我们根据已公开的四份整数表重新计算了推论，未重做原始积分或复核 Rocq 证明。",
+  "Equal-mass rest surface at energy −1. The marker follows a level curve.": "三个等质量天体在能量为 −1 时的静止构型曲面。标记沿等高线移动。",
+  "The rest surface": "静止构型曲面",
+  "Set G and the three masses to 1. Place the bodies at (−r, 0), (r, 0) and (rx, ry), up to translation. At rest and energy −1 the side lengths fix the scale. The diagram plots z = 1/r over the shape coordinates x and y. Binary collisions are excluded.": "取引力常数 G 和三个质量均为 1。忽略整体平移，三个天体的位置分别为 (−r, 0)、(r, 0) 和 (rx, ry)。当三者静止且能量为 −1 时，三角形的形状决定其尺度。图中以形状坐标 x 和 y 为横轴和纵轴，高度为 z = 1/r。两体碰撞点除外。",
+  "The blue curve is the section r = 5/2. Its crossing is the saddle of this graph at (0, 0). The marker compares configurations with the same separation of the first two bodies. It does not trace a physical orbit.": "蓝线为 r = 5/2 的截线，在曲面的鞍点 (0, 0) 自交。标记依次展示前两个天体间距相同的构型，不代表天体的实际轨迹。",
+  "Q1 · E = −1": "Q1 · E = −1",
+  "r = ½ + 1/√((x + 1)² + y²) + 1/√((x − 1)² + y²)": "r = ½ + 1/√((x + 1)² + y²) + 1/√((x − 1)² + y²)"
 }

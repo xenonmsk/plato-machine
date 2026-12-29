@@ -1,5 +1,4 @@
-/* A figure for a research laboratory. An abstract ruled surface, not a computed
-   orbit, physical observation or graph of logical dependencies. */
+/* The equal-mass three-body rest surface, E=-1. See /about/#map. */
 (function(){
   'use strict';
   const {sin,cos,pow,PI,exp,abs,sqrt,min,max,floor}=Math, tau=PI*2;
@@ -10,6 +9,11 @@
     let cw,ch,unit,left,top,dpr,compact;
     const n=109,m=59;
     const rows=Array.from({length:m},()=>Array.from({length:n},()=>[0,0,0]));
+    const lattice=Array.from({length:m},(_,j)=>Array.from({length:n},(_,i)=>{
+      const x=8.6*(i/(n-1)-.5),y=5.8*(j/(m-1)-.5);
+      const z=1/(.5+1/Math.hypot(x+1,y)+1/Math.hypot(x-1,y));
+      return [x,y,z]
+    }));
     function resize(){
       cw=canvas.clientWidth;ch=canvas.clientHeight;
       if(!cw||!ch)return;
@@ -35,111 +39,74 @@
       if(!unit)return;
       c.globalAlpha=1;
       c.fillStyle='white';c.fillRect(-left/unit,-top/unit,cw/unit,ch/unit);
-      const t=tau*f,drift=16*sin(t),breath=.4+.6*cos(t);
-      const X=791+13*sin(t)+hint*6,Y=190+9*cos(t)+tilt*9;
+      // Let q1=(-r,0), q2=(r,0), q3=r(x,y), up to translation.
+      // With G=m_i=1, K=0 and E=-1 the potential equals 1. Plot z=1/r.
+      // Grid spacing avoids the two punctures. The heights never depend on time.
+      const t=tau*f,theta=-.33+.095*sin(t)+.025*hint,ct=cos(theta),st=sin(theta);
+      const X=compact?687:761,Y=compact?215:213,k=compact?134:114;
+      const pitch=.47+.034*cos(t)+.014*tilt,vertical=compact?291:332;
       const dotColor='#2d394b',wire='#46546d';
-      fill(781,223,462,360,'166,184,212',.14);
-      fill(567,342,257,94,'104,140,181',.125);
-      // Two folds, offset in depth. The angular wave travels once around
-      // each circular parameter during a cycle, without a random component.
+      function project(x,y,z,a){
+        a[0]=X+k*(ct*x-st*y);
+        a[1]=Y+k*pitch*(st*x+ct*y)+vertical*(z-.4);
+        a[2]=x;
+        return a;
+      }
+      fill(X,Y+28,416,236,'166,184,212',.123);
       for(let j=0;j<m;j++){
-        const v=(j/(m-1)-.40)*2.80,vp=max(v,0),vm=max(-v,0);
-        const z=sin(2.1*v+t)*11;
         for(let i=0;i<n;i++){
-          const u=i/(n-1),a=rows[j][i];
-          const x=1080-(1170*(1-u)/(1+.54*u));
-          const q=(x-X)/147, node=gauss(q,1.18);
-          const b=gauss(x-654+drift,166);
-          const y=405+22*cos(.009*x-v+t)+9*sin(x*.014+1.7*v+t);
-          const shape=1/(1+exp(-(x-543-drift)/58));
-          const F=1/(1+exp(-(x-X-59)/57));
-          const ridge=gauss(x-709+drift,154);
-          const warp=vm*ridge*54-vp*ridge*83;
-          a[0]=x+warp+24*sin(v*1.9+t)*b+v*(x-X)*.19+tilt*8*b;
-          a[1]=y*(1-shape)+(Y-55*b+z+(29+21*sin(t))*F+24*node)*shape
-             -vm*(34+84*ridge)+vp**1.61*(128+112*shape)
-             +v*9*sin(x*.019+t)+19*gauss(x-380,161)*sin(2.7*v+2*t);
-          a[2]=x
+          const q=lattice[j][i];
+          project(q[0],q[1],q[2],rows[j][i]);
         }
       }
-      // The front-facing contours get thinner towards the far edge.
       for(let j=0;j<m-1;j++){
-         const row=rows[j],next=rows[j+1],a=j/(m-1);
-         const v=(a-.40)*2.80;
-         const shadow=ease(.45+.44*sin(12.4*a-.5*sin(t))-.17*cos(t));
-         c.beginPath();
-         for(let i=0;i<n;i++)c.lineTo(row[i][0],row[i][1]);
-         for(let i=n-1;i>=0;i--)c.lineTo(next[i][0],next[i][1]);
-         c.closePath();
-         c.fillStyle=v<-.08?'#ffffff':'#95a3b7';c.globalAlpha=v<-.08?.62:.046+.115*shadow;
-         c.fill()
-      }
-      const columns=Array.from({length:n},(_,i)=>rows.map(r=>r[i]));
-      for(let i=0;i<n;i++){
-        let col=columns[i],x=col[18][0],a=ease((x-206)/391);
-        line(col,.45,wire,.024+.165*a);
-      }
-      for(let j=0;j<m;j++){
-        let v=(j/(m-1)-.40)*2.80, row=rows[j];
-        let spot=gauss(v,.31),deep=gauss(v,.8);
-        line(row,.53,wire,.032+.17*deep+.043*spot);
-        if(abs(v)<.12)line(row,.68,'#406190',.25);
-      }
-      for(let j=0;j<m;j++){
-        const v=(j/(m-1)-.40)*2.80;
-        const sharp=gauss(v-.12,.63);
-        c.fillStyle=v<-.03&&v>-.145?'#2e68aa':dotColor;
+        const row=rows[j],next=rows[j+1];
         c.beginPath();
-        for(const [x,y] of rows[j]){
-          const size=(.54+.55*sharp+.56*max(0,v)**2)*(.68+.34*gauss(x-X,294));
-          c.moveTo(x+size,y);c.arc(x,y,size,0,tau)
-        }
-        c.globalAlpha=.066+.595*sharp;c.fill();
+        for(let i=0;i<n;i++)c.lineTo(row[i][0],row[i][1]);
+        for(let i=n-1;i>=0;i--)c.lineTo(next[i][0],next[i][1]);
+        c.closePath();
+        c.fillStyle='#a6b4c9';c.globalAlpha=.057;
+        c.fill();
       }
-      // A lens in the sheet, swept through a family of pinched loops.
-      const rim=[];
-      for(let j=0;j<=18;j++){
-        const v=j/18,r=[];
-        for(let k=0;k<=72;k++){
-          const a=k*tau/72,s=sin(a*.5),ray=s*s;
-          const H=116-247*v+23*sin(t)*v;
-          const V=-145+96*v+12*sin(t+.8)*v;
-          const x=X+ray*H+sin(a)*V*.186;
-          const y=Y+ray*V-sin(a)*H*.148+sin(a)*sin(2*a)*4*(1-v);
-          r.push([x,y]);
-        }
-        rim.push(r);
-        line(r,.56,dotColor,.39);
-        if(j%2===1){
-          c.fillStyle=dotColor;c.globalAlpha=.6;c.beginPath();
-          for(let k=3;k<70;k+=6){let [x,y]=r[k];c.moveTo(x+.86,y);c.arc(x,y,.86,0,tau)}
-          c.fill()
-        }
+      for(let i=0;i<n;i++){
+        let col=rows.map(r=>r[i]);
+        line(col,.44,wire,.13+.10*gauss(col[0][2],1.9));
       }
-      for(let k=0;k<=72;k+=4)line(rim.map(r=>r[k]),.46,dotColor,.42);
-      fill(X,Y,96,32,'255,255,255',.84);
-      const trail=[];
-      for(let k=0;k<=150;k++){
-         let u=k/150;
-         const x=X-875*(1-u);
-         const b=ease((x-240)/590);
-         const y=423+(Y-423)*(b*b*(3-2*b))+(1-b)*18*sin(x*.013+t)
-              +52*gauss(x-X+279,142);
-         trail.push([x,y])
+      for(let j=0;j<m;j++){
+        const row=rows[j],y=lattice[j][0][1],depth=gauss(y,1.27);
+        if(2*j===m-1){
+          // In the collinear slice never join across a binary collision.
+          let start=0;
+          for(let i=1;i<n;i++){
+            if((Math.abs(row[i][2])-1)*(Math.abs(row[i-1][2])-1)<0){
+              line(row,.48,wire,.082+.195*depth,start,i);start=i;
+            }
+          }
+          line(row,.48,wire,.082+.195*depth,start);
+        }else line(row,.48,wire,.082+.195*depth);
+        c.fillStyle=dotColor;c.beginPath();
+        for(const [x,v,q] of row){
+          const size=(.46+.61*depth)*(.60+.40*gauss(q,2.4));
+          c.moveTo(x+size,v);c.arc(x,v,size,0,tau);
+        }
+        c.globalAlpha=.14+.36*depth;c.fill();
       }
-      line(trail,1.04,dotColor,.76);
-      c.globalAlpha=1;
-      const loop=Array.from({length:150},(_,i)=>{
-        const a=tau*i/149;
-        return [X+55*(1-cos(a))+17*sin(a),Y-21*(1-cos(a))+8*sin(a)]
-      });
-      line(loop,.91,dotColor,.84);
-      let spot=loop[floor(149*f)];
-      c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.arc(...spot,4.3,0,tau);c.fill();
-      c.fillStyle='#526883';c.beginPath();c.arc(...spot,2.7,0,tau);c.fill();
-      const bottom=(ch-top)/unit, upper=-top/unit;
-      const lambda= 340+180*sin(t);
-      fill(lambda+195, 111+22*cos(t),240,115,'255,255,255',.44);
+      // In elliptic coordinates the contour r=5/2 satisfies xi^2-xi=eta^2.
+      // Both lobes pass through the collinear central configuration.
+      function level(angle){
+        const eta=sin(angle),xi=(1+sqrt(1+4*eta*eta))/2;
+        return project(eta*xi,eta*cos(angle)*sqrt(1+1/xi),.4,[]);
+      }
+      const loop=Array.from({length:385},(_,i)=>level(tau*i/384));
+      line(loop,2.7,'#fff',.82);line(loop,1.08,'#415773',.83);
+      for(let i=0;i<20;i++){
+        let a=t-(20-i)*.034;
+        line([level(a),level(a+.034)],1.6,'#3a6c9e',.8*(i/20)**1.5)
+      }
+      let [sx,sy]=level(t);
+      c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.arc(sx,sy,4.3,0,tau);c.fill();
+      c.fillStyle='#45627f';c.beginPath();c.arc(sx,sy,2.95,0,tau);c.fill();
+      const bottom=(ch-top)/unit,upper=-top/unit;
       let fade=c.createLinearGradient(0,upper,0,bottom);
       fade.addColorStop(0,"#ffffffc9");fade.addColorStop(.16,"#ffffff00");
       fade.addColorStop(.73,"#ffffff00");fade.addColorStop(1,"#ffffffa1");c.globalAlpha=1;
