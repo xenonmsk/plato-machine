@@ -250,3 +250,14 @@ all(".motif").forEach(fig=>{
  new IntersectionObserver(e=>{live=e[0].isIntersecting;state()}).observe(fig);
  document.addEventListener('visibilitychange',state);state();
 });
+
+// Opening an explanation holds the illustrated instant until the reader resumes.
+all("details.explain").forEach(note=>note.addEventListener("toggle",()=>{
+  if (!note.open) return;
+  const panel=note.closest("figure");
+  const button=panel?.querySelector(".animate, #toggle, [data-es=play]");
+  if(!button) return;
+  if(button.matches(".animate") && button.getAttribute("aria-pressed")!=="true" ||
+     button.id==="toggle" && button.querySelector(".pause")?.style.display!=="none" ||
+     button.matches("[data-es=play]") && panel.querySelector("[data-es=pause-icon]")?.style.display!=="none") button.click();
+}));

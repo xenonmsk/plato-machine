@@ -1,11 +1,11 @@
 {
   "assets": {
-    "assets/app.js": "assets/app-66a71bebe987.js",
+    "assets/app.js": "assets/app-883e8acd2d63.js",
     "assets/favicon.svg": "assets/favicon-579b56e7321a.svg",
     "assets/figures.css": "assets/figures-176a007ee46a.css",
     "assets/landscape.js": "assets/landscape-25dcb1961455.js",
     "assets/mark.svg": "assets/mark-5d3d4f6bf923.svg",
-    "assets/pages.css": "assets/pages-0d6a5a109b21.css",
+    "assets/pages.css": "assets/pages-e99149412f48.css",
     "assets/scenery.png": "assets/scenery-71a758eedd52.png",
     "assets/strip.css": "assets/strip-84cc61817608.css",
     "assets/strip.js": "assets/strip-999ab29edea0.js",
@@ -33,6 +33,9 @@
     "orbits/s1367_5_2_1.json": "orbits/s1367_5_2_1-34bc0decff38.json",
     "orbits/s1367_5_2_1.svg": "orbits/s1367_5_2_1-42cef8461197.svg"
   },
-  "previous": [],
-  "revision": 15
+  "previous": [
+    "assets/app-66a71bebe987.js",
+    "assets/pages-0d6a5a109b21.css"
+  ],
+  "revision": 16
 }

@@ -48,6 +48,19 @@ def page(path,title,body,descr='Open research in mathematics. Explore the three-
     out.write_text(text.replace('~/',base))
 tracks=['s0002_15_8_-1','s0919_9_1_1','s0068_7_3_1','s1367_5_2_1','s1367','s0919','s0028_10_7_1','s0068','s0002']
 traj={k:json.loads((root/'orbits'/(k+'.json')).read_bytes()) for k in tracks}
+legend=json.loads((root.parent/'locales/guide.json').read_text())
+archives=json.loads((root/'data/archives.json').read_text())
+def archive(key):
+    return link(archives[key],'alphaXiv') if key in archives else ''
+def note(key,url):
+    return f'<details class="explain"><summary>{legend["guide"]}</summary><div><p>{esc(legend[key])}</p><a href="{esc(url)}">{legend["origin"]}</a></div></details>'
+def starts():
+    def triangle(e,offset):
+        xi=(1+math.sqrt(1+4*e*e))/2
+        x=offset+26*e*xi
+        y=45-26*e*math.sqrt((1-e*e)*(1+1/xi))
+        return f'<path d="M{offset-26} 45H{offset+26}L{x:.3f} {y:.3f}Z"/>'+''.join(f'<circle cx="{u}" cy="{v}" r="2.7"/><text x="{u}" y="{v+13 if j<3 else v-6}">{j}</text>' for j,(u,v) in enumerate([(offset-26,45),(offset+26,45),(x,y)],1))
+    return f'<svg class="starts" role="img" aria-label="{legend["samples"]}" viewBox="0 0 170 62">{triangle(.39,38)}{triangle(.8,120)}</svg>'
 def player(first='s1367'):
     return f'''<figure class="scene" data-orbits="{','.join(tracks)}" data-default="{first}">
 <div class="chart"><img src="~/orbits/{first}.svg" alt="Three equal masses moving in the plane"><canvas aria-label="Numerical trajectory for three bodies in one physical plane"></canvas></div>
@@ -55,7 +68,7 @@ def player(first='s1367'):
 <button id="toggle" aria-label="Pause orbit">{icon('pause')}{icon('play')}</button>
 <input aria-label="Position in one orbital period" class="scrub" type="range" min="0" max="100000" value="13500">
 <span class="group"><button id="prev" aria-label="Previous orbit">{icon('prev')}</button><button id="next" aria-label="Next orbit">{icon('next')}</button></span></figcaption>
-<div class="readout"><span id="attribution">{"Trisolaris · from Sofia "+str(int(first[1:5])) if "_" in first else "Sofia seed · Hristov et al."}</span><span id="period-label">T = {traj[first]["period"]:.5f}</span></div></figure>'''
+<div class="readout"><span id="attribution">{"Trisolaris · from Sofia "+str(int(first[1:5])) if "_" in first else "Sofia seed · Hristov et al."}</span><span id="period-label">T = {traj[first]["period"]:.5f}</span></div>{note("view",repo+"/blob/79299569812d684045dbde3e59900a0ce5678e80/docs/orbits/CREDITS.md")}</figure>'''
 def section(title,rest='',sub=''):
     return f'<div class="row sectionhead"><h2>{title}{f"<sup>{sub}</sup>" if sub else ""}</h2>{rest}</div>'
 def meters(p,metrics):
@@ -76,7 +89,7 @@ index=f'''<section class="block" id="research">{section("Research index",filters
 <div class="filter" hidden><input id="find" type="search" placeholder="Find a problem or field" aria-label="Search the index"></div>
 <div class="grid head"><span>Problem</span><span>Field</span><span>Status</span><span>Passes</span><span>Lemmas¹</span><span>18 days</span></div>
 {''.join(map(row,problems))}<p id="empty" hidden>No matching problems.</p>
-<div class="footnote"><span>¹ Reports on lemmas that passed internal review. Several can concern the same statement. <a href="~/about/#metrics">How to read the counts</a></span><span>Snapshot · {asof}</span></div></section>'''
+<div class="footnote"><span>¹ Reports on lemmas that passed internal review. Several can concern the same statement. <a href="~/about/#metrics">How to read the counts</a></span><span>Snapshot · {asof}</span></div></details>'''
 papers=[
  ("q7/Q7","Q7","When a binary collision counts once","Two families approach the same triple collision. Their fourth alignments tend to different configurations when each collision counts as one physical event.","Analytic preprint"),
  ("q1/second/BrakeII","Q1 · Part II","Exponential growth of the least-period spectrum","How many different times can it take to return? Even after fixing the number of alignments and short strings of middle bodies, the number of distinct least periods grows exponentially.","Computer-assisted"),
@@ -109,7 +122,7 @@ def paper(i):
     source_root=repo+'/tree/'+paper_revision(f)+'/research/'
     return f'''<article id="p-{f.split('/')[-1].lower()}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
 <div><h3><a href="{pdf(i)}">{title}</a></h3><p>{expl}</p></div>
-<div class="group">{link(pdf(i),'PDF')}{link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
+<div class="group">{link(pdf(i),'PDF')}{archive(f)}{link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
     return f'<header class="lead"><div class="eyebrow">{pre}</div><h1>{title}</h1><p class="intro">{desc}</p></header>'
 def hero(left,first=None):return f'<section class="hero {"" if first else "splash"}"><div class="copy">{left}</div>{(player(first) if first else cartography())}</section>'
@@ -117,16 +130,17 @@ def cartography():
     return f"""<figure class="optical">
 <img src="~/assets/scenery.png" alt="" width="864" height="436">
 <canvas id="relief" role="img" aria-label="Equal-mass rest surface at energy −1. The marker follows a level curve."></canvas>
-<figcaption><a href="~/about/#map">The rest surface</a><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
+<figcaption><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
 </figure>"""
 overview=hero(f'''<div class="eyebrow">An independent research project</div>
-<h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">Plato machine is an AI-assisted research laboratory exploring open problems through proofs, experiments and reproducible computation.</p>
+<h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">We study open problems in mathematics and publish proofs, numerical experiments and the data needed to reproduce them.</p>
 <div class="actions">{link('#research','Explore research','action','down')}{link('~/atlas/','Orbit atlas')}</div>''')
+overview+=f'''<div class="rest-explainer"><div>{starts()}<span>{legend["samples"]}</span></div><div><h2>{legend["start"]}</h2><p>{legend["observer"]}</p><a class="read-figure" href="~/about/#map">{legend["guide"]} {icon("arrow")}</a></div></div>'''
 focus=f'''<section class="block focus">{section("Selected research",link('~/papers/','All papers','inline','arrow'))}
 {paper(0)}{paper(1)}{paper(9)}</section>'''
 feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","Open the atlas","inline","arrow"))}<div class="feature">
 <a href="~/atlas/#catalogue"><h3>Trisolaris</h3><p>Inspect 100 periodic motions from 26 starting orbits, compare their periods and test their certificates.</p></a>
-<a href="~/about/#metrics"><h3>Inside the laboratory</h3><p>Trace {fmt(totals['attempts'])} research passes across {totals['problems']} questions. Learn how we test a claim and what a review can establish.</p></a></div></section>'''
+<a href="~/about/#metrics"><h3>Research methods</h3><p>Research reports are dated by their public versions. The activity counts below record work on a question and cannot measure how close it is to a proof.</p></a></div></section>'''
 page('',"Charting the mathematical unknown",overview+focus+index+feature)
 page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","These are working papers by Plato machine. Each entry includes the argument and its supporting files. None has undergone external peer review.")+section("Manuscripts",link(research,"Research archive"),len(papers))+''.join(map(paper,range(len(papers))))+f'''<section class="block">{section("Reproduction kits")}
 <div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-key','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')
@@ -147,23 +161,23 @@ def statusbox(p):
     k=p['id']
     related={'erdos-151':[next(i for i,x in enumerate(papers) if x[0]=='bare-edges/Bare')],'three-body-brake-infinity':[1,2,9,3,14],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
     body=f'''<div class="crumb">{link('~/#research','Research index','inline','back')}{badge(p)}</div>'''+lead(esc(p["short"]),esc(p["title"]),esc(p["summary"]))
-    body='<section class="questionhead">'+body+plate(k)+'</section>'
+    body='<section class="questionhead">'+body+plate(k).replace('</figcaption>',note(k,'~/data/motifs.json')+'</figcaption>')+'</section>'
     body+='<div class="story"><h2>Background</h2><div><p>'+esc(p['history'])+'</p><div class="actions">'+link('https://arxiv.org/pdf/2610.27175v3#page=10' if k=='hadamard-2676' else p['source'],'Survey · page 10' if k=='hadamard-2676' else 'Original source')+(link(p['card'],'Problem card') if p['card'] and p['source']!=p['card'] else '')+'</div></div></div>'
-    body+='<div class="story"><h2>Our work</h2><div><p>'+esc(p['result'])+'</p>'
+    body+='<div class="story"><h2>Results and limitations</h2><div><p>'+esc(p['result'])+'</p>'
     body+=dated_statement(k)
     if k=='three-body-brake-infinity':body+=f'<div class="actions">{link("~/three-body/","All seven questions")}{link("~/atlas/","Orbit atlas")}</div>'
     body+='</div></div>'
     if k in insights:
         t=insights[k]
         assert t['url'].startswith('https://') and re.fullmatch(r'[a-z0-9._:-]+', t['id'])
-        body+=f"""<section class="story" id="{t['id']}"><div><h2>Research insight</h2><span class="micro">{esc(t['kind'])}</span><br><small class="small">Record date</small> <time class="small">{esc(t['date'])}</time></div>
+        body+=f"""<section class="story" id="{t['id']}"><div><h2>Current evidence</h2><span class="micro">{esc(t['kind'])}</span><br><small class="small">Record date</small> <time class="small">{esc(t['date'])}</time></div>
 <div><h3>{esc(t['title'])}</h3><p>{esc(t['explanation'])}</p><p><b>Scope.</b> {esc(t['scope'])}</p><p><b>What remains.</b> {esc(t['gap'])}</p>{link(t['url'],'Reference')}</div></section>"""
-    body+=f'<div class="story"><h2>Related work and sources</h2><div class="refs" id="ref-{k}" data-record="{bibliography[k]['id']}">{references(k)}<p class="small">Git versions dated 29 December 2026. Independent verification is pending. These dates do not establish priority.</p></div></div>'
+    body+=f'<div class="story"><h2>Related work and sources</h2><div class="refs" id="ref-{k}" data-record="{bibliography[k]['id']}">{references(k)}</div></div>'
     if related:body+=section('Related work')+''.join(map(paper,related))
-    body+=f'''<section class="block">{section('Recorded activity',link('~/about/#metrics','Counting rules'))}
+    body+=f'''<details class="activity"><summary>Research statistics</summary>{link('~/about/#metrics','Counting rules')}
     <div class="history">{spark(p,True)}<span class="small">Research passes by day · 28 days ending {esc(asof[:10])}</span></div>
     {meters(p,[('attempts','Research passes'),('lemmas','Reviewed lemma reports'),('accepted','Accepted for reuse'),('reviews','Review decisions')])}
-    <div class="footnote">{"First logged "+p["first"]+" · Last activity "+p["last"] if p['first'] else "No dated entries in the research log"}<span>Snapshot · {asof}</span></div></section>'''
+    <div class="footnote">{"First logged "+p["first"]+" · Last activity "+p["last"] if p['first'] else "No dated entries in the research log"}<span>Snapshot · {asof}</span></div></details>'''
     page("problems/"+k+"/",p["short"],body,p["summary"])
 for p in problems:statusbox(p)
 def report(ident, qs):
@@ -174,7 +188,7 @@ def report(ident, qs):
     return f'''<article class="case" id="{row['id']}"><span>Q{ident+1}</span>
 <div><h3>{esc(row["title"])}</h3>{intro}<p>{esc(row["question"])}</p><p class="small">{link(row['source'],'Original question')}</p></div>
 <div><h4>{esc(row['ourStatus'])}</h4>{dated_statement(row["id"])}<p>{esc(row["finding"])}</p><p><b>Scope.</b> {esc(row['gap'])}</p>
-<div class="actions">{link(pdf(i),'Paper')}{link(research+papers[i][0].rsplit('/',1)[0],'Files')}</div>
+<div class="actions">{link(pdf(i),'Paper')}{archive(papers[i][0])}{link(research+papers[i][0].rsplit('/',1)[0],'Files')}</div>
 <div class="refs" id="ref-{row['id']}" data-record="{bibliography[row['id']]['id']}"><b>Related work and sources</b><p>{esc(row['globalStatus'])}</p>
 {references(row['id'])}</div></div></article>'''
 questions=json.loads((root/'data/questions.json').read_text())
@@ -188,7 +202,7 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 <a href="#q1"><div class="micro">Q1 · Different periods</div><div class="formula">1.6 × 10<sup>82</sup></div><p>Our computer-assisted bound, using eight interval-verified flight families at energy −1, counts distinct least periods in a window narrower than 3.4 × 10⁻⁴¹. Each orbit has 10,906 alignments between stops. The proof separates whole families by inequalities, without timing individual orbits to 41 digits.</p></a>
 <a href="#q6"><div class="micro">Q6 · One infinite sequence</div><div class="formula">12321(12)<sup>∞</sup></div><p>After the first five events, the pair 12 repeats forever. With the same energy and this exact sequence, our escaping motions realize every average alignment rate from 1.474 to 1.479 per unit time.</p></a></div></section>
 <section class="block" id="questions">{section("Seven questions",link(survey,'Hristov et al. · 2026'))}
-<p class="small">Git versions dated 29 December 2026. Independent verification is pending. These dates do not establish priority.</p>
+
 {report(0,questions)}
 <p class="small">For Q2–Q5 we recomputed the consequences of four published integer tables. We did not repeat the external integration or the Rocq proof.</p>
 {''.join(report(i,questions) for i in range(1,7))}</section>
@@ -228,20 +242,21 @@ atlas+=f'''<section class="block" id="catalogue">{section('Orbit catalogue',link
 <div id="catalog">{''.join(map(orbit,orbits))}</div>
 <div class="pager"><button id="earlier">{icon('back')} Previous</button><span class="num" aria-live="polite" id="pagecount"></span><button id="later">Next {icon('arrow')}</button></div></section>'''
 page("atlas/","Orbit atlas",atlas)
-intro=lead('About Plato machine','How the research <em>works.</em>','Plato machine is an independent project in mathematical research. A question can outlast the agent that starts it. We keep the argument, the evidence and the objections together.')
-about=intro+f'''<section class="story"><h2>From question<br>to paper</h2><div><p>We start with a published statement and check for earlier solutions. Agents try different approaches. One may construct a candidate, another may attack its weakest assumption, and a third may try to reproduce the calculation.</p>
-<p>A failure can be useful. A counterexample to an intermediate claim rules out an approach. Only an argument that reaches the original statement can settle the question.</p>
+intro=lead('About Plato machine','Research methods',legend['lab'])
+about=intro+f'''<section class="story" id="map"><h2>{legend['mapTitle']}</h2><div>{starts()}<p>{legend['map1']}</p><p>{legend['map2']}</p>
+<div class="rest-eq"><i>r</i> = ½ + 1/√((<i>x</i> + 1)² + <i>y</i>²) + 1/√((<i>x</i> − 1)² + <i>y</i>²)</div>
+<p>{legend['map3']}</p><p>{legend['map4']}</p><div class="actions">{link(repo+'/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L82-L90','Q1 · E = −1')}{link('~/atlas/','Orbit atlas')}</div></div></section>
+<section class="story"><h2>How to read a result</h2><div><p>{legend['how']}</p>
 <p>The project is human-directed. AI systems contributed to the analysis, code, checking and writing of these preprints. Internal reviews are performed by agents. External peer review remains open.</p>{link('~/papers/','Read the manuscripts')}</div></section>
 <section class="story"><h2>What counts<br>as evidence?</h2><div><p>Analytic arguments can be read directly. Computer-assisted proofs also rely on explicit numerical or finite checks. An interval calculation gives bounds under stated arithmetic assumptions. A simulation illustrates a motion.</p>
 <p>A Lean theorem proves its exact formal statement under the hypotheses it lists. Our formal work on the three-body problem covers part of the argument. The return-time and similarity modules can be checked separately. The full period spectrum still relies on interval arithmetic and mathematical arguments.</p></div></section>
-<section id="metrics" class="block">{section('Research activity',link('~/data/public.json','Download data'))}
+<section id="metrics" class="block">{section('Research activity',link('~/data/public.json','Download data'))}<p class="small">{legend["spark"]}</p>
 {meters(totals,[('problems','Problems tracked'),('attempts','Research passes'),('reviews','Review decisions'),('accepted','Accepted for reuse')])}
 <div class="footnote">Snapshot · {asof}</div>
 <div class="feature"><div><h3>Reading the numbers</h3>
 <p>{esc(info['definitions']['attempts'])}</p><p>{esc(info['definitions']['lemmas'])}</p><p>Only a subset is accepted for reuse within a precise scope. This release claims no independently accepted original solution of a full starting problem. These counts measure activity. They give no percentage of a proof.</p></div>
 <div><h3>Reading the status</h3><p>Active means that a project is still in scope. A hold pauses new research pending a source check. Archived entries remain available. A pilot predates the current process. An external result credits work outside this project.</p><p>Only dated summaries and reviewed releases appear here. All published versions can be inspected on GitHub.</p></div></div>
 <div class="actions">{link(repo+'/blob/main/docs/data/METHODOLOGY.md','Counting method')}{link(repo+'/issues','Report a correction')}</div></section>'''
-about+='<section class="story" id="map"><h2>The rest surface</h2><div><p>Set G and the three masses to 1. Place the bodies at (−r, 0), (r, 0) and (rx, ry), up to translation. At rest and energy −1 the side lengths fix the scale. The diagram plots z = 1/r over the shape coordinates x and y. Binary collisions are excluded.</p><p class="equation">r = ½ + 1/√((x + 1)² + y²) + 1/√((x − 1)² + y²)</p><p>The blue curve is the section r = 5/2. Its crossing is the saddle of this graph at (0, 0). The marker compares configurations with the same separation of the first two bodies. It does not trace a physical orbit.</p><p>The orbit viewer uses a different method. It plays back numerical solutions at a common physical time. You can inspect the observations and repeat the calculation.</p>'+link(repo+'/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L82-L90','Q1 · E = −1')+' · '+link(repo+'/blob/main/docs/orbits/CREDITS.md','Orbit data and credits')+'</div></section>'
 page('about/','About',about)
 def diagram():
     def pt(x,y):return (34+float(x)*1.008,308-275*float(y)/.866)
@@ -255,7 +270,7 @@ def diagram():
     return '<figure class="scatter"><div class="micro">Sampled alignments in one period</div><svg viewBox="-16 0 760 356" aria-label="Periods versus sampled numbers of alignments in 100 records" role="group">'+xx+yy+''.join(lines)+'</svg><figcaption class="micro">Normalized period T*</figcaption></figure>'
 tool=lead('Scientific tools · Trisolaris','The orbit <em>generator</em>','Start near a known motion. Look for another triangle whose three bodies come to rest together again. Then test whether the motion is genuinely distinct.')
 tool+=f'''<div class="actions">{link(research+'generator','Get the code','action')}{link('~/atlas/#catalogue','Browse the catalogue')}</div>
-{(root.parent/'strip.html').read_text()}<section class="block">{section('A hundred returns',link('~/data/orbits.csv','Source data'))}
+{(root.parent/'strip.html').read_text().replace('</figure>',note('strip',repo+'/blob/8ecb83c2a85a42b6b589efe878299b410b9e190d/research/generator/encounters/records/S0417_8_7_1.events.json.gz')+'</figure>')}<section class="block">{section('A hundred returns',link('~/data/orbits.csv','Source data'))}
 <div class="plotrow">{diagram()}<div class="prose"><h3>What the dots mean</h3><p>Each mark stands for a single motion. Select it to open the record. The horizontal coordinate is the period multiplied by the absolute energy to the power 3/2. This makes comparisons independent of scale.</p><p>The vertical coordinate counts alignments in a numerical sample. Some marks overlap. Their proximity alone cannot tell us whether two orbits are the same.</p></div></div>
 {meters(dict(a=100,b=26,c=4948,d=2),[('a','Interval inclusions'),('b','Parent orbits'),('c','Pairs separated by time'),('d','Pairs separated by shape')])}</section>
 <section class="block">{section("How a return is found")}</section>

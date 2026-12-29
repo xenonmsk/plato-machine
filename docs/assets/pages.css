@@ -182,3 +182,38 @@ html:lang(ru) .questionhead .lead h1{font-size:clamp(34px,4.6vw,76px);line-heigh
 .dateproof{font-size:13px;line-height:1.55;color:var(--muted);margin:8px 0 12px;font-variant-numeric:tabular-nums}
 .dateproof a{text-decoration:underline;text-underline-offset:3px}
 .dateproof time{white-space:nowrap}
+/* The same reading key accompanies finite diagrams, orbits and event sequences. */
+.rest-explainer{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:26px 0 30px;border-top:1px solid var(--line);position:relative}
+.rest-explainer>div:first-child{text-align:center;color:#525c68;font-size:12px;line-height:1.45}
+.rest-explainer h2{margin:0 0 6px;font-size:clamp(23px,2.1vw,31px);line-height:1.16;letter-spacing:-.035em}
+.rest-explainer p{max-width:75ch;font-size:16px;line-height:1.55;margin:0 0 9px;color:#38424b}
+.starts{display:block;max-width:100%;width:206px;margin:0 auto 9px}
+#map .starts{width:320px;margin:0 0 24px}
+.starts path{stroke:#697b91;stroke-width:1.05;fill:#f3f6fa;stroke-linejoin:round}
+.starts circle{fill:#345c8b;stroke:white;stroke-width:.9}
+.starts text{fill:#2b3543;text-anchor:middle;font:9px var(--mono)}
+.rest-eq{font:clamp(16px,1.56vw,22px)/1.75 Georgia,serif;margin:16px 0;color:#202b36;overflow-wrap:normal}
+details.explain,details.activity{display:block;margin:12px 0 0;text-align:left;border:0;min-width:0;max-width:100%;padding:0}
+.motif details.explain{margin:8px auto 0;width:min(100%,465px)}
+summary::-webkit-details-marker{display:none}
+details.explain>summary,details.activity>summary,.read-figure{display:flex;align-items:center;justify-content:flex-start;gap:7px;width:fit-content;min-height:36px;border:0;cursor:pointer;font:500 14px/1.38 var(--sans,Arial,sans-serif);letter-spacing:0;color:#315881;list-style:none;padding:3px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a2b4c7}
+details.explain>summary:before,details.activity>summary:before{content:"+";font:16px/1 var(--mono);display:inline-block}
+details.explain[open]>summary:before,details.activity[open]>summary:before{content:"−"}
+details.explain>summary:after,details.activity>summary:after{display:none}
+.motif details.explain>summary{margin:auto}
+details.explain>div{padding:12px 0;border-top:1px solid #d6dfe7;margin-top:6px;max-width:60ch}
+details.explain>div p,.motif details.explain>div p{font:400 15px/1.58 var(--sans,Arial,sans-serif);color:#303d4c;margin:0 0 9px;text-align:left}
+details.explain>div a{font-size:14px;line-height:1.5;color:#315881;text-decoration:underline;text-underline-offset:3px}
+details.activity{border-top:1px solid var(--line);margin:22px 0;padding:13px 0}
+details.activity .history{margin:16px 0}
+.read-figure .ic{width:15px;height:15px}
+@media(max-width:760px){
+.rest-explainer{grid-template-columns:1fr;gap:14px;padding:20px 0 24px}
+.rest-explainer h2{font-size:24px}
+.rest-explainer p{font-size:15px}
+.rest-explainer>div:first-child{grid-row:2}
+.rest-explainer .starts{width:190px;margin:0 auto 6px}
+#map .starts{width:246px;margin:0 auto 17px}
+.rest-eq{font-size:16px}
+details.explain>summary,.read-figure{min-height:40px}
+}
