@@ -1,0 +1,1086 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=26mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{DejaVu Serif}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Prescribed divisor inequalities at a critical selected-prime horizon},
+  pdfauthor={Plato machine},
+  pdflang={en},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Prescribed divisor inequalities at a critical selected-prime
+horizon}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Partial satisfiability in Erdős problem 647}
+\author{Plato machine}
+\date{30 December 2026}
+
+\begin{document}
+\raggedright
+\sloppy
+\maketitle
+
+\subsection{Abstract}\label{abstract}
+
+We study the simultaneous inequalities \(\tau(n-h)\le h+2\) arising in
+Erdős problem 647. At the critical scale \(q=\exp(c\sqrt{\log X})\), we
+prove that the selected prime-power contributions can be controlled on
+the same integer as a prescribed sparse pattern of full divisor
+inequalities and strict violations, all sufficiently late inequalities,
+and fourteen rough, pairwise coprime heads of bounded total prime
+multiplicity. The original problem is not resolved.
+
+\subsection{Main results}\label{main-results}
+
+For a positive integer \(m\), let \(\tau(m)\) be its number of divisors,
+\(\Omega(m)\) its number of prime factors counted with multiplicity, and
+\(s_{\le q}(m)=\prod_{p\le q}p^{v_p(m)}\). Set \[
+B=\log X,\qquad H=\lfloor B^4\rfloor,\qquad
+F=\{1,2,3,4,5,6,8,9,10,12,16,18,20,24\}.
+\] Fix \(0<\gamma<1/2\) and \(b>\gamma e\log 2\). At each height \(X\),
+prescribe disjoint sets of integers \(A,D\) such that \[
+|A|+|D|\le\lfloor B^\gamma\rfloor,\quad
+A\subseteq[B^b,H],\quad
+D\subseteq[1,B^{2.99})\text{ with }D\cap F=\varnothing.
+\] The sets are fixed before the integer is selected. All asymptotic
+constants may depend on the fixed parameters but not the selected word.
+Put \(q=\exp(c\sqrt B)\) for sufficiently small fixed \(c>0\).
+
+\textbf{Theorem 1 (ordinary heights).} For every sufficiently large
+\(X\), there are \(X^{1-o(1)}\) integers \(n\in[X,2X)\), each divisible
+by every \(f\in F\), satisfying all of the following.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\tau(s_{\le q}(n-h))\le h+2\) for every \(1\le h\le H\).
+\item
+  \(\tau(n-h)\le h+2\) for every \(h\in A\) and every integer
+  \(B^{2.99}\le h<n\); \(\tau(n-h)>h+2\) for every \(h\in D\).
+\item
+  The fourteen integers \(v_f=n/f-1\) are squarefree, pairwise coprime,
+  have every prime factor at least \(X^{1/120}\), and satisfy
+  \(\sum_{f\in F}\Omega(v_f)\le73\).
+\end{enumerate}
+
+This theorem does not establish simultaneous primality of the fourteen
+heads or control the full unselected early and middle divisor
+inequalities. The original problem remains open. The proof was
+independently checked within the project; it is not an externally
+peer-reviewed or fully formalized result.
+
+\subsection{Proof overview}\label{proof-overview}
+
+The construction is on a single arithmetic progression, not on
+independent random samples of the offsets. Write \(L=\log B\),
+\(w=\lfloor B/L^{16}\rfloor\), and choose \(\rho\) and \(\eta\) with \[
+\frac12<\rho<1-\gamma,\qquad
+\gamma+(1-\rho)(e-1)<b/\log 2,\qquad
+\gamma+\eta+\rho<1.
+\] Such a choice exists by the hypothesis on \(b\). Put
+\(y=\exp(B^\rho)\), and protect the small-prime valuations by taking \[
+Q=\prod_{p\le w}p^{\lceil10L/\log p\rceil+2}.
+\] For each \(h\in D\), assign \(\lfloor\log_2(h+2)\rfloor+1\) distinct
+prime markers in \((y,2y]\), disjoint across offsets. Write \(Z\) for
+their product and \(M=QZ\). The Chinese remainder theorem determines an
+actual residue \(a\) modulo \(M\): it is zero modulo \(Q\) and equals
+each marked offset modulo its assigned primes. Hence the strict failures
+are automatic. We have \(\log M=o(B)\); the progression \(n=a+Mt\) in
+\([X,2X)\) has \(X^{1-o(1)}\) terms.
+
+For every legal offset, define \[
+g_h=\gcd(M,a-h),\qquad v_h=(n-h)/g_h.
+\] The two coefficients of the affine expression for \(v_h\) in \(t\)
+are relatively prime. Consequently \(d\mid v_h\) either has no solution
+in the progression or imposes exactly one class modulo \(d\), for
+arbitrary positive \(d\), including prime powers. This observation is
+essential in transferring the divisor-moment estimates back to the same
+integer.
+
+The critical sieve first avoids all prime hits at small and prescribed
+passing offsets. At other offsets it imposes a clipped bound on the
+number of hits, retaining a bounded initial segment of the small hits
+and all larger hits. One-hot occupancy at a prime is represented by
+independent Bernoulli variables conditioned on at most one hit;
+independence is used only in the reference calculation, never asserted
+for the physical integer. Weighted first-hit tags are grouped by
+logarithmic cost to obtain pointwise upper and lower congruence
+polynomials. Their relative error is exponentially small, including
+after arbitrary column deletions. The polynomial moduli have logarithm
+\(O(cB)\) and the sum of absolute coefficients is at most \(X^\delta\)
+for arbitrarily small fixed \(\delta>0\) after choosing \(c\). The
+arithmetic capacity estimate for the offset population is what allows
+the critical selected-prime scale rather than a subcritical power of
+\(B\).
+
+A second sieve avoids hits for \(h\in A\) in the prime band \((q,y]\).
+With \(r=|A|\), its local probability is \(1-r/p\). Every head root is
+distinct from the \(r\) forbidden roots, so the resulting local density
+of a prime dividing the product of the fourteen heads is exactly \[
+g(p)=\begin{cases}
+14/(p-r),&q<p\le y,\ p\nmid M,\\
+14/p,&p>y,\ p\nmid M,\\
+0,&\text{otherwise}.
+\end{cases}
+\] The change from \(14/p\) has summable reciprocal error. A
+dimension-14 weighted sieve therefore gives a positive lower bound for
+the population with at most 73 distinct prime factors and with every
+factor at least \(X^{1/120}\). For arbitrary forced divisors \(d\),
+nonnegative Selberg upper weights on the same head product, together
+with the deleted-column congruence polynomials, bound the count relative
+to this same lower-bound scale. This pays for the actual prime powers,
+the discarded clipped hits, and the prescribed full passes. No lower
+bound is multiplied by an independently measured success rate.
+
+For the late inequalities choose \(s=21/10\). The integer inequality
+\(4287^{10}<2^{21}1000^{10}<4288^{10}\) implies \[
+2^s-1<3.288<2.99(s-1)=3.289.
+\] The divisor-moment bound gives a vanishing union bound for all
+unmarked \(h\ge B^{2.99}\). For the marked contribution, a late offset
+hit by a marker must be at least \(y\): the exponential decay from
+summing \(h^{-s+o(1)}\) then dominates the total marker multiplicity.
+For the passing offsets, \(s=1/\log2\) gives exponent
+\(\gamma+(1-\rho)(2^s-1)-bs<0\) by construction, so their total loss
+also vanishes. Removal of square factors from the rough heads costs a
+vanishing fraction. This completes the ordinary family once the
+quantitative bracket and sieve estimates are established.
+
+\subsection{Detailed proof}\label{detailed-proof}
+
+The argument below gives the extension of the ordinary unmarked critical
+bracket. The unmarked bracket and capacity estimate are proved in
+Appendix A, including the underlying DHR estimates. The distinction
+between the reference product law and counts of actual residue classes
+is used throughout. For compactness in the technical estimates,
+\(F_{14}=F\), all logarithms are natural unless a base is indicated, and
+expressions such as \(B^{o(1)}\) mean a factor whose logarithm is
+\(o(\log B)\). In the detailed calculations below, the plain-text
+notation \texttt{sqrtB}, \texttt{lnq}, \texttt{log2}, and
+\texttt{B\^{}o} denotes \(\sqrt B\), \(\log q\), \(\log_2\), and
+\(B^{o(1)}\), respectively. Exponents and indices in linear notation use
+\texttt{\^{}} and \texttt{\_}. The constants in the final estimates are
+fixed before the limit in \(X\).
+
+\subsection{1. Physical CRT and marker word: all true rows on one
+endpoint, not marginal
+events}\label{physical-crt-and-marker-word-all-true-rows-on-one-endpoint-not-marginal-events}
+
+B=lnX,L=lnB,w=floor(B/L\^{}16),H=floor B\^{}4,q=e\^{}(c sqrtB), fixed
+small c\textgreater0. Take Q=∏\_\{p≤w\}p\^{}(ceil(10L/lnp)+2),
+logQ≤O(Lπ(w)+θ(w))=O(w)=o(B), each PRIME POWER p\^{}e\textgreater H (not
+literal e\textgreater H). Base a0=0. Write g\_h\^{}0=gcd(Q,h); for the
+ordinary progression g\_h\^{}0=h for h≤B\^{}.9, and the Q-supported
+prime powers are unsaturated for h≤H. Set F14 exact
+1,2,3,4,5,6,8,9,10,12,16,18,20,24; for h\textless64 direct integer
+count, above64 τ(h)≤2sqrt(h) gives ratio≥4. On the centered progression
+f divides n, v\_f=n/f−1 true reduced in base M/f, n/f≡0 mod4 (protected
+2-power), hence v\_f≡3 mod4; with ratio\textless4 only τ≤3 possible and
+square impossible even before later square removal. In retained
+squarefree families v\_f prime necessary for actual mandatory h. P2 need
+not pay. This is on the stated phases, not arbitrary original n.
+
+Fix γ∈(0,1/2), b\textgreater γ e ln2. With s=1/ln2, 2\^{}s=e, choose ρ
+in (.5,1−γ) close enough to upper endpoint to get
+γ+(1−ρ)(2\^{}s−1)\textless bs (at limit γe\textless bs). Choose
+η\textgreater0 with γ+η+ρ\textless1. Hence y=e\^{}(B\^{}ρ)\ensuremath{\gg}q,H;
+ρ\textgreater γ, B\^{}b→∞. Prescribed disjoint A PASS rows B\^{}b≤h≤H
+and D FAIL rows legal 1≤h\textless B\^{}2.99 excluding F, total≤B\^{}γ.
+Large X A excludes F. For each h∈D choose floor(log\_2(h+2))+1 distinct
+prime markers (y,2y{]}, outside Q, all distinct across D. PNT enough
+even excluding factors Q (logQ=oB, count negligible). K\_D=O(B\^{}γ L),
+logZ=O(B\^{}(ρ+γ)L)=oB. CRT class a modulo M=QZ, n≡a0 modQ, n≡h mod
+assigned markers exactly. This gives N\_R=X/M+O(1)=X\^{}(1−o) ACTUAL
+endpoints n=a+Mt. Marked product divides n−h, has divisor
+count2\^{}k\textgreater h+2, so every marked D failure is literal,
+irrespective later sieves. For any h≤H no marker assigned to different
+row can also hit h because p\textgreater H. For h≥B\^{}2.99 any hit
+marker implies h\textgreater h\_D and h−h\_D≥p\textgreater y, decisive
+for late bound.
+
+For legal h set g\_h=gcd(M,a−h)=g\_h\^{}0 gcd(Z,a−h),
+v\_h=(n−h)/g\_h=(M/g\_h)t+(a−h)/g\_h primitive. gcd coefficients1
+exactly including saturation. For d≥1, either gcd(d,M/g\_h)\textgreater1
+then impossible, or one literal t residue mod d, even with p\textbar M
+saturated and d powers. For h≤H actual Q-supported exponent exactly
+g\_h\^{}0, markers outside q, so selected ≤q full prime powers bounded
+by τ(g\_h\^{}0)τ(selected active v\_h). For h∈A, all assigned markers
+absent, every Q exponent unsaturated ⇒ τ(n−h)=τ(g\_h\^{}0)τ(v\_h)
+exactly. For arbitrary legal h only
+τ(n−h)≤τ(g\_h\^{}0)τ(gcd(Z,a−h))τ(v\_h). All f\textbar F unaffected by
+markers, g\_f=f, Q\_i=M/i has all support M and actual unit residue
+b\_i=(a−i)/i; φ(Q\_i)=φ(M)/i because protected powers remain. Distinct
+p\textgreater24 cannot divide two heads: n≡f,f' modp impossible. Thus
+the congruence calculations apply to the same integer.
+
+\subsection{2. Critical relative prefix, including blocked labels and
+exact coefficient
+costs}\label{critical-relative-prefix-including-blocked-labels-and-exact-coefficient-costs}
+
+Appendix A proves the critical bracket for the unmarked ordinary
+progression. Here we verify the changes caused by the prescribed word.
+Active p∈(w,q{]}, p∤M. LOW w\textless p≤P=B\^{}20, HIGH P\textless p≤q;
+H\ensuremath{\ll}P. Set J'=\{1,\ldots,B\^{}.01 floor\}∪A,
+\textbar J'\textbar=O(B\^{}.01+B\^{}γ)=o(sqrtB). At every p impose
+literal absence of J\_p distinct residue union (may collide in LOW);
+nohit price ∏(1−j\_p/p)≥exp(−O(JL))=exp(−o(sqrtB)). Conditioned
+reference each column uniform allowed p−j\_p, independent across primes
+only. h outside J', c\_h=floor log2{[}(h+2)/τ(g\_h\^{}0){]}, always
+positive eventually; h≤B\^{}.9 exact ordinary ratio, large h≤H
+τ(g\_h\^{}0)≤21τ(h)=B\^{}o. Keep first min(m,LOW-count), m=ceil1000
+L/lnL=o(L), plus all HIGH, proxy requires each count≤c\_h. This event
+decreases under extra hits. Independence is restricted to the reference
+columns.
+
+Centers C={[}B\^{}.5,B\^{}.9{]} minus J'; h\textless w eventually. For
+each p\textgreater w center residues pairwise distinct, but some collide
+with J\_p and are blocked: hit prob0. For r selected target rows let
+r\_p eligible slots. Exact target one-hot law = independent eligible
+Bernoulli u\_\{p,r\}=1/(p−j\_p−r\_p+1) conditioned no collision in
+column, others zero. Empty odds and singleton probs 1/(p−j\_p) agree; no
+duplicate modeled slot. Dominate target rows by full independent
+u\_p=1/(p−J−\textbar C\textbar+1), including removed columns for upper
+only; uniform max p\_h=P(T≥k\_h)=o(1), λ=sum u\_p=.5L−lnL+O\_c(1),
+excess harmonic O((J+\textbar C\textbar)/w)=o(1). Same arithmetic
+N\_w(Y) as in Appendix A since centers g0=h, ∑p\_h≤E N\_w(2\^{}T)≤C c
+sqrtB, with tilt by2\^{}T, E2\^{}T asymp lnq/lnw, compact arithmetic
+capacity O(Y lnw) and global O(Y ln²2Y). Outside compact logY/lnw
+intervals exponential tilted tails compensate polynomial factor, proof
+in Appendix A applies unchanged even after deletion domination.
+
+Joint earlier cap likelihood: fix actual eligible target pattern.
+Background other-center law in no-target columns uniform excluding
+target slots, per allowed residue denominator p−j\_p−r\_p.~Baseline Z
+all background columns conditional decreasing caps. Deleting target-hit
+columns helps decreasing caps, so likelihood≥Z. Conversely restore no
+other center hit in each removed column
+(prob≥1−\textbar C\textbar/(p−J−r)), preserves caps, so likelihood≤Z
+exp(ε T\_actual) with ε=O(\textbar C\textbar/w). Blocked bits simply
+zero, this proof works per column and does not assume all roots distinct
+from J. In target independent Bernoulli model conditioning each row's
+decreasing prior caps increases collision-free likelihood by Harris row
+replacement (product across row coordinates). Before caps collision-free
+≥exp(−O(r²/w))=exp(−o(r)) for r=O(sqrtB), r/w=o1. Prior caps
+pass≥1−p\_h. For bucket j−1\textless sum tag ln p/lnq≤j, bucket not
+monotone; use increasing envelope T≥k\_h and all-hit weighted
+price\textgreater j−1. The elementary-symmetric odds ratio of Appendix
+A: forcing any s bits and threshold gives probability≤C\^{}s p\_h prod
+u\_p, since e\_j/e\_\{j−1\}≥constant for j≤CL. Expand exp(εT+all-hit
+price) as positive product, weighted conditional moment O(1), because Σ
+u\_p ln p/lnq=O(1), εΣu\_p=o1. Thus weighted bucket bound C'e\^{}-j p\_h
+uniform dominated smaller/deleted columns, no inference stochastic order
+on bucket itself. Ratio likelihood with Z cancels, gives joint distinct
+target bucket bound ∏ C' p\_h e\^{}-j. Same conditional future failure
+sum and actual earlier bucket-pass relative cost e\^{}(C μ\_j), μ\_j=C c
+sqrtB e\^{}-j. Use exact earlier cap chain in Appendix A, not crude
+inverse rarity.
+
+Outer adjacent even Bonferroni per bucket with m\_j≥max(C1 μ\_j,C2
+B\^{}.48 L), upper U\_j≥I\_j≥L\_j=U\_j−gap\_j; product upper, upper
+minus sum gaps times other uppers lower. Relative error via earliest bad
+bucket and factorial bound, ∑m\_j,∑j m\_j=O(sqrtB); all constants valid
+since J=o(sqrtB). Exterior HIGH conditional on LOW (and center cap)
+categorical with distinct eligible roots, collision union O(H²/P)=o1,
+decreasing row caps again reduce collision. Actual thresholds for
+h\textasciitilde B\^{}b0 ≥b0 L/ln2−oL; outside {[}.5,.9{]}, Chernoff
+failure summed exponent \textless.465 (directed values in Appendix A at
+.5,.9), constant factor21 changes only oL. Exterior all pass price
+≥exp(−B\^{}(.465+o1)), relative degree B\^{}.48 actual factorial
+closure. No positive assumption on raw projected label equality, LOW
+collisions retained. The same exact per-tag first-hit representation and
+signed exterior active-column truncation apply: compatible forced roots
+fixed, forbid appropriate earlier LOW/HIGH slots and J\_p; nohit bands
+each cost O(R+J)=O(sqrtB) possible roots per prime. Even Bonferroni
+T\_N\textasciitilde C sqrtB in log bands; sum log upper endpoints O(log
+q+L), number O(L). Per tag exact exterior finite-difference active
+cutoff T\_E\textasciitilde C sqrtB with expected active O(B\^{}.48
+L)=o(sqrtB), conditional signed expectation absolute envelope paid by
+exp(o(sqrtB)); every gap keeps exact tag-conditioned factors. Thus true
+U\_S≥1\_S≥L\_S, U\_S≥0, E gap ≤e\^{}(−B\^{}a) P\_S and P\_S≥e\^{}(−C
+sqrtB), arbitrarily deleted columns uniformly. Critically no convergence
+claim from deconditioning arbitrary rare events.
+
+Per-modulus root coefficient bound: ≤O(sqrtB) selected distinct rows,
+each tag ≤O(L) prime hits; each nohit log band degree O(sqrtB), O(L)
+bands; exterior O(sqrtB). So every monomial at most O(sqrtB L) DISTINCT
+processed primes in its modulus, all forced tag primes remain before
+merging (incompatible zero). For fixed squarefree l, choose roles actual
+labels≤H at each prime, plus outer bucket/row/degree/error-index choices
+exp(O(sqrtB L)), sign multiplicities ≤exp(O(sqrtB L)); per-modulus sum
+abs coefficients ≤exp(O(sqrtB L²)), not X\^{}small power. Support log
+l≤O(cB) from true tag-price ∑j m\_j plus logs of bands; counting all
+support moduli yields total \ensuremath{\ell}1≤X\^{}δ0 for arbitrarily small FIXED δ0 by
+choosing c after high slack and cleanup. The per-modulus bound and the
+bound on the total coefficient sum are distinct. The congruence
+estimates do not assume independence of actual integers.
+
+Deletion restoration: HIGH cost H/p; LOW cannot demand globally empty
+slot. For any retained LOW states, conditional HIGH caps
+c\_h−clippedLOW≥0. Compare other-row cap likelihood when target
+successful own pattern fixed, at most O(L) hits, ratio exp(O(HL/P))=1+o1
+by preceding restore-nonhit argument. Own boundary prob≤(2+o) raw HIGH
+tail; if own-pass \textless1/2 raw corresponding boundary≥1/2 hence
+bound trivial. E2\^{}K\_H\ensuremath{\ll}lnq/lnP by Mertens, threshold losses factor
+2\^{}m=B\^{}o and ∑1/t\_h≤21∑τ(h)/(h+2)=O(L²). Total susceptible rows
+B\^{}(.5+o), plus J=o(sqrtB), union probability≤B\^{}.6/p for LOW
+restoring one p.~Exact p denominator p−j\_p or p can be used with fixed
+slack since j\_p=o(w). Holds any deleted columns and LOW collisions. Λ
+product over active supports, ∑(Λ(p)−1)/p=o1 because w\ensuremath{\gg}B\^{}.6, P\ensuremath{\gg}H. On
+raw head f\_i, excluded n=f\_i root already absent from S because all
+F⊂J′, reduced model P\_*=P\_S/V1(q) (product active (1−1/p)), exactly
+reference. Restrict U,L to reduced residues, expectation nonnegative gap
+≤ordinary gap /V1, not equality of actual raw counts.
+
+\subsection{3. Extra band and ordinary joint rough head
+lower}\label{extra-band-and-ordinary-joint-rough-head-lower}
+
+For q\textless p≤y,p∤M, all A labels distinct at p\textgreater H,
+disjoint F, \textbar A\textbar=r\_A. Literal E=no A root there.
+Reference V\_A=∏(1−r\_A/p)≥exp(−O(B\^{}γ L)), reduced
+V\_A'=∏(1−r\_A/(p−1))=(1+o1)V\_A (perturbation r\_A∑p\^{}-2=o1). On a
+forced OTHER HEAD root, E automatically satisfied at that p exactly;
+factor deletion in bracket, ordinary conditional root
+probability1/(p−r\_A), reduced1/(p−1−r\_A). This is only an exact
+reference identity for congruence polynomial expectation. Bonferroni in
+log-halving bands, mean O(r\_A), each none probability≥exp(−Cr\_A), even
+degree T≈B\^{}(γ+η) gives relative gap exp(−B\^{}(γ+η/2)) by factorial.
+Product bracket pointwise, uniform any compatible forced/deleted
+columns. Sum log endpoints O(logy+logq), support O(T logy)=oB; \#primes
+O(TL), per-l labels exp(O(TL²)), total X\^{}o. Restore E-forbidden slot
+cost product Λ\_A(p)=(1−r\_A/p)\^{}−1 (ordinary; reduced denominator
+p−1), reciprocal excess o1. If A empty weights identity. No conditioning
+actual integer successes by reference independence.
+
+On actual R let P(n)=prod\_\{F\}(n/f−1), all head values units at base
+prime support, and on S raw every active ≤q prime absent. For squarefree
+d composed of primes\textgreater q not\textbar M, impose actual one of14
+distinct head roots per p.~For those p≤y, E forbidden indicator becomes
+identically0 and truncated band weights equal exact deleted polynomial.
+S disjoint in p.~Combined product upper and gap lower and exact CRT
+rounding N\_R/(ld)+O(1) give count(R∩S∩E,d\textbar P)= M\_A
+g\_A(d)(1+O(e\^{}(−B\^{}a'))) + O(X\^{}(δ0+o)14\^{}ω(d)), M\_A=N\_R P\_S
+V\_A=X\^{}(1−o), g\_A(p)=14/(p−r\_A) on q\textless p≤y eligible, 14/p
+above y, 0 otherwise. For d including ineligible p divisibility
+impossible. Not original sieve density on unrestricted n.~Sum fixed
+C\^{}ω(d)-weighted remainder through d≤X\^{}.9995: main harmonic factor
+B\^{}O(1) beaten by relative exponent, rounding X\^{}(.9995+δ0+o)=o(M\_A
+B\^{}-N) any fixed N for δ0\textless.0001. Actual dimension14 upper
+bound: g\_A(p)−14/p\ensuremath{\ll}r\_A/p²; omitted M primes can only improve dimension
+upper. ∑\_\{p\textbar M,p\textgreater q\}1/p≤ln M/(q ln q)=o1, so
+fixed-power product asymp (lnq/lnz)\^{}14. Same uniform sieve functions
+and perturbation 1+o in compact exponent Stieltjes integrals.
+
+Use the DHR argument in Appendix A: Franze--Kao eq19,20 unweighted DHR,
+weighted distinct-factor Richert score rebuilt; \(a=.999, μ0=14.03\), a
+μ0\textgreater14 ensures P(n)≤M\_A\^{}(aμ0) eventual. ξ=β14∈(28,52.5),
+ζ=.8, a v=ξ+ξ/ζ−1, a u=ζ+1−ζ/ξ, 1/a\textless u\textless v\textless118,
+D=M\_A\^{}a/log\^{}A M\_A\textless X\^{}.9995.
+z\_s=M\_A\^{}(1/v)≥X\^{}(1/120), high y\_s=M\_A\^{}(1/u), DHR upper
+forced prime terms keep level D/p≥z\_s; weighted summation over p,d
+already paid with ω(d) factors. Score
+\(74-aμ0u-\sum_{z_s≤p<y_s,p|P}(1-\ln p/\ln y_s)≤74-\omega(P)\). The
+Johnston--Thomas integral threshold is:
+N\textless(1+.8)14.03−15−(.03)(.8)/ξ+(14+.8)ln(ξ/.8) \textless72.414,
+using ln(525/8)\textless4.2 (fresh rational Taylor sum), no hidden
+square-Q0 assumption. Hence positive ordinary lower ≥c M\_A V0,
+V0=(lnq/B)\^{}14, only ω≤73 positive on rough product; remove actual
+squares §4. Adjusted g\_A relative perturbation o1 preserves fixed
+margin. All sufficiently large ordinary X, no Page needed for this part.
+Never multiply P73 by a success rate of prime family.
+
+\subsection{4. Same denominator arbitrary primitive divisor force,
+genuine powers and true
+tail}\label{same-denominator-arbitrary-primitive-divisor-force-genuine-powers-and-true-tail}
+
+Take common rough threshold z=x\^{}η0, x=X/M, fixed small
+η0\textgreater0 for the DHR family; q\textless y\textless z eventual.
+For every integer d, Primitive force from §1, delete tested d columns
+for S and E. Use nonnegative upper weights and Selberg W\_d on actual
+P(n) with eligible squarefree support q\textless p≤Y=X\^{}(δ\_s/(8·14)),
+p∤Md, Δ=X\^{}(δ\_s/2), Y\textless z, δ\_s fixed tiny. g(p) adjusted
+g\_A, b=g/(1−g), G=∑\_\{eligible a≤Δ\}b(a). Coefficients
+λ\_a=μ(a)b(a)/g(a)·∑\_\{eligible e≤Δ/a,(e,a)=1\}b(e)/G. λ1=1,
+\textbar λa\textbar≤∏(1−g(p))\^{}−1≤2 (max number p O(sqrtB),
+p\textgreater q). W\_d=(Σ\_\{a\textbar P\}λa)²≥indicator z-rough. Exact
+g({[}a,e{]})=g(a)g(e)Σ\_\{l\textbar(a,e)\}1/b(l); regroup squarefree
+coprime products and μ convolution proves Σ\_\{l\textbar a\}λa
+g(a)=μ(l)b(l)/G, energy exactly1/G. Under full Euler b law E loga=Σ
+g(p)logp≤14 logY+O(1)≤half logΔ, truncate retains ≥half; thus energy\ensuremath{\ll}V0
+Ψ(d) with deletion factor Ψ(p)=(1−g(p))\^{}-1 at eligible deleted
+primes, reciprocal excess o1. Independent exact toy adjusted energy
+tests all 16 deletion masks confirm.
+
+On actual n multiply U\_delS U\_delE W\_d 1\_force BEFORE expanding,
+nonnegative uppers. For signed e={[}a,b{]} term, impose its literal 14
+head roots, E bracket at e columns forced to deletion; reference factor
+V\_A(deleted d) times exact g(e). Relative error uniform after deleting
+d and e columns; sum absolute signed model terms ≤B\^{}C via harmonic
+Euler and \textbar λ\textbar≤2, hence superpoly relative error still
+negligible vs energy B\^{}-O(1). S polynomial disjoint; its expectation
+≤(1+o)P\_S Λ(d). Actual CRT l,e,d coprime after deletion, rounding ≤1
+per monomial, \ensuremath{\ell}1≤X\^{}(δ0+δ\_s+o) (14\^{}ω(e)=X\^{}o), even huge
+d.~Uniform count(E\_R, legal h,d\textbar v\_h)/(M\_A V0) \ensuremath{\ll}
+L(d)/d+X\^{}(−1+δ+o), E\_R actual S∩E and all F z-rough, L=ΛΛ\_AΨ,
+δ\textgreater δ0+δ\_s arbitrarily small; L(p)≤8, reciprocal excess o1.
+Not multiplication of separate physical probabilities; p\textbar M
+saturation accounted by primitive force.
+
+For every fixed s\textgreater0, multiplicative positive
+b\_s(p\^{}e)=(e+1)\^{}s−e\^{}s, τ(v)\^{}s=Σ\_\{d\textbar v\}b\_s(d).
+Normalize divisor weights. Probability exponent≤floor(e/2) is
+((floor(e/2)+1)/(e+1))\^{}s≥2\^{}-s, hence expected omitted
+log(v/d)≥2\^{}(-s-1)logv. Bounded by logv, so at least fraction
+u\_s=2\^{}(-s-2) weight on log(v/d)≥u\_s logv. Thus τ(v)\^{}s≤u\_s\^{}-1
+Σ\_\{d\textbar v,d≤v\^{}(1-u\_s)\} b\_s(d) including v=1.
+b\_s(d)≤τ(d)\^{}s=d\^{}o. Uniform force rounding ≤X\^{}(−u\_s+δ+o),
+choose δ\textless u\_s/3. Euler local factor
+1+(2\^{}s−1)L(p)/p+O\_s(L(p)/p²); full harmonic product
+O(B\^{}(2\^{}s−1)), or restricted p\textgreater y gives
+O((B/lny)\^{}(2\^{}s−1))=O(B\^{}((1−ρ)(2\^{}s−1))) for genuine y-rough
+v\_h. Markov relative to M\_A V0, no Poisson surrogate.
+
+Unclip LOW all h≤H: require ≥m+1 actual distinct LOW hits on any
+overflowing row, force product, bounded LOW harmonic factorial
+B\^{}(−1000+o), number products≤P\^{}(m+1)=X\^{}o for rounding, H poly
+B; total o(M\_A V0). For distinct cap passing but full selected active
+prime powers failing, there is some p²\textbar selected. Multiply by
+divisor pairing
+τ(selected)≤2Σ\_\{e\textbar selected,e≤sqrt(selected)\}1, force BOTH via
+lcm(e,p²)≤sqrt(2X)q²=X\^{}(.5+o), never product-density assumption.
+Marked Euler local O(p\^{}-2), remaining ∏\ensuremath{\ll}lnq/lnw; sum h with1/t\_h
+gives τ(g\_h\^{}0)/(h+2) sum≤21O(L²). Sum p\textgreater w loss
+\ensuremath{\ll}(lnq/lnw) w\^{}-1 L²=B\^{}(-.5+o) and rounding power-small. Thus all
+selected FULL powers paid on same retained endpoints, including chosen
+FAIL (markers beyond q). J' nohit literal already.
+
+For every A PASS row g\_h\^{}0 exact, no markers, all p≤y removed from
+v\_h by Q support plus J' nohit plus extra E. Actual
+τ(n−h)=τ(g\_h\^{}0)τ(v\_h). Threshold t\_h≥B\^{}(b−o1), since
+h≥B\^{}b,h≤H and τ(g\_h\^{}0)≤21τ(h)=B\^{}o. Moment restricted
+p\textgreater y and s guard yields total relative loss
+O(B\^{}(γ+(1−ρ)(2\^{}s−1)−bs+o))=o1, rounding negligible. All chosen
+FAIL still strict.
+
+For WHOLE legal h≥B\^{}2.99 choose s\_l=21/10. Independent exact integer
+powers 4287\^{}10\textless2\^{}21·1000\^{}10\textless4288\^{}10, so
+2\^{}s\_l−1\textless3.288\textless2.99·(s\_l−1)=3.289; explicit strict
+gap \textgreater.001. Actual divisor bound τ(h)=h\^{}o, summed
+τ(h)\^{}s\_l/(h+2)\^{}s\_l up to infinity \ensuremath{\ll}T\^{}(1−s\_l+o) for T large
+by pointwise h\^{}ε and integral. No marker case main union
+B\^{}(2\^{}s\_l−1−2.99(s\_l−1)+o)=o1. Marker case all h≥y, multiplier
+τ(gcd(Z,a−h))≤2\^{}K\_D gives exp(O(B\^{}γ L)); since ρ\textgreater γ,
+sum over all late marker affected h bounded exp(O(B\^{}γ L))
+y\^{}(1−s\_l+o) B\^{}O(1)=o1. Rounding term also multiplied by same
+summable weights and marker stock X\^{}o, power-small
+δ\textless u\_s\_l/3, NOT multiplying unweighted by 2X. Covers all
+h\textless n, not only h≤H. Head squares removal for each f rough p≥z,
+actual one class p², raw count O(N\_R/z+sqrtX)=o(M\_A V0); distinct
+heads large p cannot share. Therefore ordinary lower real true selected
+powers, A all full, D all strict, all legal late, F14
+squarefree/disjoint Ω≤73 all factors≥X\^{}1/120, X\^{}(1−o) endpoints.
+This does not prove that the fourteen heads are simultaneously prime.
+
+\section{Appendix A: the unmarked critical bracket and capacity
+estimate}\label{appendix-a-the-unmarked-critical-bracket-and-capacity-estimate}
+
+\subsection{A.1. Physical setup, arithmetic capacity and exterior
+exponents}\label{a.1.-physical-setup-arithmetic-capacity-and-exterior-exponents}
+
+Let B=lnX,L=lnB,w=floor(B/L\^{}16),W=ln w\textasciitilde L, q=e\^{}(c
+sqrtB), P=B\^{}20,H=floor B\^{}4,K=floor B\^{}.01, J=\{1..K\},
+m=ceil1000 L/ln L=o(L). Q=∏\_\{p≤w\}p\^{}(ceil(10L/ln p)+2),
+lnQ=O(Lπ(w)+θ(w))=O(w)=o(B). Actual R: n=Qt in {[}X,2X), length
+N\_R=X/Q+O(1). For legal h, g\_h=gcd(Q,h),
+V\_h=(Q/g\_h)t−h/g\_h\textgreater0; primitive coefficients
+gcd(Q/g\_h,h/g\_h)=1. For h≤H, Q powers strictly exceed h's small prime
+exponents; V\_h w-rough and τ(n−h)=τ(g\_h)τ(V\_h). Always
+τ(n−h)≤τ(h)τ(V\_h). t\_h=(h+2)/τ(g\_h)≥2 via elementary proper-divisor
+bound τ(h)≤h/2+1; c\_h=floor log2 t\_h, k\_h=c\_h+1. For
+h\textgreater K, uniform c\_h≥(.01/log2−o(1))L\textgreater m, c\_h=O(L)
+by τ(h)=B\^{}o uniformly on h≤B⁴. LOW w\textless p≤P, HIGH
+P\textless p≤q. Proxy S\_R actual J-nohit at all processed primes,
+effective count on K\textless h≤H (retain first min(m,actual LOW hits),
+plus all HIGH)≤c\_h. Exact head list F14⊂J eventually, each f\textbar Q
+and V\_f=n/f−1 q-rough on proxy. t\_f\textless4 confirmed exact list
+(not all literal primes yet). Reference law independent uniform
+p-residue columns, NOT independent actual integers. Literal hit root n≡h
+modp for V\_h since p\textgreater w and g\_h divides Q, Q invertible mod
+processed p.
+
+Central C=\{B\^{}.5≤h≤B\^{}.9\}, exterior D remaining K\textless h≤H.
+Central and J actual roots distinct for p\textgreater w eventually since
+B\^{}.9\textless w and K\textless w; exterior LOW coincident labels
+retained. J nohit factor product (1−K/p) \textgreater=exp(−O(KL));
+condition reduces each column to p−K residues, still independent
+columns. HIGH p\textgreater P\textgreater H distinct roots for every
+active row. A categorical one-hot vector with singleton
+probability1/(p−K) is independent inflated Bernoulli bits u=1/(p−K−r+1)
+conditioned no collision for r active rows; singleton odds exact and
+empty probability nonnegative. At HIGH r≤H, summed collision
+O(H²/P)=o(1). Independently conditioning any rowwise decreasing cap
+reduces probabilities of increasing tests (Harris), hence reduces
+collision union bound; sequentially replacing each row preserves lower
+no-collision likelihood, no dependence assertion for resulting
+categorical rows.
+
+For h\textasciitilde B\^{}b in exterior, after arbitrary LOW pattern
+clipped threshold HIGH ≥(b/log2−o(1))L, uniformly b∈{[}.01,4{]}.
+Independent high mean≤(.5+o)L by ordinary prime harmonic. Chernoff with
+parameter optimizing rate Iρ(x)=x ln(x/ρ)−x+ρ gives fail sum exponent b
+if b≤ρ ln2 else gρ(b)=b−Iρ(b/ln2). For ρ=.5 derivative on active branch
+1−ln(b/(ρ ln2))/ln2 changes sign at 2ρ ln2=ln2, hence maximum on
+exterior b≤.5 or b≥.9 attained at .5,.9. Exact directed endpoint values
+below .465 (actual \textasciitilde.456964333 and .459338585), checked
+rational logs independently. Cover b by sufficiently fine fixed mesh
+then o(1) errors, or logarithmic bins; uniform total λ\_D≤B\^{}(.465+o).
+Since c\_h−m≥0, each HIGH pass≥nohit≥exp(−O(L)), product over
+independent exterior passes ≥exp(−O(L λ\_D)), even if some fail
+probabilities not small (for p\_fail≥1/2 use −ln
+pass≤O(L)≤2O(L)p\_fail). Hence conditional exterior pass
+≥exp(−B\^{}(.465+o)) even under central/LOW, dividing by no-collision as
+needed. Central thresholds≥(.5/ln2−o)L\textgreater{} .7L while high
+mean≤(.5+o)L, central independent full upper fail o(1).
+
+Arithmetic mass: central inflated rates
+u\_p=1/(p−K−\textbar C\textbar+1) for ALL processed p are ≥r-target true
+inflated rates and \textasciitilde1/p uniformly, sum
+excess≤(\textbar C\textbar+K)/w=o(1). Full independent T=sum bits mean
+λ=.5L−ln L+O\_c(1), p\_h=P(T≥k\_h), max p\_h≤B\^{}-δ. Since T≥k\_h
+implies 2\^{}T\textgreater t\_h≥h/τ(g\_h), ∑ p\_h≤E N\_w(2\^{}T).
+E2\^{}T=∏(1+u\_p)\ensuremath{\asymp}ln q/W=c sqrtB/W by Mertens, uniform constants for
+fixed c≤1 and sufficiently late X depending on c.~Tilt by2\^{}T gives
+independent probs 2u\_p/(1+u\_p), mean T\textasciitilde L. Exponential
+Chernoff tails outside compact T/L interval containing1 are B\^{}-d; by
+polynomial moments/cauchy E{[}(1+T)\^{}2;outside{]}=o(W) under tilt. The
+capacity lemma in Appendix A, in its compact local form on log(2\^{}T)/W
+near ln2 and global O(2\^{}T ln²(2·2\^{}T)) outside thus ∑p\_h≤C0 c
+sqrtB. Arbitrary deleted columns use full row domination. No Page or
+prime-tuple theorem.
+
+\subsection{A.2. Price-bucket factorial bounds under heterogeneous
+earlier
+caps}\label{a.2.-price-bucket-factorial-bounds-under-heterogeneous-earlier-caps}
+
+For failing row unique tag first k\_h effective hits (at most m LOW and
+≥1 HIGH), cost v=(sum\_tag ln p)/ln q, bucket j−1\textless v≤j, j
+1..J*=O(L). Adding any hit can only replace a bigger effective tagged
+factor or produce new failure; cumulative absence of all tags up to j
+decreasing, contains full UNclipped pass. Individual bucket not
+monotone, so never use stochastic domination on bucket itself.
+
+Independent tail forcing: Bernoulli odds a\_p=u\_p/(1−u\_p), A=sum
+a\_p\textasciitilde.5L, a\_max\ensuremath{\ll}1/w. Elementary symmetric identity j e\_j
+=
+Σ\_\{\textbar S\textbar=j−1\}a\_S(A−Σ\_\{p∈S\}a\_p)≥(A−(j−1)a\_max)e\_\{j−1\}.
+For j≤max k\_h≤C L gives lower e\_j/e\_\{j−1\}≥b\textgreater0 fixed.
+Hence P(T≥j−1)≤(1+1/b)P(T≥j). For forcing set U of s bits, P(U
+hits,T≥k\_h)≤prod\_U u\_p P(T≥max(0,k\_h−s)), since remaining T
+dominated by full. Iterating ratio gives ≤C\^{}s prod u\_p p\_h, also
+s≥k\_h. Expand exponential moment as positive product: E{[}e\^{}(εT+t
+Σall hits ln p/lnq)\textbar T≥k\_h{]}≤exp(C Σu\_p(e\^{}(ε+t ln
+p/lnq)−1))=O\_t(1) for ε=O(\textbar C\textbar/w)=o(1/L) and fixed
+t\textgreater0, because Σεu\_p=o(1), convex e\^{}(tx)−1≤(e\^{}t−1)x for
+0≤x≤1 and Σ logp/p\ensuremath{\ll}logq. Bucket j implies T≥k\_h AND all-hit
+cost\textgreater j−1, so weighted expectation ≤C' e\^{}(-j) p\_h (take
+t=1). This same upper for deleted/smaller rates via domination of the
+*increasing* event-plus-weight envelope.
+
+Prove actual categorical joint conditional selection. Given arbitrary
+earlier cumulative/full decreasing caps A\_h for each center and J
+nohit, choose r targets, each assigned a bucket. Fix actual target
+pattern (one-hot per column). For no-target p, other center distribution
+uniform over p−K−r remaining residue labels (one-hot), for target-hit p
+all other bits zero. Baseline other-caps mass Z under no-target
+distribution on all remaining columns positive (empty all center
+allowed). Deleting target-hit columns helps decreasing caps, so
+likelihood≥Z. Conversely restore no other center hit in each deleted
+column, preserves caps and costs independent
+factor≥1−(\textbar C\textbar−r)/(p−K−r); hence likelihood≤Z exp(ε sum
+target counts), ε=O(\textbar C\textbar/w). This holds for every fixed
+target pattern, no use of approximate joint independent rows.
+
+Marginal target law inflated Bernoulli 1/(p−K−r+1) conditioned no
+collision globally. Under independent rowwise conditioning on A\_h,
+collision-free likelihood increases: for fixed other row configs no
+collision decreasing in that row, Harris with decreasing A\_h; replace
+one row at a time. Unconditional likelihood≥exp(−O(r²
+sum\_\{p\textgreater w\}1/p²))≥exp(−O(r²/w)), from per-column collision
+probability O(r²/p²), r≤O(√B) and p\textgreater w. r²/w may grow but
+divided by r is o(1), so loss exp(o(r)) absorb into fixed factor per row
+(not full center r=\textbar C\textbar{} estimate). Individual
+P(A\_h)≥1−p\_h=1−o(1) from unclipped full pass. In ratio
+numerator/denominator cancel Z and unconditional collision
+normalization, denominator ≥Z times independent A\_h mass times
+collision probability; numerator ≤Z product weighted bucket
+expectations, dropping collision constraint for positive terms. Thus P(∩
+target E\_\{h,j(h)\} \textbar{} all earlier caps,J) ≤ ∏ C' p\_h
+e\^{}(−j(h)) uniform arbitrary deleted columns, heterogeneous caps,
+distinct target rows r≤C\_R sqrtB. Earlier incompatible assignments
+zero. Set μ=C' Σp\_h≤C c sqrtB, μ\_j=μe\^{}-j. Products mixed factorial
+binomials of bucket counts select distinct rows (different buckets
+mutually exclusive), hence conditional bound ∏ μ\_j\^{}\{r\_j\}/r\_j!.
+Under A\_\textless j cumulative passes, further condition each row
+sequentially on full pass; conditional probability fail in future
+buckets≥j at most C'`p\_h e\^{}-j, from r=1 comparison and positive sum.
+Multiply 1−p, log≥−2p, obtains P(all central pass \textbar{}
+A\_\textless j,J)≥exp(−C''μ\_j), including global mass exp(−O(μ)).
+Actual intermediate row caps paid, no random law on integers.
+
+\subsection{A.3. Outer rare relative error, unique literal tags and
+support}\label{a.3.-outer-rare-relative-error-unique-literal-tags-and-support}
+
+Let even m\_j≥max(C1 μ\_j,C2 B\^{}.48 L) nearest even, deterministic
+upper μ as above. Center bucket count Z\_j, I\_j=1\_\{Z\_j=0\}.
+Bonferroni U\_j=sum\_\{ell≤m\_j\}(−1)\^{}ell
+C(Z\_j,ell)\textgreater=I\_j≥L\_j=U\_j−G\_j, G\_j=C(Z\_j,m\_j)≥0. U\_j≥0
+and U\_j≤I\_j+G\_j. Product upper U=prod U\_j, lower U−sum\_j G\_j
+prod-other U\_i. Choose fixed C1,C2 large so
+a\_j=μ\_j\^{}\{m\_j\}/m\_j!≤exp(−(C'`+2)μ\_j−C3 B\^{}.48 L), C3 any
+desired fixed. This is immediate m!≥(m/e)\^{}m and m≥both lower bounds
+(use m≥(A+B)/2). Expand gap via U\_i≤I\_i+G\_i. For each nonempty error
+subset earliest j, preceding I product=A\_\textless j, after j replace
+other I by1. Conditional mixed factorial bound applies to all selected
+rows ≤R=sum m\_i=O(c sqrtB+B\^{}.48 L²)=O(√B); divide by actual central
+pass P, using P(A\_\textless j)/P(pass)≤e\^{}(C'' μ\_j). At most J*
+multiplicity of each subset. Relative gap ≤J* Σ e\^{}(C'\,'μ\_j) a\_j
+prod\_\{i\textgreater j\}(1+a\_i) ≤exp(−C4 B\^{}.48 L) with C4
+arbitrarily large. This avoids reciprocal rare unconditional mass. Total
+cost Σ j m\_j=O(c sqrtB+B\^{}.48 L³)=O(√B). Conditional bound (previous
+§) constants do not depend on cutoff R beyond r/w=o(1) for any fixed R
+coefficient, so choices consistent.
+
+Exterior even R\_D≈B\^{}.48. Given LOW,J,C\_pass, use independent HIGH
+rows before collision, central decreasing caps, NO collision
+probability≥1−o, hence conditional exterior factorial moments
+≤(1+o)λ\_D\^{}r/r!, giving Bonf gap exp(−Ω(B\^{}.48 L)). Lower actual
+conditional exterior pass exp(−B\^{}(.465+o)). Multiply exterior signed
+polynomial terms by actual J and replace center indicator by upper/lower
+according to sign. Number exterior terms exp(O(R\_D log
+H))=exp(O(B\^{}.48 L)); central gap chosen large enough to beat this and
+dividing by exterior conditional mass. Total full model P\_S≥exp(−C
+sqrtB), with constant uniformly chosen for fixed c≤1, and outer bracket
+expected gap relative exp(−B\^{}d). Entire argument uniform after
+deleting processed columns.
+
+For each exact selected center bucket event replace by disjoint tag
+representation: tag forces its k\_h hit columns; if \textless m LOW,
+forbid every other LOW, else forbid non-tagged LOW smaller than largest
+LOW tag; forbid non-tagged HIGH below largest HIGH tag. Thus exactly
+first k effective hits, with product of tag primes in
+(q\^{}(j−1),q\^{}j{]}. Center roots distinct at all processed primes,
+distinct-row tags cannot share forced column unless incompatible (zero).
+A selected tag tuple with J-nohit is exact conjunction of forced literal
+roots and, on other columns, forbidden root union size≤R+K\ensuremath{\ll}w. For a
+fixed tuple, exact reference probability factors. Partition remaining
+prime columns into bands with log endpoints halving from q to P and LOW
+(w,P{]}. Prime harmonic per band O(1), nohit mean O(R+K)≤C sqrtB,
+probability nohit≥exp(−C sqrtB); number bands O(L), summed log upper
+endpoints≤2 lnq+O(L). Per-band Bonferroni even T\_N≈C\_N sqrtB yields
+nonnegative upper and lower gap expectation ≤(C sqrtB)\^{}T\_N/T\_N!,
+relative to band's exact nohit ≤exp(−A sqrtB) for arbitrary A by
+choosing C\_N large. Product upper and upper-minus-sum-of-gaps lower,
+independent columns across bands; all actual pointwise and support log
+cost O(sqrtB lnq+sqrtB L), not crude number bands times lnq. Forced
+compatible columns are omitted from nohit factors.
+
+After fixing tag tuple and exact tag/nohit, some exterior hits forced,
+all remaining columns independent allowed residues of size
+p−s\_p.~Selected exterior rows ≤R\_D, each column active
+probability≤R\_D/(p−s\_p), including LOW coincident labels (one physical
+root can mark several rows). Expected total active columns O(R\_D
+L)=o(sqrtB). Arbitrary Boolean conjunction F of these literal exterior
+fail events with clipping and forced hits accounted: expand by finite
+differences on active columns, assign artificial inactive state0
+(allowed empty exists since R+K+R\_D\ensuremath{\ll}w). Coefficient
+\textbar c\_A\textbar≤2\^{}\textbar A\textbar; truncating active
+order\textless T\_E, pointwise error ≤(1+3\^{}T\_E) C(active,T\_E), zero
+below cutoff, because C(active,a)≤C(active,T\_E)C(T\_E,a) for
+a\textless T\_E and active≥T\_E; the full Boolean ≤1. T\_E≈C\_E sqrtB,
+expected error exp(−A sqrtB) for arbitrarily large fixed A since
+λ=o(sqrtB). Multiply exact nohit indicator/tag, this bound remains
+pointwise on full board. For each signed exterior monomial impose its
+literal roots first, discard incompatible tag/nohit terms actually zero;
+reapply nohit bands conditional on compatible forced columns, orient
+sign. Absolute sum of conditional expectations of exterior monomials
+≤∏(1+2 a\_p)+negligible error ≤exp(O(R\_D L))=exp(o(sqrtB)). This pays
+replacement error relative to each EXACT tag-and-nohit probability (no
+amplification by inverse rare tag probability). Sum over tags exactly
+joint bucket event probability with J, because tags unique/disjoint.
+Outer central absolute weighted bucket probabilities ≤P\_J
+exp(O(μ)+o(sqrtB)) by earlier factorial bounds, exterior number choices
+exp(o(sqrtB)). Choose inner C\_N,E large enough relative constants in
+P\_S lower, leaving relative gap exp(−B\^{}d0). The crucial improvement
+over a direct Boolean stopping bound is that true rare tag factors
+remain in EVERY error numerator. No assumption one can weigh a signed
+polynomial by event rarity without proof.
+
+Final pointwise nonnegative upper U\_S≥1\_\{S\_R\}≥lower L\_S (upper
+nonnegative because ≥indicator). Each monomial a literal consistent root
+class mod squarefree l in processed primes; any inconsistent product
+zero. Tag support sum cost≤(Σ j m\_j)lnq, other support ≤T\_E
+lnq+T\_N(2lnq+O(L)), hence ln l≤O(cB) uniformly for fixed c small. Fix
+constants first, then choose c\textgreater0 so ln l≤δ0 B, δ0 as small as
+needed (all o terms vanish for fixed c; μ≤C c sqrtB). For given modulus
+l each tag primes MUST appear in every surviving monomial of tag term,
+with assignments to actual rows at most H\^{}ω(l); other literal roles
+(nohit band, exterior active/error) bounded number per p, at most
+H\^{}O(1) labels per p.~Outer row/bucket/degree roles total exp(O(sqrtB
+L)), gap index multiplicity O(L), coefficient powers2 or3\^{}T\_E also
+exp(o(B)). Thus absolute count incl multiplicity/sign ≤exp(o(B)) (C
+H)\^{}(C'ω(l)). With p\textgreater w, ω(l)≤δ0 B/ln w, ln H=4L and ln
+w\textasciitilde L, and number l≤exp(δ0 B); choose δ0 tiny then c such
+that total \ensuremath{\ell}1≤X\^{}δ\_* for δ\_*=10\^{}-4 (\textless.0005). Constants in
+bounds independent of chosen small c (use c≤1 upper). Actual CRT
+rounding on t interval each consistent l exactly N\_R/l+O(1), even l
+exceeds interval, p∤Q; no probabilistic statement on actual n.~With
+model expected gap relative, actual M=\textbar S\_R\textbar=N\_R
+P\_S(1+O(e\^{}−B\^{}d0))+O(X\^{}δ\_*), X\^{}(1−o), same conditional
+deletion uniform. No exceptional-zero or restricted-height hypothesis is
+used.
+
+\subsection{A.4. Same-board deletion force and positive Selberg on
+common
+progression}\label{a.4.-same-board-deletion-force-and-positive-selberg-on-common-progression}
+
+Reference S decreases in hits. To restore deleted HIGH p\textgreater P
+require none of H roots, probability ≥1−H/p.~LOW p may have many
+coincident labels, cannot assume empty across all H. Given ANY feasible
+remaining LOW states and J, row h HIGH cap b\_h=c\_h−min(K\_low,h,m)≥0.
+Condition other HIGH decreasing caps on own fixed successful pattern
+≤b\_h=O(L) hits. Same literal categorical deletion/restoration estimate
+as §2 gives likelihood between common baseline Z and Z
+exp(O(HL/P))=(1+o)Z. Thus conditional chance susceptible own high
+count≥b\_h−1 ≤(2+o) raw HIGH tail for threshold, since if own pass≥1/2
+divide, otherwise raw boundary tail≥1/2 and result trivial. Under exact
+one-hot marginal own E2\^{}Khi\ensuremath{\ll}lnq/lnP=B\^{}(.5+o) by Mertens and
+deleting columns only lowers. 2\^{}(−b\_h+1)\ensuremath{\ll}2\^{}m/t\_h, m=o(L),
+∑\_\{h≤H\}1/t\_h≤∑τ(h)/(h+2)=O(L²). So sum susceptible chances
+B\^{}(.5+o); restoring one LOW p loses at most (K+that sum)/p≤B\^{}.6/p
+by union over literal roots, even if labels coincide and based on WHICH
+actual rows susceptible. Clipping only lowers loss. Holds after
+arbitrary deleted columns. Thus P\_deleted/P\_S≤Λ(d) product over
+distinct processed p\textbar d of (1−B\^{}.6/p)\^{}−1 LOW and
+(1−H/p)\^{}−1 HIGH. Each ≤2, ∑ (Λ(p)−1)/p=o(1) by w and P sizes. No
+empty LOW assumption.
+
+For arbitrary h,d, if gcd(d,Q/g\_h)\textgreater1 inconsistent else one t
+residue mod d by primitive coefficients. Delete all processed
+p\textbar d, upper U\_deleted ≥ actual S indicator (deletion helps); its
+roots coprime to d.~Force residue then literal CRT each monomial
+N\_R/(ld)+O(1), \ensuremath{\ell}1 small. Main ≤C M Λ(d)/d, rounding≤X\^{}δ\_*, uniform
+even if d huge. Need preserve rough same-progression denominator for
+final cleanup, not subtract o(M) from tiny DHR subset.
+
+Head product mathcalP(n)=∏\_\{f∈F14\}(n/f−1) positive strictly
+increasing on actual n, \textless(2X)\^{}14. Every head q-rough proxy;
+for squarefree d composed of primes\textgreater q, each p has 14
+distinct roots n≡f modp, p\textgreater H. All prefix moduli coprime
+d.~Direct expand upper/lower, actual count of d\textbar P
+=M·14\^{}ω(d)/d+O(M ε\_X·14\^{}ω(d)/d + X\^{}δ\_*14\^{}ω(d)), ε\_X
+superpoly-small e\^{}−B\^{}d0+X\^{}(−1+δ\_*+o). Sum errors weighted
+C\^{}ω(d) through X\^{}.9995: harmonic Euler product B\^{}O(1) for main
+relative error, ∑\_\{d≤X\^{}λ\}(14C)\^{}ω≤X\^{}(λ+o),
+λ=.9995\textless1−δ\_*, hence O\_A(M B\^{}-A) all A. Actual arithmetic
+on the SAME integer set of small relative density, no BV of primes.
+Local dimension14 g=14/p for p\textgreater q, zero below, ordinary
+Mertens uniformly dimension bound V(w1)/V(z1)≤(ln z1/ln
+w1)\^{}14(1+O(1/ln w1)) for all w1≥2 (zero small primes only reduce
+upper), actual V(z)\ensuremath{\asymp}(lnq/lnz)\^{}14 for fixed-power z. DHR applicable
+with X parameter M, a=.999, μ0=14.03, aμ0=14.01597\textgreater14, so
+P\textless(2X)\^{}14≤M\^{}(aμ0). Take ξ=β14∈(28,52.5),ζ=.8, av=ξ+ξ/ζ−1,
+au=ζ+1−ζ/ξ. Then 1/a\textless u\textless v\textless118 and
+v(a−1/u)=ξ−1\textgreater27; actual z\_s=M\^{}(1/v)≥X\^{}(1/120),
+y\_s=M\^{}(1/u), level D=M\^{}a/(ln M)\^{}A \textless X\^{}.9995. Upper
+sub-sieve for forced p∈{[}z\_s,y\_s) D/p≥z\_s, remainders r(pd) weighted
+summing p,d ≤ω(pd)C\^{}ω(pd) aggregate already paid; no independent
+prime law needed. Richert score
+74−aμ0u−Σ\_\{z\_s≤p\textless y\_s,p\textbar P\}(1−lnp/lny\_s)≤74−ω(P)
+using logP/log y\_s≥distinct factor sum, so only ω≤73 can contribute
+positive score. DHR lower and upper eqs19,20 give M V\_s times
+{[}(74−aμ0u)f14(av)−14∫\_u\^{}v F14(v(a−1/s))(1−u/s)ds/s+o(1){]}
+(ordinary PNT/Mertens Stieltjes on compact fixed exponent interval).
+Johnston--Thomas corrected Lemma2.6 threshold N=aμ0u−1+κ integral/fκ(av)
+\textless(1+ζ)μ0−15−(μ0−14)ζ/ξ +(14+ζ)ln(ξ/ζ) since ξ=β14, f14(ξ)=0.
+Bound ln(ξ/ζ)\textless ln(525/8)\textless21/5 (positive Taylor
+exponential) and drop negative term:
+\textless36207/500=72.414\textless73. Exact fixed positive margin and
+score upper74 imply ≥c5 M V0 actual rough head endpoints with ω≤73,
+V0=(lnq/B)\^{}14. No square premise used in DHR (distinct ω only now).
+
+For cleanup actual rough condition B\_all means every head
+prime≥X\^{}(1/120). Choose δ\_s=.001, Δ=X\^{}(δ\_s/2),
+Y'=X\^{}(δ\_s/(8·14)), q\textless Y'\textless X\^{}1/120, primes
+q\textless p≤Y', p∤d.~g(p)=14/p, b(p)=g/(1−g), multiplicative
+squarefree, G=Σ\_\{a≤Δ\}b(a) supported there.
+λ\_a=μ(a)b(a)/g(a)·Σ\_\{e≤Δ/a,(e,a)=1\}b(e)/G. λ1=1,
+\textbar λa\textbar≤∏(1−g(p))\^{}−1≤2 because even maximum \#p≤lnΔ/lnq
+and p\textgreater q. W\_d=(Σ\_\{a\textbar P\}λa)\^{}2 nonnegative and
+≥indicator B\_all. Exact identity
+g({[}a,e{]})=g(a)g(e)Σ\_\{l\textbar(a,e)\}1/b(l); Möbius inversion gives
+Σ\_\{l\textbar a\}λa g(a)=μ(l)b(l)/G, energy exactly1/G. Under full
+Euler b-weight expected log a=Σ g(p)logp ≤14 logY'+O(1)≤(1/3)logΔ
+eventually, so truncated G≥1/2 full Euler. Thus energy\ensuremath{\ll}V0 Ψ(d), where
+Ψ(p)=(1−14/p)\^{}−1 when deleted from this high Selberg, else1,
+∑(Ψ(p)−1)/p=o(1). On actual n use one product U\_deleted·W\_d·1\_force
+(all upper factors nonnegative BEFORE signed expansions), not multiply
+separate probability bounds. After expansion d, prefix moduli l and
+e={[}a,b{]} pairwise coprime (e\textgreater q and omitted d-primes,
+deleted prefix p\textbar d), exact CRT main factors identical prefix
+expectation times energy, no hidden signed substitution. Error \ensuremath{\ell}1
+≤X\^{}δ\_* · Δ\^{}\{2+o\}=X\^{}(δ\_*+δ\_s+o) since \textbar λ\textbar≤2
+and root multiplicity14\^{}ω(e)=X\^{}o. Divide by M V0; uniform
+count(S\_R∩B\_all∩\{legal h,d\textbar V\_h\})/(M
+V0)\ensuremath{\ll}Λ(d)Ψ(d)/d+X\^{}(−1+δ\_*+δ\_s+o). Dropping legal restriction only an
+upper, valid even h large/absorbed prime. DHR lower is in SAME
+B\_all∩S\_R; this is exactly needed denominator, not o(M) deletion on
+rare B\_all subset.
+
+\subsection{A.5. Genuine prime powers, all late, and squarefree P73 on
+same
+integers}\label{a.5.-genuine-prime-powers-all-late-and-squarefree-p73-on-same-integers}
+
+Clipping artefact for any h≤H means ≥m+1 distinct LOW hits. Force
+product d of chosen m+1 primes, Σ LOW ΛΨ/p=O(1) (Ψ=1 below q), main
+bound ≤O(1)\^{}(m+1)/(m+1)!=B\^{}(-1000+o) by m definition. Number
+products≤P\^{}(m+1)=X\^{}o; H polylog times rounding negligible. Hence
+o(M V0) removals unclip all actual distinct caps.
+
+For h≤H distinct true cap passes but selected full powers overflow,
+w-rough normalized selected s=prod\_\{w\textless p≤q\}p\^{}v\_p(V\_h),
+τ(s)\textgreater t\_h and some p²\textbar s. For each such marked p
+multiply 1\_\{p²\textbar V\_h\} with divisor pairing
+τ(s)≤2Σ\_\{e\textbar s,e≤sqrt(s)\}1. Force
+d={[}e,p²{]}≤sqrt(2X)q²=X\^{}(.5+o), sum h with 1/t\_h. Uniform rounded
+errors power-small (≤sqrt(2X) q e choices per h, H polylog). Positive
+main extending e to all w\textless p'≤q, ΛΨ factors multiplicative over
+support ≤2 each with reciprocal excess o(1). Local marked p sum over
+exponent 0,1,2 contributes3/p², higher geometric, other Euler \ensuremath{\ll}lnq/W;
+total \ensuremath{\ll}(lnq)/(W w) by ∑\_\{p\textgreater w\}p\^{}-2\ensuremath{\ll}1/w.
+∑\_\{h≤H\}1/t\_h=O(L²), gives o(M V0). For J nohit selected product just
+g\_h already paid. Thus genuine full selected prime powers on all h≤H,
+not just distinct tags.
+
+Full legal late h\textgreater H, τ(n−h)≤τ(h)τ(V\_h). f2(p\^{}j)=2j+1,
+multiplicative, τ(v)\^{}2=Σ\_\{d\textbar v\}f2(d). Normalized local
+divisor exponent mean e(4e+5)/(6(e+1))≤(3/4)e for each e≥1 (direct
+finite sum). Thus weighted mean logd≤(3/4)logv, Markov gives ≥1/7 weight
+d≤v\^{}(7/8), so τ(v)\^{}2≤7Σ\_\{d\textbar v,d≤v\^{}(7/8)\}f2(d), also
+v=1. Force truncated d up to(2X)\^{}7/8. Euler product with ΛΨ
+reciprocal excess o1 gives O(B³); f2(d)=d\^{}o, summed rounding
+X\^{}(−1/8+δ\_*+δ\_s+o)=o(1), uniform h. Markov/union summed weighted
+τ(h)\^{}2/(h+2)\^{}2 for all h\textgreater H (legal actual subset).
+Since τ²≤d4 multiplicatively, tail O(ln³ H/H) by divisor product
+hyperbola; main O(B³ ln³ H/H)=o(1) and rounding similarly summable, NOT
+multiplying unweighted by 2X. Covers final h=n−1 and absorbed small
+prime case. No h\textgreater H excluded except illegal h≥n.
+
+Finally on rough DHR output any p²\textbar V\_f has p≥X\^{}1/120 and
+p≤sqrt(2X), exact actual one t root modp² (p∤Q). Raw count over all R of
+such squares O(N\_R X\^{}(-1/120)+sqrt X)=o(M V0), since M≥N\_R e\^{}(−C
+sqrtB) and V0 fixed B\^{}-7 times constant. Different positive heads
+cannot share any such prime (divides f−g≠0 with
+\textbar f−g\textbar\textless24). Therefore all squarefree, pairwise
+coprime, ω(P)=Ω(P)≤73. All removals total o(M V0) from one already
+genuine DHR lower c5 M V0, no intersection of independently selected
+populations. Actual final n count X\^{}(1−o), all ordinary sufficiently
+large X fixed c\textgreater0. t\_f\textless4 requires literal head
+primes in full original, P73 not P14; unselected p\textgreater q
+early/mid remains open. This proves the stated partial theorem; it does
+not resolve the unrestricted problem.
+
+\subsection{A.6. A capacity estimate for integer
+offsets}\label{a.6.-a-capacity-estimate-for-integer-offsets}
+
+Let s\_w(h)=∏\_\{p≤w\}p\^{}\{v\_p(h)\}, A\_w(h)=τ(s\_w(h)), W=log w. Let
+J denote the sum of jumps of a Poisson point process on (0,1{]} with
+intensity dt/t. Define r\_w(h)=h/A\_w(h)≥1, N\_w(Y)=\#\{h≥1:r\_w(h)≤Y\}.
+For every fixed compact subinterval of u\textgreater0, uniformly
+therein,
+
+N\_w(w\^{}u)/(w\^{}u W) → e\^{}γ P(J≤u). (1)
+
+Proof, including the moving local-scale seam (mere weak convergence of a
+log-scale transform would not imply (1)). The Dirichlet series,
+absolutely convergent at σ=Re s\textgreater1, is
+
+D\_w(s)=∑\_h r\_w(h)\^{}(−s)=ζ(s)∏\_\{p≤w\} U\_p(s),
+U\_p(s)=(1−p\^{}(−s)) ∑\_\{e≥0\}(e+1)\^{}s p\^{}(−es).
+
+In a fixed small complex neighborhood of 1, each of the finitely many
+small-prime factors is analytic nonzero; for sufficiently large p,
+
+log U\_p(s)=(2\^{}s−1)p\^{}(−s)+O(p\^{}(−2σ)), and the derivative of the
+error is O((1+log p)p\^{}(−2σ)).
+
+These follow by uniformly bounding the tails e≥2 and their derivatives
+on the neighborhood. At s=1, U\_p(1)=(1−1/p)\^{}−1. For s=1+λ/W, λ=1+iv
+fixed, subtract log at 1; the total differentiated error tends to zero,
+and (2\^{}s−1)−1=O\_λ(1/W). By the harmonic prime sum and partial
+summation, sum\_\{p≤w\}(p\^{}(−λ/W)−1)/p → ∫\_0\^{}1 (e\^{}(−λt)−1)dt/t.
+For example on {[}ε,1{]} the harmonic-prime mass tends to dt/t, and on
+t≤ε the integrand is O\_λ(t), giving O\_λ(ε) by the bound
+∑\_\{p≤w\^{}ε\} log(p)/p=O(εW). Mertens product and the zeta pole
+therefore give
+
+D\_w(1+λ/W)/W² → e\^{}γ E{[}e\^{}(−λ J){]}/λ. (2)
+
+The jump sum is finite almost surely (expectation 1), with Laplace
+transform exp(∫\_0\^{}1(e\^{}(−λt)−1)dt/t) by first truncating jumps at
+ε\textgreater0. Its distribution is continuous: with probability 1−ε
+there is at least one jump in (ε,1{]}, and their conditional sum has a
+density; then let ε→0. The optional Dickman identification is the
+standard Laplace identity (or follows from the differential equation for
+this Laplace transform), not needed in inequalities.
+
+To invert locally, take smooth φ(v) on v\textgreater0 constant near 0
+and zero beyond a compact upper endpoint. Its Mellin transform φhat(s)=∫
+φ(v)v\^{}(s−1)dv decays to arbitrary polynomial order in \textbar Im
+s\textbar{} on 1≤σ≤2 by integration by parts. Mellin inversion and
+absolute convergence give Sφ(Y)=∑\_h φ(r\_w(h)/Y) as the integral
+D\_w(s)Y\^{}s φhat(s)/(2πi) on σ=1+1/W.
+
+Uniform domination on the rescaled small-imaginary part: for
+sufficiently small \textbar Im s\textbar≤t0 and large W,
+Σ\_\{p≤w\}p\^{}(−s)=log ζ(s)+O(1). Indeed the full higher prime-power
+terms sum O(1), and the absolutely bounded omitted tail
+Σ\_\{p\textgreater w\}p\^{}(−1−1/W)=O(1) by Chebyshev and partial
+summation after log p/W scaling. The Euler logarithm near 1 is
+−log(s−1)+O(\textbar s−1\textbar); multiply by
+(2\^{}s−1)=1+O(\textbar s−1\textbar) and the additional term stays
+bounded. Thus \textbar D\_w(s)\textbar≤C \textbar s−1\textbar\^{}−2;
+after rescaling t=v/W the dominating kernel in Sφ/(YW) is C/(1+v²) on
+compact u.
+
+For \textbar t\textbar≥t0 one has, uniformly in w and on σ=1+1/W,
+\textbar Σ\_\{p≤w\}p\^{}(−s)\textbar{} \ensuremath{\ll}\_\{t0\} 1+log
+log(3+\textbar t\textbar). To see this, split at M=exp(C0
+log²(3+\textbar t\textbar)) with C0 a sufficiently large absolute
+constant. If M≥w only the harmonic bound for small primes is needed.
+Otherwise partial summation of the classical PNT with error O(x exp(−c
+sqrt(log x))) on (M,w{]} gives total error O(1) because the integration
+derivative is bounded by (1+\textbar t\textbar)x\^{}(−σ−1) and C0 can
+absorb this factor. The main integral ∫\_\{log M\}\^{}W
+e\^{}(−(σ−1+it)y)dy/y is O(1/(\textbar t\textbar log M)) by integration
+by parts. Small primes cost O(1+log log(3+\textbar t\textbar)). On the
+line with \textbar t\textbar≥t0, ζ(s)\ensuremath{\ll}\_\{t0\}1+\textbar t\textbar{} by
+elementary sum-integral formula; uniformly in t the large-p log U
+expansion (without derivatives) has O(p\^{}(−2σ)) error because
+\textbar(e+1)\^{}s\textbar=(e+1)\^{}σ. Finitely many small p bounded
+directly. Hence D\_w(s) grows at most polynomially in
+\textbar t\textbar{} uniformly in w. This part of the Mellin integral
+divided by YW tends to zero.
+
+Now set Y=w\^{}u. For small imaginary part use (2), rescale and
+dominated convergence (uniform on compact u, since e\^{}u bounded and
+Fourier transform convergence uniform by the L1 dominating kernel). The
+inverse Laplace transform E e\^{}(−λJ)/λ is the continuous CDF of J; its
+transform on Re λ=1 is integrable here by the same (2) and domination.
+φhat(1+λ/W)→φhat(1)=∫φ, hence Sφ(w\^{}u)/(w\^{}u W)→(∫φ)e\^{}γ P(J≤u).
+Squeeze 1\_\{v≤1\} with smooth φ± having integrals arbitrarily close to
+1 from opposite sides, proving (1).
+
+Global envelope for uniform tails: r\_w(h)≥h/τ(h), and for Y≥1,
+N\_w(Y)≤\#\{h:h/τ(h)≤Y\}\ensuremath{\ll} Y log²(2Y). (3) For large Y use Rankin
+s=1+1/log Y and Euler product ∑(τ(h)/h)\^{}s ≤ C ζ(s)\^{}(2\^{}s) via
+first prime term 2\^{}s/p\^{}s and summable higher terms, so ≤ C
+log²(2Y). For bounded Y same bound by finiteness. No unproved
+smooth-number formula used.
+
+\subsection{Reproducible checks and
+limitations}\label{reproducible-checks-and-limitations}
+
+The accompanying code supplies exact controls for the bracket,
+arithmetic and moment inequalities, including genuine marked
+progressions. They do not prove asymptotic statements by simulation.
+
+\subsection{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://www.erdosproblems.com/647}{Erdős Problems, problem 647},
+  original mathematical question.
+\item
+  Franze and Kao, \href{https://arxiv.org/abs/1812.11280}{Almost-prime
+  values of reducible polynomials at prime arguments}, §4 equations (19)
+  and (20), for the unweighted DHR upper and lower sieve estimates (the
+  underlying Diamond--Halberstam theorem).
+\item
+  Johnston and Thomas, The sum of a prime power and an almost prime,
+  Forum Mathematicum 38 (2026), 447--466,
+  \href{https://doi.org/10.1515/forum-2025-0172}{DOI
+  10.1515/forum-2025-0172}, §2.3 Lemmas 2.6 and 2.7, especially the
+  corrected parametrization and integral bounds. We use only the
+  integral bounds, not a squarefreeness premise.
+\item
+  Classical prime number theorem, Mertens's theorem and Chebyshev
+  bounds, used explicitly in the argument and Appendix A.
+\end{itemize}
+
+\end{document}
