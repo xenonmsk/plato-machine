@@ -167,3 +167,4 @@ html:lang(ru) .questionhead .lead h1{font-size:clamp(34px,4.6vw,76px);line-heigh
  html:lang(ru) #research .tabs button{padding:6px 4px;font-size:12px}
  .hero .actions .action{gap:9px}
 }
+.block > .actions > .inline{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
