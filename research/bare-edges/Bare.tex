@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{15,75,82}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\sffamily\color{ink}PLATO MACHINE\quad / \quad GRAPH THEORY}
+\rhead{\small\sffamily Clique transversals}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\N}{N}
+\begin{document}
+{\huge\bfseries A clique transversal bound for graphs\\[3pt] with bipartite bare edges\par}
+\smallskip
+{\sffamily Plato machine \hfill Research manuscript \quad 29 December 2026}
+
+\textbf{Abstract.}
+Consider the edges of a finite simple graph that lie in no triangle.
+If these edges form a bipartite graph, at least eight vertices
+lie in no triangle, and the graph has at least 67 vertices, we can
+retain 14 vertices without retaining any whole maximal clique of
+size at least two. We prove this by matching local exchanges within
+a colour class to the cost of blocking exchanges from outside it.
+No Ramsey number, extremal choice of the graph or computer search
+is needed.
+
+\head{1. Statement}
+A clique is \emph{relevant} if it has at least two vertices and is
+inclusion-maximal in the original graph $G$. Call a set \emph{free}
+if it contains no relevant clique. Write $b(G)$ for the maximum
+size of a free set, so $n-b(G)$ is the minimum size of a vertex set
+meeting every relevant clique. An edge is \emph{bare} if it has no
+common neighbour at its ends. Let $B$ be the spanning graph of these
+edges and $P$ the vertices lying in no triangle of $G$.
+
+\textbf{Theorem.} If $n=|V(G)|\ge67$, $|P|\ge8$ and $B$ is bipartite,
+then $b(G)\ge14$.
+
+The question of Erd\H os, Gallai and Tuza [1, 2] asks whether
+$b(G)\ge H(n)$, where $H(n)$ is the minimum independence number of a
+triangle-free graph on $n$ vertices. Our result rules out failures
+with $H(n)=14$ under the displayed structural hypotheses. It gives
+no reduction of all failures to this family.
+
+Suppose to the contrary that $b(G)\le13$. Every open neighbourhood
+is free because its centre extends every clique in it. Thus
+$\Delta(G)\le13$. Fix a colour class $U$ of $B$ and put $u=|U|$,
+$A=P\cap U$, $a=|A|$, $F=G[U\setminus A]$, $d=13-a$.
+The vertices of $A$ are isolated in $G[U]$. Every relevant clique
+in $U$ has size at least three, and $\Delta(F)\le d$ since
+$A\cup N_F(v)$ is free for each $v\in F$.
+
+Choose a largest free set $S$ in $U$, breaking ties by minimizing
+its number of induced edges. Then $A\subseteq S$. Write
+$S_0=S\setminus A$, $s=|S|$, $b=|S_0|$, $Y=U\setminus S$, $D=|Y|$.
+For $y\in Y$ let $C_y=N_G(y)\cap S_0$ and $c_y=|C_y|$.
+A \emph{trace} at $y$ is a set $K\setminus\{y\}$ for a relevant
+clique $K\subseteq S\cup\{y\}$ containing $y$. Traces exist, have
+size at least two, and are maximal cliques in $G[C_y]$.
+Deleting a set from $S$ allows $y$ to be added precisely when
+it meets every trace.
+
+\newpage
+\head{2. Counting exchanges inside one class}
+
+Let $n_i$ count the vertices $y$ with $c_y=i$ and set
+$L=\sum_{y\in Y}\max(0,c_y-4)$. Put $e=e(G[S_0])$. We use the slack
+\[
+ T=\sum_{x\in S_0}\deg_F x-4D=2e-2n_2-n_3+L.
+\]
+We claim
+\[
+ T\ge n_3+L,\qquad 4D+T\le db,\qquad
+ T\le1\ \Longrightarrow\ D\le b+1. \tag{1}
+\]
+
+Charge a directed edge $x\to z$ in $S_0$ to $y$ only when $x$ belongs
+to every trace at $y$ and some trace contains both $x,z$. If $c_y=2$,
+charge both directions of the unique pair. If $c_y=3$ and the contacts
+form a triangle, the only trace is the triple. Charge all six directions.
+Otherwise the traces for $c_y=3$ are one edge or two edges sharing
+a vertex. Charge both directions of a single edge, or both arrows
+from the common vertex in the two-edge case.
+
+No arrow can be charged twice. Indeed, if $y,y'$ both use $x\to z$
+and are nonadjacent then replacing $x$ by both enlarges $S$.
+If they are adjacent and either charge comes from a two-element
+trace, the other vertex extends the corresponding maximal triangle.
+In the remaining case both traces are triples. Their third contacts
+must differ, again by maximality. The only common contact remaining
+after removing $x$ is $z$. Any newly contained clique using both
+$y,y'$ is therefore extended by $x$. This again enlarges $S$.
+The argument also applies to any extra charges arising from
+two-element traces with swappable origin. Counting the arrows proves
+$2e\ge2n_2+2n_3$, yielding the first two inequalities in (1).
+
+For the last implication, a vertex with two contacts can replace
+either endpoint of its pair. By the tie-break both endpoints have
+degree one inside $S_0$, since the replacement adds just one edge.
+These $m=n_2$ disjoint isolated pairs are distinct by the arrow count.
+Let $R$ be the remaining vertices of $S_0$, and $e'=e(G[R])$.
+Then $T=2e'-n_3+L$ and $e'\le T$.
+
+Suppose $T\le1$. Every $c_y\le5$. Every vertex with more than two
+contacts needs a trace wholly in $R$. Otherwise all its traces are
+among at most two isolated pairs. Remove one endpoint of each such
+pair and insert their two-contact vertices together with $y$.
+Each inserted two-contact vertex is nonadjacent to $y$, by maximality
+of its triangle. Two such vertices share no retained contact, and
+their pair cannot be relevant inside $U$. The insertions enlarge $S$,
+a contradiction.
+
+Thus if $e'=0$, $D=m$. If $e'=1$, every other vertex uses the unique
+edge in $R$ as a trace and at most one isolated pair. All these
+vertices are mutually nonadjacent by maximality of their triangles.
+At most one can occur for each choice of the extra pair, including
+none. Two with no extra pair replace an endpoint of the edge in $R$.
+Two with the same extra pair replace one endpoint of each trace
+together with the two-contact vertex of that pair, as above.
+Hence $D\le 2m+1\le b+1$.
+
+\newpage
+\head{3. When the free set has size thirteen}
+
+Assume $s=13$. Each vertex outside $U$ must have a neighbour in $S$.
+If it has just one, say $x$, the edge to $x$ must be bare.
+Call $x$ marked. Two such outside vertices with the same mark
+would be nonadjacent and could replace $x$ together. Thus the number
+of marks equals the number of outside vertices with just one contact.
+
+Let $M$ be the number of unmarked vertices of $S$,
+$\ell$ the number of unmarked vertices of $S_0$, and put
+\[
+ \delta=\sum_{x\in A}(13-\deg_G x),\qquad g=117-n-u .
+\]
+Counting incidences at $S$ inside and outside $U$ gives
+\[
+ 4D+T+2(n-u)-(13-M)\le 13^2-\delta,
+ \qquad T+M+\delta\le 2g. \tag{2}
+\]
+Here $D=u-13$. We next show
+\[
+ 2D\le d\ell+2T . \tag{3}
+\]
+
+A marked vertex cannot be replaced by a single $y\in Y$.
+Otherwise add both $y$ and the associated outside vertex in place
+of the mark. The mark meets every trace at $y$, so is adjacent to $y$.
+The two inserted vertices are nonadjacent because the outside edge is bare.
+More generally, if two marked contacts of $y$ meet all its traces,
+remove those two marks and add $y$ and their two outside vertices.
+The latter have no retained contact in $S$ and neither is adjacent
+to $y$. Their own pair cannot be a relevant edge because the
+opposite class is independent in $B$. Again we obtain a larger
+free set. This uses the bipartition of the \emph{original} bare edges.
+
+Count the vertices of $Y$ with fewer than two unmarked contacts.
+Vertices with $c_y=2$ cannot occur in this count since both endpoints
+are swappable. Vertices with $c_y=3$ or $c_y\ge5$ contribute at most
+$n_3+L$. Consider $c_y=4$. If all four contacts were marked, we
+could leave two contacts which do not form a trace and delete the
+other two. Such a pair exists because six pair traces would make
+the four contacts a clique, contradicting maximality of each pair.
+
+If just one contact $x$ is unmarked, deleting any two of the
+three marks must leave a trace. Each pair comprising $x$ and a mark
+is therefore a trace. The marks are pairwise nonadjacent by
+maximality, so every trace contains $x$. Charge three additional
+arrows from $x$ to those marks. They are distinct from all previous
+charges by the same argument in Section 2.
+
+Writing $h$ for the number of these last vertices gives
+$2e\ge2n_2+2n_3+3h$, hence $T\ge n_3+L+3h$.
+At most $T$ vertices have fewer than two unmarked contacts.
+Counting the remaining incidences at the $\ell$ unmarked vertices
+proves (3). In particular, for $d\ge2$,
+\[
+ 2D\le d(2g-\delta)-(d-2)T . \tag{4}
+\]
+
+\newpage
+\head{4. The two class sizes cannot add up}
+
+First, $u=s+D\le13+\lfloor d^2/4\rfloor$ by (1). If $s\le11$
+then $u\le11+\lfloor 11\cdot13/4\rfloor=46$. If $s=12$, at most
+two outside vertices have no neighbour in $S$. Among any three
+there is a pair which is not a relevant edge, since three pairwise
+adjacent vertices form a triangle. Such a pair without contacts
+could be added to $S$. Hence
+\[
+ 13\cdot12\ge4(u-12)+n-u-2,\qquad 3u\le206-n .
+\]
+This gives $u\le46$ as well.
+
+If $u\ge47$ then $s=13$, $d\ge12$, $D\ge34$ and $g\le3$.
+By (4), $68\le6d-(d-2)T$, forcing $T=0$ for $d=12,13$.
+This contradicts (1). Thus $u\le46$ always.
+
+For $2\le a\le7$, equality in $u\le13+\lfloor d^2/4\rfloor$
+would force $s=13$, $T\le1$ and $D=\lfloor d^2/4\rfloor>d+1$
+since $6\le d\le11$. Again (1) excludes equality. We obtain
+\[
+\begin{array}{c|rrrrrrrrr}
+a &0&1&2&3&4&5&6&7&\ge8\\ \hline
+u\ \text{at most}&46&46&42&37&32&28&24&21&19
+\end{array}
+\]
+The two classes contain at least eight vertices of $P$ in total.
+The only way their sizes can sum to at least 67 is the split
+$1+7$, with class sizes $46+21$ and $n=67$.
+
+Use the class of size 46 as $U$. Here $a=1$, $d=12$ and $s=13$
+since $s\le12$ would give $u\le12+12\cdot11/4=45$.
+Now $D=33$ and $g=4$. Since $D>b+1$, (1) gives $T\ge2$.
+By (4),
+\[
+ 66\le96-12\delta-10T\le76-12\delta .
+\]
+It follows that $\delta=0$. The unique vertex of $A$ has degree
+13. Its neighbours all lie across the partition and form an
+independent set. At least six are among the 14 vertices outside
+$P$ in that class. Select six of them and any seventh vertex
+among those 14. Every triple in this selection contains two of
+the independent six. Thus the selection is triangle-free. Adding the
+seven isolated vertices of $P$ in that class gives a free set
+of size 14, a contradiction. \hfill$\square$
+
+\small
+\textbf{References and scope.}
+[1] P. Erd\H os, T. Gallai and Zs. Tuza, \href{https://doi.org/10.1016/0012-365X(92)90681-5}{Covering the cliques of a graph with vertices}, Discrete Math. 108 (1992).
+[2] \href{https://www.erdosproblems.com/151}{Erd\H os Problems, no. 151}.
+This manuscript develops an exchange argument from the Plato machine project. AI agents contributed to the proof and writing. External review is pending.
+\end{document}
