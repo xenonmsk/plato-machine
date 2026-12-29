@@ -28,3 +28,30 @@
 }
 .cathead,summary{display:grid;grid-template-columns:2.1fr 1fr 1.6fr 1fr 22px;gap:10px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cathead{color:var(--muted)}summary{font:400 14px var(--mono);cursor:pointer}summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{background:#f6f8fa}details[open] .plus{transform:rotate(45deg)}.record{padding:26px 0;overflow-wrap:anywhere;border-bottom:1px solid}.record code{display:block;font:13px/1.6 var(--mono);color:#555;padding-right:5%}.record p{margin-bottom:9px}.record .actions{margin-top:18px}.note{margin:20px 0}#empty{padding:26px 0}.story .actions,.case .actions{flex-wrap:wrap}.hero,.scene{min-width:0}summary span{overflow-wrap:anywhere}
 @media(max-width:620px){.cathead,summary{grid-template-columns:2.2fr .8fr 1.8fr 1fr 18px;gap:4px;font-size:clamp(9px,2.55vw,13px)}.cathead{letter-spacing:0}.filter input{min-width:120px}.micro{font-size:10px}.hero h1{letter-spacing:-.057em}.ctrl .micro{gap:5px}.ctrl{gap:6px}.scene .scrub{min-width:10px}.scene .ic{width:14px}.scene button{width:26px}}
+
+/* The opening plate uses one consistent projection for all three bodies. */
+.hero .chart{height:clamp(420px,36vw,615px)}
+.hero .scene{margin-left:-2%;margin-right:-2%}
+.hero .chart:before,.hero .chart:after{opacity:.55}
+.hero{padding-top:clamp(38px,4.6vw,76px);padding-bottom:clamp(44px,4.8vw,90px);grid-template-columns:43fr 57fr}
+.hero h1{font-size:clamp(61px,6.4vw,106px);line-height:.954;letter-spacing:-.048em;margin:.42em 0 .28em}
+.hero .intro{max-width:440px}.hero .copy{position:relative;z-index:2}.ctrl button,.ctrl a{touch-action:manipulation}.hero .ctrl{margin:19px 2.4% 0}
+.hero+.focus{padding-top:38px;border-top:1px solid var(--ink)}.focus .sectionhead{border-bottom:1px solid var(--line)}.story h3+p{margin-top:14px}
+.case>span{align-self:start}.case h4{font-weight:580}.focus h2{font-size:clamp(36px,3.4vw,50px)}
+.scene #tag{white-space:nowrap}
+@media(min-width:1000px){.hero .chart{margin-inline:-2.5%}.hero .scene{margin-left:-3%}.hero .ctrl{margin-inline:1.5%}.hero .actions{gap:22px}}
+@media(max-width:1020px){.hero .chart{height:clamp(300px,34vw,380px)}.hero .actions{gap:14px}.hero .action{gap:12px;padding-inline:16px}.hero h1{font-size:clamp(43px,6.36vw,65px)}.hero .intro{max-width:36ch}.hero .copy{max-width:100%}}
+@media(max-width:760px){.hero{display:flex;flex-direction:column;gap:31px;align-items:stretch;padding-top:33px;padding-bottom:31px}.hero .copy{padding-bottom:0}.hero .chart{height:auto;aspect-ratio:1.53}.hero .scene{margin:0}.hero h1{font-size:clamp(52px,12.8vw,74px)}.hero .intro{max-width:40ch}.hero .ctrl{margin:8px 0 0}.hero .actions{gap:23px;margin-top:24px}.hero+.focus{padding-top:28px}}
+@media(max-width:420px){.ctrl .micro b{display:none}.hero .intro{font-size:16px}.hero .action{padding:13px 16px}.scene .ctrl .group{gap:0}}
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:out .19s ease-in both}::view-transition-new(root){animation:in .36s ease-out both}
+@keyframes out{to{opacity:0}}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.record, .copy,.lead{animation:reveal .55s cubic-bezier(.23,.68,.3,1) both}
+}
+
+.readout{display:flex;justify-content:space-between;color:#676c6e;font:11px/1.6 var(--mono);margin:5px 1.5%}
+.atlas .readout{display:none}
+@media(max-width:760px){.readout{font-size:10px;margin:0}}
+.case .actions a:first-child{border-radius:2px}.tabs button{border-radius:3px}

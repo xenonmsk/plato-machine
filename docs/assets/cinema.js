@@ -8,16 +8,16 @@
  */
 (() => {
   'use strict';
-  const { PI, sin, cos, min, max, sqrt, abs, hypot, exp, atan2, floor } = Math;
+  const { PI, sin, cos, min, max, sqrt, abs, hypot, exp, floor } = Math;
   const tau = 2 * PI;
   const mix = (a, b, t) => a + (b - a) * t;
   const clamp = x => max(0, min(x, 1));
   const step = (a,b,t) => { const q=clamp((t-a)/(b-a)); return q*q*(3-2*q); };
   const fract = t => t - floor(t);
   const palette = [
-    { edge:[20,57,129], mid:[65,130,221], lit:[154,208,255], wave:'#3278d0', mist:'#79b4ff' },
-    { edge:[141,44,28], mid:[242,108,75], lit:[255,194,150], wave:'#dc6444', mist:'#ff9875' },
-    { edge:[8,79,83], mid:[47,167,145], lit:[143,238,217], wave:'#169683', mist:'#65d0bd' }
+    { tint:[.48,.71,1.0], wave:'#516eaa', mist:'#a9b6ce' },
+    { tint:[1.0,.64,.46], wave:'#c67450', mist:'#d5b4aa' },
+    { tint:[.56,.79,.76], wave:'#47776d', mist:'#b7c4bb' }
   ];
   const surface=(w,h=w)=>{
     const c=document.createElement('canvas');
@@ -34,39 +34,41 @@
   }
   // The pigment controls refracted body light. The bright upper strip is
   // a soft rectangular source reflected in the curved dielectric surface.
-  function sphere({edge,mid,lit}) {
-    const n=128,c=surface(n),g=c.getContext('2d'),img=g.createImageData(n,n);
+  function sphere({tint}) {
+    // Precompute the spherical normal field, a dielectric coat and an
+    // illuminated ceramic core in linear light. No external environment texture.
+    const n=192,c=surface(n),g=c.getContext('2d'),img=g.createImageData(n,n);
+    const soft=(x,s)=>exp(-x*x/(s*s));
     for(let i=0;i<n*n;i++){
       const x=(i%n+.5)*2/n-1,y=(floor(i/n)+.5)*2/n-1;
-      const r2=x*x+y*y,r=sqrt(r2);
+      const r=hypot(x,y);
       if(r>=1)continue;
-      const z=sqrt(1-r2);
-      const lp=-.52*x-.74*y+.418*z;
-      const tangent=.812*x-.583*y;
-      const lobe=-.58*x-.815*y;
-      const windowX=2*z*(.856*x-.517*y), windowY=2*z*(.517*x+.856*y);
-      const windowZ=2*z*z-1;
-      const soft=(x,s)=>exp(-x*x/(s*s));
-      const cap=step(-.97,-.90,windowY)*step(-.42,-.54,windowY)*
-        step(.64,.49,abs(windowX+.04))*step(-.15,.2,windowZ);
-      const secondary=soft(windowX+.89,.075)*step(-.16,.08,windowZ)*soft(windowY-.10,.75);
-      const spread=soft(lp-.91,.19)*.24;
-      const gleam=soft(lp-1,.014)*.51 + soft(windowX+.39,.064)*soft(windowY+.81,.08)*step(0,.35,windowZ);
-      const horizon=soft(windowY-.20,.31)*step(-.5,.14,windowZ);
-      const caustic=soft(lobe+.715-.6*tangent*tangent,.20)*soft(tangent,.66)*step(.99,.80,r);
-      const rim=soft(r-.947,.028)*(.52+.38*lp);
-      const dark=clamp(.14+.27*r2+.54*horizon+.27*soft(r-.85,.14)-.15*lp);
-      const sheen=clamp(.20+.41*lp+.88*caustic);
-      const lights=clamp(.67*cap+.47*secondary+spread+gleam+.38*caustic+rim);
+      const z=sqrt(1-r*r), nd=-.49*x-.79*y+.38*z;
+      const u=2*z*(.913*x-.408*y),v=2*z*(.408*x+.913*y),w=2*z*z-1;
+      const eta=.685, beta=2*(Math.asin(r)-Math.asin(eta*r));
+      const refr=sin(beta)/r;
+      const env=soft(v-.1,.29)*step(-.72,.36,w);
+      const rim=soft(.98-r,.009);
+      const glint=soft(u+.39,.16)*soft(v+.76,.069)*step(-.1,.23,w);
+      const window=soft(v+.667,.155)*soft(u+.26,.55)*step(-.08,.25,w);
+      const key=soft(nd-.999,.087);
+      const edge=soft(r-.954,.028);
+      const band=soft(r-.86,.064)*(.7+.28*x+.28*y);
+      const haze=(.7+.3*nd)*(.10+.80*max(0,(nd+.5)/1.5)**1.9);
+      const optical=soft(refr*(.56*x+.828*y)-.80,.119)*soft(.828*x-.56*y,.53);
+      const ice=.025+.975*(1-z)**4;
+      const melt=step(.82,.95,r);
       for(let j=0;j<3;j++){
-        const pigment=mix(mix(mid[j],edge[j],dark),lit[j],sheen);
-        const shade=pigment*(1-.38*step(.958,1,r));
-        img.data[4*i+j]=mix(shade,255,lights);
+        let tone=(.143+.83*haze+.29*max(0,y)**2)*(1-.54*env)*(1-.48*band);
+        tone*=mix(tint[j]**1.5,1,.12+.72*max(0,nd));
+        tone+=.47*optical*tint[j]+.34*window+.24*glint+.18*key;
+        tone=mix(tone,.13+.63*(.5+.5*nd),ice)+.4*band*tint[j]-.07*edge;
+        tone+=.44*rim+.04*melt+.085*soft(u+.87,.065)*max(0,.5+w);
+        img.data[4*i+j]=255*clamp(tone)**.46;
       }
-      img.data[4*i+3]=255*step(1,.987,r);
+      img.data[4*i+3]=255*clamp((1-r)*n/2);
     }
-    g.putImageData(img,0,0);
-    return c;
+    g.putImageData(img,0,0);return c;
   }
   function wash(ctx,x,y,w,h,color,a) {
     ctx.save();ctx.translate(x,y);ctx.scale(w,h);
@@ -96,111 +98,34 @@
 
   // Render the outbound half only. Every input here is a brake orbit: the
   // return retraces the same planar curve. Plate grains have fixed positions.
-  function plateLayer(g,path,ink,k,unit) {
-    const {X,Y,D,at,half}=path, length=D[half];
-    const fine=max(.7,1/unit);
-    const density=clamp(5000/length);
-    g.save();g.lineJoin='round';g.lineCap='round';
-    g.beginPath();g.moveTo(X[0],Y[0]);
-    for(let i=1;i<=half;i++)g.lineTo(X[i],Y[i]);
-    const coat=(width,color,alpha)=>{
-      g.lineWidth=width;g.strokeStyle=color;g.globalAlpha=alpha*density**.65;g.stroke()
-    };
-    coat(15,ink.mist,.036);coat(8,ink.mist,.066);
-    coat(3.4,ink.mist,.17);coat(.96*fine**.5,ink.wave,.64);
-    // Hair-thin highlights follow the Frenet normal of the same samples.
-    // Clip their width near sharp turns and braking cusps.
-    for(const side of [-1,1]) {
-      g.beginPath();
-      for(let d=0;d<length;d+=2.2){
-        const {x,y,nx,ny}=at(d);
-        const r=(1.6+1.3*sin(.021*d+side*1.08))*
-          step(0,8,min(d,length-d))*side;
-        g.lineTo(x+r*nx,y+r*ny);
-      }
-      coat(.58*fine,side<0?'#fff':ink.wave,side<0?.98:.19);
-    }
-    let seed=132721+2011*k;
-    const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-    const count=min(20000,floor(length*3.3))*min(unit+.12,1);
-    for(let layer=0;layer<3;layer++){
-      g.fillStyle=layer===2?'#fff':ink.wave;
-      g.globalAlpha=[.26,.38,.87][layer]*density**.34;
-      const n=count*[.67,.22,.11][layer];
-      for(let i=0;i<n;i++){
-        const d=rand()*length;
-        const p=at(d);
-        const breadth=(1.1+.9*sin(.019*d+.6*k));
-        const dist=(rand()+rand()+rand()-1.5)*breadth*(layer===0?7:3);
-        const x=p.x+p.nx*dist,y=p.y+p.ny*dist;
-        const r=(layer===1?.83:.61)*(.43+rand()*.81)*fine**.44;
-        g.fillRect(x-r,y-r,1.75*r,1.75*r);
-      }
-    }
+  function plateLayer(g,path,ink,k,unit){
+    const {X,Y,D,half,at}=path,L=D[half],f=max(.7,1/unit),q=min(1,4000/L);
+    g.save();g.lineCap='round';g.lineJoin='round';
+    g.beginPath();for(let i=0;i<=half;i++)g.lineTo(X[i],Y[i]);
+    g.globalAlpha=.045*q;g.strokeStyle='#8c9aa5';g.lineWidth=4;g.stroke();
+    g.globalAlpha=.40*sqrt(q);g.strokeStyle='#626d78';g.lineWidth=.65*f;g.stroke();
     g.restore();
   }
-
-  // A streak is measured by arclength, and capped in physical time.
-  // Near a brake it naturally vanishes, with no discontinuous change of side.
-  function wake(g, path, ink, now, prev, phase, body, size) {
-    const {at}=path;
-    const span=min(219,now-prev);
-    if(span<.3)return;
-    const n=80;
-    const wave=phase*tau;
-    const chain=[];
-    let x=0,y=0;
-    for(let i=0;i<=n;i++){
-      const a=i/n,p=at(now-span*(1-a));
-      // Average neighbouring normals to avoid cusp extension at a stop.
-      if(!i){x=p.nx;y=p.ny}
-      x=mix(x,p.nx,.36);y=mix(y,p.ny,.36);
-      const spread=step(0,.26,a)*(1-.68*step(.52,1,a))*min(1,span/90);
-      chain.push({x:p.x,y:p.y,nx:x*spread,ny:y*spread,a});
-    }
-    g.save();g.lineCap='round';g.lineJoin='round';
-    for(let l=0;l<4;l++){
-      const color=[ink.mist,ink.mist,ink.wave,'#fff'][l];
-      const width=[24,12,4.7,1.13][l];
-      g.strokeStyle=color;
-      for(let i=0;i<n;i+=5){
-        const a=(i+3)/n;
-        g.globalAlpha=[.08,.20,.68,.86][l]*(a**1.33);
-        g.lineWidth=(.25+.75*a)*width*size;
+  function wake(g,path,ink,now,prev,phase,body,size){
+    const n=122,ds=now-prev;
+    if(ds<.08)return;
+    let chain=[];
+    for(let i=0;i<=n;i++)chain.push(path.at(mix(prev,now,i/n)));
+    g.save();g.lineCap='round';
+    for(let j=-3;j<=3;j++){
+      g.strokeStyle=j===0?ink.wave:j%2===0?'#64748a':ink.wave;
+      g.lineWidth=(j===0?1.06:.39)*size;
+      for(let i=0;i<120;i+=10){
+        const a=i/120;g.globalAlpha=(.12+.35*a)*step(0,.35,a)*(1-.092*abs(j));
         g.beginPath();
-        for(let j=i;j<=i+5;j++)g.lineTo(chain[j].x,chain[j].y);
-        g.stroke();
+        for(let m=i;m<=i+10;m++){
+          const p=chain[m],l=m/n,s=size*j*sin(Math.PI*l)*(.64+.45*cos(phase*tau*2+2*l+body));
+          g.lineTo(p.x+p.nx*s,p.y+p.ny*s);
+        }
+        g.stroke()
       }
     }
-    for(let i=0;i<13;i++){
-      g.lineWidth=(i%3===1?.82:.55)*size;
-      g.strokeStyle=i%3===1?'#fff':ink.wave;
-      g.globalAlpha=i%3===1?.81:.30;
-      g.beginPath();
-      for(const p of chain){
-        const s=(i-6)*1.75+3.2*sin(p.a*9.4+.17*i+wave*3+body);
-        g.lineTo(p.x+p.nx*s,p.y+p.ny*s);
-      }
-      g.stroke();
-    }
-    // Stable, advected sample texture. Periodic integer frequencies ensure
-    // a still frame sampled through the scrubber always reproduces exactly.
-    for(let pass=0;pass<4;pass++){
-      g.fillStyle=[ink.wave,ink.mist,ink.wave,'#fff'][pass];
-      g.globalAlpha=[.33,.6,.58,.9][pass];
-      for(let i=0;i<126;i++) {
-        const j=i*4+pass;
-        const f=(j*.61803399)%1;
-        const a=fract((j*.56984029)+phase*(1+pass));
-        const p=chain[floor(n*a)],q=chain[floor(n*a)+1],v=fract(n*a);
-        const s=(f-.5)*(pass===0?46:25)+3*sin(a*8+.038*j+wave*3);
-        const x=mix(p.x,q.x,v)+mix(p.nx,q.nx,v)*s;
-        const y=mix(p.y,q.y,v)+mix(p.ny,q.ny,v)*s;
-        const r=(.38+.96*fract(j*.46871))*step(0,.23,a)*step(1,.93,a)*size;
-        g.fillRect(x-r,y-r,1.75*r,1.75*r);
-      }
-    }
-    g.restore();
+    g.restore()
   }
   window.createOrbitCinema=function createOrbitCinema(canvas){
     const g=canvas.getContext('2d');
@@ -215,16 +140,19 @@
     function resize(){
       if(dead||!samples)return;
       const W=canvas.clientWidth,H=canvas.clientHeight;
-      if(!W||!H)return;
-      w=W;h=H;
-      px=min(2.25,window.devicePixelRatio||1,Math.sqrt(2400000/(W*H)));
+      if(W<48||H<48)return;
+      const ratio=min(2.25,window.devicePixelRatio||1,Math.sqrt(2400000/(W*H)));
+      if(plate && w===W && h===H && px===ratio &&
+        canvas.width===Math.round(w*px) && canvas.height===Math.round(h*px))return;
+      w=W;h=H;px=ratio;
       unit=min(1.6,max(.46,min(w/600,h/389)));
       canvas.width=Math.round(w*px);canvas.height=Math.round(h*px);
+      if(plate)plate.width=plate.height=0;
       plate=surface(canvas.width,canvas.height);
       const pg=plate.getContext('2d');
       pg.setTransform(px*unit,0,0,px*unit,w*px/2,h*px/2);
       const [x0,y0,x1,y1]=box;
-      const scale=min((w/unit-52)/(x1-x0),(h/unit-56)/(y1-y0));
+      const scale=min((w/unit-62)/(x1-x0),(h/unit-66)/(y1-y0));
       paths=palette.map((ink,k)=>pathOf(samples,k,scale,(x0+x1)/2,(y0+y1)/2));
       paths.forEach((track,k)=>plateLayer(pg,track,palette[k],k,unit));
       draw(phase);
@@ -232,6 +160,10 @@
     function setTrack(dto,values,bounds){
       if(dead)return;
       if(!values||values.length<3||!bounds||bounds[0]>=bounds[2]||bounds[1]>=bounds[3])return;
+      // Reusing the same samples is common when the atlas changes display mode.
+      if(samples===values && box===bounds && plate){resize();return;}
+      if(plate)plate.width=plate.height=0;
+      plate=null;
       samples=values;box=bounds;times=Float64Array.from(samples,v=>v[0]);
       resize();
     }
@@ -243,9 +175,9 @@
       g.save();g.translate(px*w/2,px*h/2);
       // A slow orthographic dolly over the physical plane, with a very small
       // roll. The same similarity applies to the tracks and all three centres.
-      const q=1+.014*sin(angle*2);
-      g.rotate(.022*sin(angle));
-      g.scale(q,q);
+      const q=1+.04*sin(angle*2);
+      g.rotate(.066*sin(angle));
+      g.transform(q,0,.094*sin(angle),q*(.955+.045*cos(angle)),0,0);
       g.imageSmoothingEnabled=true;g.imageSmoothingQuality='medium';
       g.drawImage(plate,-canvas.width/2,-canvas.height/2);
       g.scale(px*unit,px*unit);
@@ -258,17 +190,22 @@
       centres.forEach(({d,p},k)=>wake(g,paths[k],palette[k],d,p,t,k,size));
       for(const p of centres) {
         const distance=min(...centres.map(a=>a===p?Infinity:hypot(a.x-p.x,a.y-p.y)));
-        p.r=size*mix(7,15.5,step(2,43,distance/size));
+        p.r=size*mix(5.5,14.7,step(2,50,distance/size));
       }
       centres.forEach(({x,y,r},k)=>{
         const ink=palette[k];
-        wash(g,x+.2*r,y+.72*r,r*1.54,.67*r,'#1a283a',.20);
-        wash(g,x,y+r*.86,r*.87,.31*r,'#0e1822',.29);
-        wash(g,x+.35*r,y+.89*r,1.1*r,.37*r,ink.wave,.48);
+        wash(g,x+.2*r,y+.72*r,r*2.3,1.37*r,'#1a283a',.185);
+        wash(g,x,y+r*1.02,r*1.01,.46*r,'#0e1822',.22);
+        wash(g,x+.35*r,y+.89*r,1.1*r,.37*r,ink.wave,.18);
         wash(g,x,y,r*1.42,r*1.42,'#ffffff',.69);
       });
       centres.forEach(({x,y,r},k)=>{
-        g.drawImage(marbles[k],x-r,y-r,2*r,2*r);
+        g.save();
+        g.translate(x,y);
+        // Subtle drift in the reflected light as the body crosses the studio.
+        g.rotate(.14*sin(angle)+.00034*x-.0004*y);
+        g.drawImage(marbles[k],-r,-r,2*r,2*r);
+        g.restore();
       });
       g.restore();
     }

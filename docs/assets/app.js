@@ -21,7 +21,7 @@ if($(".scene"))showOrbit();
 function showOrbit(){
  const el=$(".scene"),c=el.querySelector("canvas"),g=c.getContext("2d"),still=el.querySelector("img"),names=el.dataset.orbits.split(","),ctl=$(".scrub"),atlas=!!$("#plot");
  const param=new URLSearchParams(location.search).get("orbit");
- let id=names.indexOf(names.includes(param)?param:el.dataset.default),seq=0,clock=.135,rate=1,track,values,pos,bounds,lay,visible=true,flat=false,go=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let id=names.indexOf(names.includes(param)?param:el.dataset.default),seq=0,clock=.135,rate=1,track,values,pos,bounds,lay,visible=true,flat=atlas,go=!matchMedia("(prefers-reduced-motion: reduce)").matches;
  const colors=["#4274da","#f37961","#26aa8d"];
  const film=document.createElement("canvas");film.setAttribute("aria-hidden","true");c.after(film);
  let render;
@@ -45,7 +45,7 @@ function showOrbit(){
      for(let j=0;j<Math.max(w,h);j+=30){ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j,h);ctx.moveTo(0,j);ctx.lineTo(w,j);ctx.stroke()}
    }
    for(let j=0;j<3;j++){
-     ctx.beginPath();ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.93:.71;ctx.lineWidth=w>550?1.45:1.18;ctx.lineJoin="round";
+     ctx.beginPath();ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.68:.71;ctx.lineWidth=w>550?1.45:1.18;ctx.lineJoin="round";
      for(let i=0;i<pos.length&&pos[i][0]<=.500001;i++)ctx.lineTo(pos[i][2*j+1],pos[i][2*j+2]);
      ctx.stroke();
    }
@@ -89,7 +89,7 @@ function showOrbit(){
  let last=0;
  function tick(t){
   if(visible&&go&&track&&t-last>14){
-    clock=(clock+rate*Math.min(t-last,80)/(atlas?32000:12000))%1;last=t;draw();
+    clock=(clock+rate*Math.min(t-last,80)/(atlas?32000:(track.period>200?48000:12000)))%1;last=t;draw();
   }
   requestAnimationFrame(tick)
  }
@@ -111,6 +111,8 @@ function showOrbit(){
        bounds[2]=Math.max(bounds[2],p[j]);bounds[3]=Math.max(bounds[3],p[j+1]);
      }
    }
+   $("#attribution").textContent=name.includes("_")?"Trisolaris · from Sofia 28":"Sofia seed · Hristov et al.";
+   $("#period-label").textContent="T = "+track.period.toFixed(5);
    if(atlas){
      $("#source").textContent=track.source;$("#period").textContent=track.period.toFixed(8);
      $("#download").href=base+"orbits/"+name+".json";
@@ -130,7 +132,7 @@ function showOrbit(){
  all("[data-time]").forEach(b=>listen(b,()=>seek(+b.dataset.time)));
  listen($("#plot"),()=>{flat=!flat;$("#plot").setAttribute("aria-pressed",flat);geom()});
  $("#speed")?.addEventListener("change",e=>{rate=+e.target.value});
- playback();load(id);requestAnimationFrame(tick);
+ if(atlas)$("#plot").setAttribute("aria-pressed",true);playback();load(id);requestAnimationFrame(tick);
 }
 if($("#catalog")){
   let rows=all("[data-orbit]");

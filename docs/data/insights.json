@@ -1,0 +1,145 @@
+[
+  {
+    "id": "q1-least-period-separation",
+    "problem": "three-body-brake-infinity",
+    "date": "2026-12-29",
+    "title": "Identical short records can hide different periods",
+    "kind": "Project preprint",
+    "explanation": "With 10,906 alignments between stops, the paper derives more than 1.6 × 10⁸² distinct least periods in a band narrower than 3.4 × 10⁻⁴¹. The orbits agree on the frequency of every string of up to 98 middle-body labels.",
+    "scope": "Three unit masses at energy −1. Action inequalities separate the periods without computing each one. The proof uses eight validated flight families.",
+    "gap": "The interval computation remains a dependency. The separate Lean proof of infinitude is incomplete.",
+    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/q1/second"
+  },
+  {
+    "id": "dkp-strong-fifth",
+    "problem": "mse-3099983",
+    "date": "2026-12-29",
+    "title": "The last possible exception in one family",
+    "kind": "Project preprint",
+    "explanation": "Earlier work allowed one exceptional quintuple in the second Dujella–Kazalicki–Petričević family. By comparing arithmetic at two places above the prime 2, the paper rules out a fifth entry e with e² + 1 a rational square.",
+    "scope": "The argument covers all rational heights in that family. It closes one route to constructing a square grid.",
+    "gap": "A 5 × 5 grid could arise outside the named families. The general question remains open.",
+    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/dkp"
+  },
+  {
+    "id": "clique-maximal-neighbourhoods",
+    "problem": "erdos-151",
+    "date": "2026-12-29",
+    "title": "Why a single edge can force a choice",
+    "kind": "External reduction",
+    "explanation": "Leave a vertex v out of a set that meets every maximal clique of size at least two. Each edge from v that lies in no triangle is already a maximal clique. Its other endpoint must be selected.",
+    "scope": "An external analysis for H(n) = 10 counts these forced choices together with the cost of meeting the remaining cliques through v.",
+    "gap": "Local constraints must hold together in one graph. A result for one value of H(n) leaves larger values open.",
+    "url": "https://www.erdosproblemaday.com/day/151-k10-the-shape-of-a-counterexample"
+  },
+  {
+    "id": "grid-wavefront-bound",
+    "problem": "green-72",
+    "date": "2026-12-29",
+    "title": "A sweep breaks the three-halves barrier",
+    "kind": "External preprint",
+    "explanation": "Thomas Prellberg reduces a construction to two inequalities checked on a scaled 6 × 6 array. The resulting lower bound is (1.5050371 − o(1))N points with no three on a line, above the classical asymptotic coefficient 1.5.",
+    "scope": "A computer-assisted construction for large square grids guarantees at least this many points.",
+    "gap": "The question asks whether 2N points are eventually impossible. That requires an upper bound or examples attaining 2N for arbitrarily large N.",
+    "url": "https://arxiv.org/abs/2612.12629"
+  },
+  {
+    "id": "grasshopper-triangular-permutation",
+    "problem": "a329230",
+    "date": "2026-12-29",
+    "title": "Why every power of two works",
+    "kind": "Known case",
+    "explanation": "If every jump goes forward, the positions are the triangular numbers 0, 1, 3, 6, … modulo n. For a power of two, the first n triangular numbers visit every residue once. The forward choice is therefore always available.",
+    "scope": "This explains an infinite family directly from the rule for breaking ties.",
+    "gap": "When a forward landing is already occupied, the walk can turn. The argument does not classify walks with turns.",
+    "url": "https://math.stackexchange.com/questions/3491464/triangular-numbers-textmod-2n-as-a-permutation-of-0-1-2-dots-2n-1"
+  },
+  {
+    "id": "orbit-merger-offset",
+    "problem": "a269304",
+    "date": "2026-12-29",
+    "title": "Two starts can merge at different times",
+    "kind": "Finite check",
+    "explanation": "Under the largest-prime-factor rule, 314 reaches 421 in nine steps. Starting at 97 takes 33 steps. From 421 both follow the same path. Comparing only terms with equal indices would miss the merger.",
+    "scope": "The OEIS example illustrates why timing matters. Our separate finite check found a common value, 1,302,124,531, for starts 1 through 336,798,559.",
+    "gap": "Every step increases the number. Larger starts need a later meeting point, so no single finite checkpoint settles the conjecture.",
+    "url": "https://oeis.org/A269304"
+  },
+  {
+    "id": "gcd-four-step-reset",
+    "problem": "a262922",
+    "date": "2026-12-29",
+    "title": "A repeating pattern with growing entries",
+    "kind": "Known case",
+    "explanation": "At R = 2 and seed 1, the terms come in blocks 1, x, 2x, x, where x starts at 5 and rises by 4. After each block the next index equals x. Dividing by the full gcd returns the sequence to 1.",
+    "scope": "The four residue classes of indices each give an arithmetic progression, even as the peaks get taller.",
+    "gap": "The target starts at R = 4. Ruling out this particular reset would still leave other block lengths and all positive seeds to consider.",
+    "url": "https://oeis.org/A262922"
+  },
+  {
+    "id": "cube-fixed-k-divisors",
+    "problem": "mo-415350",
+    "date": "2026-12-29",
+    "title": "Each fixed gap gives a finite divisor test",
+    "kind": "External reduction",
+    "explanation": "A comment by castor on MathOverflow turns each fixed gap k into a finite search. Since x and k have the same remainder modulo x − k, the positive integer x − k must divide k³ + 1.",
+    "scope": "For every positive divisor d, set x = k + d and check whether (x³ + 1)/d is a perfect cube. This tests exactly the allowed candidates for that k.",
+    "gap": "There is no upper bound on k in the question. A finite list of gaps cannot exclude all solutions.",
+    "url": "https://mathoverflow.net/questions/415350/simple-diophantine-equation"
+  },
+  {
+    "id": "divisors-interval-witness",
+    "problem": "erdos-647",
+    "date": "2026-12-29",
+    "title": "One divisor count can rule out a whole interval",
+    "kind": "External method",
+    "explanation": "If m has t positive divisors, it rules out every candidate n from m + 1 through m + t − 3. Throughout that interval, m + t exceeds n + 2. Mian and Siddique chained such intervals to certify exclusion through one billion.",
+    "scope": "The project separately records a finite exclusion through 10,708,457,760,360,359. The linked paper’s kernel check covers its own smaller range.",
+    "gap": "A full exclusion must cover every integer above 24 without gaps. A density estimate can still leave exceptions.",
+    "url": "https://arxiv.org/abs/2608.17880"
+  },
+  {
+    "id": "exceptional-pins-overlap",
+    "problem": "erdos-661",
+    "date": "2026-12-29",
+    "title": "An overlap reveals how many centres are shared",
+    "kind": "Project preprint",
+    "explanation": "Take two subsets of one affine grid, each of density one quarter, each efficient for two centres. Their overlap tends to 1/16, 1/8 or 1/4 of the grid according to whether the pairs share zero, one or two centres.",
+    "scope": "Each subset must use at most a fixed multiple of the optimal number of distances per centre. The number of centres stays fixed as the grid grows.",
+    "gap": "Erdős asks about the union of distances between two equally large planar sets. An external solution to that question is under assessment.",
+    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/pins"
+  },
+  {
+    "id": "seven-vertex-exponents",
+    "problem": "erdos-813",
+    "date": "2026-12-29",
+    "title": "Two strict exponent gains answer the question",
+    "kind": "External results",
+    "explanation": "Bucić and Sudakov give a lower exponent of 5/12 − o(1) by taking graph complements. Abhigita Kalaiyarasan’s Lean construction gives an upper exponent of 1/2 − 10⁻¹⁴. Even that tiny fixed saving meets the requested upper threshold.",
+    "scope": "Every seven vertices must contain a triangle. The quantity bounded is the smallest possible size of a largest clique. The linked report describes the Lean rebuild.",
+    "gap": "The two bounds leave the optimal exponent undetermined. We archived the original question and claim no solution credit.",
+    "url": "https://www.erdosproblemaday.com/day/813-seven-vertices-triangle-clique-number-polynomial-saving-lean-rebuilt"
+  },
+  {
+    "id": "hadamard-2676-orthogonality",
+    "problem": "hadamard-2676",
+    "date": "2026-12-29",
+    "title": "A pattern of length 111 inside a matrix of order 2,676",
+    "kind": "External construction",
+    "explanation": "A construction survey credits T. Miller with a bordered Goethals–Seidel array built from ternary sequences of length 111. For the final matrix each pair of sign rows must agree in exactly 1,338 positions and disagree in the other 1,338.",
+    "scope": "Our check covered all 3,579,150 row pairs and the same number of column pairs of the supplied matrix.",
+    "gap": "This settles order 2,676. The Hadamard conjecture asks for every positive multiple of four.",
+    "url": "https://arxiv.org/pdf/2610.27175v3#page=10"
+  },
+  {
+    "id": "reverse-add-ternary-carries",
+    "problem": "a077408",
+    "date": "2026-12-29",
+    "title": "Carries break the apparent mirror symmetry",
+    "kind": "Pilot example",
+    "explanation": "In base three, 103 is written 10211. Adding its reverse gives 10211 + 11201 = 22112. The central digits sum to four, carrying one into the column on their left. The matching column on their right receives no carry.",
+    "scope": "The displayed sum is 230 in decimal. This example explains why adding a reversed numeral can give an asymmetric result.",
+    "gap": "The pilot asks whether this particular trajectory ever reaches a palindrome. Every finite test leaves the later steps open.",
+    "url": "https://oeis.org/A077408"
+  }
+]
