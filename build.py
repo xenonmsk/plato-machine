@@ -36,25 +36,16 @@ def page(path,title,body,descr='Open research in mathematics. Explore the three-
 <link rel="stylesheet" href="~/assets/style.css"><link rel="stylesheet" href="~/assets/pages.css"><script defer src="~/assets/cinema.js"></script><script defer src="~/assets/app.js"></script></head>
 <body data-base="~/" data-release="{rev}"><header class="header"><div class="wrap mast">{logo}<nav id="nav">{nav}</nav><a class="git" href="{repo}">GitHub {icon('ne')}</a><button class="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false">{icon('menu')}</button></div></header>
 <main class="wrap">{body}</main>
-<footer class="footer wrap">{logo}<div class="group">{link('~/about/','About','inline','')}{link('~/data/public.json','Research data')}{link(repo,'GitHub')}</div><div class="micro">© Plato machine · 2026 · R{rev}</div></footer></body></html>"""
+<footer class="footer wrap">{logo}<div class="group">{link('~/about/','About','inline','')}{link('~/data/public.json','Research data')}{link(repo,'GitHub')}</div><div class="micro">© Plato machine · 2026</div></footer></body></html>"""
     script='<script defer src="~/assets/cinema.js"></script>'
     if 'id="relief"' in text:text=text.replace(script,script.replace('cinema.js','landscape.js'))
     else:text=text.replace(script,'')
+    if path.startswith('problems/'):
+        text=text.replace('</head>','<link rel="stylesheet" href="~/assets/figures.css"></head>')
     if path=="generator/":
         text=text.replace('</head>', '<link rel="stylesheet" href="~/assets/strip.css"><script defer src="~/assets/strip.js"></script></head>')
-    def versioned(m):
-        attr,target=m.groups()
-        if not target.startswith('~/'):
-            return m[0]
-        leaf,sep,frag=target.partition('#')
-        query=leaf.split('?',1)[-1] if '?' in leaf else ''
-        if re.search(r'(?:^|&(?:amp;)?)v=',query):
-            leaf=re.sub(r'([?&](?:amp;)?v=)[^&#]*',lambda item:item[1]+str(rev),leaf)
-        else:
-            leaf+=('&amp;' if '?' in leaf else '?')+'v='+str(rev)
-        return attr+'="'+leaf+sep+frag+'"'
     text=text.replace(repo+'/tree/main/research/',research).replace(repo+'/blob/main/research/',repo+'/blob/'+release+'/research/')
-    out.write_text(re.sub(r'(src|href)="([^"]+)"',versioned,text).replace('~/',base))
+    out.write_text(text.replace('~/',base))
 tracks=['s0002_15_8_-1','s0919_9_1_1','s0068_7_3_1','s1367_5_2_1','s1367','s0919','s0028_10_7_1','s0068','s0002']
 traj={k:json.loads((root/'orbits'/(k+'.json')).read_bytes()) for k in tracks}
 def player(first='s1367'):
@@ -120,7 +111,7 @@ def cartography():
     return f"""<figure class="optical">
 <img src="~/assets/scenery.png" alt="" width="1110" height="560">
 <canvas id="relief" role="img" aria-label="A continuous mathematical surface. A conceptual illustration."></canvas>
-<figcaption><a href="~/about/#map">About this illustration</a><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
+<figcaption><a href="~/about/#map">Conceptual illustration</a><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
 </figure>"""
 overview=hero(f'''<div class="eyebrow">An independent research project</div>
 <h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">Plato machine is an AI-assisted research laboratory exploring open problems through proofs, experiments and reproducible computation.</p>
@@ -181,7 +172,7 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 <div class="feature"><p>Our public Lean module verifies the link between the first positive stop and the least period under its stated assumptions. The full Newtonian existence proof in Lean remains incomplete.</p>
 <p>The interval checks in the papers are separate calculations. The period spectrum is a computer-assisted argument. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.</p></div></section>'''
 page("three-body/","The seven questions",tb)
-sub="""<p class="caption">The colours identify the three bodies. Trails mark earlier positions. The camera moves over the orbital plane. Display sizes and shading are illustrative. Drag the time control to move all three at once.</p>"""
+sub="""<p class="caption">Labels 1, 2 and 3 follow the bodies. Fading trails record earlier positions. Marker sizes are illustrative. The camera moves only outside flat view. Drag the time control to move all three at once.</p>"""
 gallery=''.join(f'''<button data-track="{k}" aria-pressed="false"><img src="~/orbits/{k}.svg" alt="" loading="lazy"><span class="num">{esc(traj[k]["name"])}</span><small>T = {traj[k]["period"]:.5f}</small></button>''' for k in tracks)
 atlas=f'''<header class="lead"><div class="eyebrow">Trisolaris · Scientific tools</div><h1>Orbit <em>atlas</em></h1></header>
 <section class="atlas" id="viewer">{player()}<div><div class="micro">Planar motion · Numerical replay</div><h3 id="orbname">S1367</h3><p id="desc"></p>
@@ -224,7 +215,7 @@ about=intro+f'''<section class="story"><h2>From question<br>to paper</h2><div><p
 <p>{esc(info['definitions']['attempts'])}</p><p>{esc(info['definitions']['lemmas'])}</p><p>Only a subset is accepted for reuse within a precise scope. This release claims no independently accepted original solution of a full starting problem. These counts measure activity. They give no percentage of a proof.</p></div>
 <div><h3>Reading the status</h3><p>Active means that a project is still in scope. A hold pauses new research pending a source check. Archived entries remain available. A pilot predates the current process. An external result credits work outside this project.</p><p>Only dated summaries and reviewed releases appear here. All published versions can be inspected on GitHub.</p></div></div>
 <div class="actions">{link(repo+'/blob/main/docs/data/METHODOLOGY.md','Counting method')}{link(repo+'/issues','Report a correction')}</div></section>'''
-about+='<section class="story" id="map"><h2>The research map</h2><div><p>The opening illustration traces a moving family of curves over a folded coordinate surface. It is a visual metaphor for exploring a connected mathematical landscape.</p><p>The orbit viewer uses a different method. It plays back numerical solutions at a common physical time. You can inspect the observations and repeat the calculation.</p>'+link(repo+'/blob/main/docs/orbits/CREDITS.md','Orbit data and credits')+'</div></section>'
+about+='<section class="story" id="map"><h2>The research map</h2><div><p>The opening surface is generated by a designed family of curves. Its folds and moving point are a conceptual illustration. They do not encode a computed saddle–centre or a physical orbit.</p><p>The orbit viewer uses a different method. It plays back numerical solutions at a common physical time. You can inspect the observations and repeat the calculation.</p>'+link(repo+'/blob/main/docs/orbits/CREDITS.md','Orbit data and credits')+'</div></section>'
 page('about/','About',about)
 def diagram():
     def pt(x,y):return (34+float(x)*1.008,308-275*float(y)/.866)
@@ -266,12 +257,15 @@ subprocess.run([sys.executable,'-IB',root/'data/validate_public.py',root/'data/p
 import runpy
 strings=runpy.run_path(str(root.parent/'translate.py'))
 strings['mirror'](root)
+resources=runpy.run_path(str(root.parent/'fingerprint.py'))['assets'](root,rev)
 manifest={'schema':1,'files':{}}
 for path in sorted(root.rglob('*')):
     if path.is_symlink():raise ValueError(path)
     if not path.is_file() or path.name=='MANIFEST.json' or 'replay' in path.parts:continue
     name=path.relative_to(root).as_posix()
     if path.suffix not in {'.html','.css','.js','.json','.svg','.woff2','.txt','.png','.csv','.xml'} and name!='.nojekyll':continue
+    # Original replay files stay in Git. Transfer the browser copy only.
+    if name in resources or name=='assets/cinema.js':continue
     manifest['files'][name]=hashlib.sha256(path.read_bytes()).hexdigest()
 (root/'MANIFEST.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
 print(len(manifest['files']),'web files ready')

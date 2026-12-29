@@ -1,5 +1,12 @@
 "use strict";
-const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],base=document.body.dataset.base,rev=document.body.dataset.release;
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],base=document.body.dataset.base;
+const legacyURL=new URL(location.href);
+if(legacyURL.searchParams.has("v")){
+  legacyURL.searchParams.delete("v");
+  history.replaceState(null,"",legacyURL.pathname+legacyURL.search+legacyURL.hash);
+}
+const orbitFiles=/* orbit-filenames */{};
+const resource=(name,ext)=>base+orbitFiles["orbits/"+name+"."+ext];
 const lang=document.documentElement.lang,words=(en,ru,zh)=>lang==='ru'?ru:lang==='zh-hans'?zh:en;
 const listen=(el,fn)=>el?.addEventListener("click",fn);
 listen($(".menu"),()=>{$(".menu").setAttribute("aria-expanded",$("#nav").classList.toggle("shown"))});
@@ -22,8 +29,9 @@ if($(".scene"))showOrbit();
 function showOrbit(){
  const el=$(".scene"),c=el.querySelector("canvas"),g=c.getContext("2d"),still=el.querySelector("img"),names=el.dataset.orbits.split(","),ctl=$(".scrub"),atlas=!!$("#plot");
  const param=new URLSearchParams(location.search).get("orbit");
- let id=names.indexOf(names.includes(param)?param:el.dataset.default),seq=0,clock=.135,rate=1,track,values,pos,bounds,lay,visible=true,flat=atlas,go=!matchMedia("(prefers-reduced-motion: reduce)").matches;
- const colors=["#335d91","#222831","#66727d"];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let id=names.indexOf(names.includes(param)?param:el.dataset.default),seq=0,clock=.135,rate=1,track,values,pos,bounds,lay,visible=true,flat=atlas,go=!motion.matches;
+ const colors=["#365e87","#303840","#667581"];
  function playback(){
    $("#toggle").setAttribute("aria-label",go?words('Pause orbit','Пауза','暂停'):words('Play orbit','Запустить','播放'));
    $("#toggle .pause").style.display=go?"block":"none";
@@ -39,11 +47,11 @@ function showOrbit(){
    lay=document.createElement("canvas");lay.width=c.width;lay.height=c.height;
    const ctx=lay.getContext("2d");ctx.scale(r,r);
    if(flat){
-     ctx.strokeStyle="#ebedea";ctx.lineWidth=1;
+     ctx.strokeStyle="#f0f1f1";ctx.lineWidth=1;
      for(let j=0;j<Math.max(w,h);j+=30){ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j,h);ctx.moveTo(0,j);ctx.lineTo(w,j);ctx.stroke()}
    }
    for(let j=0;j<3;j++){
-     ctx.beginPath();ctx.setLineDash(flat?[[],[5,3],[2,3]][j]:[]);ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.66:.52;ctx.lineWidth=w>550?.94:.77;ctx.lineJoin="round";
+     ctx.beginPath();ctx.setLineDash(flat?[[],[5,3],[2,3]][j]:[]);ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.37:.27;ctx.lineWidth=w>550?.7:.61;ctx.lineJoin="round";
      for(let i=0;i<pos.length&&pos[i][0]<=.500001;i++)ctx.lineTo(pos[i][2*j+1],pos[i][2*j+2]);
      ctx.stroke();
    }
@@ -68,11 +76,9 @@ function showOrbit(){
    if(!lay)return;
    const w=c.clientWidth,h=c.clientHeight;
    g.clearRect(0,0,w,h);g.save();
-   if(!flat){
-     let a=clock*Math.PI*2;
-     g.translate(w*.5,h*.5);
-     g.rotate(.043*Math.sin(a));g.scale(1+.016*Math.cos(a*2),.968+.023*Math.cos(a));
-     g.translate(-w*.5,-h*.5);
+   // Only the optional rotating view changes orientation. Keep both axes at one scale.
+   if(atlas&&!flat){
+     g.translate(w*.5,h*.5);g.rotate(.026*Math.sin(2*Math.PI*clock));g.translate(-w*.5,-h*.5);
    }
    g.drawImage(lay,0,0,w,h);g.lineCap="round";
    const P=point(clock);
@@ -85,40 +91,69 @@ function showOrbit(){
        for(let i=strokeAt(a,v);i<pos.length&&pos[i][0]<b;i++)g.lineTo(pos[i][v],pos[i][v+1]);
        strokeAt(b,v);g.stroke()
      };
-     let tail=Math.min(.049,5.8/track.period);
-     for(let k=0;k<24;k++){
-       const u=clock-tail*(1-k/24),v1=clock-tail*(1-(k+1)/24);
-       g.globalAlpha=.12+.83*(k+1)/24;g.lineWidth=.75+k/26;
+     let tail=Math.min(.042,4.7/track.period);
+     for(let k=0;k<40;k++){
+       const u=clock-tail*(1-k/40),v1=clock-tail*(1-(k+1)/40);
+       const u2=(k+1)/40;g.globalAlpha=.77*u2*u2*(3-2*u2);g.lineWidth=.40+u2*.78;
        if(u<0){arc(1+u,Math.min(1,1+v1));if(v1>0)arc(0,v1)}else arc(u,v1);
      }
    }
    g.globalAlpha=1;
+   const used=[];
    colors.forEach((color,j)=>{
-     const x=P[2*j+1],y=P[2*j+2],r=flat?4.25:5.6;
+     const x=P[2*j+1],y=P[2*j+2],r=flat?3.5:4.25;
      g.beginPath();g.fillStyle=color;g.arc(x,y,r,0,Math.PI*2);g.strokeStyle="white";g.lineWidth=2;g.stroke();g.fill();
      if(!flat){g.strokeStyle=color;g.globalAlpha=.2;g.beginPath();g.arc(x,y,r+3,0,Math.PI*2);g.lineWidth=.85;g.stroke();g.globalAlpha=1}
-     const xx=x+(x>w-32?-14:13),yy=y+(y<24?16:-9);
+     // Preserve each physical centre even when the annotations have to fan out.
+     const options=[[10,-10],[-16,-10],[10,16],[-16,16],[-4,-17],[-4,22],[18,4],[-24,4]];
+     const ok=([a,b])=>a>=4&&a<=w-12&&b>=13&&b<=h-4&&
+       used.every(([u,v])=>Math.abs(a-u)>12||Math.abs(b-v)>14)&&
+       [1,3,5].every(t=>Math.abs(P[t]-a-3.6)>10||Math.abs(P[t+1]-b+4)>11);
+     const [xx,yy]=options.map(([dx,dy])=>[x+dx,y+dy]).find(ok)||[x-4,y-17];
+     used.push([xx,yy]);
      g.font='12px Ink, monospace';g.fillStyle=color;g.lineWidth=3.4;g.lineJoin='round';g.strokeStyle="white";g.strokeText(String(j+1),xx,yy);g.fillText(String(j+1),xx,yy);
    });
    g.restore();
    ctl.value=Math.round(clock*1e5);ctl.setAttribute("aria-valuetext",(clock*100).toFixed(1)+"%");
    if(atlas)$("#phase").textContent=(clock*track.period).toFixed(3);
  }
- let last=0;
- function tick(t){
-  if(visible&&go&&track&&t-last>14){
-    clock=(clock+rate*Math.min(t-last,80)/(atlas?32000:(track.period>200?48000:12000)))%1;last=t;draw();
-  }
-  requestAnimationFrame(tick)
+ let last=0,tokenFrame=0;
+ function requestTick(){
+   cancelAnimationFrame(tokenFrame);
+   last=0;
+   if(visible&&go&&track&&!document.hidden)tokenFrame=requestAnimationFrame(tick);
  }
+ function tick(t){
+   if(!visible||!go||!track||document.hidden)return;
+   if(!last)last=t;
+   if(t-last>=1000/40){
+     clock=(clock+rate*(t-last)/(atlas?32000:(track.period>200?48000:12000)))%1;
+     last=t;draw();
+   }
+   tokenFrame=requestAnimationFrame(tick);
+ }
+ document.addEventListener('visibilitychange',requestTick);
+ motion.addEventListener('change',()=>{if(motion.matches){go=false;playback();requestTick()}});
  async function load(k){
    id=(k+names.length)%names.length;
    const token=++seq,name=names[id];
-   track=lay=null;g.clearRect(0,0,c.width,c.height);still.src=base+"orbits/"+name+".svg?v="+rev;still.hidden=false;
+   track=lay=null;g.clearRect(0,0,c.width,c.height);still.src=resource(name,"svg");still.hidden=false;
    $("#tag").textContent=name.toUpperCase();$("#fig").textContent=words("Fig. 0","Рис. 0","图 0")+(id+1);
-   $("#inspect").href=atlas?base+"orbits/"+name+".json?v="+rev:(document.body.dataset.local||base)+"atlas/?v="+rev+"&orbit="+name;
-   let r=await fetch(base+"orbits/"+name+".json?v="+rev);if(!r.ok)throw Error("Orbit data unavailable");
-   let dto=await r.json();if(token!==seq)return;
+   $("#inspect").href=atlas?resource(name,"json"):(document.body.dataset.local||base)+"atlas/?orbit="+name;
+   let dto;
+   try{
+     const r=await fetch(resource(name,"json"));
+     if(!r.ok)throw Error("Orbit data unavailable");
+     dto=await r.json();
+   }catch{
+     if(token===seq){
+       $("#tag").textContent=words("Retry","Повторить","重试");
+       $("#inspect").href=location.pathname+"?orbit="+name;
+       if(atlas)$("#desc").textContent=words("Playback unavailable. Retry this orbit.","Анимация недоступна. Выберите орбиту повторно.","暂时无法播放，请重新选择轨道。");
+     }
+     return;
+   }
+   if(token!==seq)return;
    track=dto;let n=dto.points.length-1;
    values=dto.points.map((p,i)=>[i,...p]).concat(dto.detail||[]).sort((a,b)=>a[0]-b[0]);
    bounds=[Infinity,Infinity,-Infinity,-Infinity];
@@ -133,24 +168,26 @@ function showOrbit(){
    $("#period-label").textContent="T = "+track.period.toFixed(5);
    if(atlas){
      $("#source").textContent=track.source;$("#period").textContent=track.period.toFixed(8);
-     $("#download").href=base+"orbits/"+name+".json?v="+rev;
+     $("#download").href=resource(name,"json");
      all("[data-track]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.track===name));
      $("#desc").textContent=words(track.description, name.includes("_")?"Продолжение в атласе Trisolaris. Три тела равной массы.":"Три равные массы от остановки до остановки и обратно.",name.includes("_")?"Trisolaris 图集中的延拓解。三个等质量天体。":"三个等质量天体从静止出发，再次静止后沿原路返回。");$("#orbname").textContent=track.name;
-     history.replaceState(null,"","?orbit="+name+"&v="+rev+location.hash);
+     const chosen=new URL(location.href);
+     if (chosen.searchParams.has("orbit")||name!==el.dataset.default) chosen.searchParams.set("orbit",name);
+     history.replaceState(null,"",chosen.pathname+chosen.search+chosen.hash);
    }
-   clock=name==="s0002_15_8_-1"?.35644531:name==="s0919_9_1_1"?.35668945:.135;geom();still.hidden=true
+   clock=name==="s0002_15_8_-1"?.35644531:name==="s0919_9_1_1"?.35668945:.135;geom();still.hidden=true;requestTick()
  }
  new ResizeObserver(geom).observe(c);
- new IntersectionObserver(e=>{visible=e[0].isIntersecting}).observe(c);
- listen($("#toggle"),()=>{go=!go;playback()});
+ new IntersectionObserver(e=>{visible=e[0].isIntersecting;requestTick()}).observe(c);
+ listen($("#toggle"),()=>{go=!go;playback();requestTick()});
  listen($("#prev"),()=>load(id-1));listen($("#next"),()=>load(id+1));
- function seek(f){go=false;playback();clock=f;draw()}
+ function seek(f){go=false;playback();requestTick();clock=f;draw()}
  ctl.addEventListener("input",()=>seek(+ctl.value/1e5));
  all("[data-track]").forEach(b=>listen(b,()=>load(names.indexOf(b.dataset.track))));
  all("[data-time]").forEach(b=>listen(b,()=>seek(+b.dataset.time)));
  listen($("#plot"),()=>{flat=!flat;$("#plot").setAttribute("aria-pressed",flat);geom()});
  $("#speed")?.addEventListener("change",e=>{rate=+e.target.value});
- if(atlas)$("#plot").setAttribute("aria-pressed",true);playback();load(id);requestAnimationFrame(tick);
+ if(atlas)$("#plot").setAttribute("aria-pressed",true);playback();load(id);
 }
 if($("#catalog")){
   let rows=all("[data-orbit]"),idx=0;

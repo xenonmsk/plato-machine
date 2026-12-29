@@ -1,0 +1,96 @@
+"""Offline release check. Run after build.py and before staging a public release."""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlsplit, unquote
+
+ROOT = Path(__file__).resolve().parent / 'docs'
+HOST = 'https://platomachine.ru/'
+STAMP = re.compile(r'-([a-f0-9]{12})\.[a-z0-9]+$')
+
+
+def check(condition, context):
+    if not condition:
+        raise ValueError(context)
+
+
+class Page(HTMLParser):
+    def __init__(self, src):
+        super().__init__()
+        self.ids, self.links, self.orbits = set(), [], set()
+        self.feed(src)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key == 'id':
+                check(value not in self.ids, 'duplicate id ' + value)
+                self.ids.add(value)
+            if key in ('href', 'src', 'poster'):
+                self.links.append(value)
+            if key == 'data-orbits':
+                self.orbits.update(value.split(','))
+
+
+def main():
+    manifest = ROOT / 'MANIFEST.json'
+    files = json.loads(manifest.read_bytes())['files']
+    check(manifest.stat().st_size <= 131072 and 0 < len(files) <= 512, 'manifest limits')
+    index = json.loads((ROOT/'data/assets.json').read_bytes())
+    check(index['revision'] == json.loads((ROOT/'data/version.json').read_bytes())['revision'],
+          'asset index revision')
+    hashed = set(index['assets'].values()) | set(index['previous'])
+    check(hashed <= files.keys(), 'missing browser resource')
+    check(not files.keys() & index['assets'].keys(), 'duplicate mutable asset')
+    pages, links, total = {}, [], 0
+    for name, sha in files.items():
+        path = ROOT / name
+        check(path.resolve() == path and path.is_relative_to(ROOT), name)
+        data = path.read_bytes()
+        check((name == ".nojekyll" or len(data) > 0) and len(data) <= 4194304 and hashlib.sha256(data).hexdigest() == sha, name)
+        total += len(data)
+        if path.suffix != ".txt" and name.startswith(("assets/", "fonts/", "orbits/")):
+            m = STAMP.search(name)
+            check(m and m[1] == sha[:12] and name in hashed, name)
+        if name.endswith('.html'):
+            page = pages[name] = Page(data.decode())
+            links.extend((name, x) for x in page.links)
+        if name.endswith('.css'):
+            links.extend((name, x.strip(' "\'')) for x in re.findall(r'url\(([^)]+)\)', data.decode()))
+        if path.suffix in {'.html', '.css', '.js', '.json', '.csv', '.txt', '.svg'}:
+            check(not re.search(rb'(?i)(/Users/|/private/|/tmp/|xenonmsk/platon-machine|BEGIN [A-Z ]*PRIVATE KEY)', data), name)
+    check(total <= 25165824, 'total size')
+    for name, link in links:
+        if link.startswith(('data:', 'mailto:')):
+            continue
+        url = urlsplit(urljoin(HOST + name.removesuffix('index.html'), link))
+        if url.netloc != 'platomachine.ru':
+            check(url.scheme == 'https', link)
+            continue
+        ref = unquote(url.path.lstrip('/'))
+        if not ref or ref.endswith('/'):
+            ref += 'index.html'
+        query = parse_qs(url.query, keep_blank_values=True)
+        check(ref in files and not {'v', 'rev', 'version'} & query.keys(), (name, link))
+        if ref in pages and url.fragment:
+            check(unquote(url.fragment) in pages[ref].ids, (name, link))
+        if 'orbit' in query:
+            check(query['orbit'][0] in pages[ref].orbits, (name, link))
+    for name, page in pages.items():
+        for key in page.orbits:
+            for suffix in ('.svg', '.json'):
+                check('orbits/' + key + suffix in index['assets'], (name, key))
+    for slug in ('en/', 'ru/', 'zh-hans/'):
+        check({p[len(slug):] for p in pages if p.startswith(slug)} ==
+              {p for p in pages if not p.startswith(('en/', 'ru/', 'zh-hans/'))}, slug)
+    subprocess.run([sys.executable, '-IB', ROOT/'data/validate_public.py',
+                    ROOT/'data/public.json'], check=True)
+    print(len(pages), 'pages,', len(links), 'references,', len(files), 'files,', total, 'bytes')
+
+
+if __name__ == '__main__':
+    main()

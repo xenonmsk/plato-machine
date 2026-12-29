@@ -131,3 +131,39 @@ body{overflow-x:clip}
 .motif.is-static *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.motif *{animation:none!important}.motif .animate{display:none}.motif .family{opacity:.3}}
 @media(max-width:760px){.questionhead{display:block}.questionhead .lead{margin:33px 0}.questionhead h1{font-size:clamp(42px,11vw,68px)}.motif svg{max-height:245px}.motif math{font-size:16px}.motif figcaption{font-size:13px}}
+
+/* Let long sources wrap before they collide with the neighbouring column. */
+.case>div,.story>div,.feature>*,.paper>div,.year>*{min-width:0}
+.case .actions a,.year .inline,.story .inline,.feature .inline{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.questionhead .lead h1,.lead h1,.paper h3,.case h3{text-wrap:balance}
+.questionhead .lead h1{letter-spacing:-.039em}
+.questionhead .lead p{text-wrap:pretty}
+.ctrl .scrub{width:0;min-width:20px;flex:1 1 0}
+.ctrl button{min-width:30px}
+.gallery img,.chart img{filter:grayscale(.84);opacity:.8}
+@media(max-width:640px){
+ .case .actions a,.case .actions .inline,.year .inline{font-size:13px}
+ .case,.story,.year,.paper{grid-template-columns:minmax(0,1fr)}
+ .scene .ctrl{gap:7px}.ctrl .group button{width:32px}
+ .story,.case{padding-block:26px}
+ .lead{margin-block:36px}
+}
+.ctrl .group{margin-right:0}
+.questionhead .lead h1,.crumb a,.paper h3,.story h2{hyphens:manual;word-break:normal}
+html:lang(ru) .questionhead .lead h1{font-size:clamp(34px,4.6vw,76px);line-height:1.13}
+.story .action{width:fit-content;max-width:100%}
+.crumb a{flex-direction:row-reverse}
+.paper .group{flex-wrap:wrap}
+@media(max-width:760px){
+  html:lang(ru) .questionhead .lead h1{font-size:clamp(31px,9.1vw,58px)}
+  .questionhead .lead h1{font-size:clamp(37px,10.7vw,63px);line-height:1.05}
+  .questionhead{margin-bottom:34px}
+  .questionhead .lead{margin-bottom:30px}
+  .ctrl{gap:6px}
+  .paper .group{justify-content:flex-start}
+}
+@media(max-width:375px){
+ .ctrl .micro strong{font-size:10px}
+ html:lang(ru) #research .tabs button{padding:6px 4px;font-size:12px}
+ .hero .actions .action{gap:9px}
+}

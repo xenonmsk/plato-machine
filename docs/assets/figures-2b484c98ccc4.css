@@ -1,0 +1,53 @@
+/* Layered plates share the player state from app.js and use no animation timer. */
+.motif svg{background:none;color:#37424b;overflow:visible}
+.motif svg .tiny{font-size:11.7px;letter-spacing:-.02em}
+.motif svg .cross{font:400 22px/1 DM,Arial,sans-serif}
+.motif svg .ternary{font-size:12.4px}
+.motif .ring,.motif .frame{fill:none;stroke:#315e99;stroke-width:1.1}
+.motif .area{fill:#dce7f1;opacity:.6}
+.motif .square{fill:#e2ebf5}
+.motif .hint{stroke:#a5b2c0;opacity:.49}
+.motif .hair{opacity:.66}
+.motif .dash{stroke-dasharray:.032 .034}
+.motif .blue{color:#315e99}
+.motif .cycle{opacity:.52}
+.motif .distance{opacity:.18}
+.motif text.distance{opacity:.8}
+.motif .hint.hair{opacity:.32}
+.motif .equation math{font-size:clamp(16px,1.52vw,22px)}
+.motif[data-visual="a262922"] .equation math{font-size:clamp(13px,1.36vw,21px)}
+.motif .equation{scrollbar-width:thin}
+.motif .animate{min-width:36px;min-height:36px;display:grid;place-items:center}
+@media(max-width:480px){
+ .motif .equation math{font-size:clamp(14px,4.55vw,18px)}
+ .motif[data-visual="a262922"] .equation math{font-size:clamp(12px,3.75vw,16px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .motif .draw{stroke-dasharray:1;animation:proof-path 10s cubic-bezier(.42,0,.34,1) infinite}
+ .motif .retain{animation:proof-hold 10s infinite}
+ .motif .first{animation:proof-row 10s infinite}
+ .motif .second{animation:proof-column 10s infinite}
+ .motif .cycle{animation:proof-pair 12s infinite}
+ .motif .distance{animation:proof-group 12s infinite}
+ .motif .cycle.c1{animation-delay:-8s}
+ .motif .cycle.c2{animation-delay:-4s}
+ .motif .distance.c1{animation-delay:-9s}
+ .motif .distance.c2{animation-delay:-6s}
+ .motif .distance.c3{animation-delay:-3s}
+ .motif.is-static svg *{animation-play-state:paused}
+}
+@keyframes proof-path{0%{stroke-dashoffset:1}61%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes proof-hold{0%,55%,100%{opacity:.12}68%,88%{opacity:.94}}
+@keyframes proof-row{0%,86%,100%{opacity:.1}16%,53%{opacity:.85}}
+@keyframes proof-column{0%,26%,93%,100%{opacity:.05}45%,69%{opacity:.9}}
+@keyframes proof-pair{0%,33.33%,100%{opacity:.07}7%,26%{opacity:1}}
+@keyframes proof-group{0%,25%,100%{opacity:.055}5%,20%{opacity:.91}}
+@media(prefers-reduced-motion:reduce){.motif .animate{display:none}}
+@media(max-width:480px){.motif .hair.draw{stroke-width:.82}}
+@media(scripting:none){.motif svg *{animation:none!important}.motif .animate{display:none}}
+
+@media(prefers-reduced-motion:reduce),(scripting:none){
+ .motif .cycle,.motif .distance{opacity:.08}
+ .motif .cycle.c0,.motif .distance.c0{opacity:.95}
+ .motif text.distance{opacity:.74}
+}

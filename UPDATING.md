@@ -12,11 +12,20 @@ The website is a set of static pages built from reviewed public inputs. No serve
 ~~~sh
 python3 -IB docs/data/validate_public.py docs/data/public.json
 python3 -IB build.py
+python3 -IB verify_site.py
 git diff --stat
 python3 -m http.server --bind 127.0.0.1 --directory docs 8080
 ~~~
 
 Review the exact file list. Review the English, Russian and Simplified Chinese mirrors for scope. Update the exact phrase keys in locales when the English text changes. Retain original-language manuscripts and source references. Commit the inputs, generated pages and manifest together. Never commit a draft, even on a temporary public branch. New scientific claims require a separate publication decision. Do not change code or permissions to resolve a data mismatch.
+
+## Stable links and reproducible builds
+
+Link to page paths, for example [the atlas](https://platomachine.ru/atlas/?orbit=s1367_5_2_1). A selected orbit and a catalogue anchor can travel together. Do not put a release number in a link. Cite a specific revision of a scientific document with a Git permalink.
+
+Edit only the unnumbered browser sources. The builder writes content hashes into filenames, records them in the asset index, and keeps the preceding generation available for open tabs. Rebuilding the same inputs twice must produce the same manifest. Review newly created files as well as the diff. The offline check follows local references, fragments, orbit names, language mirrors, byte budgets and digests. It does not establish that an external website still works or that a proof is sound.
+
+For a routine statistics update the only edited inputs are the snapshot and its revision. Stage the generated pages, asset index and manifest with them. Verify the public base again before a fast-forward push. If it moved, rebuild from the new base. Never publish a partial set of rebuilt pages or overwrite a later decision.
 
 ## Delivery
 

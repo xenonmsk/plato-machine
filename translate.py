@@ -75,7 +75,7 @@ def mirror(root):
             urls={ln:'https://platomachine.ru/'+ln+'/'+slug for ln in languages}
             urls['x-default']='https://platomachine.ru/'+slug
             out=re.sub(r'<link rel="canonical"[^>]*>',f'<link rel="canonical" href="{urls[lang or "x-default"]}">' + ''.join(f'<link rel="alternate" hreflang="{ln}" href="{u}">' for ln,u in urls.items()),out)
-            options=''.join(f'<a lang="{ln}" hreflang="{ln}" href="{prefix}{ln}/{slug}?v={rev}"'+(' aria-current="true"' if ln==k else '')+'>'+name+'</a>' for ln,name in zip(languages,['English','Русский','简体中文']))
+            options=''.join(f'<a lang="{ln}" hreflang="{ln}" href="{prefix}{ln}/{slug}"'+(' aria-current="true"' if ln==k else '')+'>'+name+'</a>' for ln,name in zip(languages,['English','Русский','简体中文']))
             switch=f'<details class="locale"><summary aria-label="Language">{ {"en":"EN","ru":"RU","zh-hans":"中文"}[k]} <span>⌄</span></summary><div>{options}</div></details>'
             out=out.replace('<a class="git"', '<div class="rightnav">'+switch+'<a class="git"').replace('</button></div></header>', '</button></div></div></header>',1)
             out=out.replace('aria-label="Language"', 'aria-label="'+{'ru':'Язык','en':'Language','zh-hans':'语言'}[k]+'"')
