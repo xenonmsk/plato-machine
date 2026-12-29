@@ -19,3 +19,7 @@ tectonic Separation.tex
 ```
 
 The exact-arithmetic script checks determinant exponents, area identities, elementary congruence cases and the equal-radius obstruction on small circles. Its output can be compared to the transcript. These checks do not constitute a formal proof. No external acceptance or priority claim is made.
+
+## Version history
+
+29 December 2026, second release. Two references to [the critical-window paper](../critical/Critical.tex#L393-L420) in the application and bibliography now point to Section 6, in particular Section 6.1. No mathematical result changed. [Original edition](https://github.com/xenonmsk/plato-machine/blob/dc0cb824a988023825c1655300a7c03c6762364b/research/q2-q5/separation/Separation.pdf).

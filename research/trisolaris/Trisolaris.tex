@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,mathpazo,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Trisolaris: resonant shooting and validated brake orbits},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textnormal{Plato machine}}\fancyhead[R]{\small\itshape Trisolaris}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\ts}{T^\star}
+\newcommand{\N}{\mathcal N}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\paperrepo}{https://github.com/xenonmsk/plato-machine/tree/8ecb83c2a85a42b6b589efe878299b410b9e190d/research/generator}
+\begin{document}
+\begin{center}
+{\huge\bfseries Trisolaris}\\[6pt]
+{\Large Resonant shooting and validated brake orbits\\[4pt]in the planar three-body problem}\\[11pt]
+Plato machine \quad$\cdot$\quad 29 December 2026
+\end{center}
+
+\begin{abstract}
+We describe a numerical search and a separate local existence test for periodic three-body motions with simultaneous stops. A cubic phase model predicts multiple-shooting nodes. A local binary regularization transports the physical clock and its derivative through close approaches. A physical-time interval solver then checks the proposed motion. For a finite atlas of 100 solutions obtained from 26 starting orbits, period enclosures distinguish 4,948 of 4,950 pairs. The shapes at the two stops distinguish the remaining two. Three additional inclusions test close-encounter handling. For one of them the middle-body record repeats after 58 events although there are 464 events in the least labelled period. We report a small paired experiment with equal per-case CPU limits and provide code, data and checks.
+\end{abstract}
+
+\section{The search problem}
+Let $q_i\in\mathbb C$, $i=1,2,3$, denote labelled planar positions. Use three unit masses, unit gravitational constant and the centre-of-mass frame. Write
+\[
+ \ddot q_i=\sum_{j\ne i}\frac{q_j-q_i}{|q_j-q_i|^3},\qquad
+ U=\sum_{i<j}|q_i-q_j|^{-1},\qquad E=\tfrac12\sum_i|\dot q_i|^2-U.
+\]
+A \emph{brake} is an instant at which all velocities vanish. We seek collision-free segments between two consecutive brakes at $E<0$. A trajectory through a brake has zero angular momentum. Reflection about the second brake constructs the return. We count physical classes modulo rigid motions including reflections, permutations, time translations and reversal, and Newtonian scaling.
+
+The practical obstacles are severe sensitivity to launch data, unreliable derivatives near close pairs, and multiple presentations of a single solution. Our approach keeps the numerical search, local certification and comparison of solutions separate. The most useful output is a short chain of local initial-value problems with testable error bounds. It can be checked independently of the predictor that produced it.
+
+\paragraph{Scope.}
+Section~6 distinguishes a selected atlas from a paired experiment measuring numerical returns. Section~8 identifies the fresh interval replay and the checks of stored data. We establish no completeness result, general speed advantage or priority over other catalogues.
+
+\begin{center}\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,83)
+\put(24,16){\rule{355pt}{.4pt}}\put(24,16){\rule{.4pt}{50pt}}
+\put(0,74){$m$}\put(387,12){$\ts$}
+\put(18,16){\makebox(0,0)[r]{0}}\put(18,41){\makebox(0,0)[r]{30}}
+\put(18,66){\makebox(0,0)[r]{60}}
+\put(20,41){\rule{4pt}{.4pt}}\put(20,66){\rule{4pt}{.4pt}}
+\put(24,5){\makebox(0,0){0}}\put(112.75,5){\makebox(0,0){1000}}
+\put(201.5,5){\makebox(0,0){2000}}\put(290.25,5){\makebox(0,0){3000}}
+\put(379,5){\makebox(0,0){4000}}
+\put(54.490,27.400){\rule{2.2pt}{2.2pt}}
+\put(60.615,20.733){\rule{2.2pt}{2.2pt}}
+\put(64.793,18.233){\rule{2.2pt}{2.2pt}}
+\put(67.496,19.067){\rule{2.2pt}{2.2pt}}
+\put(68.443,23.233){\rule{2.2pt}{2.2pt}}
+\put(71.743,19.067){\rule{2.2pt}{2.2pt}}
+\put(81.884,38.233){\rule{2.2pt}{2.2pt}}
+\put(85.338,20.733){\rule{2.2pt}{2.2pt}}
+\put(89.232,24.067){\rule{2.2pt}{2.2pt}}
+\put(91.954,25.733){\rule{2.2pt}{2.2pt}}
+\put(98.944,22.400){\rule{2.2pt}{2.2pt}}
+\put(110.227,25.733){\rule{2.2pt}{2.2pt}}
+\put(115.104,34.067){\rule{2.2pt}{2.2pt}}
+\put(115.366,24.067){\rule{2.2pt}{2.2pt}}
+\put(116.220,23.233){\rule{2.2pt}{2.2pt}}
+\put(118.722,22.400){\rule{2.2pt}{2.2pt}}
+\put(137.661,25.733){\rule{2.2pt}{2.2pt}}
+\put(139.164,25.733){\rule{2.2pt}{2.2pt}}
+\put(139.685,29.900){\rule{2.2pt}{2.2pt}}
+\put(163.437,34.067){\rule{2.2pt}{2.2pt}}
+\put(173.684,35.733){\rule{2.2pt}{2.2pt}}
+\put(174.449,35.733){\rule{2.2pt}{2.2pt}}
+\put(175.989,30.733){\rule{2.2pt}{2.2pt}}
+\put(177.372,34.067){\rule{2.2pt}{2.2pt}}
+\put(207.338,46.567){\rule{2.2pt}{2.2pt}}
+\put(251.429,62.400){\rule{2.2pt}{2.2pt}}
+\put(71.743,19.067){\rule{2.2pt}{2.2pt}}
+\put(72.997,24.067){\rule{2.2pt}{2.2pt}}
+\put(72.997,24.067){\rule{2.2pt}{2.2pt}}
+\put(87.555,24.900){\rule{2.2pt}{2.2pt}}
+\put(91.954,25.733){\rule{2.2pt}{2.2pt}}
+\put(96.213,20.733){\rule{2.2pt}{2.2pt}}
+\put(104.877,29.900){\rule{2.2pt}{2.2pt}}
+\put(107.394,23.233){\rule{2.2pt}{2.2pt}}
+\put(113.201,29.067){\rule{2.2pt}{2.2pt}}
+\put(114.494,29.067){\rule{2.2pt}{2.2pt}}
+\put(115.843,24.067){\rule{2.2pt}{2.2pt}}
+\put(121.017,24.067){\rule{2.2pt}{2.2pt}}
+\put(121.017,24.067){\rule{2.2pt}{2.2pt}}
+\put(125.270,30.733){\rule{2.2pt}{2.2pt}}
+\put(125.270,30.733){\rule{2.2pt}{2.2pt}}
+\put(125.413,29.067){\rule{2.2pt}{2.2pt}}
+\put(132.178,25.733){\rule{2.2pt}{2.2pt}}
+\put(132.178,25.733){\rule{2.2pt}{2.2pt}}
+\put(136.757,35.733){\rule{2.2pt}{2.2pt}}
+\put(136.757,35.733){\rule{2.2pt}{2.2pt}}
+\put(137.661,25.733){\rule{2.2pt}{2.2pt}}
+\put(138.107,24.067){\rule{2.2pt}{2.2pt}}
+\put(138.107,24.067){\rule{2.2pt}{2.2pt}}
+\put(138.849,25.733){\rule{2.2pt}{2.2pt}}
+\put(139.164,25.733){\rule{2.2pt}{2.2pt}}
+\put(139.760,33.233){\rule{2.2pt}{2.2pt}}
+\put(141.312,36.567){\rule{2.2pt}{2.2pt}}
+\put(141.434,33.233){\rule{2.2pt}{2.2pt}}
+\put(144.217,25.733){\rule{2.2pt}{2.2pt}}
+\put(145.072,34.067){\rule{2.2pt}{2.2pt}}
+\put(145.072,34.067){\rule{2.2pt}{2.2pt}}
+\put(154.975,39.067){\rule{2.2pt}{2.2pt}}
+\put(159.660,26.567){\rule{2.2pt}{2.2pt}}
+\put(166.540,29.067){\rule{2.2pt}{2.2pt}}
+\put(166.540,29.067){\rule{2.2pt}{2.2pt}}
+\put(168.373,37.400){\rule{2.2pt}{2.2pt}}
+\put(172.213,28.233){\rule{2.2pt}{2.2pt}}
+\put(174.449,35.733){\rule{2.2pt}{2.2pt}}
+\put(183.438,30.733){\rule{2.2pt}{2.2pt}}
+\put(183.438,30.733){\rule{2.2pt}{2.2pt}}
+\put(183.445,29.900){\rule{2.2pt}{2.2pt}}
+\put(183.455,29.900){\rule{2.2pt}{2.2pt}}
+\put(191.021,31.567){\rule{2.2pt}{2.2pt}}
+\put(191.409,45.733){\rule{2.2pt}{2.2pt}}
+\put(192.879,41.567){\rule{2.2pt}{2.2pt}}
+\put(195.313,41.567){\rule{2.2pt}{2.2pt}}
+\put(200.209,30.733){\rule{2.2pt}{2.2pt}}
+\put(205.072,48.233){\rule{2.2pt}{2.2pt}}
+\put(209.626,49.067){\rule{2.2pt}{2.2pt}}
+\put(209.626,49.067){\rule{2.2pt}{2.2pt}}
+\put(211.420,29.900){\rule{2.2pt}{2.2pt}}
+\put(219.438,45.733){\rule{2.2pt}{2.2pt}}
+\put(222.252,45.733){\rule{2.2pt}{2.2pt}}
+\put(224.645,34.900){\rule{2.2pt}{2.2pt}}
+\put(228.205,33.233){\rule{2.2pt}{2.2pt}}
+\put(231.606,50.733){\rule{2.2pt}{2.2pt}}
+\put(241.506,54.900){\rule{2.2pt}{2.2pt}}
+\put(242.584,36.567){\rule{2.2pt}{2.2pt}}
+\put(247.577,34.067){\rule{2.2pt}{2.2pt}}
+\put(247.577,34.067){\rule{2.2pt}{2.2pt}}
+\put(249.192,49.900){\rule{2.2pt}{2.2pt}}
+\put(256.201,35.733){\rule{2.2pt}{2.2pt}}
+\put(272.677,40.733){\rule{2.2pt}{2.2pt}}
+\put(284.197,38.233){\rule{2.2pt}{2.2pt}}
+\put(284.734,35.733){\rule{2.2pt}{2.2pt}}
+\put(293.804,57.400){\rule{2.2pt}{2.2pt}}
+\put(304.907,44.067){\rule{2.2pt}{2.2pt}}
+\put(304.907,44.067){\rule{2.2pt}{2.2pt}}
+\put(312.193,40.733){\rule{2.2pt}{2.2pt}}
+\put(318.629,44.067){\rule{2.2pt}{2.2pt}}
+\put(318.629,44.067){\rule{2.2pt}{2.2pt}}
+\put(326.151,43.233){\rule{2.2pt}{2.2pt}}
+\put(340.189,43.233){\rule{2.2pt}{2.2pt}}
+\put(358.047,41.567){\rule{2.2pt}{2.2pt}}
+\end{picture}\par\vspace{3pt}
+\parbox{.96\linewidth}{\small Figure 1. Number of shooting nodes $m$ against scale-free period $\ts$ for the 100 atlas entries. Some symbols overlap. The node count reflects the construction.}
+\end{center}
+\newpage
+\linespread{1.08}\selectfont
+\section{From a symmetric start to a resonant chain}
+Our starting families come from the Euler table of Hristov and collaborators \cite{sofia}. There the initial positions are $(-1,1,0)$ with velocities $(V,V,-2V)$. A symmetric parent reaches a brake after a quarter-period $P_0/4$. The built-in example uses a fixed predictor from row 1. Here we describe the estimator for a supplied parent.
+
+\paragraph{A four-variable section.}
+Take $X=(a,b,u,v)$ with positions $(a,b,-a-b)$ and $a<-a-b<b$. Write the velocities as $(u+iv,x+iw,-u-x-i(v+w))$. Zero angular momentum and fixed energy give
+\[
+ w=-\frac{2a+b}{a+2b}v,\qquad
+ x=\frac{\sqrt{4(E+U)-3u^2-4(v^2+vw+w^2)}-u}{2}.
+\]
+We retain the positive square-root branch. Put
+\[
+ D=\sum_i q_i\cdot\dot q_i,\qquad z=-3(q_1+q_2)/(2(q_2-q_1)).
+\]
+Here the dot between vectors is the real Euclidean product. The flight map $A$ integrates to a decreasing zero of $D$ and returns the real and imaginary parts of $(z,\dot z)$. Map $B$ first reverses time, rotates by $\pi$ and exchanges labels 1 and 2. Thus its first two positions are $(-b,-a)$ and their velocities are $(x+iw,u+iv)$. The close-pass adapter seeks a hit in $[0.94,1.10]P_0/4$.
+
+\paragraph{Angle and amplitude.}
+With $R=\operatorname{diag}(1,1,-1,-1)$, a matching condition is $B(X_j)=R A(X_{j+1})$. Linearization at the parent $X_0^{\rm p}$ gives the pencil
+\[
+ L_k=B'-\lambda^k R A',\qquad B'v_1=\mu R A'v_1,\quad
+ \lambda=e^{i\theta},\quad 0<\theta<\pi .
+\]
+Here $\theta=\arg\mu$ and the predictor uses the unit factor $\lambda=\mu/|\mu|$. The numerical screen seeks one upper-half-plane multiplier within $10^{-4}$ of unit modulus and two real multipliers straddling unit modulus in absolute value. The phase of the unit vector $v_1$ makes the position entries of $A'v_1$ approximately real and the velocity entries approximately imaginary.
+
+The estimated phase increment at amplitude $r$ is $\theta+\beta r^2$. For coprime $0<\ell<m$, let $r^2=(\pi\ell/m-\theta)/\beta$ and $\zeta_j=\pm r\exp(i\pi j\ell/m)$, using a common sign and $0\le j<m$. We propose
+\[
+ X_j=X_0^{\rm p}+r^2c_0+
+ \operatorname{Re}\{\zeta_jv_1+\zeta_j^2c_2+r^2\zeta_j c_1+\zeta_j^3c_3\}.
+\]
+A nonpositive squared radius, a poorly resolved coefficient or a proposal beyond the local window terminates this attempt. For example, the estimator for a supplied seed in \cite{code} caps $r$ at the minimum of $0.8$, $\sqrt{0.18/|\beta|}$, $0.3/Q$ and $\sqrt{0.15/C}$, taking $Q$ and $C$ as the respective maxima of $|c_0|+|c_2|$ and $|c_1|+|c_3|$ across components, floored at $10^{-12}$. These are numerical guard values. The row, phase and sign identify a prediction. They give no proof of continuation along a connected family.
+
+\newpage
+\section{Prediction, correction and the physical clock}
+
+\paragraph{Computing the coefficients.}
+Let $\N_A(\xi)=A(X_0^{\rm p}+\xi)-A(X_0^{\rm p})-A'\xi$ and define $\N_B$ similarly. For $s$ ranging over the twelve roots of unity, put
+\[
+ C_k(\xi)=\frac1{12}\sum_{s^{12}=1}s^{-k}
+ [\N_B(\xi(s))-\lambda^k R\N_A(\xi(s))].
+\]
+Subtracting the affine terms before projection prevents small residuals of the eigenpair from entering the cubic estimate divided by $h^2$. Starting with $\xi=h\operatorname{Re}(sv_1)$, solve
+\[
+ L_0c_0=-\operatorname{Re} C_0/h^2,\qquad L_2c_2=-2C_2/h^2 .
+\]
+Resample after adding $h^2(c_0+\operatorname{Re}(s^2 c_2))$ to $\xi$. With $g=2C_1/h^3$, $d=i\lambda R A'v_1$ and $u_*$ a left singular vector of $L_1$ for its smallest singular value, use
+\[
+ \widehat\beta=u_*^*g/(u_*^*d),\quad
+ c_1=L_1^\dagger((\operatorname{Re}\widehat\beta)d-g),\quad
+ L_3c_3=-2C_3/h^3 .
+\]
+Here $\dagger$ uses a singular-value cutoff of $10^{-7}$ relative to the largest singular value. The twist estimate uses the real part of the extrapolated $\widehat\beta$. The implementation in \texttt{seeds.py} extrapolates two radii using $(4f(h)-f(2h))/3$, checks their consistency and rejects changes in the sampled crossing sequence during this fit.
+
+\paragraph{Sparse correction.}
+Set the two velocity entries of $A(X_0)$ and $B(X_{m-1})$ to zero and impose the $m-1$ matching equations of Section~2. There are $4m$ real equations. Each join touches two adjacent nodes. A sparse LU solve gives the Newton shift. The adapter rechecks a proposed return with compensated flights and requires maximum shift below $10^{-8}$ and residual below $2\cdot10^{-9}$. It also checks physical positions and velocities at the joins, brake speeds and distance from the template. A singular solve, failed flight or exhausted budget can terminate the attempt. For a supplied seed the ordinary generator also has a fallback for large detuning. It tries neighbouring fractions $k/n$ with $km-n\ell=\pm1$ on the side closer to the parent. A least-squares harmonic fit to the node corrections, scaled by the fourth power of amplitude, proposes a correction at the original phase. Every new guess must still pass the matching tests.
+
+\paragraph{Moving-section derivative.}
+While integrating locally in an auxiliary time, accumulate elapsed physical time $T_c$ and its variation. For a final physical flight $Y=\Phi_\tau(X)$ write $B_0=D_X\Phi_\tau\,\delta X$ at fixed duration. Differentiating $D(Y)=0$ gives, at a transverse crossing,
+\[
+ \delta\tau=-\frac{D'(Y)B_0}{2E+U(Y)},\quad
+ \delta Y=B_0+F(Y)\delta\tau,\quad
+ \delta t_{\rm hit}=\delta T_c+\delta\tau .
+\]
+Here $F$ is the physical vector field and $\dot D=2E+U$ follows by homogeneity. To see why the last term matters, shift the incoming variation to fixed physical time by replacing $\delta X$ with $\delta X-F(X)\delta T_c$. Equivariance transports the new term to $-F(Y)\delta T_c$. It cancels after projection onto the section, but adds $\delta T_c$ to the time correction. This explains how a correct endpoint variation can coexist with a wrong hit-time derivative.
+
+\newpage
+\section{Regularized search and physical-time validation}
+
+\paragraph{The close pair.}
+For two positions $q_a,q_b$ and the third $q_c$ put $d=q_b-q_a$, $R=q_c-(q_a+q_b)/2$, $V=\dot R$ and $g(y)=y/|y|^3$. In this paragraph $R$ is a relative position. Introduce $d=w^2$, $r=|w|^2$, $dt/ds=r$, $p=dw/ds$ and $H=|\dot d|^2/4-1/r$. With primes denoting $s$-derivatives,
+\[
+\begin{aligned}
+ f&=g(R-d/2)-g(R+d/2), & G&=-\tfrac32[g(R-d/2)+g(R+d/2)],\\
+ w'&=p, &p'&=Hw+\tfrac12 r\bar w f,\\
+ R'&=rV,\qquad V'=rG, &H'&=\operatorname{Re}(\overline{wp} f).
+\end{aligned}
+\]
+Indeed $\ddot d=-2d/|d|^3+f$ and $\dot d=2p/\bar w$. Differentiation and $|p|^2=1+Hr$ give the equations. The last identity is preserved since the derivative of $|p|^2-Hr$ vanishes. The substitution is the classical Levi-Civita regularization of the binary coordinate.
+
+Writing $U_o=|R-d/2|^{-1}+|R+d/2|^{-1}$ gives $D'=1+r(2E+U_o)$. Thus $r|E|<0.40$ throughout a collision-free window ensures $D'>0.20$. A decreasing crossing cannot be hidden there. The adapter opens a local chart when $r<0.12\min(|R-d/2|,|R+d/2|,1/|E|)$. At exit we recover $d=w^2$ and $\dot d=2pw/r$. The simultaneous sign change $(w,p)\mapsto(-w,-p)$ leaves both unchanged. The polynomial tests for the validity of this chart are heuristic. The validation below re-integrates in physical time.
+
+\paragraph{A square interval problem.}
+Each node now has two further unknowns, its directed durations. Add $2m$ equations $D=0$ at the endpoints of the flights. The resulting $6m$ equations use fixed-time flow derivatives and the terminal vector field in the duration columns. With $D$ and angular momentum zero, no radial or rotational velocity component remains. At fixed shape and shape velocity the energy as a function of scale $s>0$ is $As^2-B/s$ with $A\ge0$ and $B>0$. It increases strictly. Hence equality of shapes and reversed shape velocities at fixed energy gives equality of the physical states after undoing the changes of frame, labels and time direction. Zero shape velocity at an outer end implies full rest.
+
+\paragraph{Propagation.}
+Each physical step encloses the relative coordinate solution on a Picard tube with strictly positive pair distances. The scaled solver uses power-of-two length scales for the three pairs and unit step time. It composes midpoint and variational enclosures by the mean-value theorem. The heuristic step selector proposes a duration. The verifier must show strict inclusion of the initial box plus the time interval times the vector field on the proposed tube, and separation of every pair throughout. Interval derivatives over the propagated input transport rounding and the mismatch between the point and interval calculations. The final duration is an additional interval variable, with derivative given by the terminal vector field. No regularized chart occurs in this proof stage.
+
+\newpage
+\section{What the interval witnesses imply}
+
+For clarity, the inverse-power tail estimate in the scaled solver can be recovered directly. Write $d$ for the squared norm of a scaled pair coordinate and $b=d^{-p/2}$ for $p=3,5$. From $2d b'+p d'b=0$ its coefficients satisfy
+\[
+ b_k=-d_0^{-1}\sum_{j=1}^k\left(1+\frac{(p-2)j}{2k}\right)d_j b_{k-j}.
+\]
+Use absolute coefficient sums. At cutoff $n$, let $d_+,b_h$ denote the nonconstant head of $d$ and the full head of $b$. Let $D_t$ bound the tail of $d$ and $H$ sum absolute products of head terms with combined degree at least $n$. Summing the recurrence with $c=p/(2|d_0|)$ gives the tail bound
+\[
+ B_t\le \frac{c(H+D_t\|b_h\|)}{1-c(\|d_+\|+D_t)}
+\]
+when the denominator is positive. One first applies this bound to finite partial sums. The code tests the proposed position-tail budget by propagating the force bound through two integrations. The analogous variational estimate, arithmetic inflation, tube tests and overflow conditions are specified in \texttt{verification/arb\_chain/bounds.md} \cite{code}.
+
+\paragraph{Contraction.}
+For residual $f$, centre $c$, interval derivative $J$ on a cube and a dyadic approximate inverse $C$, bound $d=|Cf(c)|$ and $\Delta=|I-CJ|$ entrywise. Suppose $h>0$ fits inside the cube and $d+\Delta h<h$. Then $x\mapsto x-Cf(x)$ takes $[c-h,c+h]$ into its interior and contracts in $\max_i |x_i|/h_i$, since $\max_i(\Delta h)_i/h_i<1$. Invertibility of $CJ(c)$, where $J(c)$ denotes the exact Jacobian, implies invertibility of $C$. The fixed point is a root, unique also in the tested cube by the same derivative bound. The uniform test takes all $h_i$ equal.
+
+\paragraph{Least period.}
+The solver excludes interior rest by velocity bounds or strict decrease of $D$ on terminal intervals ending at zero. It checks interior joins separately. If the sum of all directed durations is $L$, reflection produces a labelled period $2L$. A shorter labelled period $P$ would imply rest at $P/2<L$ by reversibility and periodicity. This proves minimality. A posterior coordinate uncertainty $\rho$ in each duration adds at most $4m\rho$ to the full-period error.
+
+\paragraph{Symmetries.}
+Newtonian scaling by $s$ multiplies time by $s^{3/2}$ and energy by $s^{-1}$, preserving $\ts=2L|E|^{3/2}$. At each brake divide the two shorter sorted sides by the longest. A physical equivalence preserves these normalized shapes and may exchange the two brakes. Thus a disjoint coordinate interval for each of the two possible matchings excludes equivalence. An unresolved comparison gives no identity claim. More explicitly, let $g(I,J)$ be the nonnegative distance between real intervals. With $a_{ij},b_{ij}$ the ratio enclosures at brake $i$ for shorter side $j$, test
+\[
+ \min_{\sigma\in S_2}\max_{i,j\in\{1,2\}}g(a_{ij},b_{\sigma(i)j})>0 .
+\]
+The minimum is essential when opposite ends of one motion appear as separate numerical starts.
+
+\newpage
+\section{Finite results and a paired experiment}
+The archived atlas contains 100 successful local inclusions from 26 Euler rows, with $\ts$ ranging approximately from $355.943$ to $3776.307$. Of $\binom{100}{2}$ pairs, 4,948 have disjoint stored period intervals. The exceptions each pair the two signs of a single prediction. The shape comparison of Section~5 succeeds for both, with the following lower bounds on the maximum side-ratio discrepancy minimized over brake assignments.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Euler row & $(m,\ell)$ & Shape gap exceeds & Sampled words\\
+\midrule
+28 & $(41,30)$ & $0.000648$ & equal\\
+656 & $(35,26)$ & $0.001636$ & equal\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three further close-encounter inclusions are distinct from one another and from 205 references (the atlas, 100 A01 records and five other examples). The 105 reference enclosures outside the atlas are supplied inputs. We have not re-established their existence here. Across $3\cdot205+3=618$ comparisons, the period gap exceeds $0.83246$ and the shape gap exceeds $0.008319$. The last column below gives the maximum scaled error of the numerical hit-time gradient against finite differences on a selected node, using $\max(1,|g_i|)$ to scale component $i$ of the computed time gradient $g$. Omitting the elapsed-clock derivative changed the gradient by more than 88 in this metric on each example.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Row & $(m,\ell,\mathrm{sign})$ & $\ts$ (rounded) & Steps & Norm bound & Error\\
+\midrule
+385 & $(8,7,-)$ & 665.442083 & 35,949 & $0.126405$ & $2.70\cdot10^{-8}$\\
+388 & $(11,9,+)$ & 915.151241 & 40,858 & $0.102433$ & $3.54\cdot10^{-8}$\\
+417 & $(8,7,+)$ & 680.214938 & 26,609 & $0.964902$ & $4.68\cdot10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Norm bounds are rounded up. Row 417 uses the weighted test. The recorded lower and upper bounds on the minimum pair distance for row 385 lie within $[2.3305,2.4126]\,10^{-9}$ in the unscaled shooting frame. The upper estimate uses a separately enclosed interior time. The trial below compares the ordinary and regularized propagation arms under equal CPU caps per parent. The entries give numerical returns and actual total CPU seconds for each arm.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Cohort & Cap & Ordinary & Regularized\\
+\midrule
+Held out & 150 s & 0/4 in 31.316 s & 2/4 in 98.978 s\\
+Selected failures & 60 s & 0/28 in 0.368 s & 7/28 in 259.056 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rows 250 and 2063 had no admissible phase and remain in both denominators of the first cohort. The two successes there, rows 8 and 9, are numerical. They used $(91,45)$ and $(103,51)$ respectively. The ordinary arm did not finish the proposed flights. In the second cohort the treatment also applied to parent screening. Ordinary screening terminated early. Of all nine numerical successes only 417 retained every sampled quarter word. It was subsequently enclosed. Rows 385 and 388 were development cases. The ledger measures yield under fixed limits. It supplies neither a constant-precision head-to-head test against a blind search nor a speedup estimate.
+
+\newpage
+\section{A checkable example and related work}
+For background on syzygy words see \cite{survey}. The 100 atlas motions have only 81 distinct strings of \emph{sampled} middle labels in the stored convention. In contrast the separate example from row 417 has a full interval event record. It illustrates how early symbolic repetition can occur within a single least physical period.
+
+\paragraph{One orbit, eight copies of a word.}
+At each collinearity record the label of the middle body. The physical observer bounds the signed area on every Picard tube. When necessary it tests its derivative and uses endpoint bounds to exclude extra roots. It requires a strict crossing slope and a sign test for the middle body at each interior crossing. Matching endpoint signs alone would miss close double crossings.
+
+On each of the 16 directed flights there are 14 interior crossings. At each Euler node the two adjacent flights share the launch collinearity. Count it once. This gives $8(14+1+14)=232$ events between brakes. Reverse the incoming flights, restore the permutations and reflect the half-word. The archived observer output gives
+\[
+  W=(A\operatorname{rev}(A))^8,\qquad
+  A=\mathtt{32321231321321321321323121313}.
+\]
+Here $\operatorname{rev}$ reverses the string. The shortest cyclic shift preserving the labelled word is 58. It divides 58 because the shifts form a subgroup, and the proper divisors $1,2,29$ all fail by direct inspection. The physical state cannot repeat at one eighth of the period by the brake argument of Section~5. This is an example about the information lost in a symbolic record. The event index is not a physical clock.
+
+\paragraph{Prior work and limits of comparison.}
+Li and Liao \cite{li} and Hristov and collaborators \cite{hhdt} searched for free-fall motions directly. The latter report 24,582 starts corresponding to 12,409 solutions below $\ts=80$. Even the shortest entry in our 100-record set exceeds 355 in the same normalization. The comparison describes a difference of search windows. The 4,860 Euler records of \cite{sofia} supply our initial data. We have no proof excluding every orbit in published or unpublished lists.
+
+Takimoto's software \cite{takimoto} reports interval existence in thirteen parameter boxes around published proposals, with two implementations identifying the same zero in ten boxes. His finite checker treats saved flow bounds as input. Our comparison concerns inequivalence across records and uses two brake shapes, while a same-zero test would require additional reasoning. The collections and computation costs cannot be compared by counting files. Dubiel's project \cite{dubiel} also treats existence and multiplicity of brake motions. These questions are distinct from our finite search and the practical task of reproducing selected inclusions. No timing comparison across these projects was made.
+
+\paragraph{Sampling limits.}
+Treating the 26 parents as 26 independent draws would be misleading. The selected atlas includes successful proposals only. Its sign pairs share predictors, and some close-encounter parents were selected because an earlier propagation failed. For example a screen rejection can cost far less than a completed shooting evaluation. Thus number of returns per CPU second conflates selection, numerical robustness and cost per flight.
+
+\newpage
+\linespread{1}\selectfont
+\section{Reproduction and trust boundary}
+Use the \href{\paperrepo}{pinned source and data directory} in \cite{code}. The code requires a C++17 compiler. For interval re-integration install Clang with extended integer support, FLINT headers and libraries, MPFR and GMP. The reference environment used macOS arm64, Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, python-flint 0.9.0 and FLINT 3.6.0. See the included build notes for nonstandard installation paths. In a fresh environment, from that directory, run
+\begin{verbatim}
+python -m pip install '.[intervals]'
+python -m trisolaris generate 34 19 -o example.jsonl
+python -m trisolaris verify example.jsonl
+python check.py
+python encounters/adapter/derivatives.py
+bash verification/arb_chain/build.sh --check
+python atlas/verify.py --replay S0068_7_3_1 --workers 1
+\end{verbatim}
+The example gives a numerical candidate with $\ts\simeq495.439407$. The file \texttt{check.py} audits checksums and stored bounds, reconstructs the two-stop comparisons, rebuilds two contractions from archived replies and checks the event record and trial counts. The derivative command tests the moving clock. The final command re-integrates a named orbit from its enclosed calculation's numerical centre. We repeated this 8,349-step integration and obtained the same witness. We did not re-integrate the other 102 motions for this article. The paired ledger permits recounting the observed results. Reconstructing the original selection and CPU usage requires more than this ledger.
+
+The numerical predictor has no proof role. The conclusions rely on the correctness of the interval kernels, Taylor remainders, software stack and recorded enclosures. The scaled implementation combines fixed-point coefficients with inflated positive floating bounds and Arb arithmetic \cite{arb}. Preserve the supplied compiler flags. A different environment can yield a different record. We have no formal proof of the entire computation.
+
+\paragraph{Authorship and AI.}
+Plato machine is the project byline. AI systems including OpenAI Codex contributed to the mathematical exploration, implementation, experiments, checking and manuscript drafting. The code and data retain their original credits. Internal checks do not establish independent peer review. No institutional endorsement or priority is claimed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{li} X. Li and S. Liao, \href{https://arxiv.org/abs/1805.07980}{Collisionless periodic orbits in the free-fall three-body problem}, 2019.
+\bibitem{hhdt} I. Hristov, R. Hristova, V. Dmitra\v{s}inovi\'c and K. Tanikawa, \href{https://arxiv.org/abs/2308.16159}{Three-body periodic collisionless equal-mass free-fall orbits revisited}, 2024.
+\bibitem{sofia} I. Hristov, R. Hristova, T. Puzynina, Z. Sharipov and Z. Tukhliev, \href{https://arxiv.org/abs/2503.00432}{Numerical search for three-body periodic free-fall orbits with central symmetry}, 2025. \href{https://db2.fmi.uni-sofia.bg/3bodysym4860/}{Sofia tables}.
+\bibitem{takimoto} T. Takimoto, \href{https://github.com/tkmt-lab/three-body-brake-orbit-certificates}{Interval certification of selected equal-mass three-body periodic brake orbits}, software and data, version 1.0.0.
+\bibitem{dubiel} J. Dubiel (publisher), \href{https://github.com/Dubrzr/three-body-proofs}{Three-body proofs}, results IX and XII.
+\bibitem{arb} F. Johansson, \href{https://arxiv.org/abs/1611.02831}{Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic}, 2017.
+\bibitem{code} K. Maltsev, Plato machine, \href{\paperrepo}{Trisolaris}, 1.8.0.dev0, 2026. Git revision \texttt{8ecb83c2a85a42b6b589efe878299b410b9e190d}, directory \texttt{research/generator}.
+\bibitem{survey} I. Hristov, R. Hristova, R. Montgomery and S. Trettel, \href{https://arxiv.org/abs/2612.31057v1}{Surveying three-body brake orbits}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
