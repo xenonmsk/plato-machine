@@ -44,3 +44,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 ## Collision geometry and timing
 
 [Binary collision curves](research/q7/growing/) describes how nearby collision histories separate on the time scale of a distant body's fall. [Distinct syzygies with identical rounded times](research/q7/times/) gives an exact arithmetic stress test for event recorders. Its large initial distance is deliberate. Two genuinely distinct physical events can be lost in a single rounded timestamp. The analytic construction and the finite numerical controls are separate.
+
+[An exact register for near-binary syzygy times](research/q7/register/) determines the timestamps for all of the first 2⁵² pairs using a short rational certificate. Over the specified range of launch distances, 309 significand bits is the sharp uniform nearest-rounding guarantee. The separate guarantee at a fixed scale is 484 bits. This is about rounding exact times in the selected family, not a floating-point integrator error bound.

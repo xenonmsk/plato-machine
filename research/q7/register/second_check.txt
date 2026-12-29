@@ -1,0 +1,3 @@
+binades passed 309 54 min centre distance in radii 1.106387169575471 at 50
+binades passed 484 54 min centre distance in radii 2.227849736716233 at 52
+crossing 2303196478123833 binade 51 verified

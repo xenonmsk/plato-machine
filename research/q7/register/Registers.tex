@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{steel}{HTML}{304C66}
+\usepackage[colorlinks=true,urlcolor=steel,linkcolor=steel,pdfauthor={Plato machine},pdftitle={An exact register for near-binary syzygy times}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small An exact register for near-binary syzygy times}
+\fancyhead[R]{\sffamily\small Plato machine}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Rea}{\operatorname{Re}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{steel}\sffamily Plato machine \qquad Celestial mechanics \hfill 29 December 2026}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries An exact register for near-binary syzygy times}\par\medskip
+\noindent
+Two physical alignments may occupy a single rounding cell. We identify
+the cell itself for each of $2^{52}$ consecutive pairs of alignments in
+one family of Newtonian motions. A first-order expansion of physical
+time and 54 binade tests suffice to calculate the recorded sequence
+by integer arithmetic, without integrating the orbit. The result holds
+simultaneously for binary precisions through 309 bits, and through 484
+at the specified input scale after a single scale correction. We also
+give the exact number of different timestamps at lower precisions,
+and an open interval of distances where the uniform nearest-rounding
+assertion fails at 310 bits.
+
+\section{The record}
+Use the family and clock bounds of
+\href{https://github.com/xenonmsk/plato-machine/blob/8ecb83c2a85a42b6b589efe878299b410b9e190d/research/q7/times/Times.pdf}{\emph{Distinct syzygies with identical rounded times}}
+(hereafter \emph{Times}, Theorem~1 and its proof, Sections 1--4).
+This is an analytic supplement with a finite rational certificate.
+Set the gravitational constant to one. Release the three masses
+$(3/2,1/2,2)$ from rest at
+\[
+ (-1/4,0),\quad (3/4,0),\quad (0,A),\qquad A\ge 2^{120}.
+\]
+Put $N=2^{52}$, $\delta=A^{-1}$, $1\le k\le N$, $j=2k-1$.
+Of the first $2N$ events, those numbered $2k-1,2k$ have distinct
+physical times $t_{k,-}<t_{k,+}$ and middle labels $1,2$.
+A syzygy is an instant of collinearity. The distinction between detecting
+an event and storing its time is important even at the level of these
+exact solutions.
+
+Use binary precision $p\ge2$ including the leading bit, with normal
+exponents at least covering $-1$ through $53$. Round exact real values
+in one operation, either to nearest with any tie rule, or in one of
+the directed modes. Define the rational number
+\[
+ P=\frac{16a_5-4a_{239}+16b_5-4b_{239}}2,\quad
+ a_d=\sum_{i=0}^{167}\frac{(-1)^i}{(2i+1)d^{2i+1}},\qquad
+ b_d=a_d+\frac{1}{337d^{337}}.
+\]
+The alternating series and Machin's identity give
+$L=16a_5-4b_{239}<\pi<16b_5-4a_{239}=H$, with $H-L<2^{-700}$.
+\begin{theorem}\label{register}
+In either of the following regimes, the rounded values of $t_{k,-}$
+and $t_{k,+}$ equal the rounded value of the rational $jCP/4$.
+There are no ties.
+\[
+\begin{array}{ccl}
+ \text{distances}&\text{precisions}& C\\ \midrule
+ A\ge2^{120}&2\le p\le309&1\\
+ A=2^{120}&2\le p\le484&1-11\cdot2^{-365}.
+\end{array}
+\]
+The first line therefore gives the same recorded times across a
+continuum of different initial distances. There are exactly $N$
+different timestamps if and only if $p\ge53$ within each indicated range.
+\end{theorem}
+The distance-uniform precision is sharp for nearest rounding.
+For directed modes alone, one further bit is available.
+The two choices of $C$ need not give the same rational proxy.
+The agreement concerns the rounded outputs. The estimates do not
+describe the rounding errors of a numerical ODE solver.
+
+\section{A common displacement of the two times}
+
+\begin{lemma}\label{displacement}
+Each event of pair $k$ satisfies
+\[
+ \left|t_{k,\pm}-\frac{j\pi}{4}
+   \left(1-\frac{11}{32}\delta^3\right)\right|
+       <2^{10} k^2\delta^5.
+\]
+\end{lemma}
+\begin{proof}
+We spell out the input from \emph{Times}. Let the inner difference
+be $x=z^2$ in complex notation. The outer vector from the inner
+centre of mass is $R$, and $W=\delta R$. In regular time $\sigma$,
+with primes denoting its derivatives, $t'=|z|^2$ and
+\[
+ z''+z=\tfrac12((\mathcal E+2)z+|z|^2\bar z F),
+ \quad \mathcal E'=2\Rea(\overline{zz'}F),\quad
+ F=2\delta^2[f(W-3\delta x/4)-f(W+\delta x/4)],
+\]
+where $f(v)=v/|v|^3$, $z(0)=1$, $z'(0)=0$, $\mathcal E(0)=-2$.
+Use $w=\cos\sigma$, $\Omega=k^2\delta^3\le2^{-16}\delta^2$.
+The prior estimates on $[0,k\pi]$ give
+\[
+ |z-w|,\ |z'-w'|\le2^{15}\Omega,\qquad
+ |W-i|\le2^{11}\Omega,\qquad
+ |\sigma_{\pm}-S|\le2^{18}\Omega,\quad S=j\pi/2.
+\]
+In particular $|z|,|z'|<1.01$.
+In the following real-linear Taylor estimates the unit imaginary
+vector is $i$ and $w^2$ denotes the real vector $(w^2,0)$.
+
+Put $D=\delta^{-3}F$. By the integral representation
+\[
+ D(W,x)=-2\int_{-3/4}^{1/4}Df(W+s\delta x)x\dd s,
+\]
+we have $|D|<8$ for $|x|\le1.03$ and $|W-i|\le \delta^2/32$.
+All force arguments have length above $.99$. Here we use
+$\|Df(v)\|\le2/|v|^3<3$ and
+$\|D^2f(v)\|\le24/|v|^4<32$, by differentiation.
+In particular $\|\partial_W D(W,x)\|\le64|x|$.
+There is a potential
+\[
+ V(W,x)=\int_0^1 D(W,sx)\cdot x\dd s,\qquad
+ \nabla_x V=D,\qquad \|\nabla_W V\|\le 32|x|^2<35.
+\]
+Indeed $D$ is a gradient in $x$ by the formula for $F$ and
+$f(v)=-\nabla |v|^{-1}$.
+
+For real $0\le u\le1$ the real component of $Df(i+s\delta u)u$
+is $u(1-2a)(1+a)^{-5/2}$ for $a=s^2\delta^2u^2$.
+Its difference from $u$ is at most $(9/2)a$ by the mean value
+theorem. Thus $|\Rea D(i,u)+2u|<6\delta^2$.
+The total variation of $W$ through $k\pi$ is at most
+$8\delta^3(16k)^2\le\delta^2/32$ by the velocity bound
+$|\dot R|\le16\delta^2 t$ and $t\le16k$ from \emph{Times}.
+We have $|z-w|\le\delta^2/2$ and $|x-w^2|\le2\delta^2$.
+In the integral representation replacing $(W,x)$ by $(i,w^2)$
+therefore costs at most
+$2(6+32(1/32+2\delta))\delta^2$ in $D$, by first replacing
+the explicit vector $x$, then the argument of $Df$.
+Consequently
+\[
+ |\Rea D(W,x)+2w^2|<24\delta^2.
+\]
+
+Instead of accumulating a pointwise error in the energy derivative
+over all windows, use the exact identity
+\[
+ \mathcal E+2=\delta^3\left[V(W,x)-V(i,1)
+     -\int_0^\sigma\nabla_W V(W,x)\cdot W'\dd s\right].
+\]
+The estimate on $D(i,u)$ gives an error at most $6\delta^2$
+in replacing $V(i,w^2)-V(i,1)$ by $1-w^4$.
+The endpoint differences cost at most $(16+35/32)\delta^2$ and
+the last integral at most $(35/32)\delta^2$. Hence
+\[
+ |\mathcal E+2-\delta^3(1-w^4)|<25\delta^5.
+\]
+This also implies $|\mathcal E+2|<2\delta^3$ and
+$|z''+z|<6\delta^3$, so $|z-w|\le24 k\delta^3$.
+In the real oscillator equation, using
+$\big||z|^2\bar z-w^3\big|<1.6\delta^2$, we obtain
+\[
+ \left|\Rea(z''+z)-\tfrac12\delta^3(w-3w^5)\right|
+ <\tfrac12(25\cdot1.01+.5+1.6\cdot 8+24)\delta^5<32\delta^5.
+\]
+
+Let $y''+y=(w-3w^5)/2$ with zero initial data.
+The unit oscillator kernel has modulus at most one. Consequently
+\[
+ |\Rea z-w-\delta^3y|\le128k\delta^5,\qquad
+ y=-\tfrac7{32}\sigma\sin\sigma+
+ \tfrac{15}{256}(\cos3\sigma-\cos\sigma)+
+ \tfrac1{256}(\cos5\sigma-\cos\sigma).
+\]
+Using $|z-w|^2\le576k^2\delta^6< k\delta^5$,
+the error in $|z|^2-w^2-2\delta^3wy$ is below $257k\delta^5$.
+At $S$, orthogonality of the distinct odd cosine modes on
+$[0,S]$ and $\int_0^S\sigma\sin\sigma\cos\sigma\dd\sigma=S/4$
+give
+\[
+ t(S)=S/2-(11/64)S\delta^3+E,\qquad |E|<257\pi k^2\delta^5 .
+\]
+In the window $|\sigma-S|\le2^{18}\Omega$ one has
+$|z|\le 2^{19}\Omega$. The additional physical time is at most
+$2^{56}\Omega^3=2^{56}k^6\delta^9< k^2\delta^5$.
+Since $257\pi+1<1024$, this proves the estimate.
+\end{proof}
+
+\section{Fifty-four tests per scale}
+
+For the first regime the lemma gives
+\[
+  \pi-\tfrac{11}{10}2^{-360}<4t_{k,\pm}/j<\pi.
+\]
+In fact the normalized error relative to the corrected centre is
+bounded by $2^{12}k^2\delta^5/(2k-1)<2^{-500}$
+and is also below $2^{-175}\delta^3$.
+The coefficient $11\pi/32$ lies strictly between $1$ and $1.09$.
+For the second regime retain the full error bound and use $C$
+from the second line of Theorem~\ref{register}.
+
+Fix $p_0=309$ or $484$ as appropriate. Both the exact times and proxies
+lie between $1/2$ and $2^{53}$. If a rounding decision at $p\le p_0$
+differed or encountered a boundary, the closed segment from proxy to
+time would meet a value $\theta=m\,2^{e-p_0}$ with
+$2^e\le\theta<2^{e+1}$, $-1\le e\le52$. This lattice contains
+both the representable numbers and the nearest-rounding midpoints
+in that binade, also at transitions between binades.
+
+For this $e$ take the explicit integers
+\[
+ n=\min\left(2^{53}-1,
+ \left\lfloor {8\cdot 2^e\over L-2^{-350}}\right\rfloor\right),
+ \quad K=\left\lfloor {n+1\over2}\right\rfloor,\qquad s=2^{p_0-e-2}.
+\]
+Since $4\theta/j>L-2^{-350}$, one has $j\le n$ and $k\le K$.
+Thus $s(4\theta/j)=m/j$ belongs to the following interval at the
+corresponding scale:
+\[
+ \begin{array}{ll}
+ 309:&[s(L-\frac{11}{10}2^{-360}),sH],\\
+ 484:&[s(CL-E_K),s(CH+E_K)],\quad
+ E_K=\dfrac{2^{12}K^2}{(2K-1)2^{600}}.
+ \end{array}
+\]
+We used monotonicity of $k^2/(2k-1)$ for $k\ge1$.
+
+The supplementary file \texttt{cells.csv} provides for each of these
+108 intervals two integer fractions $a/b,c/d$. The exact checks in
+\texttt{register.py} are
+\[
+ 0<b,d\le n<b+d,\qquad bc-ad=1,\qquad
+ \frac ab<\inf I\le\sup I<\frac cd .
+\]
+Each is a rational comparison or integer identity. The file can be
+regenerated by the Euclidean algorithm. No open interval between
+these two fractions contains a rational with denominator at most
+$n$, since its numerator-denominator vector would be a positive
+integer combination of the two endpoint vectors. This proves
+the common rounding assertion for all the events and all the
+precision choices simultaneously.
+
+\section{The uniform precision is sharp}
+
+For nearest rounding one cannot replace 309 by 310 in the
+distance-uniform assertion. Put $j=4606392956247665$,
+$k=(j+1)/2$, and define
+\[
+ m=\left\lfloor jP\,2^{257}\right\rfloor,\qquad
+ \theta=m\,2^{-259}.
+\]
+The integer $m$ is odd with $2^{310}<m<2^{311}$.
+Thus $\theta$ lies in the binade with exponent 51 and is
+a nearest-rounding boundary at precision 310. It is also a
+representable number at precision 311.
+For $B=(11/32)2^{-360}$ the certificate verifies
+\[
+ (1-B)H+2^{-500}<4\theta/j<(1-B/8)L-2^{-500}.
+\]
+The normalized remainder in Lemma~\ref{displacement} is
+less than $2^{-500}$ in both cases. At $A=2^{120}$ both
+times are therefore strictly below $\theta$, and at $A=2^{121}$
+both are strictly above it. The midpoint of the two event times
+varies continuously with $A$ by regular dependence of the flow
+and the simple component roots in \emph{Times}.
+At some intermediate distance it equals $\theta$. The times
+are distinct, so they straddle the rounding boundary strictly,
+and they continue to do so on a nonempty open interval of distances.
+Thus the two events have different nearest-rounded times at precision
+310 there, and different directed roundings at 311.
+
+Conversely the certified lattice at precision 309 includes every
+representable value at precision 310. Hence the common register
+remains valid for directed rounding through 310. The corresponding
+observation adds one directed precision to the fixed-scale guarantee
+as well. No optimality is claimed at the fixed scale.
+
+\section{The exact count, including coarse precision}
+
+Write $R_p$ for the specified rounding and
+$z=R_p((2N-1)CP/4)$. For $p\ge53$ the maximal rounding-cell width
+in the range used is at most one, whereas successive proxy values differ
+by $CP/2\in(1.57,1.58)$. Hence there are $N$ distinct timestamps.
+
+For $2\le p<53$, put $B=2^p$. The grid spacing is one just below
+$B$ and two immediately above it. All of the following counts refer
+to the rational proxies, which have already been shown to yield
+the physical register. Put
+\[
+ J(x)=\left\lfloor\frac{2x}{CP}+\frac12\right\rfloor,\qquad
+ D_p(z)=(e-p)2^{p-1}+\frac{z-2^e}{2^{e-p+1}},
+ \quad e=\lfloor\log_2 z\rfloor .
+\]
+Here $J(x)$ counts proxies below $x$ for $x=B,B+1$ because neither
+is a proxy and they lie between the first and last proxies.
+For the terminal value $z\ge B$, the nonnegative integer $D_p(z)$ counts grid values in $(B,z]$.
+
+\begin{theorem}\label{count}
+For $2\le p<53$ the number of distinct timestamps is
+\[
+ \begin{cases}
+ J(B+1)+D_p(z)&\text{nearest},\\
+ J(B)+D_p(z)&\text{towards positive infinity},\\
+ J(B)+1+D_p(z)&\text{towards zero or negative infinity}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+With nearest rounding, the cell at $B$ has width $3/2$.
+All cells up to and including it therefore receive at most one
+proxy each. Those proxies are exactly the ones below $B+1$.
+Every subsequent cell up to $z$ is occupied, because its length
+is at least two and the proxy step is smaller than two. This last
+argument concerns whole interior cells, with the last occupied by
+definition. For rounding upwards the last small cell is $(B-1,B]$.
+For rounding downwards the first large cell is $[B,B+2)$. These
+give the other two formulas. Finally, even for $p=52$ the segment
+from $B+4$ to the last proxy has length greater than $100$.
+In that segment more proxies than grid values occur after allowing
+for both end cells. A segment of length $L'>100$ ending at the last
+proxy contains at least $L'/1.58$ proxies and meets at most
+$L'/2+2$ cells. This establishes strict loss and completes
+Theorem~\ref{register}.
+\end{proof}
+
+\paragraph{Recovering the multiplicities.}
+For a grid value $u$ with consecutive neighbours $u^-,u^+$, let
+$(a,b)$ be its rounding cell, omitting endpoint conventions since
+they are immaterial. Use midpoints for nearest, $(u^-,u)$ for
+upwards and $(u,u^+)$ for downwards. The exact number of physical
+events recorded at $u$ is
+\[
+  2\big[\min(N,\max(0,J(b)))-\min(N,\max(0,J(a)))\big].
+\]
+At the ends one can continue the exponent range formally for this
+calculation. The same formula by subtraction gives every prefix
+count for complete pairs, replacing $N$ by the number of pairs
+retained. The full register is specified by two integers for the
+proxy spacing, a first index, and the length, together with the target precision and rounding mode. Time order within a
+pair still requires a separate event record. The calculation gives
+no estimate for the errors of a floating-point integration and
+does not assign any meaning to the order of detections rounded to
+the same timestamp.
+
+\paragraph{Reproduction and attribution.}
+Run \texttt{python3 -IB register.py} with Python 3.10 or later.
+The standard library suffices. No trajectory samples enter this
+calculation. The dynamical input is distinct from the rational
+certificate. For the observational motivation see the discussion
+of closely spaced events by
+\href{https://arxiv.org/html/2612.31057v1\#A1.SS2}{Hristov,
+Hristova, Montgomery and Trettel}. The authors of that survey
+already noted the difficulty of detecting two nearby alignments.
+This note studies the register of exact event times for a particular
+parameter family. AI systems including OpenAI Codex contributed to
+the argument, the computation, internal review and writing. This
+preprint has not had external peer review.
+\end{document}
