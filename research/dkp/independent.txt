@@ -1,0 +1,12 @@
+Parameter and earlier coordinate identities passed
+Class group modulo S and doubling: 54 small primes, relation rank 54
+Point classes: 64 -> 4 -> 2 -> 1. Dyadic exclusions verified.
+Local 1 basis coordinates [1, 2, 4, 3, 5, 0] upper dimension 8
+Local 2 basis coordinates [1, 2, 3, 9, 13, 10] upper dimension 8
+Local 3 basis coordinates [1, 2, 1, 0, 0, 0] upper dimension 6
+Dyadic 1 tangent valuations [11, 2, 15] precision [28, 32, 27]
+Dyadic 2 tangent valuations [9, 2, 8] precision [24, 20, 24]
+Cassels signs: AB -1, CA -1, CB +1
+Dyadic 1 double abscissa valuations [-6, -8] log valuations [-6, -5]
+Dyadic 2 double abscissa valuations [-10, -6, -8] log valuations [0, -2, -1]
+PASS independent

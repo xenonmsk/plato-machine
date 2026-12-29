@@ -1,0 +1,27 @@
+Exact fixed-point geometry, P = 160
+Conditional on the shooting zeros. Time ranges are deliberately coarse.
+arc000 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034959 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc001 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034944 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc010 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034937 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc011 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034923 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc100 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096087 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+arc101 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096093 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+arc110 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096304 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+arc111 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096310 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+All 976 segments passed collision, marker and syzygy checks.

@@ -1,0 +1,22 @@
+Transfer bounds 160863/21680000000 171199/5856000000 and both geometric supersolutions passed.
+Cone, mesh, band and physical rate inequalities passed.
+Both annular rates, the fixed-window variants and projection constants passed.
+Cofactors, exhaustive trees through R=5, and 324 small Euler walks passed.
+Nonlinear one-site corrections, both signs of the remainder: 729
+Exact cyclic model, common corrected costs but distinct minimized values at lengths 4, 6, 8, 10.
+Greedy interval samples and a constant-column control: 3003
+Ordered pairs and signed suffix transitions: 86870
+Packet seams under renaming, reversal and shift: 4032
+Parity and primitivity checks: 28155 primitive, 69 excluded.
+Pairs with common raw and binary tables checked: 2640
+Reduced words in all four parity classes: 2112
+At 1,421 syzygies, floors of the three certified square roots:
+80218869437722 95168270810 1431083505
+All three bounds at 1421 events and 40 ordered-list walks passed.
+At 10,906 syzygies, floor of the certified square root:
+16304772281665977765436964757815635461104095121027705322060590182663823412106571803
+Finite example and 40 ordered-list walks with both kinds of raw tables passed.
+Range anchors, the long-run spacer and the excluded diagonal passed.
+Reserved suffixes, both endings and common raw tables, half-trips: 192
+Exact scalar profiles, signs and two-sided cylinder estimates passed.
+All arithmetic and symbolic controls passed. Run the flight certificate separately.

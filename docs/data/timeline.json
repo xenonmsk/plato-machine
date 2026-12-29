@@ -1,0 +1,86 @@
+[
+  {
+    "year": "1687",
+    "label": "Newton’s laws of motion",
+    "text": "The Principia sets out universal gravitation. With three bodies, each acceleration depends on the changing positions of both other bodies.",
+    "url": "https://www.trin.cam.ac.uk/library/highlights/"
+  },
+  {
+    "year": "1767",
+    "label": "Euler’s straight line",
+    "text": "Euler studies three bodies moving on a line. With the right spacing, the bodies can fall together while keeping the ratios of their distances fixed.",
+    "url": "https://scholarlycommons.pacific.edu/euler-works/327/"
+  },
+  {
+    "year": "1772",
+    "label": "Lagrange’s triangle",
+    "text": "Lagrange’s prize essay identifies an equilateral configuration that keeps its shape. Released from rest, the triangle shrinks to a single point, even with unequal masses.",
+    "url": "https://fr.wikisource.org/wiki/M%C3%A9moires_extraits_des_recueils_de_l%E2%80%99Acad%C3%A9mie_des_sciences_de_Paris_et_de_l%E2%80%99Institut_de_France/Essai_sur_le_Probl%C3%A8me_des_trois_Corps"
+  },
+  {
+    "year": "1967",
+    "label": "Sampling the starting triangle",
+    "text": "Agekyan and Anosova use a computer to study 100 initial configurations of three equal masses. The shape of the starting triangle becomes a way to compare entire families of motions.",
+    "url": "https://articles.adsabs.harvard.edu/pdf/1968SvA....11.1006A"
+  },
+  {
+    "year": "2009",
+    "label": "On the way to triple collision",
+    "text": "Shibayama studies isosceles releases in which two bodies can collide repeatedly before all three meet. These histories matter when we count alignments near collapse.",
+    "url": "https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1672.pdf#page=7"
+  },
+  {
+    "year": "2018",
+    "label": "A numerical search from rest",
+    "text": "In their first preprint, Xiaoming Li and Shijun Liao report 234 periodic free-fall motions without collisions across several mass ratios.",
+    "url": "https://arxiv.org/abs/1805.07980v1"
+  },
+  {
+    "year": "2024",
+    "label": "A catalogue of equal-mass orbits",
+    "text": "Hristov and collaborators report 24,582 starting configurations representing 12,409 distinct solutions under their counting convention. A single orbit can have more than one start at rest.",
+    "url": "https://arxiv.org/abs/2308.16159"
+  },
+  {
+    "year": "2026",
+    "label": "31 Oct · Takimoto’s interval certificates",
+    "text": "Tatsuhiko Takimoto gives existence certificates for thirteen small parameter boxes around numerical candidates. One of them, A01, figures in our early work.",
+    "url": "https://zenodo.org/records/23830274"
+  },
+  {
+    "year": "2026",
+    "label": "18 Dec · Seven questions",
+    "text": "Hristov, Hristova, Montgomery and Trettel ask how periodic motion, stability, escape and the order of alignments fit together.",
+    "url": "https://arxiv.org/abs/2612.31057v1"
+  },
+  {
+    "year": "2026",
+    "label": "23 Dec · Our first draft",
+    "text": "Our internal record dates a draft near A01 to 23 December. It used a different argument from the eight flights in the present papers. This date establishes no public priority.",
+    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/q1#prior-work-and-scope"
+  },
+  {
+    "year": "2026",
+    "label": "24 Dec · Infinitely many returns",
+    "text": "Julien Dubiel’s project announces infinitely many collision-free periodic motions from rest at equal masses. A separate question is how many different least periods can occur.",
+    "url": "https://github.com/Dubrzr/three-body-proofs/blob/11834c469d588b81e0666dfd916d80c0235716e6/index.html#L544-L565"
+  },
+  {
+    "year": "2026",
+    "label": "29 Dec · A forced fifth alignment",
+    "text": "Dubiel’s project reports a restriction on the sequence of middle bodies. For equal masses, a collision-free sequence beginning 1232 must continue with 1.",
+    "url": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/38-first-in-first-out/coq/Fin38.v#L2082-L2089"
+  },
+  {
+    "year": "2026",
+    "label": "29 Dec · Counting distinct periods",
+    "text": "Our computer-assisted argument gives exponentially many values of the shortest repeat time, even among motions with a common count of alignments between stops.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/main/research/q1/second/BrakeII.pdf"
+  },
+  {
+    "year": "2026",
+    "label": "29 Dec · Counting a collision once",
+    "text": "Our analysis identifies a release at which the fourth alignment has two incompatible limits. The result depends on how a binary collision enters the count.",
+    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/q7"
+  }
+]

@@ -1,0 +1,14 @@
+Verified 14 source/witness digests against the supplied local manifest.
+Nearest-even midpoint cells checked for 17856 tokens. Planned Taylor tubes 15616
+Direct Cartesian side order, orientation, shape and momenta checked on 16 end boxes.
+Excluded brakes at every switching Y and every X with different side flags.
+Charts change 28 times, with none at the final junction.
+Local incidence patterns from four-letter windows: 8 4 8 giving 40 signed rows and 80 face tests.
+Restored all 12 ordered Y mass lists through the corresponding X charts.
+Raw seam recovery after all permutations, directions and shifts of every two-packet word.
+Primitive counts through d=16: [2, 1, 2, 3, 6, 7, 14, 18, 28, 39, 62, 81, 126, 175, 246, 360]
+Axis pairs (YX,YY,XX): [(2, 0, 0), (0, 0, 1), (2, 0, 0), (0, 1, 2), (6, 0, 0), (0, 2, 5), (14, 0, 0), (0, 6, 12), (28, 0, 0), (0, 12, 27), (62, 0, 0), (0, 27, 54), (126, 0, 0), (0, 56, 119), (246, 0, 0), (0, 120, 240)]
+Reflected directed half trips tested: 2340 and the d=203 integer identity passed.
+Part II, all four axis choices, N=2..9: 4080 half-word checks including empty reverse piece.
+Rational entropy residuals exceed 133804 74449 units of 10^-15.
+All finite checks passed.

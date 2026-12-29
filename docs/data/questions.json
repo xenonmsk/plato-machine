@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "title": "How many orbits return?",
+    "question": "Can three equal masses released from rest follow infinitely many different periodic orbits without ever colliding?",
+    "globalStatus": "Yes. Dubiel’s project reports a formal proof for equal masses.",
+    "ourStatus": "Computer-assisted proof of a stronger counting result",
+    "finding": "At fixed energy, the number of different least periods below a time limit grows at least exponentially. We can even match the counts of short sequences of middle bodies while separating the periods.",
+    "gap": "The bound uses eight interval calculations. The separate Lean proof of infinitude is incomplete.",
+    "source": "https://arxiv.org/html/2612.31057v1#Thmquestion1",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/ChuteLibre9.v#L10-L16",
+    "citation": "Dubiel · Result IX"
+  },
+  {
+    "id": "q2",
+    "title": "Can a periodic orbit be stable?",
+    "question": "Does every periodic orbit that starts from rest become unstable when we examine small perturbations to first order?",
+    "globalStatus": "No. Dubiel reports a linearly stable example with masses 8, 12 and 15.",
+    "ourStatus": "Conditional analysis of the return map",
+    "finding": "For this orbit we check the shortest period and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.",
+    "gap": "The calculation uses published interval bounds for these unequal masses. Linear stability alone does not establish nonlinear stability.",
+    "source": "https://arxiv.org/html/2612.31057v1#Thmquestion2",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L52-L60",
+    "citation": "Dubiel · A stable brake orbit"
+  },
+  {
+    "id": "q3",
+    "title": "Bounded without repeating",
+    "question": "Can the three bodies remain within a bounded region forever without ever repeating their motion?",
+    "globalStatus": "Yes. Dubiel gives a construction even for three equal masses.",
+    "ourStatus": "Conditional density result for unequal masses",
+    "finding": "For masses 8, 12 and 15, consider bounded, nonrepeating motions whose starts are limits of periodic starts. Their share of a shrinking disc around one periodic start tends to one.",
+    "gap": "This local result depends on interval bounds for that orbit. It gives no such density estimate for three equal masses.",
+    "source": "https://arxiv.org/html/2612.31057v1#Thmquestion3",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L173-L181",
+    "citation": "Dubiel · Equal masses"
+  },
+  {
+    "id": "q4",
+    "title": "Does almost every start escape?",
+    "question": "If we vary the starting triangle, does almost every release lead to hyperbolic escape, with bodies separating at a positive limiting speed?",
+    "globalStatus": "No for masses 8, 12 and 15. Dubiel reports a positive area of bounded starts.",
+    "ourStatus": "Conditional estimate near one periodic orbit",
+    "finding": "For masses 8, 12 and 15, consider shrinking discs around one periodic start in the plane of initial triangle shapes. The fraction of this area that can lead to escape tends to zero.",
+    "gap": "The argument uses the published bounds for this particular orbit. The equal-mass question remains separate.",
+    "source": "https://arxiv.org/html/2612.31057v1#Thmquestion4",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L72-L80",
+    "citation": "Dubiel · Orbits which never escape"
+  },
+  {
+    "id": "q5",
+    "title": "How much area do periodic starts fill?",
+    "question": "If we include every limit of periodic starts, does the resulting set have positive Hausdorff measure in the plane of initial triangles?",
+    "globalStatus": "Dubiel describes a hand argument for one mass triple and lists the question as open.",
+    "ourStatus": "Conditional area bound for unequal masses",
+    "finding": "For masses 8, 12 and 15, take a disc of radius r around the chosen start. The area outside the closure is at most a constant times r^(257/2) for small r. The closure thus has positive area.",
+    "gap": "This requires the original interval enclosures. It gives neither an explicit starting radius nor an area result for equal masses.",
+    "source": "https://arxiv.org/html/2612.31057v1#Thmquestion5",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L209-L211",
+    "citation": "Dubiel · What is left"
+  },
+  {
+    "id": "q6",
+    "title": "Must the sequence always branch?",
+    "question": "Write down the middle body at each alignment. Can every possible finite sequence continue with at least two different next labels?",
+    "globalStatus": "No. For equal masses, Dubiel shows that 1232 forces 1 next on a collision-free arc.",
+    "ourStatus": "Computer-assisted result on infinite sequences",
+    "finding": "A whole rectangle of starts shares one infinite sequence. One body escapes and two remain together. Even after fixing the average alignment rate within our interval, a continuum of distinct motions remains.",
+    "gap": "The five-event rule is prior work. Our result combines interval bounds for thirteen alignments with an analytic argument for the infinite tail.",
+    "source": "https://arxiv.org/html/2612.31057v1#Thmquestion6",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/38-first-in-first-out/coq/Fin38.v#L2082-L2089",
+    "citation": "Dubiel · First in, first out"
+  },
+  {
+    "id": "q7",
+    "title": "At a triple collision",
+    "question": "If a triple collision ends the motion before the requested alignment, can we assign zero size to the missing event and keep the map continuous?",
+    "globalStatus": "The convention matters. Dubiel proves continuity for equal masses when the limiting orbit has no earlier collision.",
+    "ourStatus": "Analytic counterexample with single counting",
+    "finding": "Count a two-body collision once and continue the motion through it. Two paths towards the same release give different limits for the fourth alignment. One shrinks to a point. The other retains a positive size.",
+    "gap": "For every index from four onwards we give a counterexample with two equal masses. A double count changes the index. Our limiting orbit has earlier binary collisions.",
+    "source": "https://arxiv.org/html/2612.31057v1#Thmquestion7",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/16-next-to-a-triple-collision/coq/Question7.v#L7-L11",
+    "citation": "Dubiel · Result XVI"
+  }
+]

@@ -1,0 +1,29 @@
+Bound public integer table fb0f082c9fbd8e5e76f0b43607ad446fd21cdeb5a2a9f35bbfe71238f63c61d0
+Distinct opposite shapes. Squared side ratios above .54 and below .47.
+Least labelled period 378239953457975/281474976710656 at the public physical scale
+Fourth cut at time 1217861785542715/4503599627370496 with distance 12 < 0.04 excludes every odd repeat >=3.
+Frame residual < 2^-290 before rounding. Derivative error < 2^-250.
+Negative control rejected the uncorrected flight by a nonzero first event coefficient.
+All 20 jets meet the stationary-distance event through cubic order.
+Full reciprocal index 1 [-1465232950535408638850189599005,-1465232950535408638850189599004] / 10^30
+Full reciprocal index 2 [802108075733230368968046277991,802108075733230368968046277992] / 10^30
+Half-map b 1 1 [-10318174795498220161278476,-10318174795498220161278475] / 10^30
+Half-map b 1 2 [12108756936349514766819646,12108756936349514766819647] / 10^30
+Half-map b 2 1 [-1209217101829923861795919,-1209217101829923861795918] / 10^30
+Half-map b 2 2 [35734997401646081099929628,35734997401646081099929629] / 10^30
+Direct full-return normalization agrees with doubled half coefficients within 10^-28.
+Diagonal product divided by cross product [2518214923847453,2518214923847454] / 10^14
+Both diagonal entries and determinant are nonzero.
+Signed action coefficient 1 [-1489240761279935664727,-1489240761279935664726] / 10^30
+Signed action coefficient 2 [14912834403973861544356,14912834403973861544357] / 10^30
+Full twist 1 1 [1385695995405,1385695995406] / 10^8
+Full twist 1 2 [162393769129,162393769130] / 10^8
+Full twist 2 1 [162393769129,162393769130] / 10^8
+Full twist 2 2 [479251582008,479251582009] / 10^8
+Positive determinant [63772526172,63772526173] / 10^3
+Physical traces and the event calculation agree to better than 10^-58.
+Changing incoming mode scales by (2,-3) preserves T and rescales b by column.
+The outward indices and twist in check.py contain the calculated intervals.
+No mixed or single-mode resonance through order 509.
+Control. The broad cosine box cannot exclude (17,-8,5).
+Conditional on the public terminal enclosures, no new flight integration.

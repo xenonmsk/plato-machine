@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,needspace}
+\definecolor{ink}{RGB}{15,75,82}
+\definecolor{muted}{RGB}{63,83,92}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A two-range criterion for distinct least periods},
+pdfsubject={Computer-assisted dynamics and Newtonian gravitation},
+pdfauthor={Plato machine},pdfkeywords={brake orbits, least periods, symbolic dynamics, validated numerics}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\rheadtext}[1]{{\small\sffamily\color{muted}#1}}
+\fancyhead[L]{\rheadtext{Reversible flights in the equal-mass three-body problem}}
+\fancyhead[R]{\rheadtext{Supplement\quad Range estimates}}
+\fancyfoot[L]{\rheadtext{\href{https://github.com/xenonmsk/plato-machine/tree/main/research/q1}{Plato machine\quad / \quad Data and verification code}}}
+\fancyfoot[R]{\rheadtext{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\IIsec}[1]{\Needspace{6\baselineskip}\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\IItopic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mynorm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\upper}[1]{\left|#1\right|_*}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7.5pt plus 1pt minus 1pt}
+\emergencystretch=1.3em
+\linespread{1.035}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\trans}{^{\mathsf T}}
+\begin{document}
+\thispagestyle{opening}
+{\noindent\sffamily\color{ink}\bfseries CELESTIAL MECHANICS\hfill SUPPLEMENT TO PART II\par}
+\smallskip\hrule\vspace{13pt}
+{\noindent\large Reversible flights in the equal-mass three-body problem\par}
+\vspace{6pt}
+{\noindent\fontsize{22}{25}\selectfont\bfseries
+A two-range criterion for\\distinct least periods\par}
+\vspace{7pt}
+{\noindent\sffamily\color{muted}\small
+\href{https://platomachine.ru/three-body/}{\bfseries Plato machine}\quad / \quad Research preprint
+\hfill 29 December 2026\par}
+\vspace{8pt}
+
+\noindent\textbf{Abstract.}
+A reversible variational coding with two-dimensional endpoint shapes
+can separate time values even without an order on terminal momenta.
+After a long common suffix, the extra cost of joining two trajectories
+is a squared distance in an almost common metric. Measuring against
+two successive anchors resolves even an arbitrarily thin set of
+endpoints. We give the dependence on the contraction and expansion
+constants. Applied to the flights of Part~I alone this gives a
+positive lower exponential rate for distinct least periods. A version
+using the magnitudes of the mixed derivatives in Part~II improves the
+rate. Neither version needs the signed comparison between sheets in
+Part~II, Lemma~2.1.
+
+\IIsec{Assumptions and rates}
+
+Use the binary coding of Parts~I and II, with both brake axes at
+$Y$ throughout this supplement. A half-word of length $n$ has $n$
+blocks $Y$--$X$--$Y$ between brakes. We call the two passages of each
+block its legs. Each block's rectangles and actions are determined by
+its bit and the two adjacent bits, using reflection at a free end.
+All binary words and their reflected concatenations are admissible.
+The following properties specify the hypotheses used here.
+
+\IItopic{Variational assumptions}
+Either use $m=2$ edges per block, one per leg, or $m=1$ edge per
+block after eliminating $X$. Each vertex is a point of a planar
+rectangle from a finite list. Each edge contributes a $C^3$ cost on
+its closed product, with local extensions at the boundary.
+Reversing a block exchanges its left and right flags, reverses
+the list of edges and transposes each edge cost, retaining the
+corresponding rectangles. An ordinary end stays ordinary when
+joined to the same symbol. The sum has Hessian between $\gamma I$
+and $CI$ on its product and outward gradient signs on all free
+coordinate faces, even when some vertices are held fixed. Here
+$\gamma=1/2$ suffices. The upper bound also follows from a finite list
+of local costs and at most two incident edges.
+
+\IItopic{Decay on matching edges}
+For two stationary strings with identical edge templates on a common
+interval of $j$ edges, free at one end, the discrepancy at distance
+$k$ from the other end is at most $C\rho^k$ times the discrepancy at
+that other end. Assume the same for tangent vectors in the linearized
+equations. Here $0<\rho<1$ and $C$ is uniform. The ends may also be
+interchanged. In estimates below the value of $C$ can change.
+
+\IItopic{Physical assumptions}
+The free minimum of a trip gives the period obtained by time
+reflection. For a primitive reflected cyclic word this period is least.
+The legs have times in $(9.4172,9.4175)$, with seven transverse
+syzygies each. In the common labelling the two blocks have records
+$\mathtt{32132322323123}$ and $\mathtt{32132122123123}$.
+At a free terminal $Y$, the brake phase is a uniformly Lipschitz
+function of its shape. At all corresponding markers, including
+switches, shape is a uniformly Lipschitz function of the chosen
+phase coordinates. We assume uniformly separated $X$ symbol
+patches and a uniform comparison radius for nearby valid phases.
+Starting from any such nearby pair of departures, the paired
+transitions have Lipschitz bounds $L_{XY}$ and $L_{YX}$ in the
+respective directions, including every subsequent step through
+ordinary and switch markers for as long as the incoming discrepancies
+stay below that radius. The comparison applies also when reading
+a trip backwards from rest. Set $L=L_{XY}L_{YX}>1$. In our
+application $L=57\cdot10^{12}$. The projection to the two shape
+coordinates in the phase charts below has the required Lipschitz
+property for either value of $m$.
+
+The physical and arithmetic justifications are in Parts~I and II
+and in the accompanying \texttt{flights} certificate. Section~\ref{S:apply}
+below identifies precisely which estimates give the two decay rates.
+
+\begin{theorem}\label{S:main}
+Take $1/5<q<1$, $0<\alpha<1$ and a positive integer $J$. Suppose
+\begin{equation}\label{S:rates}
+ \rho^2 L^{\alpha/m}<1,\qquad
+ e_0=1,\quad e_{t+1}=e_t+\max(1,\alpha e_t),\qquad
+ L\rho^{mqe_J}<1 .
+\end{equation}
+For every sufficiently large $n$, at least
+\[
+ \exp\left(\frac{1-q}{1+2J}n\log 2-o(n)\right)
+\]
+different least periods of the indicated brake motions lie in one
+of the two intervals
+\[
+ I_n=(75.3376n,75.34n),\qquad I_n/2=(37.6688n,37.67n).
+\]
+The corresponding syzygy count between brakes is $28n$ or $14n$,
+respectively. The periods are separated by at least $c_0 L^{-2n}$
+for a constant $c_0>0$. For each fixed $0<\beta<1$, the family
+can be chosen with identical cyclic binary counts through length
+$\ell=\lfloor\beta\log_2 n\rfloor$ and identical cyclic raw counts
+through length $14\ell$.
+
+If $I_n$ is required in advance, the same assertions hold there with
+coefficient $(1-q)/(4J)$ in place of $(1-q)/(1+2J)$. In both cases
+the common tables may depend on $n$ and on the selected list.
+\end{theorem}
+
+Only existence of a suitable table is asserted. For example, in
+\eqref{S:word} below one can put zeros in both variable fields.
+The primitive reflected word then has six ones. Any table fixing
+that weight allows at most $\binom{2n}{6}$ binary words of length
+$2n$, subexponential in $n$.
+
+The two sets of parameters used for the three-body application are
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$m$ & $\rho$ & $q$ & $\alpha$ & $J$ & either interval & $I_n$ only\\
+\midrule
+2 & $1/23$ & $8/25$ & $79/200$ & 7 & $17/375$ & $17/700$\\
+1 & $1/65536$ & $3/10$ & $69/100$ & 4 & $7/90$ & $7/160$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficients multiply $n\log 2$. Taking $n=\lfloor T/75.34\rfloor$
+uses the larger possible time window and gives a lower bound on
+$\liminf_{T\to\infty} \log D(T)/T$ of the either-interval coefficient
+times $(\log 2)/75.34$, irrespective of which interval is selected
+as $n$ varies.
+
+\IIsec{Words and endpoint spacing}
+Write $\bar w$ for reversal. Set $s=\lceil qn\rceil$ and take
+\begin{equation}\label{S:word}
+ w_i=\mathtt{00100}\,u_i\,\mathtt{100}\,v_i\,\mathtt{001}\,0^s ,
+ \qquad |u_i|+|v_i|=n-s-11
+\end{equation}
+with fixed field lengths differing by at most one. Keep a largest
+class with the same first and last $\ell+1$ letters and the same
+ordinary counts of all binary factors through length $\ell+1$.
+There are at most $2^{2(\ell+1)}(n+1)^{2^{\ell+2}}=\exp(o(n))$
+classes. The retained number satisfies
+\[
+ N\ge \exp((1-q)n\log2-o(n)).
+\]
+Denote the free period by $g_i$. For $i\ne j$ join $w_i$ to $\bar w_j$
+and denote the resulting period by $P_{ij}$.
+
+The initial run of zeros has length 2 and the terminal one length $s$.
+Every internal zero run has length at most $\lceil(n-s-11)/2\rceil+4$,
+which is less than $2s$ eventually since $q>1/5$. In the cyclic word
+$w_i\bar w_i$ there is one longest run, of length $2s$. Therefore the
+word is primitive. In $w_i\bar w_jw_j\bar w_i$ the only two longest
+runs are opposite. A nontrivial shift would interchange them and
+force $w_i=w_j$. Thus both lists consist of least periods.
+The diagonal $P_{ii}$ would repeat the free motion twice and is
+excluded. The label pair $33$ recognizes every packet seam and no
+other place. Hence primitive binary words suffice to test labelled
+physical periods. Intermediate brakes would force shorter periods.
+Counting legs gives the intervals and event counts of Theorem~\ref{S:main}.
+Within either list a short binary factor crosses at most one seam
+of the length-$n$ pieces. The chosen ends and internal counts
+determine all contributions, including those of reversed pieces.
+Any raw window through length $14\ell$ meets at most $\ell+1$ packets,
+which proves the raw count assertion.
+
+Let $y_i$ be the terminal shape at the free minimum for $w_i$.
+All are in one ordinary $Y$ rectangle since the last bit is zero.
+The last $s-1$ blocks have the same pure-zero templates, so the
+terminal diameter is $O(\rho^{ms})$ by decay. On the other hand
+\begin{equation}\label{S:d}
+ |y_i-y_j|\ge d=aL^{-n}\qquad(i\ne j)
+\end{equation}
+for some $a>0$ independent of $n$. Indeed a smaller distance for
+sufficiently small $a$ would keep all phase comparisons below the
+threshold on following both trips backwards from rest. This would
+force agreement of every bit.
+
+\IIsec{A common metric on a small set}
+Denote by $F_i(y)$ the minimum for $w_i$ with its last $Y$ held at
+$y$. The other variables minimize in the interior by the face conditions.
+They are unique and smooth by strict convexity and the implicit
+function theorem. Since the two terminal bits at a join are both zero,
+the incident templates and rectangles are unchanged. Consequently
+\begin{equation}\label{S:join}
+ g_i=F_i(y_i),\qquad P_{ij}=\min_{y\in Y}(F_i(y)+F_j(y)).
+\end{equation}
+
+Fix a nonsingleton subset of the indices, with terminal diameter $D$.
+For a reference member $r$ put $H=F_r''(y_r)$ and
+$\delta=\min(\rho^{ms},D^\alpha)$.
+
+\begin{lemma}\label{S:metric}
+On the convex hull of the subset of endpoints,
+\[
+ \gamma I\le H\le CI,\qquad \|F_i''(y)-H\|\le C\delta.
+\]
+For $q_i=H^{1/2}y_i$ and distinct members of this subset,
+\begin{equation}\label{S:distance}
+ P_{ij}=g_i+g_j+\tfrac14|q_i-q_j|^2+O(\delta |q_i-q_j|^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $K_i$ for the Hessian of the full action at the constrained
+minimum and $B_i$ for the derivative of all minimizing vertices with
+respect to $y$, including the identity in the terminal component.
+Differentiating stationarity gives $K_iB_i=0$ on the free rows
+and $F_i''$ on the terminal rows. The Schur complement bounds follow
+by minimizing the full quadratic form with the terminal variation fixed.
+Even at different endpoints of different words the tangent spaces can
+be identified as products of planes of the same length. Symmetry gives
+the identity
+\begin{equation}\label{S:lifts}
+ F_i''-F_r''= B_r\trans (K_i-K_r)B_i .
+\end{equation}
+The two lifts at a vertex $k$ edges from the terminal end are
+$O(\rho^k)$ by tangent decay. Moving the terminal value by at most
+$D$ within a single word moves each vertex by at most $C\rho^k D$.
+The finite list of $C^3$ edge costs has bounded third derivatives,
+so \eqref{S:lifts} gives an $O(D)$ change in $F_i''$ by summation.
+It suffices to compare the two free minima.
+
+On the last $M=m(s-1)$ edges the templates agree. Number edges
+$k=0,\ldots,mn-1$ backwards from the free terminal end. For $k<M$
+the local Hessian discrepancy is $O(\rho^{M-k-1})$ by decay with
+the common free end. For the other edges use $O(1)$. The sum weighted
+by $\rho^{2k}$ in \eqref{S:lifts} is $O(\rho^{ms})$.
+
+A second bound for the edge discrepancy at every $k$ is
+$C\min(1,L^{k/m}D)$. If $L^{k/m}D$ is sufficiently small, follow both
+physical trips from the terminal brake through that edge and two
+further blocks, or to the end if nearer. The extra cost is a fixed
+factor. All adjacent bits controlling the edge agree, the corresponding
+shape differences are $O(L^{k/m}D)$, and bounded third derivatives
+give the estimate. Otherwise increase $C$ using the uniform Hessian
+bound. The second sum in \eqref{S:lifts} is bounded by
+\[
+ C D^\alpha \sum_{k\ge0}(\rho^2 L^{\alpha/m})^k=O(D^\alpha).
+\]
+The earlier $O(D)$ term fits both estimates since $D=O(\rho^{ms})$.
+
+Evaluate $F_i+F_j$ at the midpoint of $y_i,y_j$. Its value has the
+expansion on the right of \eqref{S:distance} by Taylor's theorem
+from the two minima. Its gradient there is $O(\delta|q_i-q_j|)$,
+since the leading linear terms cancel. Strong convexity bounds the
+excess over the true minimum by the squared gradient divided by
+$4\gamma$. This uses the whole box and allows the minimizer to be
+off the chord. Hence \eqref{S:distance} follows.
+\end{proof}
+
+\IIsec{Two annuli per refinement}
+Use half-open bins of width $\xi=2^{-16}d^2$ in each period list.
+Let $h$ be the larger occupied-bin count. First partition all
+indices by the free bin, at cost $h$. In each subset below we have
+$|g_i-g_j|\le\xi$. Choose one matrix $H$ as in
+Lemma~\ref{S:metric} and keep it throughout this refinement. If
+two indices have a common bin against an anchor $A$, and their
+$q$-distances to $A$ are at most $U$, then
+\begin{equation}\label{S:annulus}
+ \big||q_i-q_A|^2-|q_j-q_A|^2\big|
+ \le E(U)=8\xi+C\delta U^2 .
+\end{equation}
+
+\begin{lemma}\label{S:refine}
+Every current subset of terminal diameter $D$ can be split into
+at most $200^4 h^2$ parts with terminal diameters bounded by
+\begin{equation}\label{S:child}
+ C_1\min(\rho^{ms},D^\alpha)D+d/32 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep singletons unchanged. For a nonsingleton subset let $R$ be
+its $q$-diameter and choose a diameter pair. Partition a containing
+square of side $R$ into $200^2$ cells, each of diameter at most $R/100$.
+For each occupied cell choose a member and take as $A$ the farther
+endpoint of the diameter of the \emph{whole} subset. Throughout the
+cell the distance to this anchor is at least $.49 R$. In particular
+the anchor is outside the cell, so no diagonal measurement occurs.
+Partition each cell by the bin against its anchor.
+
+Write $S$ for the $q$-diameter of a resulting part. We have $S\le R/100$.
+If $E(R)\ge RS/100$, keep that part with $S\le100E(R)/R$.
+Otherwise repeat the grid and diameter construction within the whole
+part at scale $S$. Partition each new cell by the bin against its own
+anchor $B$. This anchor shares the first bin with every point of
+the part.
+
+For a point $i$ in a second cell, put $x=q_i$, $a=q_A$, $b=q_B$.
+By \eqref{S:annulus} applied to $i,B$,
+\[
+ 2|(x-a)\cdot(x-b)|
+ =\big||x-a|^2-|b-a|^2+|x-b|^2\big|
+ \le E(R)+S^2\le .02 RS.
+\]
+For two members $i,j$ in the same final part put
+$z=(q_i+q_j)/2$. Then $|x-z|\le S/200$. Replacing $x$ by $z$
+changes the dot product by at most
+$(S/200)(R+S)+S^2/40000$. The lengths from $z$ to the two anchors
+are at least $.48R$ and $.48S$. The absolute cosine is at most
+\[
+ \frac{.01+1.01/200+.01/40000}{.48^2}<1/2 .
+\]
+Subtracting squared distances shows that the projections of $q_i-q_j$
+on the two corresponding unit directions are bounded in absolute
+value by $E(R)/(.96R)$ and $E(S)/(.96S)$, respectively.
+The sum of the two unit projection matrices has least eigenvalue
+$1-|\cos|\ge1/2$. Thus $|q_i-q_j|$ is bounded by twice the larger
+projection bound. This uses the error at the second anchor's own
+scale, even when $S/R$ is extremely small.
+
+Return to Euclidean terminal coordinates. We have
+$R\le C D$, and $R,S\ge\sqrt\gamma\,d$ whenever positive. The
+two-measurement estimate and the earlier stopping case both give
+$C_1\delta D+800\xi/(\gamma d)$. The latter term is below $d/32$.
+The two grids and two bin choices give the asserted count.
+\end{proof}
+
+\IItopic{Counting}
+Change the reference matrix between levels if needed. The largest
+surviving terminal diameter after $t$ refinements satisfies
+\[
+ D_t\le C_t\rho^{ms e_t}+d/4,\qquad 0\le t\le J.
+\]
+This holds initially by the common suffix. In \eqref{S:child} use
+the linear bound $C_1\rho^{ms}D_t$ or the power bound
+$C_1D_t^{1+\alpha}$, whichever gives the larger next exponent.
+For the latter use
+$(x+y)^{1+\alpha}\le2^\alpha(x^{1+\alpha}+y^{1+\alpha})$.
+The propagated contribution of $d/4$ is $o(d)$ at each of the finitely
+many steps. Together with $d/32$ it fits within $d/4$ for large $n$.
+Condition \eqref{S:rates} implies $D_J<d$, so all leaves are singletons.
+We have
+\[
+ N\le h(200^4 h^2)^J .
+\]
+In the larger list keep one value in every other occupied bin.
+This proves the two-interval assertion, including the claimed
+separation.
+
+\IItopic{One specified window}
+If only $I_n$ is allowed, use no initial partition by free bins and let
+$h$ count occupied bins in the off-diagonal list alone. In a subset of
+$q$-diameter $R>0$ choose diameter anchors $A,B$ and group the other
+members by both bins, keeping the anchors as singletons. For two members
+of a resulting part subtract the differences of the two periods against
+$A,B$. Formula \eqref{S:distance} cancels the free terms exactly and
+bounds their $q$-difference projected on $(q_B-q_A)/R$ by
+\[
+ w=4\xi/(\sqrt\gamma\,d)+C\delta R.
+\]
+Indeed the squared-distance contribution to the double difference
+is half the projection times $R$ in absolute value, the two measured
+differences have total magnitude at most $2\xi$, and the four errors
+are $O(\delta R^2)$.
+
+For each such part of diameter $S>2w$ repeat the comparison with a
+diameter pair of that part. The same bound holds, since this time the
+errors are $O(\delta S^2)$ and $S\ge\sqrt\gamma\,d$. The second axis
+has absolute cosine at most $w/S<1/2$ with the first, by applying the
+first projection bound to the second diameter pair. Thus all children
+have diameter at most $2w$, including unsplit parts with $S\le2w$.
+This gives \eqref{S:child} with at most $(h^2+2)^2$ children, since
+$8\xi/(\gamma d)<d/32$. The previous induction gives
+$N\le(h^2+2)^{2J}$ and proves the last assertion of
+Theorem~\ref{S:main}.
+
+\IIsec{Verification of the two sets of hypotheses}\label{S:apply}
+
+\IItopic{Effective action}
+With centre of mass fixed, zero angular momentum and energy $-1$,
+$\frac{\dd}{\dd t}\sum q_i\cdot\dot q_i=K-1$, where $K$ is the kinetic
+energy. Zero dilatation at both ends of each flight gives abbreviated
+action twice the flight time. Its gradient is the signed pair of
+endpoint momenta $(-p_X,p_Y)$, with $p$ equal to the base length
+times the velocity of the third vertex in the canonical frame.
+The moving-time terms cancel at fixed energy. The dilation, rotation
+and translation pairings vanish on the section. Thus criticality
+matches the two momenta with one incident leg reversed. The
+large-root reconstruction of Part~II, Section~2 identifies physical
+states, and free endpoints are simultaneous stops. The uniform
+bounds and all face signs follow from the verified whole-box
+inclusions of the shared certificate. Elimination of $X$ preserves
+these signs on the $Y$ faces and the lower bound on the Hessian.
+
+\IItopic{Two edges per block}
+For the first parameter set only the flight theorem in Part~I is
+needed. For the leg Hessian $A''$ and the shape coordinate radii $w$
+the comparison test gives, writing $i'$ for the other component at
+the same vertex,
+\[
+ 23\sum_{k\text{ at opposite end}} |A''_{ik}|w_k
+   < A''_{ii}w_i-|A''_{ii'}|w_{i'} .
+\]
+Subtract the stationary equations on the common templates, integrating
+these rows along the segment joining the two chains. Choose the scalar
+component realizing the largest discrepancy at a vertex after dividing
+by the radii. Add the incident bounds. The resulting discrepancy is
+at most $1/23$ times the largest neighbouring one, using the sole
+neighbour at a free end. The argument applies directly to tangent
+vectors too. From any positive discrepancy one can follow strictly
+increasing discrepancies, gaining a factor at least 23 per edge.
+The path cannot reverse and must end at the prescribed vertex. The
+finite list of radii gives uniform Euclidean comparison. Thus
+$m=2$, $\rho=1/23$ work.
+
+\IItopic{One edge per block}
+Use the size estimates of Part~II, Lemma~2.1.
+Eliminating $X$ preserves the join formula \eqref{S:join}.
+More explicitly, the diagonal
+$X$ Hessian of each leg exceeds $16 I$, and its mixed block $Q$ has
+squared norm at most $(37/36)(.007^2+.030^2)$.
+The eliminated block has mixed norm below $3.05\cdot10^{-5}$ by the
+Schur product divided by $32$, and diagonal blocks greater than
+$1.13 I$. No comparison of gradients across different flags is used.
+In Euclidean discrepancies this gives
+\[
+ e_j\le\delta_0(e_{j-1}+e_{j+1}),\qquad
+ \delta_0=3.05\cdot10^{-5}/2.26 .
+\]
+At a free end the inequality is $e_0\le 2\delta_0 e_1$.
+Reflect the discrepancies across the free end. On the resulting
+interval $[-r,r]$ the sequence
+$e_r(\rho^{r-j}+\rho^{r+j})$ is a supersolution for $\rho=2^{-16}$
+because $\delta_0(\rho+\rho^{-1})<1$. It dominates at the endpoints,
+hence everywhere by the maximum principle. This proves the required
+one-ended decay, also for tangent vectors, with $m=1$.
+
+\IItopic{Physical comparison}
+For completeness, let $P$ be the product of the spatial derivatives
+in the multiple shooting propagation at fixed regular times,
+including the launch and the chart changes. Let $E$ be the derivative
+of the final output consisting of shape, dilatation $D_q$ and momentum,
+and $h=E f_{\rm reg}$ at the endpoint. For the retained four rows
+$J$ the actual derivative of the marked transition is
+\[
+ A=(E_J-h_J E_{D_q}/h_{D_q})P .
+\]
+This is differentiation of the equation $D_q=0$, with
+$h_{D_q}<-2.9$ on the data. In the reduced section the canonical
+one-form is $p\cdot\dd x$. The variable-time term is in the flow
+direction and pairs symplectically to zero with vectors tangent to
+the fixed energy shell. The map is therefore symplectic. Its inverse
+is the signed transpose with shape and momentum pairs exchanged.
+Reversing time additionally changes the signs of momentum. The
+verified weighted maximum norms, with coordinate divisors
+$(34,7,1000,257)$ at $X$ and $(876,47,1000,53)$ at $Y$, are below
+$1\,500\,000$ forward from $X$ and $38\,000\,000$ in the reverse
+direction. Their product is $L$.
+
+These derivative bounds apply to sufficiently near valid pairs,
+including departures coming from different templates. Indeed at
+a marker all physical distances exceed $1.4$ and speeds are below
+$.001$. For $.01$ time units in either direction acceleration
+stays bounded by two, since until a first distance of one this bound
+holds and prevents such an exit. Thus speeds stay below $.022$ and
+$\dot D_q<-1/2$. All candidate arrivals from the same phase are in
+a window narrower than $.0003$, so there is at most one arrival.
+For a sequence of converging valid pairs the finite compact flight
+graphs and uniqueness give this same limiting arrival. The strict
+side order and transversality put both arrivals on one smooth
+local branch near the limit, with the strict derivative bounds
+persisting on a small convex neighbourhood. This proves the uniform
+comparison by contradiction. It also justifies the finite threshold
+for identifying bits because the $X$ patches are disjoint. The
+argument requires no convexity of the full shooting images.
+
+\IItopic{Integer comparisons}
+For $m=2$, $q=8/25$ and $\alpha=79/200$ the first recurrence terms
+are $1,2,3$, followed by multiplication by $279/200$. The comparisons
+\[
+ L^{79}<23^{800},\qquad
+ 6(279/200)^5>253/8,\qquad 23^{253}>L^{25}
+\]
+give \eqref{S:rates} at $J=7$. For $m=1$, $q=3/10$ and
+$\alpha=69/100$ use
+\[
+ L^{69}<65536^{200},\qquad
+ (3/10)\cdot 2(169/100)^3>289/100,\qquad 65536^{289}>L^{100}.
+\]
+These verify \eqref{S:rates} at $J=4$. The file \texttt{checks.py}
+tests the integer and rational comparisons. The common numerical
+input is reproduced by running \texttt{python3 -IB run.py} in
+\texttt{flights}, under the arithmetic assumptions of Part~II,
+Section~7. This supplement uses neither its signed terminal
+comparisons nor the resulting Monge inequality.
+
+\IItopic{Disclosure}
+The Plato machine project used AI systems, including OpenAI Codex,
+for mathematical development, code, checking and writing.
+The arithmetic checks accompany Part~II. The application here
+uses the computer-assisted flight bounds of Part~I.
+
+\end{document}

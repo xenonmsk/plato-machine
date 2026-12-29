@@ -1,0 +1,264 @@
+\Isec{Finer geometry of the coded sets}\label{I:quant}
+The estimates in this section use the additional comparisons in
+\texttt{spectrum.hpp}. They also enter the ordering argument in
+Part~II \cite{I:partII}. We give a proof on half-infinite chains
+to describe both types of brake shapes, the full return set and the
+flow between sections.
+
+Let $K_Y=b(\Sigma)$ denote the full set of reduced phases on the
+$Y$ section, including phases with nonzero momentum. Let $C_Y$ be
+the set $C$ of Corollary~\ref{I:dimension}, and let $C_X$ be the
+corresponding set of normalized starting shapes at $X$ brakes.
+Let $\mathcal K$ denote the image of the suspension
+\eqref{I:suspension} in reduced phase space. All dimensions below
+are Hausdorff dimensions in smooth local coordinates.
+
+\begin{theorem}[Size and contraction]\label{I:sharp}
+Put
+\[
+ a_*=\frac{\log 2}{\log 135000},\qquad
+ b_*=\frac{\log 2}{\log 77000},\qquad \rho=1/77000 .
+\]
+Then
+\begin{align*}
+ a_*&\le\dim_H C_\bullet\le b_*\qquad(\bullet=X,Y),\\
+ 2a_*&\le \dim_H K_Y\le 2b_*,\\
+ 1+2a_*&\le\dim_H\mathcal K\le 1+2b_* .
+\end{align*}
+The shape bounds hold separately for each of the two symbol choices
+at each type of brake. Stable tangent vectors contract by at most
+$C\rho^j$ over $j$ successive $Y$ returns, with the analogous
+backward bound for unstable vectors. The constant $C$ is uniform.
+\end{theorem}
+
+\Itopic{Additional finite estimates}
+In $X,Y$ order write the Hessian of a single leg as
+\[
+ H=\begin{pmatrix}U&Q\\ Q^{\mathsf T}&W\end{pmatrix}.
+\]
+Using \eqref{I:slope} with the entire error allowance in a single
+entry gives, on each sheet,
+\begin{equation}\label{I:extra}
+\begin{aligned}
+ &28<U_{11}<29,\quad 18<U_{22}<19,\quad -4<U_{12}<-3,\\
+ &1.135<W_{ii}<1.145,\quad |W_{12}|<.002,\\
+ &.005<Q_{12}<.007,\quad .025<Q_{22}<.030,\quad
+       6|Q_{i1}|<Q_{i2}\quad(i=1,2).
+\end{aligned}
+\end{equation}
+For $x\in X_{sa0},\ \tilde x\in X_{sa1}$ independent and
+$y\in Y_{sa}$ common, the four pairs satisfy
+\begin{equation}\label{I:paired}
+ g=G^Y_{sa0}(x,y)-G^Y_{sa1}(\tilde x,y),\quad
+ |g_1|<17\cdot10^{-12},\quad
+ 140<10^{12}(-1)^s g_2<175.
+\end{equation}
+The program checks \eqref{I:extra} by adding
+$[-e_i,e_i]/w_j$ to the entry $S_{ij}$, using symmetry for the lower
+triangle of the matrix. To obtain \eqref{I:paired} it subtracts the two affine
+bounds \eqref{I:affine}, subtracting the common $Y$ slope coefficients
+\emph{before} multiplying by the same $Y$ displacement. It charges
+both error bounds and varies the two $X$ displacements separately.
+
+Already \eqref{I:extra} improves \eqref{I:decayineq} to $1/110$
+per leg when comparing shapes with both $X$ coordinates divided by
+5 and both $Y$ coordinates divided by 18. Indeed the diagonal less
+the absolute same-end off-diagonal exceeds $14$ at $X$ and $1.133$
+at $Y$. The opposite row sums are below $.035$ and $.037$, and
+\[
+ 110(.035)18<14\cdot5,\qquad 110(.037)5<1.133\cdot18 .
+\]
+These weights measure differences only. None of the input radii in
+\eqref{I:incl} is changed.
+
+\Itopic{Eliminating the intermediate shape}
+For each whole block minimize the sum of its two actions in the
+shared $X$ shape at fixed $Y$ shapes $y,z$. Denote the resulting cost
+by $V(y,z)$. Its Hessian is the Schur complement of the eliminated
+block, by differentiating stationarity. Its value on any tangent pair
+is the minimum of the original quadratic form over extensions to $X$.
+By \eqref{I:chainH} the lower bound $1.13 I$ persists. Taking zero
+extension gives the upper bound $1.15 I$ by \eqref{I:extra}, since
+each retained $Y$ touches just one leg. Thus
+\begin{equation}\label{I:schur}
+ 1.13 I<V''<1.15 I,\qquad
+ -D_z(\nabla_y V)=Q_L^{\mathsf T}(U_L+U_R)^{-1}Q_R=:M ,
+\end{equation}
+where $L,R$ indicate the left and right legs at the minimizing $X$.
+
+Set $\lambda=1/135000$ and $\kappa=171199/5856000000$.
+Let $\mathcal C_t=\{v:v_2>0,\ |v_1|\le t v_2\}$.
+For any symmetric $2.26I<B<2.30I$,
+\begin{equation}\label{I:cone}
+ \|M\|_2\le\kappa,\qquad
+ v\in\mathcal C_{1/6}\ \Longrightarrow\
+ \begin{cases}
+ MB^{-1}v\in\mathcal C_{1/6},\\
+ (MB^{-1}v)_2>\lambda v_2 .
+ \end{cases}
+\end{equation}
+The same holds for averages of $M$ with $B$ fixed. To verify this,
+$\|B^{-1}-I/2.28\|_2<.004$ by the eigenvalue bounds.
+Since $\|v\|_2\le\sqrt{37}\,v_2/6$, for $u=B^{-1}v$ we have
+$u_2>.43v_2$ and $|u_1|<.078v_2<u_2/5$.
+Reversing the arguments of the block cost transposes its mixed
+derivative, exchanging $L$ and $R$ in \eqref{I:schur}. The same
+estimates apply.
+The sum of the two $U$ blocks has diagonal entries in $(56,58)$,
+$(36,38)$ and off-diagonal in $(-8,-6)$. Its inverse has positive
+entries. The identity $\dd A^{-1}=-A^{-1}(\dd A)A^{-1}$ gives the
+entrywise bounds
+\[
+ L_-:=\frac1{2168}\begin{pmatrix}38&6\\6&58\end{pmatrix}
+ <(U_L+U_R)^{-1}<
+ L_+:=\frac1{1952}\begin{pmatrix}36&8\\8&56\end{pmatrix}.
+\]
+For $q_-=(.005,.025)^{\mathsf T}$ and $q_+=(.007,.030)^{\mathsf T}$
+we have $Q_R u>(29/30)q_-u_2$ componentwise. The positive inverse
+preserves this order, and $Q_L^{\mathsf T}$ sends positive vectors
+into $\mathcal C_{1/6}$. In particular
+\[
+ \frac{(Mu)_2}{v_2}>.43\,\frac{29}{30}\,q_-^{\mathsf T}L_-q_-
+      =\frac{160863}{21680000000}>\lambda .
+\]
+With $e=(1/6,1)^{\mathsf T}$ the absolute entries of $M$ are bounded
+by those of $(q_+^{\mathsf T}L_+q_+)ee^{\mathsf T}$. Its operator norm
+is $(37/36)q_+^{\mathsf T}L_+q_+=\kappa$. This proves \eqref{I:cone}.
+
+\Itopic{Decay on whole blocks}
+On an interval of $Y$ indices $[a,b]$ having common block functions,
+let $e_j$ be the Euclidean discrepancy of two stationary $Y$ shapes.
+Subtract stationarity at an interior vertex, integrating the Hessians
+between the configurations. The diagonal block exceeds $2.26 I$,
+and each neighbouring block has norm at most $\kappa$. Thus
+\begin{equation}\label{I:rec}
+ e_j\le\frac{\kappa}{2.26}(e_{j-1}+e_{j+1}),\qquad
+ e_j\le e_a\rho^{j-a}+e_b\rho^{b-j}.
+\end{equation}
+The second estimate holds because
+$\kappa(\rho+\rho^{-1})<2.26$. The proposed majorant dominates
+the boundary values and is a supersolution of the first inequality.
+A positive maximum of the excess would contradict
+$2\kappa/2.26<1$.
+
+The same calculation applies to the lengths of linearized $Y$ shape
+variations. The differentiable elimination at each $X$ is precisely
+the linearized stationarity equation there, so it leaves the tangent
+graphs of Section~\ref{I:hyper} unchanged. For a forward-bounded
+vector apply \eqref{I:rec} on $[0,N]$ and let $N$ grow, obtaining
+$e_j\le e_0\rho^j$. The variation of
+$p_j=-\partial_1 V_j(y_j,y_{j+1})$ has norm at most
+$1.15(e_j+e_{j+1})$. This proves the contraction statement,
+with time reversal giving the backward result.
+
+\Itopic{A map for each infinite future}
+Fix a future $\omega=s_0s_1\cdots$ and prescribe the left flag of
+its first symbol. Fix $y$ in the corresponding $Y_0$ rectangle.
+There is one bounded stationary chain to its right, using the
+specified boxes and stationarity at all vertices except $Y_0$.
+This follows from the same contraction as in Section~\ref{I:glue}
+with the boundary value fixed. Write
+\[
+  \Psi_\omega(y)=\partial_1 V_0(y,y_1)=-p_0
+\]
+for the initial covector, suppressing the prescribed flag from the
+notation. For any two arguments there is a symmetric matrix satisfying
+\begin{equation}\label{I:tail}
+ \Psi_\omega(y)-\Psi_\omega(\tilde y)
+             =H_\omega(y,\tilde y)(y-\tilde y),\qquad
+ 1.13 I< H_\omega(y,\tilde y)<1.15 I .
+\end{equation}
+To prove this, truncate after $N$ full
+blocks with all flags inherited. Fix any allowed last $Y_N$.
+The gradient of the minimized finite action at $y$ is precisely the
+finite version of $\Psi_\omega$. Its Hessian is bounded below by
+$1.1365 I$ from \eqref{I:chainH} and above by $1.147 I$ by extending
+the initial variation by zero. The initial gradient converges uniformly.
+Indeed at vertex one the finite and infinite solutions differ by at
+most $6\cdot10^{-9}\rho^{N-1}$ by \eqref{I:rec}, since their initial
+values coincide and the last rectangle has diameter below
+$6\cdot10^{-9}$. Now take a converging subsequence of the finite
+Hessians averaged along the segment from $\tilde y$ to $y$.
+The extra slack proves \eqref{I:tail}. This construction uses no
+differentiation with respect to the infinite word.
+
+Suppose two futures with the same left flag agree on exactly their
+first $r\ge1$ bits. Order them so that the next bit is zero for
+$\omega$ and one for $\tilde\omega$. At a common argument $y$,
+\begin{equation}\label{I:tailgap}
+ g=\Psi_\omega(y)-\Psi_{\tilde\omega}(y)\in\mathcal C_{1/6},
+ \qquad g_2>c_0\lambda^{r-1},\qquad c_0=140\cdot10^{-12}.
+\end{equation}
+For $r=1$, the opposite flags for the two initial legs are respectively
+$s_0$ and $1-s_0$. Equation \eqref{I:paired} therefore gives the same
+positive sign in both cases and $|g_1|/g_2<17/140<1/6$.
+
+If $r>1$ the first block $V$ is common. Write $z,\tilde z$ for the
+next shapes and $\omega',\tilde\omega'$ for the remaining futures,
+with the common new flag. Stationarity gives
+$\partial_2 V(y,z)+\Psi_{\omega'}(z)=0$ and its analogue for
+$\tilde z$. Subtraction using \eqref{I:tail} gives
+\[
+ z-\tilde z=-B^{-1}\big(\Psi_{\omega'}(\tilde z)
+                         -\Psi_{\tilde\omega'}(\tilde z)\big),
+ \qquad 2.26I<B<2.30I ,
+\]
+where $B$ is the sum of an averaged $V_{zz}$ and the matrix in
+\eqref{I:tail}. Subtracting the two first-end covectors multiplies
+$z-\tilde z$ by minus the corresponding average of $M$.
+The two signs cancel. Equation \eqref{I:cone} proves the induction.
+
+\Itopic{From symbolic agreement to dimension}
+Suppose two codes agree at $s_{-1},s_0$. If their futures first differ
+after $r\ge1$ matching bits, \eqref{I:tail} and \eqref{I:tailgap} at
+their respective true phases imply
+\begin{equation}\label{I:phasegap}
+     |p-\tilde p|+1.15\,|y-\tilde y|\ \ge\ c_0\lambda^{r-1}.
+\end{equation}
+The same holds for the past, read in reverse from $s_{-1}$, by
+reversal of the momentum signs. Fix a pair of central bits and push
+forward independent fair bits elsewhere. Within this pair, a set of
+diameter below $c_0\lambda^{r-2}$ for $r\ge2$ in the norm on the
+left meets at most one cylinder on indices $[-r,r-1]$. Its mass is
+at most $4^{1-r}$. Choosing $r$ maximal subject to the diameter
+restriction gives a bound by a constant times diameter to the
+power $2a_*$. Summation over covers proves the lower bound for $K_Y$.
+
+For the converse, agreement on $[-r,r-1]$ fixes the block functions
+of indices $-r+1$ through $r-2$. Apply \eqref{I:rec} on
+$[-r+1,r-1]$ with both boundary errors at most $6\cdot10^{-9}$.
+The two central shape discrepancies at $0,1$ are $O(\rho^{r-2})$.
+The momentum formula then gives phase diameter $O(\rho^r)$ with
+a constant independent of $r\ge2$. The $4^r$ cylinders give the
+upper bound $2b_*$.
+
+For $Y$ brakes use $s_{-1-j}=s_j$, $j\ge0$. At an $X_0$ brake the
+relation is $s_{-j}=s_j$. In either case fixing $s_0$ and $s_1$
+fixes the central pair. Under fair future bits the same diameter
+restriction now gives mass at most $2^{2-r}$, and the number of
+cylinders at depth $r$ is $O(2^r)$. This gives the two exponents
+$a_*,b_*$ on the corresponding subset of the $Y_0$ section. For
+$X_0$ brakes transport this subset one leg to $X_0$. The forward
+and inverse passages are locally Lipschitz there by
+Theorem~\ref{I:flight}E, hence preserve Hausdorff dimension.
+At either brake the phase has $p=0$, so the induced metric is
+equivalent to shape distance. Taking the finite unions over the
+fixed bits proves the shape statements. All such brake starts
+are limits of periodic ones, since any prescribed finite block about
+the axis extends by reflection and periodic repetition. In particular
+the union of these coded brake shapes has zero length and zero area.
+The closure of all periodic starts may be larger.
+
+Finally, near the $Y$ section the flow with its time coordinate
+gives smooth local coordinates by transversality. The same holds
+after any fixed finite transport along a coded orbit. The compact
+set lies away from collisions and has trivial spatial stabilizers,
+so the reduced charts are regular. A finite cover by smaller such
+charts gives uniform local Lipschitz bounds for the maps and their
+inverses. For the upper bound cover the time interval of length at
+most $18.835$ over each central cylinder by $O(\rho^{-r})$ intervals
+of length $\rho^r$. For the lower bound take the above probability
+on $K_Y$ times normalized length on a small time interval in one
+flow box of positive mass, restricting and renormalizing as needed.
+The mass of a ball of radius $t$ is then at most $C t^{1+2a_*}$.
+This proves the last dimension statement of Theorem~\ref{I:sharp}.

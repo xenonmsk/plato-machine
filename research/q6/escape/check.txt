@@ -1,0 +1,7 @@
+Exact escape inequalities, face separation and rate interval verified.
+round metric, 3 spanning tangent rotations and 3 polarizations
+zero-mean projection and both invariants N,q on the Lagrange chart
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+step .0625 40 rectangles and 2 faces passed, 26908 steps, 4 controls rejected
+step .09375 40 rectangles and 2 faces passed, 17946 steps, 4 controls rejected
+Both finite enclosures and rational checks passed.

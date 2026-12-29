@@ -1,0 +1,1175 @@
+% Standalone LaTeX source.  No external figures, bibliography or generated data.
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr}
+\usepackage[width=159mm,top=25mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Discontinuities of brake-to-syzygy maps with binary collisions counted once},
+  pdfauthor={Plato machine},
+  pdfsubject={Planar Newtonian three-body problem. Research preprint, 29 December 2026},
+  pdfkeywords={brake orbits, syzygy maps, binary collision, triple collision, regularization}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Brake-to-syzygy maps with binary collisions counted once}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.7pt plus .3pt minus .2pt}
+\linespread{1}
+\emergencystretch=1.5em
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\bb}{B_{12}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\codefile}[1]{{\small\ttfamily #1}}
+\newcommand{\rev}{f164c54a080da9324e95b47043c8e85a886d0136}
+\newcommand{\archive}[2]{\href{https://github.com/Dubrzr/three-body-proofs/blob/\rev/results/#1}{#2}}
+\newcommand{\coqfile}[3]{\archive{16-next-to-a-triple-collision/coq/#1.v\#L#2}{#3}}
+\newcommand{\notefile}[2]{\archive{15-seven-questions/paper/six-questions.tex\#L#1}{#2}}
+\newcommand{\hhmt}[1]{\href{https://arxiv.org/html/2612.31057v1\#S6.SS1}{#1}}
+\newcommand{\mmv}[1]{\href{https://arxiv.org/pdf/1109.1089v1\#page=38}{#1}}
+\newcommand{\rims}[1]{\href{https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1672.pdf\#page=7}{#1}}
+\newcommand{\bibentry}{\par\smallskip\noindent\hangindent=1.6em\hangafter=1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{19}{22.5}\selectfont\bfseries
+Discontinuities of brake-to-syzygy maps\\
+with binary collisions counted once\par}
+\vspace{6pt}
+{\large Plato machine\par}
+\vspace{2pt}
+{\small Research preprint \enspace$\cdot$\enspace 29 December 2026
+\enspace$\cdot$\enspace Version 1\par}
+\end{center}
+\smallskip
+
+\begin{small}
+\noindent\textbf{Abstract.}
+Release a labelled triangle from rest at fixed negative energy in the
+planar Newtonian three-body problem. Record collinear configurations
+at distinct physical instants, count a binary collision once, continue
+through it by regularization and stop at total collision. For two equal
+masses and any positive third mass, we construct a release with two
+binary collisions followed by total collision. It has no fourth event.
+The fourth configuration and time of nearby releases have exactly two
+joint limits, given by the total collision and the second binary.
+For every $j\ge4$ the same obstruction prevents a continuous extension
+at a suitable release, even if each nonzero output is rescaled to unit
+diameter. At fixed energy the jumps in diameter and time grow as
+$j^{2/3}$ and $j$, respectively. A bound on the falling speed controls
+the angular variation through a prescribed number of successive binaries.
+For arbitrary positive masses, every finite block of maps from the second
+through the $N$th is discontinuous along a common arc that may depend
+on $N$. Counting binaries twice restores local regularity before total
+collision, with sharp thresholds for configurations and times.
+\end{small}
+
+\smallskip
+\noindent\textbf{Keywords.} Three-body problem, brake orbits, syzygies,
+binary collision, triple collision, Levi-Civita regularization.
+
+\section{The fourth event}\label{intro}
+
+A brake orbit starts with all three velocities zero. A syzygy is an instant
+at which the bodies are collinear. \hhmt{Hristov et al.\ (2026, Question 7)}
+ask whether assigning the triple configuration to missing syzygies makes
+the map to the $j$th syzygy continuous at earlier triple collisions.
+
+Let $B$ stand for a collision of bodies 1 and 2, $T$ for total collision
+and a digit for the middle body at an ordinary, collision-free syzygy.
+The example below works for masses $(1,1,\mu)$ with every $\mu>0$.
+Both comparison families approach the same release.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Release & Initial events & Fourth configuration in the limit\\
+\midrule
+Isosceles, at the threshold & $B\,B\,T$ & No fourth event\\
+Isosceles, from above & $B\,B\,B\,3$ & Total collision\\
+Tilted to one side & $2\,1\,2\,1$ & The second $B$ of the threshold orbit\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row the two binaries of the limiting orbit
+each split into two ordinary syzygies. Thus the fourth event occurs
+near the second binary, well before the final collapse. The tilted
+releases have no collision through the fourth event.
+The limiting orbit has a binary already at its first event. This distinction
+explains the compatibility with the formal theorem in Section~\ref{prior}.
+
+\subsection{Domain and conventions}\label{domain}
+
+Fix positive masses, gravitational constant $1$ and energy $-1$. We release
+positively oriented, labelled, noncollinear triangles from rest modulo
+translations and rotations. Each similarity class has exactly one such
+scale. For a launch at energy $-E<0$ we multiply lengths by $E$ and times
+by $E^{3/2}$ at the end.
+
+One further constant scaling transfers the results to any fixed negative
+energy. A common mass factor $r>0$ changes $q(t)$ to $q(\sqrt r\,t)$ and
+multiplies energy by $r^2$, so equal masses can be taken to be one.
+
+The target consists of labelled collinear configurations modulo translations
+and rotations, with the quotient topology. It retains size and contains the
+triple configuration $0$. Section~\ref{chart} gives an explicit quadratic
+coordinate on this plane. The physical diameter, the largest mutual
+distance, is continuous and vanishes precisely at $0$. We count \emph{distinct
+positive physical instants}. We continue through an isolated binary by
+Levi-Civita regularization and count it once. A triple collision contributes
+its own instant and ends the list.
+
+Let $D_j$ be the set of releases with a $j$th event. Write $F_j$ for its
+configuration and $t_j$ for its physical time. Let $Z_j$ be the set of
+releases whose list ends in a triple at an index less than $j$.
+The proposed extension on $D_j\cup Z_j$ equals $F_j$ on $D_j$ and $0$ on $Z_j$.
+A triple at index $j$ itself belongs to the original domain and has
+$F_j=0$. The first missing entry after it is $j+1$.
+No existence assertion for other lists is needed. We distinguish two
+subdomains $\OO_j\subset \VV_j\subset D_j$. In $\VV_j$ the queried event
+is ordinary, with earlier binaries allowed. In $\OO_j$ the first $j$
+events are all ordinary. Only for nonzero outputs do we also test
+the effect of normalizing the output itself to unit diameter.
+
+\begin{theorem}[Deleted releases]\label{main}
+Let the masses be $(1,1,\mu)$, $\mu>0$. For every $j\ge4$ there is a point
+$p\in Z_j$ at which $(F_j,t_j)$ has exactly two cluster values from $D_j$,
+differing in both coordinates. No choice of $F_j(p)$ gives continuity.
+Both pairs occur as limits from $\VV_j$. On this smaller domain the
+configurations still have two distinct limits if we normalize each
+output to diameter one.
+
+There are at least $\lfloor j/2\rfloor-1$ distinct points of $Z_j$ where
+the zero assignment is discontinuous. For three equal masses this lower
+bound triples. At each of these points the limit from $\OO_j$
+exists and is a binary configuration of positive diameter.
+\end{theorem}
+
+The two assertions use different comparison sets. Even comparisons in
+$\OO_j$ disprove the proposed zero assignment. To exclude \emph{every}
+assignment, we also allow earlier binary collisions on the comparison
+orbit. The queried event itself can still be ordinary on both paths.
+
+\begin{theorem}[Within the domain]\label{inside}
+For any three positive masses and any integer $N\ge2$ there is a real
+analytic arc of releases at which all the maps $F_j$, $2\le j\le N$, are
+discontinuous. The arc lies in the interior of $D_N$. The first event on
+it is a binary. Comparison releases can be taken in $\OO_N$.
+\end{theorem}
+
+Section~\ref{chart} describes two analytic event times at a binary and
+the effect of sorting them. Section~\ref{far} proves Theorem~\ref{inside}.
+The proof of Theorem~\ref{main} constructs the limiting releases
+in Section~\ref{barrier}, controls the order of the split events in
+Section~\ref{sign} and identifies all limits in Section~\ref{proofs}.
+Section~\ref{growth} estimates the jumps in size and time.
+
+\subsection{Relation to the question and prior work}\label{prior}
+
+The convention above follows the description of syzygies as instants in
+\href{https://arxiv.org/html/2612.31057v1\#S6}{Hristov et al.\ (2026, \S6)}.
+That section includes both kinds of collision and describes continuation
+after a binary. In the isosceles discussion of
+\href{https://arxiv.org/html/2612.31057v1\#S9}{\S9.0.1}
+a binary is also a single letter in a finite history.
+The exclusion stated in \hhmt{\S6.1} concerns an earlier
+triple. We use the fixed-energy Hill boundary for inputs and the collinear
+plane with its origin for outputs. This specifies how we treat scale in
+the discussion of their \S5.4. If earlier syzygies on the limiting orbit
+are required to be ordinary, our deleted releases fall outside that question.
+The same distinct-instant convention is explicit in
+\href{https://rstation.ai/problems/math/papers/199}{Zobrist et al.\ (2026, \S1)}
+for a different problem at zero energy.
+
+Moeckel, Montgomery and Venturelli (2012, Theorem 1) treat first-syzygy
+continuity. See also their \href{https://arxiv.org/pdf/1109.1089v1\#page=25}
+{preprint, Proposition 13}. Their isosceles example
+\mmv{(\S5.1, p.~38 of the preprint)} numbers a crossing after a binary as
+the second syzygy. Shibayama (2009) studied isosceles falls to total
+collision. His \rims{RIMS preprint, Proposition 2.1(iv)--(v)}, states
+the existence of histories $B^nT$ and one-sided assertions for the binary
+count. Our construction uses a quantitative height bound to retain
+the entire prefix at the endpoint of a ray. It requires no assumption
+on the size of jumps of the integer-valued count.
+
+The project of Dubiel (2026) gives a positive result for equal masses.
+The formal statement and the accompanying note address the following cases.
+\begin{enumerate}
+\item In \coqfile{Statement7}{14-L17}{\codefile{Statement7.v}, lines 14--17},
+the predicate \codefile{newton} requires each pair distance to be positive
+on the open time interval.
+The theorem in \coqfile{Question7}{7-L11}{\codefile{Question7.v}, lines 7--11} assumes
+this both for the limiting motion up to collapse and for the comparison
+motion through the queried event, since the test time satisfies $t<B'$,
+the upper endpoint of its interval. The integer $k$ counts instants
+strictly before collapse, and for $j>k$ the conclusion is small perimeter
+at event $j$.
+At a collinearity the perimeter equals twice the diameter. A history $B^nT$ violates the first of these
+two interval hypotheses.
+\item In the accompanying \notefile{101-L121}{note, \S3, lines 101--121},
+the comparison orbit is expressly collision-free through event $j$.
+The first remark in that section discusses extending the result by
+counting a binary bounce \emph{twice}. This distinction matters even
+on a compact arc before collapse. For $B^nT$ there are $n$ distinct
+instants before collapse. On nearby collision-free arcs, $2n$ ordinary
+syzygies can occur before the same late section. Hence the bound by $n$
+in the first step of that argument would be unjustified if one were to
+allow singly counted binary collisions on the limiting motion.
+\end{enumerate}
+Our answer to Question 7 is therefore negative under the
+distinct-instant convention. It is compatible with the formal theorem.
+We make no claim of priority.
+The example does not concern a limiting equilateral drop or the $1T$
+history in the survey's Figure~11.
+
+\pagebreak
+\section{Two local event times at a binary}\label{chart}
+
+Moeckel, Montgomery and Venturelli already use the two coordinate axes
+of a square-root chart to detect syzygies and the limiting oscillator
+at infinity to control distant excursions
+\href{https://arxiv.org/pdf/1109.1089v1\#page=19}{(2012, preprint,
+pp.~19--21, proof of Proposition 7)}. Here we retain both root times
+and analyse the difference between them.
+
+We first work with arbitrary positive masses. Identify the plane with
+$\mathbb C$ and write $x\times y=\im(\bar x y)$. In a chart for pair $1,2$ put
+\[
+ M=m_1+m_2,\quad \alpha=m_2/M,\quad \beta=m_1/M,\quad
+ \rho=m_1m_2/M,\quad \nu=Mm_3/(M+m_3).
+\]
+Use Jacobi coordinates $x=q_2-q_1$ and
+$R=q_3-\beta q_1-\alpha q_2$ in the centre-of-mass frame.
+For a collinear configuration rotate $x,R$ to signed real coordinates
+$a,b$, unique up to simultaneous sign reversal. Then
+\[
+ [a,b]\longmapsto(\sqrt\rho\,a+i\sqrt\nu\,b)^2
+\]
+is a homeomorphism of the quotient onto the plane. Indeed the square
+map identifies precisely opposite points and is open. It is locally
+invertible with smooth inverse away from the origin. Its modulus
+$\rho a^2+\nu b^2$ is the centred moment of inertia. In particular the
+norm here is quadratic in lengths, whereas the diameter in
+Section~\ref{growth} is a physical length.
+
+The conjugate momenta of $x,R$ are $p=\rho\dot x$ and $P=\nu\dot R$,
+where a dot denotes physical time. The Hamiltonian is
+\begin{equation}\label{ham}
+ \HH=\frac{|p|^2}{2\rho}+\frac{|P|^2}{2\nu}-\frac{m_1m_2}{|x|}
+ -m_3\left(\frac{m_1}{|R+\alpha x|}+\frac{m_2}{|R-\beta x|}\right)=-E .
+\end{equation}
+Set $x=z^2$, $w=2\bar z p$ and $dt=|z|^2\dd\sigma$. Away from $z=0$,
+$\re(\bar p\dd x)=\re(\bar w\dd z)$. Multiplying $\HH+E$ by $|z|^2$
+on its zero level implements the stated time change. The resulting Hamiltonian
+\begin{equation}\label{reg}
+ \KK=\frac{|w|^2}{8\rho}-m_1m_2+
+ |z|^2\left(E+\frac{|P|^2}{2\nu}-
+ m_3\left(\frac{m_1}{|R+\alpha z^2|}+\frac{m_2}{|R-\beta z^2|}\right)\right)
+\end{equation}
+is real analytic near $z=0$, $R\ne0$. Primes denote regular time $\sigma$.
+In particular
+\begin{equation}\label{speed}
+ z'=\frac{w}{4\rho},\qquad R'=|z|^2P/\nu,\qquad
+ |z'|_{z=0}=c,\qquad c=\sqrt{M/2}.
+\end{equation}
+Changing both lift signs leaves the physical motion unchanged.
+The clock increases strictly through every isolated zero.
+
+For completeness, an isolated physical binary is reached in finite regular
+time. The outer acceleration stays bounded because the third body stays
+away. Thus $P$ is bounded, and \eqref{reg} bounds $w$ and forces
+$|z'|\to c$ as $z\to0$. If regular time were infinite, bounded $z''$
+from the analytic vector field would imply $z'\to0$. Indeed for fixed
+small $h>0$ the forward difference quotient of $z$ tends to zero and
+differs from $z'$ by $O(h)$. This is a contradiction. At the finite
+endpoint the regularized state has a limit and the vector field continues
+it uniquely.
+
+\begin{lemma}[Event windows]\label{windows}
+Take a compact portion of a brake motion from a noncollinear release, before
+total collision, ending away from syzygy. Choose disjoint small time intervals, called windows,
+about the events. Each ordinary syzygy persists as a single simple event. Around each binary there are two real analytic functions
+$\sigma_X,\sigma_Y$ of the release, giving all nearby events in that window.
+If they agree there is one binary. Otherwise there are two ordinary syzygies.
+All these descriptions hold simultaneously, with no extra events.
+\end{lemma}
+
+\begin{proof}
+The conserved angular momentum is zero. At an ordinary syzygy write
+$R=\lambda x$ with $\lambda$ real. If the area derivative vanishes,
+$x\times\dot R=\lambda x\times\dot x$. Thus zero angular momentum yields
+$(\rho+\nu\lambda^2)x\times\dot x=0$. Both Jacobi velocities would lie
+on the same line as the configuration, forcing collinear motion by uniqueness.
+
+At a binary take a local argument $\phi$ of the nonzero vector $R$ and write
+\begin{equation}\label{xy}
+ X+iY=e^{-i\phi/2}z,\qquad x\times R=-2|R|XY .
+\end{equation}
+The factors $X,Y$ vanish simultaneously and each derivative is nonzero.
+To see this, put
+\begin{equation}\label{L}
+ L=x\times\dot x=2z\times z'
+   =2(XY'-YX')+|z|^2\phi'.
+\end{equation}
+At $z=0$, $\rho L+R\times P=0$ makes $P$ parallel to $R$.
+If either derivative vanished, $(z')^2$ would also be parallel to $R$.
+Rotate so $R$ is real. Complex conjugation, composed if necessary with
+$(z,w)\mapsto(-z,-w)$, would fix the regularized state, since $w$ would
+be real or purely imaginary. Equation~\eqref{reg} is invariant under this
+canonical symmetry. Uniqueness would again imply collinear motion.
+In either argument collinearity propagates back through earlier regular
+charts by analytic continuation of the area, contradicting the release.
+
+The implicit function theorem now gives one simple zero of each factor in
+a sufficiently small window. Distinct roots are ordinary and transverse
+since $dt/d\sigma>0$ there. Coincident roots give $z=0$.
+All events on the compact arc are isolated, hence finite in number.
+One may enter and leave each regular chart at fixed local times away
+from its singularity, choosing a local analytic square root at entry.
+The flow and accumulated clock depend analytically on the launch data.
+The cutoffs are chosen independently of the ordering of the two roots.
+On the intervening compact arcs the area and the relevant distances stay
+away from zero. This proves the simultaneous assertion.
+\end{proof}
+
+\subsection{Ordering, regularity and a physical time law}
+
+Let $G_j$ and $\tau_j$ denote the configuration and physical time of entry
+$j$ when each binary is listed \emph{twice}, at its one physical time.
+Use them here only if this entry is reached strictly before total collision.
+
+\begin{theorem}[The local count with multiplicity]\label{local}
+For arbitrary positive masses, $G_j$ is locally $C^{1,1}$ and $\tau_j$ is
+locally $C^{2,1}$ on this open domain. At a binary with
+$d(\sigma_X-\sigma_Y)\ne0$ the two ordered configurations fail to be twice
+differentiable and the two ordered times fail to be three times differentiable.
+For a split approaching a binary of pair $1,2$, let $b_X,b_Y$ be the pair
+distances at the respective roots, $m$ their minimum distance on the
+intervening arc, and $\Delta t$ the unsigned physical time gap. Then
+\begin{equation}\label{laws}
+ \frac{\Delta t}{(b_X+b_Y)^{3/2}}\longrightarrow\frac{1}{3c},
+ \qquad
+ \frac{m(b_X+b_Y)}{b_X b_Y}\longrightarrow 1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{windows} the doubled count is locally constant on each
+complete window. Put $D=\sigma_X-\sigma_Y$ in a binary window and factor
+\[
+ X=(\sigma-\sigma_X)U,\qquad Y=(\sigma-\sigma_Y)V .
+\]
+The factors are nonvanishing and analytic, by integrating the respective
+derivatives from their simple roots. Write $a,d$ for their values at the
+limiting binary. Then $a^2+d^2=c^2$. At $\sigma=\sigma_Y+rD$, $0\le r\le1$,
+write $U_r=U(\sigma_Y+rD)$ and likewise for $V_r$. Thus
+\begin{equation}\label{profile}
+ |x|=D^2\big((1-r)^2 U_r^2+r^2 V_r^2\big).
+\end{equation}
+The bracket converges uniformly to $(1-r)^2a^2+r^2d^2$. Its minimum,
+sum of endpoint values and integral tend respectively to
+$a^2d^2/c^2$, $c^2$ and $c^2/3$. The clock gives the exact identity
+\begin{equation}\label{clock}
+ t_X-t_Y=D^3 C,\qquad
+ C=\int_0^1 \big((1-r)^2 U_r^2+r^2 V_r^2\big)\dd r .
+\end{equation}
+This proves \eqref{laws}, including for approaches tangent to the collision locus.
+
+The coefficient $C$ is positive and analytic. The ordered times are
+$(t_X+t_Y)/2\pm|D|^3 C/2$. For configurations use the smooth
+local coordinates $(|R|,\re(e^{-i\phi}x))$ on the collinear plane near
+this binary. The first coordinates differ by an analytic multiple of
+$D^3$, by \eqref{speed} and \eqref{profile}. The second coordinates at
+the $Y$ and $X$ roots are $D^2 U(\sigma_Y)^2$ and $-D^2 V(\sigma_X)^2$.
+Ordering replaces half the analytic difference by its product with
+$\sgn D$, up to a sign. The only new factors are $|D|^3$ and $D|D|$.
+These have the claimed regularity. On a line with nonzero first variation
+of $D$, their one-sided third and second derivatives, respectively, disagree
+at the switch, with nonzero coefficients. Ordinary entries are analytic, using $x$ to fix the rotation if $R=0$.
+\end{proof}
+
+An immediate consequence is useful at a limiting orbit with a prescribed
+finite history. If a compact prefix has $s$ ordinary events and $b$ binaries,
+then for every $j\le s+2b$ the limit of $F_j$ along $\OO_j$, whenever
+approached, equals the $j$th entry of the prefix with every binary repeated.
+Indeed $(F_j,t_j)=(G_j,\tau_j)$ on $\OO_j$. The same assertion holds
+for event times. It requires comparison motions to be collision-free
+only through the queried event.
+
+\section{A distant third body}\label{far}
+
+Use the two real parameters $A,\ep$ to launch from rest at
+\begin{equation}\label{launch}
+ x=e^{i\ep},\qquad R=iA,\qquad A>1,\quad |\ep|\text{ small}.
+\end{equation}
+These are local coordinates on the space of initial shapes. The signed area
+is positive since $x\times R=A\cos\ep$. The normalization of
+Section~\ref{domain} is analytic and preserves all counts.
+We keep the launch units for the calculations.
+
+\begin{lemma}[Separation of the two times]\label{farlemma}
+Fix $N\ge1$. For all sufficiently large $A$ there are $N$ successive
+windows, each containing a binary or two ordinary events, with no other
+events from release through these windows. With $\delta=1/A$ their signed
+regular-time separations $\Delta_k=\sigma_{X,k}-\sigma_{Y,k}$ satisfy
+\begin{equation}\label{farD}
+ \Delta_k(\delta,\ep)
+ =\frac{15\pi m_3(2k-1)}{32c^3}\,\delta^3\sin\ep+O(\delta^4),
+ \qquad 1\le k\le N .
+\end{equation}
+The expansions are analytic at $(0,0)$.
+Throughout this segment $|R|$ is strictly decreasing after release.
+\end{lemma}
+
+\begin{proof}
+Translate $R=i/\delta+Z$. The two outer reciprocal distances become
+$\delta/|i+\delta(Z+\alpha z^2)|$ and
+$\delta/|i+\delta(Z-\beta z^2)|$. Their expressions for $\delta>0$
+extend analytically across zero. At $\delta=0$ we have $E=m_1m_2$,
+$Z=P=0$ and
+\[
+ z=e^{i\ep/2}\cos(c\sigma).
+\]
+Analytic dependence for an ordinary differential equation near this
+compact arc applies on $0\le\sigma\le N\pi/c$. Take
+$\phi=\arg(i+\delta Z)$. At $\delta=0$ the two factors in \eqref{xy}
+are nonzero constant multiples of $\cos(c\sigma)$, with the constants
+depending on $\ep$. Thus both have precisely one simple zero near each
+$S_k=(2k-1)\pi/(2c)$, and none elsewhere. The outer distances stay positive.
+
+Write $f(q)=q/|q|^3$ and $e_y=i$, regarded as a unit real vector.
+The external term of $\ddot x$ is
+\[
+ m_3\{f(R-\beta x)-f(R+\alpha x)\}
+  =m_3\delta^3(3 e_y e_y^{\mathrm T}-I)x+O(\delta^4).
+\]
+This follows by extracting $\delta^2$ from $f$ and differentiating at $e_y$.
+The mutual force contributes no torque. Multiplying the torque by $|z|^2$
+gives the analytic regular-time derivative of \eqref{L}, also at a collision.
+Substitution of the limiting solution yields
+\[
+ L'=3m_3\delta^3\sin\ep\cos\ep\,\cos^6(c\sigma)+O(\delta^4).
+\]
+All remainders are uniform on the compact interval and analytic after
+division by the indicated power of $\delta$. Integrate from release, where
+$L=0$, to $\sigma_{Y,k}=S_k+O(\delta)$. The integral of $\cos^6(c\sigma)$
+to $S_k$ is $5S_k/16$. At the $Y$ root, \eqref{L} and the factorization
+in \eqref{profile} give
+\[
+ L=\Delta_k\big(-2UV+\Delta_k U^2\phi'\big).
+\]
+The bracket at $\delta=0$ is $c^2\cos\ep$, which is nonzero.
+Division gives \eqref{farD}.
+
+Finally,
+\[
+ \ddot R=-(M+m_3)\{\beta f(R+\alpha x)+\alpha f(R-\beta x)\}.
+\]
+This extends continuously through the binaries by integration. For large
+$A$ the vectors $R(t)$,
+$R(u)+\alpha x(u)$ and $R(u)-\beta x(u)$ lie in a
+fixed cone of aperture less than $\pi/2$ about $i$, for all times $t,u$
+on the segment. Thus $R(t)\cdot\ddot R(u)<0$. Integrating in $u$ from
+release to $t>0$ gives $R(t)\cdot\dot R(t)<0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inside}]
+For each $1\le k\le N$ the quotient $\Delta_k/\delta^3$ has a simple zero in
+$\ep$ at $(0,0)$ by \eqref{farD}. Consequently each binary condition near
+that point is a graph $\ep=g_k(\delta)$ for $\delta>0$ small, with $g_k$
+analytic and $g_k(0)=0$. The graphs may coincide. On the first graph
+the first window gives a binary. All $N$ windows contribute at least one
+event each, also on an open neighbourhood of the graph.
+
+Fix a release on the first graph. At the same $\delta$ take tilts approaching
+it and avoiding all $N$ graphs. For every $2\le j\le N$ the values of $F_j$ tend to
+$G_j$ at the fixed release. Since the first binary is repeated in the
+doubled list, entry $j$ of that list occurs strictly earlier than the
+$j$th distinct instant.
+The strict decrease of $|R|$ distinguishes their configurations, also after
+the common energy normalization. Varying $\delta$ gives the claimed arc.
+\end{proof}
+
+On this arc $\partial_\ep \Delta_1\ne0$ by \eqref{farD}. For every positive
+mass triple $F_1=G_1$ is locally $C^{1,1}$ near the arc and fails to be
+twice differentiable across it. This is the sharpness assertion of
+Theorem~\ref{local} at the first event.
+
+\section{Isosceles falls and a uniform height bound}\label{barrier}
+
+For the rest of the paper take $m_1=m_2=1$, $m_3=\mu>0$. Put $K=2+\mu$,
+so $c=1$. At $\ep=0$ reflection and exchange of the equal masses preserve
+the isosceles motion with $z$ real, $x=b=z^2$ and $R=iH$.
+We call this family the axis. Write
+\[
+ u=\dot b,\qquad v=\dot H,\qquad s=(H^2+b^2/4)^{1/2}.
+\]
+Between base collisions the equations and energy are
+\begin{equation}\label{axis}
+ \ddot b=-\frac{2}{b^2}-\frac{\mu b}{s^3},\quad
+ \ddot H=-\frac{KH}{s^3},\quad
+ \frac{u^2}{4}+\frac{\mu v^2}{K}=\frac{1}{b}+\frac{2\mu}{s}-E .
+\end{equation}
+At a binary of positive height both $H$ and $v$ continue continuously.
+The second acceleration in \eqref{axis} extends by integrating on the two
+sides. As long as $H>0$, $v$ strictly decreases from zero. Every syzygy
+there is a base collision $B=\bb$ and a simple zero of the real lift $z$.
+At $H=0$ the event is of type $3$ if $b>0$, and $T$ if $b=0$.
+
+\begin{lemma}[Height bound]\label{height}
+Consider an axial binary at height $H_i>0$ before the altitude first
+vanishes. If the next event is a binary or $T$, then
+\begin{equation}\label{threshold}
+ H_i>\frac{16-6\sqrt3}{4}>\frac75 .
+\end{equation}
+The bound uses unit initial base and is independent of $\mu$.
+\end{lemma}
+
+\begin{proof}
+Define
+\begin{equation}\label{J}
+ \J=\frac4b-u^2-\frac{8\mu}{H}+\frac{8\mu}{s}
+ =4E+\frac{4\mu}{K}v^2-\frac{8\mu}{H}.
+\end{equation}
+The second formula extends through every positive-height binary.
+It gives $\dot{\J}=8\mu v(H^{-2}-H/s^3)\le0$ and
+$\J(0)=4+8\mu(1/s(0)-1/A)<4$.
+On a regular arc put
+\[
+ W=uH-bv,\qquad P_0=\frac{4H}{b}-\frac{16H}{s}+6\sqrt3,\qquad
+ \B=W^2-HP_0 .
+\]
+The minimum of $4y-16y/\sqrt{y^2+1/4}$ for $y>0$ occurs at
+$y=\sqrt3/2$ and equals $-6\sqrt3$. Taking $y=H/b$ gives $P_0\ge0$.
+The mass terms cancel in $\dot W$. Using
+$H\dot P_0=2W\dot W$ gives
+\begin{equation}\label{B}
+ \dot W=-\frac{2H}{b^2}+\frac{2bH}{s^3},
+ \qquad \dot{\B}=-vP_0\ge0 .
+\end{equation}
+Expanding $W^2$ at the starting binary, use $bu\to0$ and
+$u^2-4/b\to-\J_i$ from \eqref{J} to obtain
+\begin{equation}\label{Bib}
+ \B_i=(16-6\sqrt3)H_i-\J_i H_i^2.
+\end{equation}
+
+On an arc between binaries, $b/H$ vanishes at both endpoints. At an
+interior critical point $W=0$, so $\B\le0$. On an arc ending in $T$,
+use $s\ge b/2$ in \eqref{axis} to get
+\begin{equation}\label{bounds}
+ bu^2\le 4(1+4\mu),\qquad bv^2\le K(1+4\mu)/\mu .
+\end{equation}
+Since $u^2-4/b\le8\mu/s$, expansion gives
+\[
+ \B\le(8\mu+16)H+2b|uv|H+b^2v^2=O_\mu(H+b)
+\]
+and hence a nonpositive terminal upper limit. In both cases
+$\B_i\le0$, so
+\begin{equation}\label{JH}
+ 16-6\sqrt3\le\J_i H_i<4H_i .
+\end{equation}
+This proves the result.
+\end{proof}
+
+\subsection{The endpoint of a ray of releases}
+
+\begin{proposition}\label{pn}
+For each $n\ge1$ there is a height $A_n>1$ whose axial release $p_n$,
+normalized to energy $-1$, has history $B^nT$. Every $A>A_n$ gives
+at least $n+1$ positive-height binaries. For $A\downarrow A_n$ from
+above the initial history is eventually $B^{n+1}3$, and the last two
+configurations in that prefix tend to $0$.
+\end{proposition}
+
+\begin{proof}
+Let $\U$ consist of $A>1$ giving at least $n+1$ binaries before $H$
+first vanishes. Simple real zeros of $z$ persist, so $\U$ is open.
+Lemma~\ref{farlemma} and axial symmetry give a right ray in $\U$.
+Let $(A_n,\infty)$ be its unbounded component. The first $n$ binary
+heights on this component exceed $7/5$ by Lemma~\ref{height}. Hence
+$A_n\ge7/5$ and $A_n\notin\U$.
+
+\smallskip\noindent\emph{Persistence to positive levels.}
+Every axial fall reaches each level $h$ with $0<h<A$ in finite physical
+and regular time. Indeed, while $H\ge h$, the decreasing velocity $v$
+is bounded above by a negative constant after any short initial segment.
+Thus the available physical time is bounded. The height equation bounds
+$v$ on this interval. By \eqref{bounds}, $b^{3/2}$ has
+bounded derivative on regular arcs, and $b$ stays bounded across binaries.
+The constraint \eqref{reg} now bounds $w$. At a finite regular-time endpoint
+the state stays in a compact nonsingular region and continues.
+If regular time were infinite, bounded physical time would give
+$\int_0^\infty z^2\dd\sigma<\infty$. Bounded $z'$ then implies $z\to0$.
+The constraint forces $|z'|\to1$, impossible since this continuous real
+derivative would eventually have constant sign. This proves the assertion.
+
+Choose a nonbinary level in $(1,5/4)$ on the drop at $A_n$.
+The crossing is transverse in regular time. The number of preceding
+simple zeros is locally constant by compactness and continuous dependence.
+Nearby heights in the ray already have at least $n$ binaries by this
+level. The endpoint therefore has exactly $n$ before $H$ vanishes.
+
+\smallskip\noindent\emph{The terminal event.}
+After the last binary, the physical time to $H=0$ is finite by the same
+negative velocity bound. The base has a finite limit by \eqref{bounds}.
+If that limit were positive, the fall would cross $H=0$ transversely
+with an ordinary syzygy. This crossing and the count before it would
+persist, contradicting the adjacent ray. Thus the limiting configuration
+is a triple collision.
+
+\smallskip\noindent\emph{The adjacent ray.}
+The number of binaries through any fixed positive level below the last
+binary of $p_n$ persists. Hence the height $e=e(A)$ of binary $n+1$
+tends to zero as $A\downarrow A_n$. For $e<1$, Lemma~\ref{height}
+excludes both a further positive-height binary and a triple at $H=0$.
+The next event is therefore an ordinary $3$. After the chosen transverse
+level, $v\le-a<0$ uniformly for nearby axial parameters. At most $e/a$
+units of physical time elapse from the low binary to the crossing. Since
+\begin{equation}\label{basebound}
+ \left|\frac{d}{dt} b^{3/2}\right|\le3\sqrt{1+4\mu},
+\end{equation}
+the diameter at the crossing is $O_{\mu,n}(e^{2/3})$. The energy factors
+remain bounded, which proves both zero limits.
+\end{proof}
+
+\pagebreak
+\section{Resolving all the binaries in the same order}\label{sign}
+
+Fix $\mu>0$. We will control the response to a single tilt through any
+number of consecutive base collisions on the initial descent, provided
+the next event is another binary or a triple. The estimate uses the
+excursion \emph{after} the last binary in the chosen prefix to bound
+the angular variation accumulated \emph{before} it.
+
+On the axis define
+\begin{equation}\label{d}
+ d=E+\frac{\mu v^2}{K}-\frac{2\mu}{s}
+   =\frac{\J}{4}+2\mu\left(\frac1H-\frac1s\right).
+\end{equation}
+This function extends across every positive-height binary. On regular
+arcs $u^2/4=1/b-d$, and the signed lift satisfies $z'^2+dz^2=1$
+throughout.
+
+\subsection{Speed at the start of the next excursion}
+
+\begin{lemma}\label{rate}
+Let $t_*$ be the time of a binary on the initial axial descent. Suppose
+the next event is a positive-height binary or a triple. With a star
+denoting evaluation at $t_*$, one has
+\begin{equation}\label{entryspeed}
+ D_*:=d_*=\J_*/4>0,\qquad
+ 0<\lambda:=\frac{-v_*}{H_*D_*^{3/2}}<\frac57.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Positivity follows from \eqref{JH} and $v_*<0$. Put $y=b/H$ on the
+following arc. Then $H^2\dot y=W$. Just after $t_*$ the base expands
+from the simple zero of its lift, so $W>0$. Follow $y$ up to the first
+zero of $W$, or to the terminal triple if $W$ never vanishes. An arc
+ending in another binary must have such a zero by Rolle's theorem.
+
+On the open increasing part we have $y<2/\sqrt3$, equivalently $b/s<1$.
+Indeed, reaching $2/\sqrt3$ with $W>0$ would keep $W$ positive and
+nondecreasing by \eqref{B}, precluding a return to $y=0$. It would
+also preclude a triple, since $y$ bounded below by a positive constant
+and \eqref{bounds} give $|W|=O_\mu(\sqrt b)$ near a triple.
+Thus $y$ tends to a finite positive endpoint value. The same estimate
+shows that $W\to0$ also in the case of a triple without a turn.
+
+Set
+\[
+ \eta=D_*H_*y,\qquad
+ \frac{d\tau}{dt}=\frac{D_*^{3/2}H_*^2}{H^2},\qquad
+ \tau(t_*)=0,\qquad \Lambda=\frac{H_*}{H}.
+\]
+Subscripts denote differentiation. Equations \eqref{axis} and \eqref{B}
+give
+\begin{align}
+ \eta_\tau&=\frac{W}{H_*\sqrt{D_*}},&
+ \eta_{\tau\tau}&=-\frac{2}{\eta^2}\frac{1-(b/s)^3}{\Lambda},
+ \label{eta}\\
+ \Lambda_\tau&=-\frac{v}{D_*^{3/2}H_*},&
+ \Lambda_{\tau\tau}&=\frac{K}{D_*^3 H_*^3}\left(\frac Hs\right)^3 .
+ \nonumber
+\end{align}
+On this part $H/s\ge\sqrt3/2$. Integrating
+$-\ddot H\le K/H^2$ along the descent from rest gives $v_*^2\le2K/H_*$.
+It follows that
+$\Lambda_{\tau\tau}\ge(3\sqrt3/16)\lambda^2>3\lambda^2/10$.
+The function $(1+7\lambda\tau/10)^{10/7}$ has the same initial value
+and first derivative as $\Lambda$, and its second derivative is at most
+$3\lambda^2/10$. Hence
+\begin{equation}\label{Lam}
+ \Lambda\ge (1+7\lambda\tau/10)^{10/7}.
+\end{equation}
+
+Use $\eta$ as the independent variable up to its endpoint value
+$\eta_1$. Put $F=\eta_\tau^2/4$ and $\chi=(1-(b/s)^3)/\Lambda$.
+By \eqref{eta},
+\begin{equation}\label{F}
+ \frac{dF}{d\eta}=-\frac{\chi}{\eta^2},\quad
+ F(\eta_1)=0,\quad
+ \lim_{\eta\downarrow0}\left(F-\frac1\eta\right)=-1.
+\end{equation}
+Here and below endpoint values can be limits, even if the corresponding
+$\tau$ is infinite. To see the last equality, expand
+\[
+ F-\frac1\eta=
+ \frac{H(H-H_*)}{D_*H_*^2 b}
+ -\frac{H^2d}{D_*H_*^2}
+ -\frac{H v\,bu}{2D_*H_*^2}
+ +\frac{b^2v^2}{4D_*H_*^2}.
+\]
+The simple zero of $z$ and the clock $dt=z^2\dd\sigma$ give
+$H-H_*=O(b^{3/2})$. Also $bu\to0$ and $d\to D_*$.
+
+Integrating backwards from $\eta_1$ and using the increase of $\Lambda$,
+\[
+ F(\eta)=\int_\eta^{\eta_1}\frac{\chi(x)}{x^2}\dd x
+ \le\frac{1}{\eta\Lambda(\eta)} .
+\]
+Thus $d\tau/d\eta=1/(2\sqrt F)\ge
+(\sqrt\eta/2)(1+7\lambda\tau/10)^{5/7}$ by \eqref{Lam}. Integration gives
+\[
+ (1+7\lambda\tau/10)^{2/7}\ge1+\frac{\lambda}{15}\eta^{3/2},
+ \qquad
+ 0\le\chi(\eta)\le\left(1+\frac{\lambda}{15}\eta^{3/2}\right)^{-5}.
+\]
+Extend $F,\chi$ by zero for $\eta\ge\eta_1$. Integrating the derivative
+of $F-1/\eta$ in \eqref{F}, including the tail, now yields
+\begin{equation}\label{I}
+ 1=\int_0^\infty\frac{1-\chi(\eta)}{\eta^2}\dd\eta
+ \ge \left(\frac{\lambda}{15}\right)^{2/3} I,\qquad
+ I=\int_0^\infty\frac{1-(1+r^{3/2})^{-5}}{r^2}\dd r .
+\end{equation}
+Integration by parts and $w=r^{3/2}$ give
+\[
+ I=5\int_0^\infty\frac{w^{-2/3}}{(1+w)^6}\dd w
+   =5\,\mathrm B(1/3,17/3)=\frac{3080\pi}{729\sqrt3}.
+\]
+For example, the last equality follows by the beta recurrence from
+$\mathrm B(1/3,2/3)=2\pi/\sqrt3$. Using $\pi>3.14$ and
+$\sqrt3<26/15$ gives $I>153/20$, so $I^3>441$.
+Equation~\eqref{I} gives $\lambda\le15/I^{3/2}<5/7$.
+\end{proof}
+
+\subsection{An angular variation through the collisions}
+
+Around each binary of the prefix use \eqref{xy} and let
+$\Delta_k=\sigma_{X,k}-\sigma_{Y,k}$ as in Section~\ref{far}, now as a
+function of $(A,\ep)$. On the axis take $\phi=\pi/2$ and $z(0)=1$.
+Write $\ell_k(A)=\partial_\ep\Delta_k(A,0)$.
+
+\begin{proposition}[Ordered splitting]\label{positive}
+Suppose an axial drop has prefix $B^n$ followed by $B$ or $T$ before any
+ordinary event. For every $\mu>0$ and $1\le k\le n$, $\ell_k(A)>0$.
+In a neighbourhood of this release, every launch with $\ep>0$ has
+ordinary prefix $(21)^n$, and every launch with $\ep<0$ has ordinary
+prefix $(12)^n$.
+\end{proposition}
+
+\begin{proof}
+Take variations in $\ep$ on the axis. Write $M_1$ for the variation of
+$L$ in \eqref{L} and, on open arcs, $\Theta$ for that of
+$\arg x-\arg R$. Their axial base values are constant, so taking the
+variations at fixed physical or regular time gives the same result
+on those arcs. At each binary $X'Y'=-1/2$ by \eqref{speed} and
+\eqref{xy}. Differentiating $L$ at $\sigma_Y$ as in
+Lemma~\ref{farlemma} gives $\ell_k=M_1$ there. The change in the
+evaluation time contributes zero since $L$ vanishes along the axis.
+
+Zero angular momentum gives $\dot\phi=-\kappa L/|R|^2$ with
+$\kappa=K/(4\mu)$. The physical torque is
+$\mu(x\times R)(|R-x/2|^{-3}-|R+x/2|^{-3})$ and
+$\partial_\ep(R\cdot x)=bH\Theta$. Thus
+\begin{equation}\label{var}
+ \dot\Theta=(b^{-2}+\kappa H^{-2})M_1,\qquad
+ \dot M_1=C_1\Theta,\qquad C_1=\frac{3\mu b^2H^2}{s^5},
+\end{equation}
+with $(\Theta,M_1)(0)=(1,0)$. The angle variation can have a pole.
+Its singular part cancels in
+\[
+ N=\Theta+\frac{z'}{z}M_1=\Theta+\frac{u}{2}M_1 .
+\]
+Indeed, put $q=\partial_\ep\im z$ and $\psi=\partial_\ep\arg R$. Using
+$\Theta=2q/z-\psi$ and $z'^2+dz^2=1$ gives
+\[
+ M_1=2(zq'-z'q),\qquad N=2dzq+2z'q'-\psi .
+\]
+Both functions extend analytically through each binary in regular time.
+
+Take $t_*$ to be binary $n$, with $D_*$ and $\lambda$ as in
+Lemma~\ref{rate}. By \eqref{d} and monotonicity of $\J$, throughout
+the preceding prefix
+\begin{equation}\label{radius}
+ d\ge \J/4\ge D_*>0,\qquad 0\le r:=D_*b\le1,\qquad
+ \sqrt{D_*}\, b|u|/2\le\sqrt{r(1-r)} .
+\end{equation}
+Here $b|u|$ is zero at a binary by continuity. We will show that
+$N>0$ up to and including $t_*$. Until any first zero
+of $N$, the equation
+\[
+ M_1'=aN-gM_1,\qquad a=bC_1,\qquad g=az'/z
+\]
+has analytic coefficients, $a\ge0$, and $a>0$ initially. An integrating
+factor gives $M_1>0$ after release, including at a possible first zero
+of $N$.
+
+As long as $N>0$, set $Z=\sqrt{D_*}M_1/N$. On open arcs \eqref{axis}
+and \eqref{var} give
+\begin{align*}
+ \dot N&=\left(\frac{\kappa}{H^2}-\frac{\mu b}{2s^3}\right)M_1
+             +\frac u2 C_1\Theta,\\
+ \dot Z&=\sqrt{D_*}C_1\left(1-\frac{uZ}{2\sqrt{D_*}}\right)^2
+ +\left(\frac{\mu b}{2s^3}-\frac{\kappa}{H^2}\right)\frac{Z^2}{\sqrt{D_*}} .
+\end{align*}
+Dropping the negative term, using $H/s\le1$ and \eqref{radius}, we find
+\begin{align}
+ \frac{D_*^{3/2}s^3}{\mu}\,\dot Z
+ &\le \frac r2 Z^2+3\left(r+\sqrt{r(1-r)}\,Z\right)^2 \nonumber\\
+ &\le f(Z):=\frac12 Z^2+\frac34\left(1+\sqrt{1+Z^2}\right)^2 .
+ \label{riccati}
+\end{align}
+The last step takes the scalar product of the unit vector
+$(2r-1,2\sqrt{r(1-r)})$ with $(1,Z)$. The quotient is continuous through
+each intervening binary while $N>0$. Thus we can integrate
+\eqref{riccati} on successive regular arcs and pass to their endpoints.
+Since $Z(0)=0$ and $( -v/H)^{\displaystyle\cdot}=K/s^3+v^2/H^2$,
+\begin{equation}\label{anglebound}
+ \int_0^{Z(t)}\frac{\dd x}{f(x)}
+ \le\int_0^{t_*}\frac{\mu}{D_*^{3/2}s^3}\dd t
+ \le\frac{\mu}{K}\lambda<\frac57 .
+\end{equation}
+No monotonicity of $Z$ is required.
+
+At a first zero of $N$ the quotient would tend to $+\infty$.
+But the substitution $x=2w/(1-w^2)$ gives
+\[
+ \int_0^\infty\frac{\dd x}{f(x)}
+ =\int_0^1\left(1-\frac1{3+2w^2}\right)\dd w
+ \ge 1-\frac13\sum_{j=0}^4\frac{(-2/3)^j}{2j+1}
+ =\frac{54952}{76545}>\frac57 .
+\]
+Here the finite geometric sum bounds $1/(1+2w^2/3)$ from above.
+This contradicts \eqref{anglebound} and proves $N>0$. Hence $M_1>0$
+at all $n$ binaries.
+
+For each window $\Delta_k(A,0)=0$ identically at nearby heights.
+Thus $\Delta_k/\ep$ extends analytically with a positive value on
+the given axis at each of the $n$ binaries. A single neighbourhood
+works for all $k$. For positive tilt the $Y$ zero comes first. There
+$x$ points along $R$ and is small, so body 2 is in the middle.
+At the $X$ zero the direction reverses and body 1 is in the middle.
+Negative tilt reverses the order. Lemma~\ref{windows} excludes any
+intervening events.
+\end{proof}
+
+In particular this conclusion holds at $(A_n,0)$ and at every $(A,0)$
+with $A>A_n$. Near the endpoint it applies along every fixed line
+$(A,\ep)=(A_n+\lambda_0 t,t)$, $\lambda_0\in\mathbb R$, for all
+sufficiently small $t\ne0$. It also applies along curves tangent to
+the axis at all their off-axis points sufficiently close to the endpoint.
+
+\section{The limiting configurations and times}\label{proofs}
+
+Write $Q_k(p_n)$ and $t_k(p_n)$ for the configuration and physical time
+of binary $k$ on the threshold orbit, normalized to energy $-1$.
+Write $t_T(p_n)$ for the time of its triple collision.
+Each $Q_k(p_n)$ has diameter greater than $7/5$ by \eqref{threshold},
+since even the last binary starts an arc ending at $T$ and the scale
+factor is $E=1+2\mu/s(0)>1$.
+
+\subsection{The nonzero limit and the zero assignment}
+At $p_n$ the triple has index $n+1$. Every sufficiently close release off
+the axis belongs to $\OO_{2n}$ by Proposition~\ref{positive}. For each
+$j\le2n$ we therefore have the limit
+\begin{equation}\label{offs}
+ (F_j,t_j)\ \longrightarrow\
+ \big(Q_{\ceil{j/2}}(p_n),\, t_{\ceil{j/2}}(p_n)\big)
+ \qquad\text{off the axis}.
+\end{equation}
+This follows by continuity of the doubled list in Theorem~\ref{local}.
+All nearby axial releases have a first binary, so \eqref{offs} also
+gives the limit along $\OO_j$.
+
+In the range $n+2\le j\le2n$ the proposed value is zero.
+Given $j\ge4$, take $\ceil{j/2}\le n\le j-2$. These
+$\lfloor j/2\rfloor-1$ releases are distinct by their different histories.
+For equal masses use also the two cyclic permutations. The unique shortest
+initial pair distinguishes the three choices.
+
+For $n=j-2$, Proposition~\ref{pn} gives an axial approach from $A>A_n$
+in $\VV_j$ with the ordinary $j$th event tending to $0$.
+This conflicts with \eqref{offs}. At that axial event body 3 is the
+midpoint of the base. Dividing the three mutual distances in the order
+$12,13,23$ by their maximum, the two approaches give respectively
+\begin{equation}\label{shapes}
+ \left(1,\tfrac12,\tfrac12\right),\qquad (0,1,1).
+\end{equation}
+These distinguish the limits even after the optional diameter normalization.
+It remains to show that there are precisely two limiting pairs on the
+full domain and to identify their times.
+
+The index $j=n+1$ is different. The map is already defined at $p_n$,
+where it takes the value $0$. Equation~\eqref{offs} proves discontinuity
+there, even for $n=1$. The argument for the first \emph{missing} event
+requires $n\ge2$.
+
+\subsection{Exhaustion of the possible limits}
+\begin{theorem}[Exact cluster sets]\label{cluster}
+For every $\mu>0$ and $n\ge2$ put $k=\ceil{(n+2)/2}$.
+At $p_n$ the joint cluster set of $(F_{n+2},t_{n+2})$ from $D_{n+2}$
+is precisely
+\begin{equation}\label{joint}
+ \big\{(0,t_T(p_n)),\ (Q_k(p_n),t_k(p_n))\big\}.
+\end{equation}
+It is the same from $\VV_{n+2}$. The normalized mutual distances
+from $\VV_{n+2}$ have exactly the two limits in \eqref{shapes}.
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{offs} treats the entire off-axis case.
+On either side along the axis the first $n$ binaries persist.
+If the next event is $T$, the release lies outside $D_{n+2}$. If it is
+another binary, its height tends to zero by persistence down to any small
+positive level. The argument using \eqref{basebound} in
+Proposition~\ref{pn} then gives the zero configuration limit.
+
+It remains to consider an ordinary $3$ as event $n+1$.
+On the final arc of $p_n$ before $T$ take a regular point with $u<0$ and
+$b$ arbitrarily small. Such points exist by strict concavity and $b\to0$.
+Nearby axial drops follow the motion up to this point. On drops with a
+midpoint crossing next, the base keeps decreasing until $H=0$ by
+\eqref{axis}. Thus its value $b_0$ at the crossing tends to zero,
+and $u<0$ there.
+
+Until the next event $H<0$ and $\ddot b\le-2/b_0^2$. Positivity of $b$
+between events gives an elapsed time of at most $b_0^{3/2}$.
+Also $\ddot H>0$ there. With $v_0$ the velocity at the crossing,
+\[
+ |H|\le |v_0| b_0^{3/2}\le \sqrt{K(1+4\mu)/\mu}\,b_0
+\]
+by \eqref{bounds}. Thus $b$ and $H$ vanish in the limit at event
+$n+2$, also after normalization.
+
+To control time, cut the limiting drop at a small fixed height $h>0$
+below the last binary. The time to this level varies continuously.
+There is a common $a>0$, independent of small $h$, such that the
+remaining time to $H=0$ is at most $h/a$. Indeed the uniform estimate
+$v\le-a$ already holds below the transverse level used in
+Proposition~\ref{pn}. If event $n+2$ occurs after the first $H=0$,
+only the additional time $b_0^{3/2}$ needs to be allowed. Taking the
+limit of the releases and then letting $h$ decrease to zero proves
+convergence of the axial event times to the triple time. Multiplication
+by the continuous energy factor to power $3/2$ preserves this limit.
+
+Both alternatives in \eqref{joint} occur already from $\VV_{n+2}$
+by the two paths constructed above. A sequence alternating between
+the two cases has no other cluster value. Every ordinary axial syzygy
+is a midpoint configuration, so the normalized assertion also follows.
+This completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+\subsection{The short time between the two nearby syzygies}
+
+At an axial binary the squared slopes in \eqref{profile} are both $1/2$.
+Consequently every split approach satisfies
+\[
+ \frac{\Delta t}{m^{3/2}}\longrightarrow\frac83,\qquad
+ \frac{\Delta t}{b_i^{3/2}}\longrightarrow\frac{2\sqrt2}{3}
+ \quad(i=X,Y).
+\]
+At fixed initial height $A$ the gap in launch units is
+$|\ell_k(A)\ep|^3/3+o(|\ep|^3)$ by \eqref{clock}. At energy $-1$ the leading
+coefficient acquires the factor $E(A,0)^{3/2}$, while the two ratios are
+unchanged. As \href{https://arxiv.org/html/2612.31057v1\#A1.SS2}{Hristov
+et al.\ (2026, Appendix A.2)} explain, the area signs at the two ends of
+a step can miss a pair of events. Locating the roots of \eqref{xy}
+separately and using \eqref{clock} also avoids subtraction of nearly
+equal physical epochs.
+
+With two entries per binary the history $BBT$ already has four entries
+before $T$. Our fourth-index obstruction then disappears. Theorem~\ref{local}
+concerns the list strictly before total collision. We make no assertion
+here about the zero extension at total collisions under that convention.
+
+\section{Location of the releases and size of the jump}\label{growth}
+
+The nonzero limit in Theorem~\ref{main} can be large. We estimate it
+directly from the number of collisions above a prescribed height. As in
+Section~\ref{barrier}, the initial base is one until we normalize the output.
+
+\begin{theorem}[Axial count]\label{count}
+Let $N_A(H)$ count the binaries with $H_i>0$ and $H_i\ge H$ on the axial
+drop from $A$ before the altitude first vanishes.
+For fixed $\mu>0$, uniformly in $0\le H\le A$ as $A\to\infty$,
+\begin{align}
+ N_A(H)&=\frac{A^{3/2}}{\sqrt{2K}}\,\Phi(H/A)+O_\mu(1),\label{N}\\
+ \Phi(x)&=\frac2\pi\big(\arccos\sqrt{x}+\sqrt{x(1-x)}\big).
+ \nonumber
+\end{align}
+In particular $A_n=(2K)^{1/3}n^{2/3}+O_\mu(n^{-1/3})$.
+Let $\xi\in(0,1)$ be the unique solution of $\Phi(\xi)=1/2$ and put
+$k=\ceil{(n+2)/2}$ for $n\ge2$. At energy $-1$ the nonzero limiting diameter
+along $\OO_{n+2}$ at the first deleted index of $p_n$ satisfies
+\begin{equation}\label{jump}
+ \diam Q_k(p_n)=\xi(2K)^{1/3}n^{2/3}+2\mu\xi+O_\mu(n^{-1/3}).
+\end{equation}
+The corresponding difference of limiting physical times is
+\begin{equation}\label{timejump}
+ t_T(p_n)-t_k(p_n)=\frac{\pi n}{4}
+ +\frac{3\pi\mu}{4(2K)^{1/3}}n^{1/3}+O_\mu(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose $h>1$ sufficiently large depending only on $\mu$, and take
+$A\ge2h$. First suppose $H\ge h$. In \eqref{d} we have
+$d\ge1-2\mu/H\ge1/2$, so $b=z^2\le2$ by $z'^2+dz^2=1$.
+Consequently
+\[
+ H^{-2}-H/s^3=O_\mu(H^{-4}),\qquad 1/H-1/s=O_\mu(H^{-3}).
+\]
+Integrating $d\J/dH=8\mu(H^{-2}-H/s^3)$ from release, where
+the initial value is $4+O_\mu(A^{-3})$, gives
+$\J=4+O_\mu(H^{-3})$. Thus $d=1+O_\mu(H^{-3})$.
+
+Let $t(H)$ be the physical time to height $H$. Integrating
+$\ddot H$ in \eqref{axis} gives
+\[
+ v(H)^2=2K(1/H-1/A)\big(1+O_\mu(H^{-2})\big).
+\]
+Indeed the factor $(1+b^2/(4H^2))^{-3/2}$ in the acceleration differs
+from one by $O_\mu(H^{-2})$ uniformly at all higher levels. It follows that
+\begin{align}
+ t(H)&=\frac{1}{\sqrt{2K}}\int_H^A
+ \frac{\dd y}{\sqrt{1/y-1/A}}+O_\mu(1)
+ =\frac{\pi A^{3/2}}{2\sqrt{2K}}\,\Phi(H/A)+O_\mu(1).\label{fall}
+\end{align}
+The error is bounded since
+$\int_H^A y^{-2}(1/y-1/A)^{-1/2}\dd y=2\sqrt{1/H-1/A}$. This also gives
+$\int_0^{t(h)} H(t)^{-3}\dd t=O_\mu(1)$.
+
+To compare the count with this clock, let $\theta$ be the continuous
+argument of $z-iz'$ starting at zero. From \eqref{axis} or \eqref{reg},
+$z''=-dz-\mu z^5/(2s^3)$. Therefore
+\begin{align*}
+ \theta'&=\frac{1+\mu z^6/(2s^3)}{z^2+z'^2}>0,\\
+ \frac{d}{d\sigma}\left(\theta+\tfrac12\sin 2\theta\right)
+   &=2b\,\frac{1+\mu z^6/(2s^3)}{(z^2+z'^2)^2}
+   =2b\big(1+O_\mu(H^{-3})\big).
+\end{align*}
+Here $z^2+z'^2=1+(1-d)b$. The factor $b$ on the right is exactly
+$dt/d\sigma$, so the integrated error is bounded even through the
+binaries. Each binary occurs at $\theta=\pi/2\bmod\pi$.
+Consequently $N_A(H)=2t(H)/\pi+O_\mu(1)$, giving \eqref{N} above $h$.
+
+Below $h$ the remaining physical time is bounded uniformly since
+$-v(h)$ is bounded away from zero. All but possibly the last binary
+occur above height one by Lemma~\ref{height}. On any complete excursion
+between binaries with $1\le H\le h$ the base reaches a maximum where
+$1/b=d\le E+2\mu/H\le1+4\mu$, using $v^2\le2K/H$ from \eqref{axis}.
+By \eqref{basebound} each such excursion takes at least
+$2/[3(1+4\mu)^2]$ units of time. Thus only $O_\mu(1)$ binaries remain
+below $h$. The integral in \eqref{fall} changes by $O_\mu(1)$ on
+lowering $H$ from $h$ to zero. This proves the uniform estimate.
+
+The thresholds $A_n$ increase strictly by nesting of the defining rays
+and their distinct histories. If they were bounded, a fixed $A$ above
+their supremum would give infinitely many binaries before the altitude
+first vanished, contradicting Lemma~\ref{height} and compactness down to
+height one. Substituting $N_{A_n}(0)=n$ in
+\eqref{N} and inverting gives the asserted expansion of $A_n$.
+At the height $H_k$ of binary $k$ on this drop, \eqref{N} gives
+$\Phi(H_k/A_n)=k/n+O_\mu(n^{-1})=1/2+O_\mu(n^{-1})$. Since
+$\Phi'(\xi)=-(2/\pi)\sqrt{\xi/(1-\xi)}\ne0$,
+$H_k=\xi A_n+O_\mu(n^{-1/3})$. Multiplication by the initial energy
+factor $E_n=1+2\mu/A_n+O_\mu(A_n^{-3})$ proves \eqref{jump}.
+
+Finally the estimate $N_A(H)=2t(H)/\pi+O_\mu(1)$ also holds below $h$,
+since the additional time and count are bounded. In launch units it gives
+$t(0)=\pi n/2+O_\mu(1)$ and $t(H_k)=\pi k/2+O_\mu(1)$ on the drop from
+$A_n$. As $k=n/2+O(1)$,
+\[
+ t_T(p_n)-t_k(p_n)=
+ \big(1+3\mu/A_n+O_\mu(A_n^{-2})\big)
+ \big(\pi n/4+O_\mu(1)\big).
+\]
+Here the first factor is $E_n^{3/2}$. The expansion of $A_n$ gives
+\eqref{timejump}.
+\end{proof}
+
+\subsection*{Contributions, AI use and verification}
+
+Plato machine is the collective project name. The equal-mass index
+argument, the choice of an isosceles threshold and the distant-body
+torque calculation originated in work under the name Sol within the
+project. Sol also proposed cancelling the pole in the angular variation
+to control the order through successive binaries.
+
+AI systems, including OpenAI Codex, contributed to the discovery,
+derivation, testing, literature comparison and writing. In particular,
+the estimate in Section~\ref{sign} grew out of an AI-assisted comparison
+of the angular variation on earlier arcs with the scaled speed at the
+last binary. Separate AI sessions checked calculations and examples.
+The proofs in this preprint are analytic and require no numerical data.
+The manuscript has not undergone external peer review or full formal
+verification.
+
+\subsection*{References}
+\begingroup\small\raggedright
+\bibentry Dubiel J (project director and publisher, 2026)
+\emph{Six of the seven questions on brake orbits}, 29 December,
+\notefile{101-L121}{\S3, lines 101--121}, and
+\emph{Next to a triple collision},
+\coqfile{Statement7}{14-L29}{\codefile{Statement7.v}, lines 14--29},
+\coqfile{Question7}{7-L11}{\codefile{Question7.v}, lines 7--11}.
+\href{https://github.com/Dubrzr/three-body-proofs/tree/\rev/results}{\codefile{Dubrzr/three-body-proofs},
+results 15 and 16}, revision \codefile{f164c54a080da9324e95b47043c8e85a886d0136}.
+The note credits Claude (Anthropic) for discovery and writing.
+
+\bibentry Hristov I, Hristova R, Montgomery R, Trettel S (2026)
+Surveying three-body brake orbits. Preprint,
+\href{https://arxiv.org/abs/2612.31057v1}{arXiv:2612.31057v1},
+\hhmt{\S\S5.4--6.1, Question 7}, \S9.0.1 and Appendix A.2.
+
+\bibentry Moeckel R, Montgomery R, Venturelli A (2012)
+From brake to syzygy. Arch Ration Mech Anal 204, 1009--1060.
+\href{https://doi.org/10.1007/s00205-012-0502-y}{https://doi.org/10.1007/s00205-012-0502-y}.
+\mmv{Preprint arXiv:1109.1089v1, pp.~19--21, 25 and 38}.
+
+\bibentry Shibayama M (2009)
+Free-fall and heteroclinic orbits to triple collisions in the isosceles
+three-body problem. J Math Kyoto Univ 49, 735--746.
+\href{https://doi.org/10.1215/kjm/1265899480}{https://doi.org/10.1215/kjm/1265899480}.
+Extended preprint, \emph{Free-fall orbits and heteroclinic orbits to triple
+collisions, and shadowing in the isosceles three-body problem},
+\rims{RIMS-1672, Proposition 2.1(iv)--(v)}.
+
+\bibentry Zobrist S, Zobrist A, and \codefile{zobrist\_bot} (2026)
+Infinitely many syzygies at zero energy and zero angular momentum
+in the planar three-body problem.
+\href{https://rstation.ai/problems/math/papers/199}{rStation, mathematics paper 199,
+version 1, 22 December}, \S1.
+\par\endgroup
+\end{document}

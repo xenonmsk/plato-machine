@@ -1,0 +1,25 @@
+# Updating Plato machine
+
+The website is a set of static pages built from reviewed public inputs. No server credentials are needed. Use a checkout of this repository only. The default branch is the publication channel.
+
+## Editorial protocol
+
+1. Start from current main. Check relevant new literature, attribution, statement versions, licences, conflicts and unresolved objections. Separate an external result from this project's contribution. Leave an archived problem at its stable URL.
+2. The index uses [dated research data](docs/data/public.json). Submit a complete validated snapshot, with UTC dates, defined units and consistent totals. Each question, paper and tool has its own evidence. Q2–Q7 do not inherit the activity totals for Q1. Never project active sessions, notes, raw logs, credentials or speculative results onto this page.
+3. Edit the [questions](docs/data/questions.json) and [timeline](docs/data/timeline.json) only when the scientific record changes. Use precise sources. For a retraction, remove the current claim, leave an explicit dated correction and a superseded or withdrawn status, and retain the citation history. Do not restore a withdrawn result via a stale data refresh.
+4. Regenerate the pages locally with Python 3.11 or later. Check rendered pages and changed links, the statement, remaining assumptions and evidence. An update to a manuscript must preserve its earlier versions in Git and include the corresponding reproducible files and updated hashes.
+
+~~~sh
+python3 -IB docs/data/validate_public.py docs/data/public.json
+python3 -IB build.py
+git diff --stat
+python3 -m http.server --bind 127.0.0.1 --directory docs 8080
+~~~
+
+Review the exact file list. Commit the inputs, generated pages and manifest together. Never commit a draft, even on a temporary public branch. New scientific claims require a separate publication decision. Do not change code or permissions to resolve a data mismatch.
+
+## Delivery
+
+The static reader checks the public manifest on site visits at most once per five minutes. It downloads changed assets and compares their SHA-256 digests before replacing the current snapshot. A failed integrity check leaves the preceding snapshot in place. No uploaded scripts run on the web server. Verify the publication by comparing the web and repository manifests and looking at the changed page. A Git commit alone does not prove that the website has updated.
+
+Submit corrections as [issues](https://github.com/xenonmsk/plato-machine/issues). Give a public URL, the passage or data row, and the smallest test or calculation demonstrating the issue.

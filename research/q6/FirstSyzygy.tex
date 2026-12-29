@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,booktabs,xcolor}
+\usepackage[textwidth=157mm,top=27mm,bottom=26mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\definecolor{sea}{RGB}{16,74,81}
+\definecolor{mute}{RGB}{74,89,97}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={A sharp criterion for the first syzygy},pdfsubject={Planar three-body problem},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}First syzygies under a common force law}
+\fancyhead[R]{\sffamily\small\color{mute}Preprint \quad 29 December 2026}
+\fancyfoot[L]{\sffamily\small\color{mute}Planar three-body dynamics}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\sect}[1]{\par\bigskip\noindent{\Large\bfseries\color{sea}#1}\par\smallskip\nopagebreak}
+\newcommand{\sub}[1]{\par\medskip\noindent{\large\bfseries\color{sea}#1}\par\smallskip\nopagebreak}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\emergencystretch=1.8em
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} A sharp criterion for the first syzygy\par}
+\smallskip
+{\large\itshape When regularity for every scalene release forces equal masses\par}
+\medskip
+{\large Plato machine\par}
+
+\textbf{Abstract.} For three bodies released from rest, one integral of a common strictly decreasing pair coefficient decides whether the first collinearity of every scalene triangle is collision-free at equal masses. When the integral converges, binary collisions occur on open sets of starts. When it diverges, unequal masses can reverse the expected middle label on open sets. The proofs use only pre-collision trajectories.
+
+Suppose the planar motion of three positive masses satisfies
+\[
+ \ddot q_i=\sum_{j\ne i}m_j\,\phi(|q_j-q_i|)(q_j-q_i),
+\]
+where the \textbf{same} $C^1$ function $\phi:(0,\infty)\to(0,\infty)$ is strictly decreasing. Write
+\[
+ V(s)=\int_s^1 u\phi(u)\,du,\qquad
+ \mathcal I=\int_0^1\frac{ds}{s^2\sqrt{1+V(s)}}.
+\]
+No assumption at infinity is made. All initial velocities are zero. Count a collinearity as ordinary only when the three points are distinct. The first endpoint is the first collinearity or the end of classical collision-free motion, whichever comes first.
+
+\textbf{Theorem.} For a fixed ordered mass triple the following three statements are equivalent.
+
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Every noncollinear scalene release reaches an ordinary first syzygy in finite time.
+\item Every such release reaches an ordinary first syzygy in finite time and preserves the entire strict side ordering through it.
+\item The masses are equal and $\mathcal I=\infty$.
+\end{enumerate}
+
+There are stronger witnesses in both negative regimes.
+
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item If $\mathcal I<\infty$, every mass triple has nonempty open sets of scalene releases which end in a binary collision before any ordinary syzygy.
+\item If $\mathcal I=\infty$ and two masses are unequal, there are nonempty open sets of scalene releases reaching an ordinary first syzygy whose middle body is \textbf{not} opposite the initially longest side. There are also scalene releases ending in a binary collision as their first event. Any pair with different masses can serve as the short base.
+\end{itemize}
+
+All these witnesses can have arbitrarily large aspect ratio. A change in physical length scale need not preserve a solution for a nonhomogeneous law. The proof actually varies one short length while keeping the remote body at a fixed distance scale.
+
+\textbf{Powers.} For $\phi(s)=C s^{-\alpha-2}$ with $C>0,\alpha>0$, the universal regularity and side-order statements hold exactly at equal masses and $\alpha\le2$. This includes the inverse-square \textbf{potential} endpoint. For $\phi(s)\sim C s^{-4}(\log(1/s))^\gamma$ at zero the corresponding cutoff is $\gamma\le2$. Indeed $V(s)\sim (C/2)s^{-2}(\log(1/s))^\gamma$, as is seen by differentiating the comparison function. These are statements about simultaneous regularity and ordering. For equal masses the ordering also persists on every existing collision-free pre-syzygy segment in the regime $\mathcal I<\infty$.
+
+\newpage\textbf{Context.} \href{https://arxiv.org/pdf/1109.1089\#page=4}{Moeckel, Montgomery and Venturelli, Conjecture 2} formulate the equal-mass Newtonian ordering problem. \href{https://arxiv.org/html/2611.41774v1\#S5}{Link, Osburg, Scholz and Quaschner, Theorems 1.1--1.2 and \S\,5} supply the finite-endpoint mechanism and equal-mass torque argument and prove regularity and ordering for $0<\alpha<2$. They discuss a separate formal treatment of $\alpha=2$. The common strictly decreasing force setting and unequal masses are natural extensions in their discussion. Section 5.3 of that work treats the extension of the ordering mechanism to decreasing coefficients and leaves open a criterion for excluding collisions. Our arguments use a short base and a fixed outer scale. No priority claim is made.
+
+\sect{1. Finite endpoint and an angular obstruction}
+
+Use the centre-of-mass frame and mass-weighted Jacobi coordinates, two planar column vectors making a $2\times2$ configuration matrix $Q$. Concretely, for a pair $1,2$ and third body 3, take the pair separation and the vector from the pair's mass centre to body 3, multiplied by the square roots of the corresponding reduced masses. Then
+\[
+ K=\tfrac12\|\dot Q\|_F^2,\qquad
+ K-\sum_{i<j}m_i m_j V(|q_i-q_j|)=\text{constant}.
+\]
+Each pair separation is $Qd_{ij}$ for a fixed two-component column $d_{ij}$. These columns span the parameter plane. Differentiation gives $\ddot Q=-QM$. The positive definite matrix
+\[
+ M=\sum_{i<j}m_i m_j\phi(|Qd_{ij}|)d_{ij}d_{ij}^{T}
+\]
+depends only on the pair distances. Before the first event, zero angular momentum makes $\dot Q Q^T$ symmetric, so $C=Q^{-1}\dot Q$ is symmetric and $\dot C=-M-C^2$. Thus $C$ is negative definite at all positive pre-event times. In particular $Q Q^T$ decreases in quadratic-form order.
+
+The function $u=\sqrt{|\det Q|}$ satisfies
+\[
+ \frac{u''}{u}=\tfrac14(\operatorname{tr}C)^2-\tfrac12\operatorname{tr}(C^2)-\tfrac12\operatorname{tr} M<0.
+\]
+It starts positive with zero derivative, hence cannot remain positive for all future time. The same strict concavity holds for the square root of area with any fixed positive normalization of coordinates and time. As long as all distances have a positive lower bound, the energy bounds velocities and continuation is ordinary. Thus at a singular finite endpoint the shortest distance has limit inferior zero.
+
+Every ordinary first syzygy is transverse. At a tangency the area derivative would force the transverse velocities to be affine functions of the longitudinal positions. Total and angular momentum make both affine coefficients vanish. Uniqueness back to release would then imply an identically collinear motion.
+
+The following observation will exclude collisions. Put $s(t)=\min_{i<j}|q_i-q_j|$. Energy and monotonicity give
+\[
+ |\dot s|\le C_1\sqrt{1+\max(V(s),0)}
+\]
+almost everywhere. On compact time intervals before the endpoint the minimum is locally Lipschitz. If $\mathcal I=\infty$ and $\liminf s=0$, then
+\[
+ \int_{t_0}^{T}\frac{dt}{s(t)^2}=\infty
+ \tag{1}
+\]
+for every $t_0<T$. Compose $s$ with a primitive of $1/[s^2\sqrt{1+\max(V(s),0)}]$ and integrate the absolute derivative up to a sequence with $s\to0$. No monotonicity of the separation is required.
+
+\sect{2. Equal masses and a divergent integral}
+
+Rescale time so the masses are one. For any pair put $r=q_2-q_1$, $R=q_3-(q_1+q_2)/2$, $d_1=|R+r/2|$, $d_2=|R-r/2|$, $D=d_1^2-d_2^2=2r\cdot R$, and $J=r\times\dot r$. Use continuous angles with gap $\psi=\arg R-\arg r$. Before the first endpoint, the sign of $\sin\psi$ is fixed. Direct torque and zero angular momentum give
+\[
+ \dot J=(r\times R)(\phi(d_2)-\phi(d_1)),\qquad
+ \frac{d}{dt}\cos\psi=\sin\psi\, J\left(|r|^{-2}+\frac3{4|R|^2}\right).
+\]
+Initially $D\ne0$. As long as it retains its sign, $|J|$ strictly increases and $|\cos\psi|$ strictly increases. Thus that sign persists. The angle stays in an interval of length $\pi$ and is monotone. After any fixed positive time $|J|$ is bounded away from zero. It follows that $\int_{t_0}^T|r|^{-2}dt$ is finite for every pair. Summing the three inequalities contradicts (1) at a putative collision. At the regular endpoint $R$ cannot be zero, since $R\times\dot R=-3J/4$. Hence $D$ retains its strict sign there too. This proves 3 implies 2, and 2 implies 1 is immediate.
+
+\sect{3. A convergent integral forces collisions on open sets}
+
+Normalize the base masses $a,b$ by $a+b=1$ using time units. The third mass is $c>0$. Put $r=q_2-q_1$, $R=q_3-aq_1-bq_2$ and $g(x)=x\phi(|x|)$. The equations are
+\[
+ \ddot r=-g(r)+F,\qquad F=c\{g(R-ar)-g(R+br)\},
+\]
+\[
+ \ddot R=-(1+c)\{a g(R+br)+b g(R-ar)\}.
+ \tag{2}
+\]
+Choose a small initial base length $\epsilon$, put $1<|R(0)|<11/10$, and let the oriented gap from $r$ to $R$ lie in $(\pi/5,\pi/3)$. These are scalene for all sufficiently small $\epsilon$ and form an open family. Write $s=|r|$, $\phi_0=\phi(\epsilon)$, and $T_0=3/\sqrt{\phi_0}$.
+
+Convergence implies that $V(s)\to\infty$ and $s^2 V(s)\to\infty$ as $s\to0$. Indeed the integral restricted to $[s,2s]$ is at least $1/(2s\sqrt{1+V(s)})$ and tends to zero. Hence $\phi_0\to\infty$ as well, since $V(\epsilon)\le\phi_0/2$. Also
+\[
+ J_0=\int_0^1\frac{ds}{s^2\sqrt{V(s)}}<\infty.
+\]
+The singularity at 1 is integrable because $\phi(1)>0$.
+
+On the initial decreasing part $s\le\epsilon$, up to $T_0$ or an earlier endpoint, the outer force stays uniformly bounded and $|F|\le C s$. This follows by a first exit from a fixed compact neighbourhood of the initial outer annulus in (2), since $T_0\to0$. Thus $|r\times\dot r|\le C\epsilon^2 T_0$. The radial acceleration is $-s\phi(s)+(r\times\dot r)^2/s^3+\hat r\cdot F$. It is strictly negative initially. Integrating along the descent gives
+\[
+ \tfrac12\dot s^2\ge P(s)-\tfrac C2(\epsilon^2-s^2)
+ -\tfrac{C^2\epsilon^4 T_0^2}{2}(s^{-2}-\epsilon^{-2}),\qquad
+ P(s)=V(s)-V(\epsilon).
+ \tag{3}
+\]
+
+The two errors together are $o(P(s))$ uniformly for $0<s<\epsilon$. For the first use $P(s)\ge\phi_0(\epsilon^2-s^2)/2$. For the second, where $V(s)\ge2V(\epsilon)$ use $P(s)\ge V(s)/2$ and $s^2 V(s)\to\infty$. On the remaining range $1/s^2\le V(s)\le2V(\epsilon)\le\phi_0$ for small $\epsilon$. The ratio of the last error to $P(s)$ is at most $C^2\epsilon^2 T_0^2/(s^2\phi_0)\le C^2\epsilon^2 T_0^2$. Thus $-\dot s\ge\sqrt{P(s)}$. No turn can occur and the descent time is at most $\pi/\sqrt{2\phi_0}<T_0$.
+
+Finally the total change of the inner angle during descent is at most
+\[
+ C\epsilon^2 T_0\int_0^\epsilon\frac{ds}{s^2\sqrt{P(s)}}
+ \le C\epsilon^2 T_0\left(\sqrt2 J_0+\frac{\sqrt2}{\epsilon}\right)=o(1).
+\]
+For the second term integrate the bound from $s\ge1/\sqrt{\phi_0}$ and $P(s)\ge\phi_0(\epsilon^2-s^2)/2$. The outer angle also changes by $o(1)$. Hence no ordinary syzygy can precede the binary. This argument establishes both the endpoint and openness uniformly over the displayed choices.
+
+\sect{4. Unequal masses and a divergent integral}
+
+Take $a>b$, $\delta=(a-b)/2$. Use the same coordinates (2) with the initial points
+\[
+ q_1=(-\epsilon/2,0),\quad q_2=(\epsilon/2,0),\quad
+ q_3=(\epsilon p,1),\qquad -2\delta\le p\le0.
+\]
+Set $z=r/\epsilon$, $s=|z|$, $L=|R|$ and $d_1=|R+b\epsilon z|$, $d_2=|R-a\epsilon z|$. In time $\tau=\sqrt{\phi_0}\,t$ write primes for derivatives. Then
+\[
+ R(0)=\epsilon(p+\delta)+i,\qquad
+ D=d_1^2-d_2^2=2\epsilon(R\cdot z-\delta\epsilon s^2),\qquad
+ D(0)=2\epsilon^2p.
+\]
+Zero angular momentum and the torque give, with $J=z\times z'$,
+\[
+ R\times R'=-\frac{ab(1+c)}{c}\epsilon^2 J,\qquad
+ J'=\frac{c}{\epsilon\phi_0}(z\times R)(\phi(d_2)-\phi(d_1)).
+ \tag{4}
+\]
+At $p=0$ direct substitution gives $D''(0)=2\delta\epsilon^2(1-\phi(\sqrt{1+\epsilon^2/4})/\phi_0)>0$.
+
+We first establish the following two facts uniformly for this compact parameter segment and sufficiently small $\epsilon$.
+
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Every first endpoint arrives on a bounded interval of $\tau$. It is either an ordinary collinearity or a binary of the short pair, with the outer body at positive distance.
+\item On the reference release $p=0$, up to the first endpoint, one has $s<L/L(0)$ at positive times while $D>0$ on the preceding open arc. At an ordinary endpoint this size comparison is strict as well.
+\end{itemize}
+
+\sub{4.1. A bounded core}
+
+Suppose $M=\lim_{r\downarrow0}\phi(r)<\infty$ and put $\lambda=1/M$. The limiting scaled motion is $R=iY$, $z=X$ real, where
+\[
+ \begin{gathered}
+ Y''=-(1+c)\lambda\phi(Y)Y,\qquad X''=-[1+c\lambda\phi(Y)]X,\\
+ X(0)=Y(0)=1,\qquad X'(0)=Y'(0)=0.
+ \end{gathered}
+\]
+Indeed $\phi(\epsilon|z|)/\phi_0\to1$ uniformly for bounded nonzero $z$, and the outer force difference divided by $\epsilon$ tends to $-Dg(R)z$. On the imaginary axis and for horizontal $z$, $Dg(iY)z=\phi(Y)z$. This limit is valid uniformly up to any fixed time on which $Y$ stays positive, or up to an earlier first endpoint of the true solution. To justify the comparison, keep both variables in bounded neighbourhoods of the limiting arc by first exit. The outer equation differs uniformly from its limiting locally Lipschitz equation by $o(1)$, so $R,R'$ converge by the integral inequality. Then $Dg(R)$ converges uniformly by continuity on a compact annulus. The $z$ equation is a uniform $o(1)$ perturbation of a time-dependent linear equation on bounded sets. A second integral inequality gives convergence through two derivatives. Only pre-endpoint comparisons are needed.
+
+The first zero of $X$ comes strictly before that of $Y$. While both are positive,
+\[
+ (X'Y-XY')'=(\lambda\phi(Y)-1)XY<0.
+\]
+Thus $X/Y$ strictly decreases. A simultaneous first zero would have vanishing Wronskian by bounded derivatives, which is impossible. A first zero occurs in finite time since $X''\le-X$ during this comparison. Choose a fixed time just beyond the simple zero of $X$ with $X<0$, $Y>0$, and $|X|<Y$ on the positive-time segment up to that cutoff. The oriented area $z\times R$ would be negative at that time if no earlier endpoint occurred. Also $s<L/L(0)$ up to the endpoint, since on compact subintervals away from zero the limiting inequality is strict. Near zero the second derivative of $s-L/L(0)$ is uniformly negative, by its limiting initial value $-1+\lambda\phi(1)<0$ and the convergence just proved. All exterior distances stay positive. The force is bounded near a coalescing pair, so positions have limits.
+
+\sub{4.2. A singular core}
+
+Suppose $\phi_0\to\infty$. First, up to $\tau=20$ or an earlier first endpoint, $R=i+o(1)$ and $\epsilon s=o(1)$ uniformly. Work until $|R-i|=1/4$ or $\epsilon s=1/4$. The exterior accelerations in physical time are bounded on this region. At all times with $\epsilon s\ge\epsilon$, the physical kinetic energy is bounded by a fixed constant, since the inner term $V(\epsilon s)-V(\epsilon)$ is nonpositive and the exterior potential changes are bounded. Integrating the physical inner speed from the last time $\epsilon s=\epsilon$ gives $\epsilon s\le\epsilon+C\cdot20/\sqrt{\phi_0}$. This and the exterior acceleration bound exclude both exits. If the classical solution ends at a finite collision time on this segment, necessarily $\epsilon s\to0$. Indeed, on any fixed closed annulus in the inner separation the kinetic energy bounds its speed. Infinitely many traversals from a positive fixed separation to half that value are impossible in finite time.
+
+To see that the first endpoint is reached by this cutoff, consider $0\le\tau\le1$ before $s$ first drops to $1/2$. On $1/2\le s\le1$,
+\[
+ z''=-\frac{\phi(\epsilon s)}{\phi_0}z+O(s/\phi_0),\qquad
+ |J|\le C/\phi_0,\qquad
+ s''\le-1/2+O(1/\phi_0)<-.45.
+\]
+The angular correction is $J^2/s^3$. This initiates and maintains descent. Either $s=1/2$ at some time by 1, or $s(1)\le.775$, unless the first endpoint has already occurred. Thus at some $0<\tau_0\le1$ the square root of normalized area is less than $.91$, using $L\le1.05$. It started at 1. Strict concavity from \S\,1 forces an endpoint by $\tau=12$.
+
+For the sharper comparison at $p=0$, start on the interval with $D>0$, $s<1$, $z\times R>0$, $\tau\le2$. It exists by the initial second derivatives. The angles $\theta=\arg z$, $\varphi=\arg R$ start at $0,\varphi_0$ with $\varphi_0<\pi/2$. By (4), $0<\theta<\varphi<\varphi_0$ on this interval. Write $z=x+iy$. For sufficiently small $\epsilon$, $x''\le-x+.01$, $y''\le.01$, using $s\le1$ and both coordinates positive. By convolution with $\sin(\tau)$,
+\[
+ x\le .01+.99\cos\tau,\qquad
+ s\le x+y\le1-\tau^2/6<L/L(0)
+\]
+on this interval. Here $1-\cos\tau\ge2\tau^2/\pi^2$ for $0\le\tau\le2$ and $|R-R(0)|=O(\tau^2/\phi_0)$. The interval cannot last to 2 by positivity of $x$. The comparison persists with strict margin at every positive endpoint. Also
+\[
+ R\cdot z\ge Ls\cos\varphi_0=\delta\epsilon s L/L(0)>\delta\epsilon s^2,
+\]
+so that no earlier exit by $D=0$ is possible at nonzero separation.
+
+\sub{4.3. Forced change of first middle and the intervening binary}
+
+For either core, at $p=0$ the angle and dot-product argument just given keeps $D>0$ until the endpoint. For the bounded core use the same increasing cosine in the dot-product comparison, with the size bound from \S\,4.1. The angular momentum $J$ is bounded below by a positive constant after any fixed interior time. Because $\theta$ is increasing in a bounded interval and $\theta'=J/s^2$, a binary would contradict (1). The normalization by fixed $\epsilon,\phi_0$ leaves divergence unchanged. Hence the endpoint is ordinary, the vectors point the same way and body 2 is in the middle.
+
+At $p=-2\delta$ the vector $R$ initially has negative horizontal component. The gap $\varphi-\theta$ starts strictly between $\pi/2$ and $\pi$. Equation (4) makes $J$ negative and decreasing, $\theta$ decreasing and $\varphi$ increasing. The dot product stays negative, preserving $D<0$. Until collinearity the gap stays below $\pi$, so the inner angle is bounded and a binary is again excluded by (1). The vectors now point oppositely and body 1 is in the middle.
+
+An ordinary first event and its middle label persist on a neighbourhood of the start. Use compactness and a positive minimum of the area away from the terminal window, then transversality there. In particular for some small negative $p$ the first middle is still 2 while the initially longest side is $d_2$, opposite body 1. These are open scalene counterexamples. The new ordering must have changed strictly before the syzygy.
+
+The closed parameter interval from $-2\delta$ to this negative $p$ consists entirely of scalene starts. If all first events were ordinary, their labels would be locally constant on a connected interval, contradicting the endpoints. By \S\S\,4.1--4.2 some start instead ends at a binary of the chosen base before any ordinary event. This proves the claimed classification.
+
+\sect{Boundaries of the claim}
+
+Positivity, a common strictly decreasing coefficient and the planar rest condition are essential hypotheses here. The proof does not classify arbitrary pair-dependent couplings, prescribe an order after the first event or count an isolated binary as an ordinary digit. The open counterexamples in \S\,4 and the open collision sets in \S\,3 are different phenomena. In particular the argument in \S\,3 does not give a wrong middle label at a regular crossing. All mass and force choices are fixed before the launch scale tends to zero.
+\par\bigskip\hrule\smallskip
+{\small\color{mute}Plato machine is a project name. OpenAI Codex assisted the mathematical analysis and drafting of this preprint. Independent scientific review is pending.}
+\end{document}

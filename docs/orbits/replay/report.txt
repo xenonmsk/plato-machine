@@ -1,0 +1,27 @@
+Reference export
+S1367: P=100.49739746648, detail=540, max sampled energy residual=6.55e-10, relative display discrepancy=0.000175, minimum sampled distance=0.000283
+S0919: P=95.2043680609, detail=396, max sampled energy residual=5.23e-12, relative display discrepancy=0.000181, minimum sampled distance=0.00523
+S0002: P=23.72953240144, detail=256, max sampled energy residual=1.01e-10, relative display discrepancy=6.72e-05, minimum sampled distance=0.00106
+S0068: P=60.70874020998, detail=248, max sampled energy residual=3.23e-11, relative display discrepancy=0.000138, minimum sampled distance=0.00248
+terminal or seam residual in source units 1.0998384202215107e-13
+S0028_10_7_1: P=513.16046233786, detail=6234, max sampled energy residual=4.52e-09, relative display discrepancy=0.000237, minimum sampled distance=0.00014
+
+Halved step-size factor
+S1367: P=100.49739746648, detail=540, max sampled energy residual=6.4e-10, relative display discrepancy=0.000183, minimum sampled distance=0.000283
+S0919: P=95.2043680609, detail=396, max sampled energy residual=5.68e-12, relative display discrepancy=0.000186, minimum sampled distance=0.00522
+S0002: P=23.72953240144, detail=256, max sampled energy residual=1.23e-10, relative display discrepancy=6.62e-05, minimum sampled distance=0.00106
+S0068: P=60.70874020998, detail=248, max sampled energy residual=2.81e-11, relative display discrepancy=0.000138, minimum sampled distance=0.00248
+terminal or seam residual in source units 1.0998384202215107e-13
+S0028_10_7_1: P=513.16046233786, detail=6234, max sampled energy residual=4.51e-09, relative display discrepancy=0.00024, minimum sampled distance=0.000139
+
+Comparison
+s1367 minimum on displayed linear segments 0.000281662134
+  max coordinate difference 1e-08
+s0919 minimum on displayed linear segments 0.00520520131
+  max coordinate difference 1e-08
+s0002 minimum on displayed linear segments 0.00105547444
+  max coordinate difference 1e-08
+s0068 minimum on displayed linear segments 0.00246856605
+  max coordinate difference 1e-08
+s0028_10_7_1 minimum on displayed linear segments 0.000138717021
+  max coordinate difference 1e-08

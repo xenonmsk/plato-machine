@@ -1,0 +1,20 @@
+DKP D2 identities, non-strong source control and prior quotient passed
+field certified. U norms [1, 1, 256, 4, 6, 96]
+norm and first dyadic place [0, 2, 53, 55]
+prime 29 masks [0, 55]
+prime 43 masks [0]
+residues excluded mod 32 [1, 3, 4, 5, 7, 9, 11, 12, 13, 15, 17, 19, 20, 21, 23, 25, 27, 28, 29, 31]
+dyadic 1 coordinates [1, 0, 0, 1, 1, 0; 0, 1, 0, 1, 0, 0; 0, 0, 1, 0, 1, 0; 0, 0, 0, 0, 0, 0]
+p,e,f [2, 2, 1] remaining dimension 8
+dyadic 2 coordinates [1, 0, 1, 1, 1, 0; 0, 1, 1, 0, 0, 1; 0, 0, 0, 0, 1, 0; 0, 0, 0, 1, 1, 1]
+p,e,f [2, 2, 1] remaining dimension 8
+p,e,f [3, 1, 1] remaining dimension 6
+p,e,f [3, 3, 1] remaining dimension 6
+AB p 2 f 1 symbol -1
+AB p 2 f 1 symbol -1
+AB p 5 f 2 symbol -1
+CA CB at 1 tangent valuations [11, 2, 15] certified precision (capped at 32) [28, 32, 27] symbols [-1, -1]
+CA CB at 2 tangent valuations [9, 2, 8] certified precision (capped at 32) [24, 20, 24] symbols [1, -1]
+dyadic 1 double abscissa valuations [-6, -8] formal depths [3, 4] log valuations [-6, -5]
+dyadic 2 double abscissa valuations [-10, -6, -8] formal depths [5, 3, 4] log valuations [0, -2, -1]
+PASS d2

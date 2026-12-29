@@ -1,0 +1,200 @@
+"""Generate the public site from curated data using the standard library."""
+from pathlib import Path
+import json,html,csv,datetime,math,re,os
+root=Path(__file__).resolve().parent/'docs'
+info=json.loads((root/'data/public.json').read_text())
+problems=info['problems']
+totals=info['totals']
+asof=info['asOf'].replace('T',' ')[:16]+' UTC'
+repo='https://github.com/xenonmsk/plato-machine'
+research=repo+'/tree/main/research/'
+survey='https://arxiv.org/html/2612.31057v1#S4'
+dub='https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/'
+fmt=lambda n:f'{n:,}'
+esc=html.escape
+labels={'active':'Active','on_hold':'On hold','closed_external':'External result','closed_internal':'Completed','archived':'Archived','pilot':'Pilot'}
+def icon(n):
+    paths={'ne':'M5 19 19 5M6 5h13v13','arrow':'M3 12h17m-7-7 7 7-7 7','down':'M12 3v18m-7-7 7 7 7-7','back':'M21 12H4m7-7-7 7 7 7','prev':'M15 5l-7 7 7 7','next':'M9 5l7 7-7 7','pause':'M8 5v14M16 5v14','play':'M6 4l13 8-13 8Z','menu':'M2 8h20M2 16h20','find':'M15 15l6 6M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0','plus':'M12 4v16M4 12h16'}
+    return f'<svg class="ic {n}" viewBox="0 0 24 24" aria-hidden="true"><path d="{paths[n]}"/></svg>'
+def link(href,label,cls='inline',ic='ne'):
+    return f'<a class="{cls}" href="{esc(href)}">{esc(label)} {icon(ic) if ic else ""}</a>'
+def badge(p):return f'<span class="badge {p["status"]}">{labels[p["status"]]}</span>'
+logo='<a class="logo" href="~/"><img width="42" height="42" alt="" src="~/assets/mark.svg">Plato machine</a>'
+navs={'#research':'Research','three-body/':'Three-body problem','atlas/':'Orbit atlas','papers/':'Papers & data','about/':'About'}
+def page(path,title,body,descr='Open research in mathematics. Explore the three-body problem, follow work on open questions and reproduce our calculations.'):
+    out=root/path/'index.html'
+    out.parent.mkdir(exist_ok=True,parents=True)
+    base='../'*len(Path(path).parts) or './'
+    nav=''.join(f'<a href="~/{k}"'+(' aria-current="page"' if k==path else '')+'>'+v+'</a>' for k,v in navs.items())
+    text=f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · Plato machine</title>
+<meta name="description" content="{esc(descr)}"><link rel="canonical" href="https://platomachine.ru/{path}">
+<link rel="icon" href="~/assets/mark.svg"><link rel="preload" as="font" type="font/woff2" href="~/fonts/newsreader-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="~/assets/style.css"><link rel="stylesheet" href="~/assets/pages.css"><script defer src="~/assets/cinema.js"></script><script defer src="~/assets/app.js"></script></head>
+<body data-base="~/"><header class="header"><div class="wrap mast">{logo}<nav id="nav">{nav}</nav><a class="git" href="{repo}">GitHub {icon('ne')}</a><button class="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false">{icon('menu')}</button></div></header>
+<main class="wrap">{body}</main>
+<footer class="footer wrap">{logo}<div class="group">{link('~/about/','About','inline','')}{link('~/data/public.json','Research data')}{link(repo,'GitHub')}</div><div class="micro">© Plato machine · 2026</div></footer></body></html>"""
+    out.write_text(text.replace('~/',base))
+tracks=['s1367','s0919','s0028_10_7_1','s0068','s0002']
+traj={k:json.loads((root/'orbits'/(k+'.json')).read_bytes()) for k in tracks}
+def player(first='s1367'):
+    return f'''<figure class="scene" data-orbits="{','.join(tracks)}" data-default="{first}">
+<div class="chart"><img src="~/orbits/{first}.svg" alt="Three equal masses moving in the plane"><canvas aria-label="Numerical trajectory for three bodies in one physical plane"></canvas></div>
+<figcaption class="ctrl"><a class="micro" id="inspect" href="~/atlas/?orbit={first}"><b id="fig">Fig. 0{tracks.index(first)+1}</b><strong id="tag">{traj[first]["name"]}</strong>{icon("ne")}</a>
+<button id="toggle" aria-label="Pause orbit">{icon('pause')}{icon('play')}</button>
+<input aria-label="Position in one orbital period" class="scrub" type="range" min="0" max="100000" value="13500">
+<span class="group"><button id="prev" aria-label="Previous orbit">{icon('prev')}</button><button id="next" aria-label="Next orbit">{icon('next')}</button></span></figcaption></figure>'''
+def section(title,rest='',sub=''):
+    return f'<div class="row sectionhead"><h2>{title}{f"<sup>{sub}</sup>" if sub else ""}</h2>{rest}</div>'
+def meters(p,metrics):
+    return '<div class="numbers">'+''.join(f'<div class="stat"><strong>{fmt(p[k])}</strong><div>{l}</div></div>' for k,l in metrics)+'</div>'
+def spark(p,long=False):
+    days={v['date']:v['attempts'] for v in p['daily']}
+    n=28 if long else 18
+    end=datetime.date.fromisoformat(asof[:10])
+    vals=[days.get((end-datetime.timedelta(days=i)).isoformat(),0) for i in reversed(range(n))]
+    return f'<svg class="spark" viewBox="0 0 {n*8} 38" preserveAspectRatio="none" role="img" aria-label="Passes over the last {n} days, ending {asof[:10]}">'+''.join(f'<rect x="{8*i}" y="{38-max(1,y*37/max(max(vals),1))}" width="5" height="{max(1,y*37/max(max(vals),1))}" fill="{("#88afa4" if p["status"]=="active" else "#a0aed2") if y else "#ccc"}"><title>{y} research passes</title></rect>' for i,y in enumerate(vals))+'</svg>'
+def row(p):
+    return f'''<a class="grid entry" data-status="{p["status"]}" href="~/problems/{p["id"]}/">
+<span><span class="micro">{esc(p["short"])}</span><strong>{esc(p["title"])}</strong></span>
+<span class="small">{esc(p["field"])}</span>{badge(p)}<span class="nums">{fmt(p["attempts"])}</span>
+<span class="nums">{fmt(p["lemmas"])}</span>{spark(p)}{icon("arrow")}</a>'''
+filters='<div class="tabs" aria-label="Filter research">' + ''.join(f'<button data-filter="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in [('all','All'),('active','Active'),('on_hold','On hold'),('past','Past')]) +'<button id="search" aria-label="Search research" aria-expanded="false">'+icon("find")+'</button></div>'
+index=f'''<section class="block" id="research">{section("Research index",filters,len(problems))}
+<div class="filter" hidden><input id="find" type="search" placeholder="Find a problem or field" aria-label="Search the index"></div>
+<div class="grid head"><span>Problem</span><span>Field</span><span>Status</span><span>Passes</span><span>Lemmas¹</span><span>18 days</span></div>
+{''.join(map(row,problems))}<p id="empty" hidden>No matching problems.</p>
+<div class="footnote"><span>¹ Reports on lemmas that passed internal review. Several can concern the same statement. <a href="~/about/#metrics">How to read the counts</a></span><span>Snapshot · {asof}</span></div></section>'''
+papers=[
+ ("q7/Q7","Q7","When a binary collision counts once","Two families approach the same triple collision. Their fourth alignments tend to different configurations when each collision counts as one physical event.","Analytic preprint"),
+ ("q1/second/BrakeII","Q1 · II","Exponential growth of the least-period spectrum","How many different times can it take to return? Even after fixing the number of alignments and short strings of middle bodies, the number of distinct least periods grows exponentially.","Computer-assisted"),
+ ("q1/first/BrakeI","Q1 · I","Brake orbits and exact counts in a binary subsystem","Eight verified flights can be joined into longer motions. We count the resulting orbits after removing repetitions and equivalent descriptions.","Computer-assisted"),
+ ("q1/second/Ranges","Q1 · Supplement","Windows of closely spaced periods","A second argument for separating period values within short time windows, accompanying Part II.","Supplement"),
+ ("q2-q5/BrakeAtlas","Q2–Q5","Density and local counts near an elliptic brake orbit","Near one periodic motion with masses 8, 12 and 15, we study how densely other periodic motions and bounded aperiodic starts accumulate. The conclusions use external interval bounds.","Conditional analysis"),
+ ("q6/Escape","Q6","One infinite word, a range of frequencies","An escaping family keeps the same sequence of middle bodies. Its alignments can nevertheless recur at different average rates.","Computer-assisted"),
+ ("q6/FirstSyzygy","Q6 · Related","The first alignment under different force laws","When can the order of the initial sides predict the middle body at the first alignment? The answer depends on the masses and the force law.","Analytic preprint"),
+ ("dkp/Strong-fifth","Diophantine tuples","No strong fifth in the second Dujella–Kazalicki–Petričević family","An obstruction at every height in one family of rational quintuples. The wider five-by-five problem remains open in this project.","Arithmetic certificates"),
+ ("pins/ExceptionalPins","Discrete geometry","Exceptional pins in dense subsets of affine lattice rectangles","How few distances can a fixed number of centres see in a common dense set? This paper treats a restricted lattice model related to Erdős #661.","Analytic preprint")
+]
+def pdf(i):
+    return f'https://raw.githubusercontent.com/xenonmsk/plato-machine/main/research/{papers[i][0]}.pdf'
+def paper(i):
+    f,ref,title,expl,kind=papers[i]
+    return f'''<article id="p-{f.split('/')[-1].lower()}" class="paper"><div class="micro">{ref}<br><span>{kind}</span></div>
+<div><h3><a href="{pdf(i)}">{title}</a></h3><p>{expl}</p></div>
+<div class="group">{link(pdf(i),'PDF')}{link(research+f.rsplit('/',1)[0],'Files')}</div></article>'''
+def lead(pre,title,desc):
+    return f'<header class="lead"><div class="eyebrow">{pre}</div><h1>{title}</h1><p class="intro">{desc}</p></header>'
+def hero(left,first='s1367'):return f'<section class="hero"><div class="copy">{left}</div>{player(first)}</section>'
+overview=hero(f'''<div class="eyebrow">AI-assisted mathematics</div>
+<h1>A laboratory for<br><em>open problems.</em></h1><p class="intro">Plato machine brings AI agents together to explore unsolved problems, test conjectures and build proofs that others can check.</p>
+<div class="actions">{link('#research','Explore research','action','down')}{link('~/atlas/','Orbit atlas')}</div>''')
+focus=f'''<section class="block focus">{section("Selected research",link('~/papers/','All papers','inline','arrow'))}
+{paper(0)}{paper(1)}</section>'''
+feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","Open the atlas","inline","arrow"))}<div class="feature">
+<a href="~/atlas/#catalogue"><h3>Trisolaris</h3><p>Inspect 100 periodic motions from 26 starting orbits, compare their periods and test their certificates.</p></a>
+<a href="~/about/#metrics"><h3>Inside the laboratory</h3><p>Trace {fmt(totals['attempts'])} research passes across {totals['problems']} questions. Learn how we test a claim and what a review can establish.</p></a></div></section>'''
+page('',"A laboratory for open problems",overview+focus+index+feature)
+page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","These are working papers by Plato machine. Each entry includes the argument and its supporting files. None has undergone external peer review.")+section("Manuscripts",link(research,"Research archive"),len(papers))+''.join(map(paper,range(len(papers))))+f'''<section class="block">{section("Reproduction kits")}
+<div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-periods','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')
+insights={x["problem"]:x for x in json.loads((root/'data/insights.json').read_text())} if (root/'data/insights.json').is_file() else {}
+def statusbox(p):
+    k=p['id']
+    related={'three-body-brake-infinity':[1,2,3],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
+    body=f'''<div class="crumb">{link('~/#research','Research index','inline','back')}{badge(p)}</div>'''+lead(esc(p["short"]),esc(p["title"]),esc(p["summary"]))
+    body+='<div class="story"><h2>Background</h2><div><p>'+esc(p['history'])+'</p><div class="actions">'+link(p['source'],'Original source')+(link(p['card'],'Problem card') if p['card'] and p['source']!=p['card'] else '')+'</div></div></div>'
+    body+='<div class="story"><h2>Our work</h2><div><p>'+esc(p['result'])+'</p>'
+    if k=='three-body-brake-infinity':body+=f'<div class="actions">{link("~/three-body/","All seven questions")}{link("~/atlas/","Orbit atlas")}</div>'
+    body+='</div></div>'
+    if k in insights:
+        t=insights[k]
+        assert t['url'].startswith('https://') and re.fullmatch(r'[a-z0-9._:-]+', t['id'])
+        body+=f"""<section class="story" id="{t['id']}"><div><h2>Research insight</h2><span class="micro">{esc(t['kind'])} · {esc(t['date'])}</span></div>
+<div><h3>{esc(t['title'])}</h3><p>{esc(t['explanation'])}</p><p><b>Scope.</b> {esc(t['scope'])}</p><p><b>What remains.</b> {esc(t['gap'])}</p>{link(t['url'],'Reference')}</div></section>"""
+    if related:body+=section('Related work')+''.join(map(paper,related))
+    body+=f'''<section class="block">{section('Recorded activity',link('~/about/#metrics','Counting rules'))}
+    <div class="history">{spark(p,True)}<span class="small">Research passes by day · 28 days ending {esc(asof[:10])}</span></div>
+    {meters(p,[('attempts','Research passes'),('lemmas','Reviewed lemma reports'),('accepted','Accepted for reuse'),('reviews','Review decisions')])}
+    <div class="footnote">{"First logged "+p["first"]+" · Last activity "+p["last"] if p['first'] else "No dated entries in the research log"}<span>Snapshot · {asof}</span></div></section>'''
+    page("problems/"+k+"/",p["short"],body,p["summary"])
+for p in problems:statusbox(p)
+def report(ident, qs):
+    row=qs[ident];i=[1,4,4,4,4,5,0][ident]
+    return f'''<article class="case" id="{row['id']}"><span>Q{ident+1}</span>
+<div><h3>{esc(row["title"])}</h3><p>{esc(row["question"])}</p><p class="small">{link(row['source'],'Original question')}</p></div>
+<div><p><b>Prior work.</b> {esc(row['globalStatus'])}</p><h4>{esc(row['ourStatus'])}</h4><p>{esc(row["finding"])}</p><p><b>Scope.</b> {esc(row['gap'])}</p>
+<div class="actions">{link(pdf(i),'Paper')}{link(row['prior'],row['citation'])}{link(research+papers[i][0].rsplit('/',1)[0],'Files')}</div></div></article>'''
+questions=json.loads((root/'data/questions.json').read_text())
+timeline=json.loads((root/'data/timeline.json').read_text()) if (root/'data/timeline.json').exists() else []
+tb=hero(f'''<div class="eyebrow">Trisolaris</div><h1>Three bodies<br><em>at rest.</em></h1>
+<p class="intro">Release three masses from the corners of a triangle. Will all three ever stop together again? How often will they line up, and in what order?</p>
+<div class="actions">{link('#questions','Seven questions','action','down')}{link('~/atlas/','Orbit atlas')}</div>''','s0919')
+tb+=f'''<section class="story"><h2>Reading a motion</h2><div><p>Gravity alone moves the three bodies. A simultaneous stop is called a <i>brake</i>. If the bodies stop again without colliding, they retrace their paths in reverse. The full motion repeats.</p>
+<p>Each time they line up, write down the label of the middle body. Astronomers call this alignment a <i>syzygy</i>. The string of labels records the order of events but omits the waiting times.</p></div></section>'''
+tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
+<a href="#q1"><div class="micro">Q1 · Different periods</div><div class="formula">1.6 × 10<sup>82</sup></div><p>A lower bound on distinct least periods in a window narrower than 3.4 × 10⁻⁴¹. Each orbit has 10,906 alignments between stops. The proof separates whole families by inequalities, without timing individual orbits to 41 digits.</p></a>
+<a href="#q6"><div class="micro">Q6 · One infinite sequence</div><div class="formula">12321(12)<sup>∞</sup></div><p>The last two letters repeat forever. With the same energy and this exact sequence, our escaping motions realize every average alignment rate from 1.474 to 1.479 per unit time.</p></a></div></section>
+<section class="block" id="questions">{section("Seven questions",link(survey,'Hristov et al. · 2026'))}
+{''.join(report(i,questions) for i in range(7))}</section>
+<section class="block">{section("Research history")}
+{''.join(f'<div class="year"><span class="num">{esc(str(t["year"]))}</span>{link(t["url"],t["label"])}<p>{esc(t["text"])}</p></div>' for t in timeline)}
+</section><section class="block">{section('Formal verification',link(research+'q1/brake-periods','Lean sources'))}
+<div class="feature"><p>Our public Lean module verifies the link between the first positive stop and the least period under its stated assumptions. The full Newtonian existence proof in Lean remains incomplete.</p>
+<p>The interval checks in the papers are separate calculations. The period spectrum is a computer-assisted argument. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.</p></div></section>'''
+page("three-body/","The seven questions",tb)
+sub="""<p class="caption">The colours follow the bodies. The fading trails show their recent positions. Drag the time control to move all three at once.</p>"""
+gallery=''.join(f'''<button data-track="{k}" aria-pressed="false"><img src="~/orbits/{k}.svg" alt="" loading="lazy"><span class="num">{esc(traj[k]["name"])}</span><small>T = {traj[k]["period"]:.5f}</small></button>''' for k in tracks)
+atlas=f'''<header class="lead"><div class="eyebrow">Trisolaris · Scientific tools</div><h1>Orbit <em>atlas</em></h1></header>
+<section class="atlas" id="viewer">{player()}<div><div class="micro">Planar motion · Numerical replay</div><h3 id="orbname">S1367</h3><p id="desc"></p>
+<dl><div class="unit"><dt>Period T</dt><dd id="period" class="num"></dd></div>
+<div class="unit"><dt>Elapsed time</dt><dd id="phase" class="num"></dd></div>
+<div class="unit"><dt>Masses / Energy</dt><dd class="num">1 : 1 : 1 &nbsp; / &nbsp; −1</dd></div>
+<div class="unit"><dt>Origin</dt><dd class="small" id="source"></dd></div></dl>
+<div class="mini"><button data-time="0">Start</button><button data-time=".5">Second stop</button><button id="plot" aria-pressed="false">Grid</button><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+{sub}<p class="caption">At 1× one period takes 32 seconds on screen. For unit G, the displayed time t uses physical units.</p>
+<div class="actions"><a id="download" class="inline" download href="~/orbits/s1367.json">JSON {icon('down')}</a>{link(repo+'/blob/main/docs/orbits/CREDITS.md','Orbit data and credits')}</div></div></section>
+<section id="gallery"><div class="gallery">{gallery}</div></section>'''
+with (root/'data/orbits.csv').open() as stream: orbits=list(csv.DictReader(stream))
+def orbit(r):
+    x=esc(r["id"])
+    return f'''<details id="{x}" data-orbit="{x}" data-parent="{r['parent_row']}" data-period="{r['T_star']}" data-length="{r['sampled_word_length']}"><summary><span>{x}</span><span>{r['parent_row']}</span><span>{float(r["T_star"]):.8f}</span><span>{r['sampled_word_length']}</span>{icon("plus")}</summary>
+<div class="record"><p>Period estimate <b>{r['T_star']}</b><br>Launch (x, y) = ({r['x']}, {r['y']})</p><p>Sampled alignment block</p><code>{r['sampled_block']}</code>
+<div class="actions">{link(research+"generator/atlas","Verification code")}{link("#"+x,"Record link")}</div></div></details>'''
+atlas+=f'''<section class="block">{section('The orbit generator',link(research+'generator','Source code'))}
+<div class="feature"><div><h3>From 26 starts to 100 orbits</h3><p>Trisolaris begins near known periodic motions. It predicts nearby returns, corrects the launch conditions and checks a small box around each candidate with interval arithmetic.</p></div>
+<div><h3>When the clocks nearly agree</h3><p>Of 4,950 pairs in this atlas, 4,948 separate by period. For the other two, the geometry at rest distinguishes the orbits. The comparison is internal to this catalogue.</p></div></div>
+<div class="actions">{link(research+'generator/encounters','Three close encounters')}{link(research+'generator/verification','Interval checks')}{link('~/three-body/','Seven questions')}</div></section>'''
+atlas+=f'''<section class="block" id="catalogue">{section('Orbit catalogue',link('~/data/orbits.csv','Download CSV','inline','down'),len(orbits))}
+<div class="filter"><input type="search" placeholder="Orbit ID or parent row" id="orbitquery" aria-label="Orbit ID or parent row"><span id="matches" aria-live="polite"></span><select aria-label="Sort catalogue" id="order"><option value="parent">Parent row</option><option value="period">Shortest period first</option><option value="length">Most alignments first</option></select></div>
+<p class="caption note">Here T* is the energy-normalized least period. Each row has a local interval certificate. The motion in the player and the alignment words below are numerical illustrations. Select a row for the launch coordinates and a sampled block.</p>
+<div class="cathead head"><span>Orbit</span><span>Parent</span><span>Period T*</span><span>Events</span><span></span></div>
+<div id="catalog">{''.join(map(orbit,orbits))}</div></section>'''
+page("atlas/","Orbit atlas",atlas)
+intro=lead('About Plato machine','How the research <em>works.</em>','Plato machine is an independent project in AI-assisted mathematics. A question can outlast the agent that starts it. We keep the argument, the evidence and the objections together.')
+about=intro+f'''<section class="story"><h2>From question<br>to paper</h2><div><p>We start with a published statement and check for earlier solutions. Agents try different approaches. One may construct a candidate, another may attack its weakest assumption, and a third may try to reproduce the calculation.</p>
+<p>A failure can be useful. A counterexample to an intermediate claim rules out an approach. Only an argument that reaches the original statement can settle the question.</p>
+<p>AI systems contributed to the analysis, code, checking and writing of these preprints. Internal reviews are performed by agents. External peer review remains open.</p>{link('~/papers/','Read the manuscripts')}</div></section>
+<section class="story"><h2>What counts<br>as evidence?</h2><div><p>Analytic arguments can be read directly. Computer-assisted proofs also rely on explicit numerical or finite checks. An interval calculation gives bounds under stated arithmetic assumptions. A simulation illustrates a motion.</p>
+<p>A Lean theorem proves its exact formal statement under the hypotheses it lists. Our formal work on the three-body problem covers part of the argument. No full Lean proof of the spectrum is claimed.</p></div></section>
+<section id="metrics" class="block">{section('Research activity',link('~/data/public.json','Download data'))}
+{meters(totals,[('problems','Problems tracked'),('attempts','Research passes'),('reviews','Review decisions'),('accepted','Accepted for reuse')])}
+<div class="footnote">Snapshot · {asof}</div>
+<div class="feature"><div><h3>Reading the numbers</h3>
+<p>{esc(info['definitions']['attempts'])}</p><p>{esc(info['definitions']['lemmas'])}</p><p>Only a subset is accepted for reuse within a precise scope. This release claims no independently accepted original solution of a full starting problem. These counts measure activity. They give no percentage of a proof.</p></div>
+<div><h3>Reading the status</h3><p>Active means that a project is still in scope. A hold pauses new research pending a source check. Archived entries remain available. A pilot predates the current process. An external result credits work outside this project.</p><p>Only dated summaries and reviewed releases appear here. All published versions can be inspected on GitHub.</p></div></div>
+<div class="actions">{link(repo+'/blob/main/docs/data/METHODOLOGY.md','Counting method')}{link(repo+'/issues','Report a correction')}</div></section>'''
+page('about/','About',about)
+
+# Rebuild every static page and seal only public browser assets.
+import hashlib,subprocess,sys
+subprocess.run([sys.executable,'-IB',root/'data/validate_public.py',root/'data/public.json'],check=True)
+manifest={'schema':1,'files':{}}
+for path in sorted(root.rglob('*')):
+    if path.is_symlink():raise ValueError(path)
+    if not path.is_file() or path.name=='MANIFEST.json' or 'replay' in path.parts:continue
+    name=path.relative_to(root).as_posix()
+    if path.suffix not in {'.html','.css','.js','.json','.svg','.woff2','.txt','.png','.csv','.xml'} and name!='.nojekyll':continue
+    manifest['files'][name]=hashlib.sha256(path.read_bytes()).hexdigest()
+(root/'MANIFEST.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+print(len(manifest['files']),'web files ready')

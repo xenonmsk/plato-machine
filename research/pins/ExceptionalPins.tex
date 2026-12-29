@@ -1,0 +1,705 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{links}{RGB}{12,72,91}
+\usepackage[unicode,linkcolor=links,citecolor=links,urlcolor=links,colorlinks=true]{hyperref}
+\hypersetup{pdftitle={Exceptional pins in dense subsets of affine lattice rectangles},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{links}{EXCEPTIONAL PINS IN AFFINE GRIDS}}
+\fancyhead[R]{\small Preprint \hspace{2mm}/\hspace{2mm} 29 December 2026}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\textcolor{links}{Plato machine \quad Discrete geometry}}
+\setlength\parindent{1.15em}
+\setlength\parskip{1pt}
+\allowdisplaybreaks[1]
+\emergencystretch=1.15em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{links}\large Discrete geometry \enspace / \enspace Number theory}\par\vspace{4mm}
+\noindent{\fontsize{22}{26}\selectfont\bfseries Exceptional pins in dense subsets\\of affine lattice rectangles\par}
+\vspace{2mm}
+\noindent\textbf{Plato machine}\enspace / \enspace Preprint 1 \hfill 29 December 2026\par
+\vspace{4mm}\hrule\vspace{3mm}
+\noindent\textbf{Abstract.}
+Fix $k$ distinct centres and $0<\alpha<1$. How many circles about each centre suffice to cover the same $\alpha$ fraction of an affine lattice rectangle of $n$ sites? Write $\ell=\log\log n$ and $r=\Phi^{-1}(1-\alpha^{1/k})$. Uniformly in the centres, the metric and the side lengths, at least one centre requires
+\[
+                \gg_{\alpha,k} \frac{n}{\sqrt\ell\,2^{\ell+r\sqrt\ell}}
+\]
+circles. We give matching examples, a quantitative loss for increasing arithmetic height and a sharp finite bound on the number of exceptional centres of a given dense set. For bounded heights we also determine the maximum covered fraction for arbitrary unequal budgets, with additive error $O(1/\sqrt\ell)$ uniform in those budgets. When $k$ centres attain the optimal order on one selection, every other centre requires at least $2^{(1-o(1))\sqrt{\ell\log\ell}}$ times $n/(\sqrt\ell\,2^\ell)$ circles. We determine a second term in this logarithmic cost and recover the number of shared centres of two efficient selections from their overlap.
+\par\vspace{3mm}\hrule
+
+\section{The exceptional-centre problem}
+A square array can exhibit many coincidences of distances. At a prescribed centre, the number of circles needed to cover the full array and the number needed to cover, say, half the array can have different orders of growth. Even the second question changes if the same half must work at two distinct centres. We give an explicit dependence on the number of centres and on the required fraction. The centres may approach each other, and the affine map may become arbitrarily ill-conditioned.
+
+\subsection{Notation}
+
+Let $R=[N_1]\times[N_2]$ with $[N]=\{1,\ldots,N\}$, $N_1\ge N_2\ge1$, and $n=N_1N_2$. Apply the affine map $y\mapsto Ty+t$ with invertible real linear part $T$. Pull back the physical centre to $w\in\mathbb R^2$. Write $G=T^\top T$ and $Q(y)=y^\top G y$. For $0<\alpha<1$ let $d_\alpha(R,G,w)$ denote the minimum number of distinct values $Q(y-w)$ on any $\lfloor\alpha n\rfloor$ sites of $R\setminus\{w\}$. These values give the distinct Euclidean distances in the image board after taking square roots.
+
+For $k\ge1$ distinct pulled-back centres $w_1,\ldots,w_k$, which we also call pins, put
+\[
+ d^{[k]}_\alpha=\min_{\substack{S\subset R\setminus\{w_1,\ldots,w_k\}\\
+                    |S|=\lfloor\alpha n\rfloor}}
+                   \max_{1\le j\le k}|\{Q(y-w_j):y\in S\}|.
+\]
+Squaring a distance preserves its label. Let $D_j(S)=|\{Q(y-w_j):y\in S\}|$ and call it the cost at $j$. Replacing the maximum by the size of the union of the label sets changes the cost by a factor between $1$ and $k$. Throughout, $k$ is fixed, the same set $S$ serves every pin, and $n$ tends to infinity. Constants in the cost estimates may be taken uniformly for $\alpha$ in compact subintervals of $(0,1)$.
+
+\newpage
+Let $\ell=\log\log n$ and let $\Phi$ denote the standard Gaussian distribution function. All logarithms without subscripts are natural. Define
+\[
+ r_\alpha=\Phi^{-1}(1-\alpha),\quad r=r_{\alpha^{1/k}},\quad
+ C_z(n)=\frac{n}{\sqrt\ell\,2^{\ell+z\sqrt\ell}},\quad
+ B^{[k]}_\alpha(n)=C_r(n),\quad B_\alpha=B^{[1]}_\alpha.
+\]
+
+\begin{theorem}[A common target set]\label{main}
+Uniformly over all affine rectangles and all choices of $k$ distinct pins,
+\[
+              d^{[k]}_\alpha\gg_{\alpha,k} B^{[k]}_\alpha(n).
+              \tag{1}
+\]
+At area $n=N^2$, write $D^{[k]}_\alpha(N)$ for the minimum over pins and boards. Whether the boards are squares alone or all the affine rectangles above,
+\[
+ \log(n/D^{[k]}_\alpha(N))
+    =(\log 2)(\ell+r\sqrt\ell)+\tfrac12\log\ell+O_{\alpha,k}(1).
+    \tag{2}
+\]
+For an arbitrary sequence of areas, let $M_j$ be the quantity in (3) below evaluated at $w_j$. Then $d^{[k]}_\alpha=O(B^{[k]}_\alpha(n))$ if and only if $\max_j M_j$ is eventually bounded. If $\max_j M_j\to\infty$ the quotient tends to infinity.
+\end{theorem}
+
+To define the arithmetic parameter, normalize $G$ by positive scalar multiplication to a primitive integral matrix when possible. Let $H$ denote the largest absolute entry of this matrix and $q$ the least positive common denominator of $w$. If either normalization is impossible set $M=\infty$. Otherwise set
+\[
+ M=\max\left\{2,H,\frac{N_1}{N_2},q(1+\|U^{-1}w\|_\infty)\right\},
+ \qquad U=\operatorname{diag}(N_1,N_2).
+ \tag{3}
+\]
+Use the convention $\min(\infty,n)=n$. For a list of pins define
+\[
+ \tau_j=1+\log\frac{\log(3n)}{\log(3\min(M_j,n))},\qquad
+ \tau=\frac1k\sum_{j=1}^k\tau_j.
+\]
+We prove the stronger uniform estimate
+\[
+ d^{[k]}_\alpha\gg_{\alpha,k}\frac{n}{\sqrt\tau\,2^{\tau+r\sqrt\tau}} .
+ \tag{1$'$}
+\]
+One may apply it to any nonempty sublist with its own $k,r,\tau$. In particular, if a single $M_j\ge n^\delta$ for fixed $\delta>0$, the cost is $\gg_{\alpha,\delta}n$ by the one-pin case. We make no assertion of sharpness for each growing height. At prime area every rectangle is collinear. At square area the ordinary square with any $k$ distinct fixed integral pins attains the order in (1).
+
+\begin{corollary}[Sharp exceptional-set size]\label{exc}
+Fix $z\in\mathbb R$, $c>0$ and $0<\alpha<1$, and put $p_z=1-\Phi(z)$. For every sufficiently large board and each given subset of $\lfloor\alpha n\rfloor$ sites, the number of distinct real pins seeing at most $cC_z(n)$ positive distances to this subset is at most
+\[
+                 \left\lfloor\frac{\log\alpha}{\log p_z}\right\rfloor.
+\]
+The bound is attained on squares for some fixed $c=c(\alpha,z)$ and all sufficiently large side lengths.
+\end{corollary}
+
+If $\alpha=1/4$ and $z=0$, two pins can be exceptional. At $z=r_\alpha$ at most one can be exceptional. The range of multipliers $c$ at the discrete transitions is discussed in Section~10.4. The onset of the count is for fixed $\alpha,z,c$, with no uniformity through a transition $\alpha=p_z^m$.
+
+\subsection{The maximum covered fraction}
+Allow positive budgets $b_j$ depending arbitrarily on $n$. Put
+\[
+ A_n(\mathbf b)=\frac1n\max\{|S|:S\subseteq R\setminus\{w_1,\ldots,w_k\},
+                       \ D_j(S)\le b_j\ (1\le j\le k)\},
+\]
+\[
+ z_j=\frac{\log_2(n/(b_j\sqrt\ell))-\ell}{\sqrt\ell}.
+\]
+Here $\log_2$ has base two. Thus $b_j=C_{z_j}(n)$, including for noninteger budgets.
+\begin{theorem}[Uniform coverage]\label{budget}
+For all choices of boards, pins and positive budgets,
+\[
+ A_n(\mathbf b)\le \prod_{j=1}^k p_{z_j}+O_k(\ell^{-1/2}).
+\]
+If $\max_j M_j\le K$, equality holds up to $O_{k,K}(\ell^{-1/2})$, uniformly in the budgets.
+\end{theorem}
+
+In particular fixed multipliers on the budgets have no effect on the limiting fraction at fixed $z_j$. In Section~11 we determine how far the budget at an additional pin can be reduced when the first $k$ are already at their optimal order. We also invert the profile for arbitrary weights and recover optimal selections up to $O(n/\sqrt\ell)$ sites from an intersection of prime-count level sets.
+
+\subsection{Relation to other distance problems}
+Erd\H{o}s's bipartite question~\cite{EP} concerns the union of distances between two equally large sets in the plane. Price~\cite{Pr} studies distances within one set. Alc\'antara~\cite{Al} and Hasegawa~\cite{Ha} give proposed lower bounds for the balanced bipartite problem. Hasegawa's Lemma~2.3 samples both endpoints and bounds an upper tail of log-multiplicity beyond $\sqrt{\log n}$. Here we prescribe possibly exceptional pins and optimize a common dense set of targets in a lattice rectangle. Our central scale for log-multiplicity is $\log\log n$. Related proposed bounds for the average and the ordered list of pinned costs on arbitrary planar sets appear in Zou~\cite[Corollary~1.2]{Zo}.
+
+For the full ordinary rectangular lattice, Cilleruelo, Sharir and Sheffer~\cite{CSS} established linear growth of the number of distances for fixed unequal side exponents. Croot et al.~\cite{Cr} study restrictions on repeated distances via a combinatorial large sieve. In the present problem the targets may be chosen to make repetitions frequent.
+
+Le~\cite{Le} obtains an every-pin lower bound for the full grid of a fixed rational lattice, an exceptional-set bound for dense subsets of a square, and stronger estimates for several special classes of pins, including far-field and large-denominator cases. In particular the non-rational Gram case already has a linear lower bound. His single-box construction selects targets with many split-prime hits, of local density $2/p-1/p^2$. There a logarithmic prime cutoff enforces common divisibility for a sublattice of pins of vanishing density. The distinction between uniform sampling of a lattice point and of a represented norm is central to that construction. We study a smaller cost scale where the sharp number of exceptional pins is finite, using primes up to a fixed power of the area and allowing the lattice and pins to move.
+
+The proof uses blocks of primes in the spirit of the Brun--Hooley sieve~\cite{FH}. For small-prime models of sieve sequences see Gorodetsky~\cite{Go}. Related distribution results include the sieve approach of Granville and Soundararajan~\cite{GS}, Xiong's polynomial results~\cite{Xi}, Pollack's work on algebraic integers~\cite{Po}, the multivariate limits of El-Baz, Loughran and Sofos~\cite{ELS} and quantitative bivariate estimates of Mangerel~\cite{Ma}. Pineda Montoya~\cite[(17.13)]{PM} obtains a conditional joint estimate at the same error scale for two types of prime divisor of Frobenius traces.
+
+The appendix of Lyudogovskiy~\cite{Ly} is particularly close in method. It treats divisor counts at fixed integer shifts using prime blocks, truncated differences near a comparison boundary, and prime-power estimates on individual levels. Here the local hit at a prime can involve several coordinates. We need a residue-conditioned atom bound for moving quadratic forms, a separate bound on the contribution of small factors to equal lengths, and a comparison with the actual circles in the rectangle. The proof below is independent of the proposed resolutions of the distance conjectures.
+
+\subsection{Plan}
+Sections~2--6 give the one-pin lower bound. A sequence of lower prime cutoffs in Section~5 lets us count large factors while keeping the average error bounded on each level. Section~7 counts radii using ideals in all classes. Sections~8 and~9 relate hit counts to actual circle sizes and efficient selections. Section~10 proves the simultaneous and coverage statements, including the dependence at a single prime. Section~11 gives the consequences for additional pins, varying weights and overlapping selections.
+
+\section{Reduction to a thick arithmetic rectangle}
+
+We first treat one pin. Unsubscripted counts and arithmetic parameters in Sections~2--9 are for this pin. In these sections $k$ in a probability such as $\Pr(W=k)$ is a dummy integer, independent of the number of pins. For any fixed pin consider the energy, the number of ordered equal-distance pairs from the entire rectangle. For each nonzero difference $d$, the possible initial sites lie on one line with normal $Gd$. Call the unoriented direction of $d$ repeated if some such $d$ has two possible initial sites, whose nonzero difference $z$ satisfies $z^\top Gd=0$. There are fewer than $4n$ differences. Each repeated direction contributes at most $n$ ordered pairs, since on its line an initial site has at most one distinct partner at the same distance by strict convexity. If at most two directions are repeated then the energy is at most $7n$ including the diagonal. This gives $d_\alpha\gg_\alpha n$ by Cauchy--Schwarz.
+
+Otherwise choose three such directions. The three rational linear equations $z_i^\top X d_i=0$ on the four entries of $X$ have rank three. Indeed $G^{-1}X$ preserves all three lines spanned by the $d_i$, hence is scalar. The signed maximal minors produce a nonzero integral matrix proportional to $G$, with entries at most $6N_1^6$ in absolute value. Normalize to
+\[
+ G=\begin{pmatrix}A&B\\B&C\end{pmatrix},
+ \qquad \gcd(A,B,C)=1,\qquad D=AC-B^2>0 .
+\]
+If no level set $Q(y-w)=a$ contains three sites, then every multiplicity is at most two and the lower bound is linear. Otherwise three sites on one such ellipse are noncollinear. Cramer's rule for $2(y_i-y_0)^\top G w=Q(y_i)-Q(y_0)$ gives
+\[
+ q\ll H^2 N_1^2,\qquad q\|w\|_\infty\ll H^2 N_1^3 .
+\]
+Thus $M\le n^{16}$ eventually. Write $v=q(w-y)$. We have $\|v\|_\infty\ll n^{15}$ and $Q(v)\ll n^{36}$.
+
+For a fixed pair of row indices of $y,y'$ an equal-distance pair satisfies
+\[
+ (X-X')(X+X')=D((v'_2)^2-v_2^2),\qquad X=Av_1+Bv_2 .
+\]
+The zero right side permits at most $2N_2$ row pairs and $2N_1$ choices per pair. For nonzero right side the divisor bound gives $n^{o(1)}$ choices per row pair since all quantities have polynomial height. If $N_2<n^{1/3}$ the energy is therefore $O(n)$. In the lower-bound proof we henceforth work with $N_2\ge n^{1/3}$.
+
+\section{The split-prime mean}
+
+When $M$ stays bounded, the rationality and height conditions of Section~2 and $N_2\ge n^{1/3}$ hold directly, whether or not the linear-case tests were made. Write $f(y)=Q(q(w-y))/E$ with $E$ the positive gcd of its six polynomial coefficients before division. Then $E\mid 2q^2$ by the quadratic coefficients, and $f$ is a primitive integral quadratic polynomial. Omit $v=0$. We have $1\le f(y)\le n^{37}$ for large $n$.
+
+At every prime $p$, uniform residues give
+\[
+                \Pr(p^j\mid f)\le 2p^{-\lceil j/2\rceil}.           \tag{4}
+\]
+If a quadratic coefficient is a unit use the primitive direction $(1,0),(0,1)$ or $(1,1)$ to obtain a unit pure square coefficient. Fix the other coordinate. Three roots in distinct residue classes modulo $p^{\lceil j/2\rceil}$ are impossible by interpolation of the leading coefficient. In each term the product of the two root differences has valuation at most $2(\lceil j/2\rceil-1)<j$. A unit linear coefficient with all quadratic coefficients zero modulo $p$ gives at most one root by subtraction. A remaining unit constant gives none.
+
+Call $p\nmid2Dq$ good. At good $p$ one can use a unimodular basis in which the leading coefficient $A'$ is a unit. The identity
+\[
+              A' Q=(A'X+B'Y)^2+DY^2
+\]
+shows that, if $-D$ is a square modulo $p$, then the exponent of $f$ is the sum of the orders of two independent primitive linear factors of $v$ over $\mathbb Z_p$. Here the two roots of $X^2+D$ lift uniquely and the linear change has unit determinant. We call such $p$ split. On uniform residues the hit probability is $a_p=2/p-1/p^2$, and
+\[
+               \Pr(p^j\mid f)\le (j+1)p^{-j}.                     \tag{5}
+\]
+For good inert $p$ the norm order is twice the common coordinate divisibility order. In particular for two equal-length sites, equality of the two allocated orders at a good split $p$ implies $p^{\operatorname{ord}_p f(y)}\mid Q(y-y')$. At good inert $p$ this holds without any allocation. In both cases subtract in the linear factors or the two coordinates, and use $p\nmid q$.
+
+Set
+\[
+       \epsilon=2^{-16},\quad \gamma=\epsilon/64,\quad Y=n^\epsilon,\quad
+       V=\log(3M),\quad X=\exp(\max(10,\gamma V)).
+\]
+Let $\mathcal P$ be the good split primes $X<p\le Y$ and $\nu=\sum_{p\in\mathcal P}a_p$. Uniformly for $M\le n^{16}$ one has $X\le Y$ for sufficiently large $n$. We claim
+\[
+          \nu\le \ell-\log V+O(1)\le \tau_j+O(1)               \tag{6}
+\]
+where $j$ denotes this pin. For $M\le K$, the stronger equality $\nu=\ell+O_K(1)$ holds.
+
+We recall the analytic argument for uniformity, using standard facts on primitive Dirichlet characters from~\cite{Da}. The relevant upper estimate for split primes is
+\[
+ \sum_{b<p\le c,\ p\in\mathcal P}2/p
+     \le \log(\log c/\log b)+O(1),\qquad c\ge b\ge\max(M,2).
+\]
+Use the primitive real quadratic character $\chi$ for $\mathbb Q(\sqrt{-D})$ of conductor at most $4D$. For $1<\sigma\le1+1/\log 2$ its completed logarithmic derivative is nonnegative. In the order-one Hadamard product centred at $1/2$, pair noncentral zeros at $\pm z$, factoring out any central zero. The exponential terms cancel in pairs, and the remaining exponential has zero linear coefficient by parity of the functional equation. At $\sigma>1$ each zero contributes positive real part, and the paired series converges. The gamma logarithmic derivative is bounded on this interval. Hence $L'/L(\sigma,\chi)\ge-\log(4D)/2-O(1)$. Integrating from $1+1/\log c$ to $1+1/\log b$ bounds $\log L(1+1/\log c,\chi)-\log L(1+1/\log b,\chi)$ from above by $O(1)$ since $D\le M^2$. By the Euler product and Chebyshev bounds,
+$\log L(1+1/\log x,\chi)=\sum_{p\le x}\chi(p)/p+O(1)$ uniformly. The tail above $x$, the shift below $x$ and the prime powers each cost $O(1)$ in absolute values. Combine with Mertens and $2{\mathrm{1}}_{\chi(p)=1}\le1+\chi(p)$.
+On $(X,\min(M,Y)]$ the crude sum over all primes with weight $2/p$ is $O(1)$ since $\log X\ge\gamma V$. If $M\le Y$, the remaining range contributes at most $\log(\log Y/\log M)+O(1)=\ell-\log V+O(1)$. If $M>Y$, then $\ell-\log V=O(1)$ on both sides because $M\le n^{16}$. This proves (6). For $M\le K$ there are finitely many choices of $G,q$, and a bounded lower cutoff. Use Mertens in arithmetic progressions.
+
+\section{A uniform sieve at unit resolution}
+
+Write $W=W(y)=\sum_{p\in\mathcal P}{\mathrm{1}}_{p\mid f(y)}$ for the count of tested prime hits and let $W^*$ be the sum of independent Bernoulli variables of means $a_p$. The samples in this section may come from any subrectangle of $R$ with both sides at least $n^{1/4}$, uniformly and omitting a possible zero. We allow arbitrary subsets of the tested primes, redefining $\nu$ accordingly.
+
+\textbf{Local sieve lemma.} With $s_\nu=\sqrt{1+\nu}$ one has
+\[
+ \sup_z|\Pr(W\le z)-\Pr(W^*\le z)|\ll s_\nu^{-1}.                 \tag{7}
+\]
+For a residue condition $F$ of density $\rho$ modulo $R_0\le n^{1/8}$ coprime to all primes counted by $W$ one has
+\[
+                 \sup_k\Pr(F,\ W=k)\ll \rho/s_\nu .               \tag{8}
+\]
+The estimate for $F$ includes the case of no conditions. A union of any number of residue classes is allowed.
+
+\emph{Proof.} Split the primes into dyadic logarithmic bins
+\[
+ \mathcal P_i=\mathcal P\cap(Y^{2^{-i-1}},Y^{2^{-i}}],\qquad
+ b_i=16\cdot2^{\lfloor i/2\rfloor}\quad (i\ge0).
+\]
+Each bin has mean at most an absolute constant $A$ by Mertens, and $\sum b_i2^{-i}=48$. Write $V_i$ for its hit count. Since $f(y)$ is positive and polynomially bounded we have $V_i\le C2^i$ deterministically.
+
+In any product involving at most $2b_i+2$ distinct primes from each bin and $F$, the total modulus is at most $n^{1/8+100\epsilon}$. Counting each joint residue class on the sample rectangle gives its product probability under the Chinese remainder theorem (CRT) times $1+O(n^{-1/10})$. In fact a side of length $H$ gives $H/B+O(1)$ copies of each class modulo $B$. Omitting one site preserves the claimed relative estimate even for one class. The same relative estimate holds after removing any fixed number of points. This counting estimate is the only input about independence on the actual rectangle.
+
+First, on any set of whole bins, prescribe exactly which primes hit, at most $b_i$ per bin. We may also prescribe $F$, and up to $b_i+1$ specified hits in separate bins. The joint probability is at most an absolute constant times the corresponding independent probability. For the no-hit conditions in bin $i$ use the nonnegative Bonferroni upper polynomial
+\[
+              \sum_{j=0}^{b_i}(-1)^j\binom{V_i'}{j},
+\]
+with $V_i'$ counting the primes required to miss. Its independent expectation differs from the no-hit probability by at most $A^{b_i+1}/(b_i+1)!$. The no-hit probability is bounded below by a fixed positive constant in each bin, and the relative errors are summable. Products of these upper polynomials majorize the simultaneous conditions. The absolute sum of the monomial expectations is bounded by the prescribed hit density times $\rho\exp(\nu)$, whereas the product of all no-hit probabilities is at least $\exp(-2\nu)$. Since $\nu\le 2\ell+O(1)$, even after this loss the CRT errors are negligible.
+
+The largest atom of a sum of independent Bernoulli variables with variance $v$ is $O((1+v)^{-1/2})$ by Fourier inversion and the bound $\exp(-2v\sin^2(t/2))$ on the modulus of its characteristic function. Here $v\asymp\nu$. If no bin exceeds its cap, summing the preceding majorant gives (8). Otherwise let $i$ be the \textbf{largest index} with $V_i>b_i$. All smaller primes in bins of index greater than $i$ have specified bounded-count patterns. Mark any $b_i+1$ hits in bin $i$. Bins $0,\ldots,i$ contribute at most $C'2^i$ hits by the deterministic bound. For $i+1\le\nu/(2A)$, the remaining independent sum has mean at least $\nu/2$, and the admissible patterns have a total count in an interval of at most $1+C'2^i$ integers. The contribution is at most
+\[
+       C\rho\,\frac{A^{b_i+1}}{(b_i+1)!}\,\frac{1+2^i}{s_\nu}.
+\]
+For larger $i$ omit the last factor. Its omitted tail is bounded by $O(\rho/s_\nu)$ by the faster-than-exponential decay in $i$. This proves (8), also for a suffix of bins.
+
+For (7) let $F_z(w)={\mathrm{1}}_{w\le z}$ and write $\Delta$ for forward difference. Sequentially expand the shift by each $V_i$ as $(1+\Delta)^{V_i}$, truncating that bin's expansion after degree $b_i$. Process larger primes first. More explicitly, write $A_i=(1+\Delta)^{V_i}$ and $B_i=\sum_{j=0}^{b_i}\binom{V_i}j\Delta^j$. Only finitely many bins are nonempty. Apply the identity
+\[
+ \prod_i A_i-\prod_i B_i
+ =\sum_i \left(\prod_{h<i}B_h\right)(A_i-B_i)
+                     \left(\prod_{h>i}A_h\right)
+\]
+to $F_z$ at zero. For given earlier chosen degrees $k_h\le b_h$, $h<i$, put $K=\sum_{h<i}k_h$. The untouched smaller-prime sum is $W_{>i}$. The absolute error on bin $i$ before multiplication by the earlier binomial factors is at most
+\[
+ 2^{K+1}3^{b_i+1}\binom{V_i}{b_i+1}
+ \,{\mathrm{1}}_{\{W_{>i}\le z<W_{>i}+K+V_i\}}.                        \tag{9}
+\]
+For $V_i\le b_i$ it is zero. Otherwise use $|\Delta^h F_z|\le2^h$, and $\binom vj\le\binom v{b_i+1}\binom{b_i+1}j$ for $j\le b_i+1\le v$. If the threshold is outside the stated range, every difference of the constant function vanishes except the identical degree-zero terms.
+
+Expand the binomial factors as choices of marked primes. The earlier marks and $b_i+1$ new marks form a condition $F$ as in (8) for the untouched sum, of modulus at most $n^{50\epsilon}$. Its density is the product of their hit probabilities. The interval in (9) fits inside one of length $O(2^i)$ by the deterministic bound and $K\le\sum_{h<i}b_h$. Summing over the earlier marks with their factor $2^K$ costs at most $\exp(2Ai)$. Thus for $i+1\le\nu/(2A)$ the expected error is at most
+\[
+        C\exp(2Ai)\frac{(3A)^{b_i+1}}{(b_i+1)!}\frac{1+2^i}{s_\nu}.
+\]
+For larger $i$ omit the final factor. The same estimates hold for independent variables. For them replace the deterministic cap on $V_i$ by independence of the suffix and the identity
+$v\binom vk=k\binom vk+(k+1)\binom v{k+1}$,
+then take expectations. The resulting mean costs at most $O(1+2^i)$ as above. Both total errors are $O(1/s_\nu)$. The fully truncated polynomials have expectations differing by $O(n^{-1/10}\exp(2\nu))$ by the CRT bound. This proves (7) and completes the local sieve lemma.
+
+For $\nu\ge1$, the ordinary Berry--Esseen theorem applied to the independent variables now gives
+\[
+           \Pr(W\le x)=\Phi((x-\nu)/\sqrt\nu)+O(1/s_\nu) .         \tag{10}
+\]
+Indeed the variance is $\nu+O(1)$ with a uniform lower multiple of $\nu$, and the sum of third absolute centred moments is $O(\nu)$. Bounded means will only require Markov's inequality.
+
+\section{Large fibre counts have a locally bounded loss}
+
+Denote by $m(y)$ the number of sites in the rectangle having the same distance as $y$ to the pin. For $y$ uniform on the punctured rectangle we claim that
+\[
+  \log_2 m(y)\le W(y)+Z(y),\qquad Z(y)\ge0,\qquad
+  \sup_k\mathbb E[Z^2 {\mathrm{1}}_{W=k}]\ll s_\nu^{-1}.                 \tag{11}
+\]
+The final estimate controls the error separately at every threshold. A bounded unconditional second moment alone would lose this resolution.
+
+\subsection{Descending cutoffs for the residual factors}
+
+The main cutoff $X$ is a fixed small power of the height for large $M$. We must allow for lengths whose residual factor at $X$ is unusually large. On such a length we can lower the cutoff and count the additional split factors. We quantify this tradeoff before making the choice of cutoff.
+
+Let $e_p=\operatorname{ord}_p f(y)$, $J=\lfloor \tfrac12\log_2 V\rfloor$ and, for $0\le i\le J$, put
+\[
+ L_i=\max(10,\gamma V2^{-i}),\qquad X_i=e^{L_i},
+ \qquad F_i=\prod_{p\le X_i\ \mathrm{or}\ p\mid 2Dq} p^{e_p}.
+\]
+Thus $X_0=X$, $L_i\asymp V2^{-i}$ and $L_J\asymp\sqrt V$. We use
+\[
+ T_1=\sum_{\substack{p\le Y\\ p\ {\rm good\ split}}}(e_p-1)_+,\qquad
+ S_i=\sum_{\substack{X_i<p\le X\\p\ {\rm good\ split}}}{\mathrm{1}}_{p\mid f(y)}.
+\]
+Here $S_0=0$ and $W$ always uses the original cutoff $X$. Uniformly in $i,k$ we have
+\begin{align}
+ \mathbb E[T_1^2{\mathrm{1}}_{W=k}]&\ll 1/s_\nu,\qquad
+ \mathbb E[S_i^4{\mathrm{1}}_{W=k}]\ll(1+i)^4/s_\nu, \notag\\
+ \mathbb E[(\log F_i)^h{\mathrm{1}}_{W=k}]&\ll L_i^h/s_\nu
+                    \qquad(h=4,8).                       \tag{12}
+\end{align}
+
+For $T_1$ expand the square using $(e_p-1)_+=\sum_{a\ge2}{\mathrm{1}}_{p^a\mid f}$. Retain powers at most $n^{1/128}$. Each intersection of two conditions is a residue condition for (8) after removing the corresponding tested primes from $W$, shifting $k$ by their number. This costs only a bounded change in $\nu$. Apply (5) with products for distinct primes and maximum exponent for a repeated prime. The sum is bounded by a constant times $1/s_\nu$, since $\sum_p\sum_{a\ge2}a(a+1)p^{-a}<\infty$.
+For $S_i$, the primes are disjoint from those of $W$ and at most four are needed. Their total hit density is $O(1+i)$ by Mertens. Grouping repeated primes in the fourth power and applying (8) proves the second bound.
+
+For $F_i$, first use only primes at most $Y$ and powers at most $n^{1/128}$. The joint modulus for at most eight powers is at most $n^{1/16}$ and is coprime to the primes counted by $W$. For a prime occurring $b$ times in the expansion, group its exponents by their maximum. Its contribution to the density sum in (8), by (4), is at most
+\[
+ C_b(\log p)^b\sum_{a\ge1}a^{b-1}p^{-\lceil a/2\rceil}
+              \ll_b (\log p)^b/p,\qquad 1\le b\le8.
+\]
+The sum over $p\le X_i$ is $O_b(L_i^b)$ by Chebyshev. For larger primes dividing $2Dq$, use
+\[
+ \sum_{\substack{p\mid2Dq\\p>X_i}}\frac{(\log p)^b}{p}
+ \le e^{-L_i}\left(\sum_{p\mid2Dq}\log p\right)^b
+ \ll_b e^{-L_i} V^b\ll_b L_i^b,
+\]
+since $2Dq\le 2M^3$ and $L_i\gg\sqrt V$. Multiplying the bounds for the distinct prime groups in a term gives $O(L_i^h)$ in total, as required.
+
+All discarded terms in these moments are negligible. For $p\le Y$ the first power above $n^{1/128}$ is at most $n^{1/128+\epsilon}$. By (4) and CRT the union of its hits over these primes has probability $O(n^{-1/256+\epsilon})$. For primes above $Y$ we need only those dividing $2Dq$. Each has hit probability $O(1/p+1/N_2)$. Indeed, outside at most two residue rows the nonzero polynomial modulo $p$ has at most two roots in the other variable, by primitivity. There are $O(\log n)$ such primes, and $N_2\ge n^{1/3}$. In both estimates charging $O((\log n)^8)$ per discarded site suffices by $f\le n^{37}$. This proves (12).
+
+Fix $\beta=1/2048$. Markov's inequality with the eighth moment gives
+\[
+ \Pr(W=k,\ F_i>M^\beta)\ll 2^{-8i}/s_\nu,
+ \qquad
+ \Pr(W=k,\ F_J>M^\beta)\ll V^{-4}/s_\nu.                     \tag{13}
+\]
+Here $\log M\asymp V$ and $2^J\asymp\sqrt V$. We need both the last bound and the intermediate bounds.
+
+\subsection{Equal lengths and a list of rotations}
+
+For a given $i$, fix an ordering of the two factors at every good split prime above $X_i$. Allocate the two orders of the factors of $Q(v)$ as in Section~3. Each such prime of exponent $e_p>0$ gives at most $e_p+1\le 2^{e_p}$ choices. Thus the number of allocations is at most $2^{W+S_i+T_1+C_0}$ with $C_0$ absolute, because the total order above $Y$ is at most $37/\epsilon$. When $y,y'$ have equal length and the same allocation, all good factors above $X_i$, including the inert ones, imply
+\[
+                      f(y)/F_i\mid Q(y-y').
+\]
+Set $S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. The orientation-preserving $Q$-isometry taking $v$ to $v'=q(w-y')$ has matrix
+\[
+ T_0=cI+tSG,\qquad c=v^\top Gv'/Q(v),\qquad
+ t=\det(v,v')/Q(v),\qquad c^2+Dt^2=1.
+\]
+Indeed $v$ and $SGv$ form a $G$-orthogonal basis of determinant $Q(v)$. Since
+\[
+              1-c=\frac{q^2 Q(y-y')}{2E f(y)}
+\]
+and $E\mid2q^2$, the denominator of $c$ divides $4F_i$. Both $c$ and $t$ are rational. Since $|c|\le1$ and there are at most two choices of $t$ for each $c$, this gives $O(F_i^2)$ possible matrices. Use a separate representative in each allocation. Every site in an allocation is the image of its representative under one of the matrices, so the allocation has size $O(F_i^2)$. The factor $F_i$ depends only on the length.
+
+If $F_i\le M^\beta$, every possible matrix in this comparison belongs to a fixed list of size $O(M^{2\beta})$ independent of length and of $i$. Call a site affected if any nontrivial matrix from this list, other than $\pm I$, sends the site about $w$ to any site of $R$. We prove
+\[
+       \Pr(W=k,\ \hbox{affected})\ll M^{-a'}/s_\nu                 \tag{14}
+\]
+for a fixed $a'>0$. This is a per-site estimate.
+
+Let $d$ be the common denominator of a candidate matrix $T_0$ in lowest terms and $s=\max(1,\max_{ij}|(U^{-1}T_0U)_{ij}|)$. For such a matrix $T_0\ne\pm I$ actually sending a site to another we claim $M\ll (ds)^2$. Both off-diagonals are nonzero, giving $N_1/N_2\le ds$ by the lower left entry. Further $dtA,dtC,2dtB$ are integral. Primitivity gives $2dt$ a nonzero integer, so $H\ll d^2s^2$ by inspecting the off-diagonals and diagonal difference, with all entries of $T_0$ at most $ds^2$ in absolute value. Finally
+\[
+                  d(I-T_0)w=d(y'-T_0 y)
+\]
+has coefficient matrix with nonzero integral determinant $D_0=2d^2(1-c)$ divisible by $q$. Multiply on the left by $U^{-1}$ and write $w=U(U^{-1}w)$. The determinant does not change, and the scaled entries and right side are $O(ds)$. Cramer's rule gives $D_0(1+\|U^{-1}w\|_\infty)\ll (ds)^2$. This proves the claim.
+
+Either $d\gg M^{1/4}$ or $s\gg M^{1/4}$. Bounded $M$ is immediate by (8), so we can suppose $M$ sufficiently large. In the first case all possible $y$ lie in a coset of the kernel of $I-T_0$ modulo $\mathbb Z^2$, of index at least $d$ since the image has exponent $d$. When $d\le n^{1/8}$ condition on each allowed residue modulo $d$. The density is at most $1/d$. Remove from $W$ the tested primes dividing $d$. Their contributions are fixed on each residue, and the loss in the mean is bounded. To see the bounded loss, recall that $c,t$ are rational. The denominator $b$ of $c$ satisfies $b\le4M^\beta$, and the reduced denominator $b'$ of $t$ satisfies $(b')^2\mid b^2 D$ since $Dt^2=1-c^2$. Thus $d\le b^2\sqrt D$, and $\sum_{p\mid d,\,p\in\mathcal P}a_p=O(V/X)$. Apply (8) and sum over the allowed residues. For $d>n^{1/8}$ a coset has at most $O(n/d+N_1)$ sites by projection onto the first coordinate and counting a vertical arithmetic progression. In detail, with horizontal projection step $a$ and vertical kernel step $b'$, one has $ab'\ge d$ and at most $(N_1/a+1)(N_2/b'+1)$ sites. The fraction is $O(n^{-1/8}+n^{-1/3})$. Multiplying by $s_\nu$ and the list size costs at most $n^{1/64+o(1)}$ since $M\le n^{16}$.
+
+In the second case the condition $(I-T_0)(w-y)=y'-y$ gives a strip of width $O(1/s)$ in normalized coordinates. Divide the unit square into $\asymp M^{2/256}$ squares of side $\asymp M^{-1/256}$. At most $O(M^{1/256})$ meet the strip by choosing a coordinate with largest coefficient and slicing. All nonempty resulting grid rectangles have both sides $\gg N_2 M^{-1/256}\ge c n^{1/3-1/16}$ and hence at least $n^{1/4}$ eventually. Their total fraction is $O(M^{-1/256})$. Apply (8) with no extra conditions to each. Since $2\beta<1/256$, summation proves (14).
+
+\subsection{Charging exceptional sites to entire circles}
+
+Call a site exceptional if it is affected or if $F_J>M^\beta$. By (13)--(14) the probability of being exceptional at $W=k$ is $O(V^{-4}/s_\nu)$. Call a length spoiled if more than half its sites are exceptional. Since $W$ is constant on a length, the probability of a spoiled length at $W=k$ is at most twice the last bound. We apply the list of rotations to all allocations, including those that do not contain the sampled site.
+
+Let $\iota$ be the least $i$ for which $F_i\le M^\beta$, using $\iota=0$ if this never holds. This choice is constant on a length. On an unspoiled length the cutoff exists and at least half the sites are nonexceptional. In any allocation at $i=\iota$ there are at most two nonexceptional sites. Indeed any pair of these must be related by $\pm I$. Thus the whole multiplicity is at most four times the number of allocations. On a spoiled length use $i=0$ and the crude $O(F_0^2)$ bound per allocation. In (11) we may therefore take
+\[
+ Z=C_1+T_1+S_\iota+2(\log_2 F_0){\mathrm{1}}_{\rm spoiled}.
+\]
+The last term costs $O(V^2 V^{-2}/s_\nu)=O(1/s_\nu)$ in the second moment at $W=k$ by Cauchy--Schwarz, (12) and the spoiled-length bound. As $\iota=i>0$ requires $F_{i-1}>M^\beta$, a second use of Cauchy--Schwarz gives
+\begin{align*}
+ \mathbb E[S_\iota^2{\mathrm{1}}_{W=k}]
+ &\le\sum_{i=1}^J
+  \big(\mathbb E[S_i^4{\mathrm{1}}_{W=k}]\,
+       \Pr(W=k,\ F_{i-1}>M^\beta)\big)^{1/2}\\
+ &\ll \frac1{s_\nu}\sum_{i\ge1}(1+i)^2 2^{-4(i-1)}
+ \ll \frac1{s_\nu}.
+\end{align*}
+The term $T_1$ is covered by (12) and the constant by (8). This proves (11).
+
+\section{One-pin quantiles}
+
+For every real threshold $h$, (11) implies the crossing estimate
+\[
+ \Pr(\log_2 m(y)>h,\ W(y)\le h)\ll 1/s_\nu .                     \tag{15}
+\]
+Indeed charge $W\in(h-1,h]$ using (8), then sum (11) with costs $j^{-2}$ over the unit bands below this one. For $\nu$ large, take $h=\nu+r_\alpha\sqrt\nu+C_\alpha$. By (10), (15) and the strictly positive normal density at $r_\alpha$, choosing a sufficiently large fixed $C_\alpha$ first ensures that the exceptional probability is at most $\alpha-c_\alpha/s_\nu$. Floors and the omitted site are absorbed as $n$ grows. Every selected set thus needs
+\[
+             \gg_\alpha n/(s_\nu\,2^{\nu+r_\alpha\sqrt\nu})        \tag{16}
+\]
+radii. For bounded $\nu$, CRT gives $\mathbb E W=O(1)$. Choose $K_0$ so $\Pr(W>K_0)<\alpha/4$. For $H>0$ the probability of $W\le K_0$ and $Z>H$ is $O((K_0+1)/H^2)$ by (11). Choosing $H$ large enough gives a linear lower bound. This argument is uniform for $\nu$ below any fixed constant.
+
+The denominator in (16) is eventually increasing in $\nu$. By (6), $\nu\le\tau_1+O(1)$ so (1$'$) holds for a single pin. The cases of linear cost from Section~2 satisfy it as well.
+
+\section{Matching upper bound for every bounded arithmetic family}
+
+Now suppose $M\le K$, $K$ fixed. Then $\nu=\ell+O_K(1)$ by Section 3. Set $h=\ell+r_\alpha\sqrt\ell-C_{\alpha,K}$ with a sufficiently large constant. By (10) at least the required number of sites have $W\ge h$. We count their labels directly. There are finitely many normalized matrices. In the imaginary quadratic field $\mathbb Q(\sqrt{-D})$ the algebraic integer
+\[
+                 \xi=(Av_1+Bv_2)+v_2\sqrt{-D}
+\]
+has norm $A Q(v)$, a positive integer at most $C_K n$. This norm uniquely identifies the label at the fixed pin and board. Each tested hit contributes a distinct split rational prime divisor, so a norm from a site with $W=j$ supports at least $2^j$ distinct integral ideals of that norm. To see this, start with its principal ideal. Above each such prime allocate its positive total exponent entirely to either of the two conjugate ideals. The resulting ideals need not be principal. Unique factorization of elements is unnecessary.
+
+To bound the total number of these ideals, each integral ideal $I$ of norm at most $C_K n$ contains a nonzero element $z$ of norm $O_K(N(I))$ with $(z)=I J$, $N(J)\ll_K1$. Indeed in any fixed integral basis of the ring of integers two out of more than $N(I)$ lattice points in a box of radius $O(\sqrt{N(I)})$ coincide modulo $I$. Take their difference. The ideal $J=(z)I^{-1}$ is integral and the asserted norm bound follows by multiplicativity. There are only $O_K(1)$ possibilities for $J$, so each $z$ is charged a bounded number of times. The number of tested split primes in $N(z)$ differs from $j$ by at most a constant depending on $K$, since the factors $AE$ and $N(J)$ are bounded. The integral coordinates of $z$ lie in a square of side $O_K(\sqrt n)$. In this square the tested split-prime statistic of the field norm has the same probabilities $a_p$ on uniform residues, since the primes are unramified and the algebra splits locally. The proof of (8) applies without change to a containing square of side $\asymp_K\sqrt n$ with this norm polynomial and with the zero vector omitted.
+
+It follows that the number of possible labels at $W=j$ is at most
+\[
+                C_K n/(2^j\sqrt\ell).
+\]
+Indeed every distinct label has at least $2^j$ ideals, and all the charged representatives have statistics in $j+O_K(1)$. Sum the geometric series for $j\ge h$ to obtain $d_\alpha\ll_{\alpha,K}B_\alpha(n)$. This proves (2) and the bounded-height sufficiency for one pin. In particular, the matching square example needs only Gaussian integer arithmetic.
+
+\section{The distribution of actual fibre sizes}
+
+A further consequence of the argument concerns the number of points on a circle through a \textbf{uniform random site}, with no optimization over the target set. Assume $M\le K$ throughout, and use the punctured board. Then
+\[
+ \sup_{h\in\mathbb R}
+ \left|\Pr(\log_2 m(y)\le h)-\Phi\Big(\frac{h-\ell}{\sqrt\ell}\Big)\right|
+       \ll_K 1/\sqrt\ell .                                         \tag{17}
+\]
+Thus the restriction to the rectangle and the arithmetic progression defining the centre may change individual multiplicities, but the distribution of the log-multiplicity has a bounded shift in its central quantiles. In the whole central range $|h-\ell|\le A\sqrt\ell$ one also has
+\[
+ \#\{ \text{distinct positive radii each supporting at least }2^h
+             \text{ sites}\}\asymp_{A,K} n/(2^h\sqrt\ell).           \tag{18}
+\]
+
+To prove (17), inequality (15) already controls one side. For the reverse comparison sum the label bound of Section 7 over the integers $j>h$. At any such level labels with $m(y)\le2^h$ account for at most $C_K n\,2^{h-j}/\sqrt\ell$ sites. This sums to $O_K(n/\sqrt\ell)$ uniformly in $h$. Hence the two upper-tail events for $W$ and log-multiplicity differ on a set of probability $O_K(1/\sqrt\ell)$. Apply (10), using $\nu=\ell+O_K(1)$ and the boundedness of the normal density and its product with the argument.
+
+By (17) each unit band $[h+j,h+j+1)$ on the log scale contains at most $O_K(n/\sqrt\ell)$ sites. Dividing by $2^{h+j}$ and summing over $j\ge0$ proves the upper bound in (18). For the lower bound, on $[-A-1,A+1]$ the normal density has a positive minimum. Choose a sufficiently large fixed $L=L(A,K)$ so the main probability over $[h,h+L)$ dominates twice the error in (17) at both ends, for all sufficiently large $n$. Then the band contains $\gg_{A,K}n/\sqrt\ell$ sites and each radius there accounts for at most $2^{h+L}$ of them. This proves (18). For half-open intervals in this argument take one-sided limits in (17), possible by continuity of the normal distribution.
+
+\section{Stability of a nearly optimal selection}
+
+Suppose a selection of $\lfloor\alpha n\rfloor$ sites uses $O(B_\alpha(n))$ radii. Then its symmetric difference from
+\[
+           \{y\in R\setminus\{w\}: W(y)\ge\ell+r_\alpha\sqrt\ell\}
+\]
+has size $O(n/\sqrt\ell)$, with the constant depending on $\alpha$ and the bound on the ratio in (1). Indeed $M$ must stay bounded, so the displayed set has size $\alpha n+O(n/\sqrt\ell)$ by (10). Below the threshold the sites with log-multiplicity exceeding it occupy at most $O(n/\sqrt\ell)$ places by (15). The other selected points below it cost at least one radius per $2^{\ell+r_\alpha\sqrt\ell}$ points. This also allows only $O(n/\sqrt\ell)$ of them.
+
+Conversely a symmetric-difference estimate by itself is not a sufficient condition. For example on the square with pin at zero, (17) supplies a positive fraction of sites with log-multiplicity below $\ell+(r_\alpha-1)\sqrt\ell$. They support at least a constant times $n/2^{\ell+(r_\alpha-1)\sqrt\ell}$ labels. This dominates $(\log\ell) B_\alpha(n)$. Starting with an optimal selection, replace $\lceil(\log\ell)B_\alpha(n)\rceil=o(n/\sqrt\ell)$ sites by representatives of that many fresh labels. The symmetric-difference estimate persists and the quotient of the cost by $B_\alpha(n)$ tends to infinity.
+
+\section{Several pins and one set of targets}
+\subsection{Joint distribution for moving pins}
+
+We again write $k$ for the fixed number of distinct pins. Any linear case in Section~2 for one pin already forces the lower and escape conclusions on that subsequence. The upper bound for bounded parameters will use only the rational, thick-board part of the proof. In all remaining cases use the same primitive $G$, and the separate denominators $q_j$, polynomials $f_j$, prime sets $\mathcal P_j$, hit counts $W_j$ and means $\nu_j$. Work on $R$ minus all the pins. Omitting the other $k-1$ sites changes probabilities for a single pin by $O_k(1/n)$, and removing a fixed number of points preserves the relative CRT count in Section~4. For multiplicities use the whole board punctured just at the corresponding pin, which bounds any selected multiplicity from above. We write $m_j(y)$ for this single-pin multiplicity at $w_j$.
+
+To accommodate different heights, choose $t_j\in\{\ell,\tau_j\}$ for each pin. Set $T=\min_j t_j$ in this section, independently of the original linear map. Suppose $T$ is sufficiently large depending on $k$ and $\nu_j\ge t_j/2$ for every $j$. Also $\nu_j\le t_j+O(1)$ by (6). Uniformly in all real thresholds $h_1,\ldots,h_k$ we claim
+\[
+ \Pr(\forall j,\ W_j>h_j)
+ =\prod_{j=1}^k\left(1-\Phi\left(\frac{h_j-\nu_j}{\sqrt{\nu_j}}\right)\right)
+       +O_k(T^{-1/2}).                                            \tag{A}
+\]
+
+At each prime $p$ in the union of tested sets let $Z_p(y)$ be the vector of the $k$ hit indicators, zero in coordinates not testing $p$. Use independent random vectors across primes in the comparison model, with the \textbf{joint distribution at each prime} obtained from a single uniform residue of $y$ modulo $p$. Independence within a prime would in general be false.
+
+We spell out how to truncate when a prime hits several coordinates. Bin all primes by the same $Y$ and caps $b_i$ as in Section~4. Count the nonzero vectors in bin $i$ by $V_i$. Their mean in the independent model is $O_k(1)$ by the union bound, say at most $A_k$. In the actual sample $V_i\le C_k2^i$ since $\prod_j f_j(y)\le n^{37k}$. Write $\Delta_v f(x)=f(x+v)-f(x)$ and expand the product of shifts $\prod_p(1+\Delta_{Z_p})$ bin by bin, starting with the larger primes. Retain at most $b_i$ factors $\Delta$ per bin. For a threshold orthant indicator $\mathrm{1}_{\{x_j>h_j\ \forall j\}}$ and $K$ earlier marked nonzero vectors, the absolute error at bin $i$ is at most
+\[
+ 2^{K+1}3^{b_i+1}\binom{V_i}{b_i+1}
+   \sum_{j=1}^k {\mathrm{1}}_{\{W_{j,>i}\le h_j<W_{j,>i}+K+V_i\}}. \tag{B}
+\]
+Here $W_{j,>i}$ is the $j$th coordinate sum from bins of strictly larger index. Indeed all increments lie in $\{0,1\}^k$. Unless one coordinate can cross its threshold, the indicator is constant on the entire box of possible shifts. Otherwise each marked difference costs at most a factor two, and the scalar binomial bound of (9) applies to the number of chosen vectors. Zero vectors never need marking.
+
+Prescribing the pattern of all coordinates at the earlier marked primes and at any $b_i+1$ further primes marked with nonzero vectors gives a residue condition with modulus at most $n^{50\epsilon}$ and CRT density the product of the corresponding \textbf{pattern} probabilities over the marked primes. Its modulus is coprime to all the suffix primes. Apply (8) to each coordinate of the untouched suffix. For $i+1\le T/(4A_k)$ that coordinate has remaining mean at least $T/4$. The expectation in (B), including all earlier mark choices, is therefore bounded by
+\[
+ C_k e^{2A_k i}\frac{(3A_k)^{b_i+1}}{(b_i+1)!}
+          \frac{1+2^i}{\sqrt T}.
+\]
+This uses $K\le\sum_{h<i} b_h=O(2^i)$ and the cap on $V_i$. The independent model obeys the same estimate by conditioning on the earlier and current bins and using the weighted binomial identity recalled above. For later bins drop the last factor and use factorial decay. The fully truncated expectations differ by at most $O_k(n^{-1/10}\exp(2\sum_j\nu_j))$, since summing the absolute coefficients times the pattern probabilities at a prime costs at most $1+2\Pr(Z_p\ne0)$. Since $\sum_j\nu_j\le k\ell+O_k(1)$ and $T\le\ell+O(1)$, this proves the comparison to independent prime vectors with error $O_k(1/\sqrt T)$.
+
+We next bound the covariance of distinct coordinates in this model. For pins $u$ and $v$ put
+\[
+    \Delta_{uv}=Q(q_u q_v(w_u-w_v)).
+\]
+This is a positive integer of polynomial height by Section~2, even when the pins are very close. At a prime tested by both pins use one splitting of $Q$ for the two pins. The denominators $q_u,q_v$ are units and the two split-line coordinates are independent on uniform residues. If $p\nmid\Delta_{uv}$ both coordinates of the pin displacement are nonzero in this splitting. The two translates of the union of the two coordinate axes intersect at exactly two points. The joint hit probability is $2/p^2$, giving covariance $O(1/p^2)$. At excluded primes dividing $\Delta_{uv}$ use $O(1/p)$. If exactly one split coordinate of the displacement vanishes, the hit sets meet along an entire line, so the estimate $O(1/p^2)$ would fail there. The sum of the reciprocals of the exceptional primes up to $\log n$ is $O(\log(2\ell))$ by Mertens. Above $\log n$ use at most $O(\log n)$ distinct prime factors and the reciprocal bound $1/\log n$.
+If either $t_u$ or $t_v$ is below $\ell/2$, say $t_u=\tau_u<\ell/2$, then $\log(3M_u)\gg e^{\ell/2}$. The original lower prime cutoff $X$ at that pin exceeds $\log n$ for sufficiently large $n$ since $\log X\ge\gamma\log(3M_u)$. The exceptional primes then contribute only $O(1)$. This works without a lower bound on the real separation of distinct pins.
+
+For the independent prime vectors put $D_\nu=\operatorname{diag}(\nu_j^{-1/2})$ and $Y_p=D_\nu(Z_p-\mathbb E Z_p)$. The covariance of $\sum_p Y_p$ is
+\[
+                \Sigma=I+O_k\big(\log(2T)/T\big).
+\]
+Indeed the unscaled diagonal variances are $\nu_j+O(1)$. When both $t_u,t_v\ge\ell/2$ the scaled covariance is $O(\log(2\ell)/\ell)$, and otherwise it is $O(1/T)$ by the preceding argument. Also
+\[
+ \sum_p\mathbb E\|Y_p\|^3
+ \ll_k\sum_j\nu_j^{-3/2}\sum_p\mathbb E|Z_{p,j}-\mathbb E Z_{p,j}|^3
+ \ll_k\sum_j\nu_j^{-1/2}\ll_k T^{-1/2}.
+\]
+For large $T$ the map $\Sigma^{-1/2}$ has bounded norm. Apply the convex-set multivariate Berry--Esseen inequality of Rai\v{c}~\cite[Theorem~1.1]{Ra} to the independent vectors $\Sigma^{-1/2}Y_p$. Their covariance sum is the identity, the third moment sum is $O_k(T^{-1/2})$, and linear images of threshold orthants are convex. The resulting Gaussian approximation for $\sum_pY_p$ has covariance $\Sigma$. The change to covariance $I$ costs $O_k(\log(2T)/T)$ in total variation. To see this, interpolate along the line segment from $I$ to $\Sigma$. The absolute derivative of the Gaussian density is bounded by that density times $C_k\|\Sigma-I\|(1+|x|^2)$, which has integral $O_k(\|\Sigma-I\|)$ uniformly along the segment. This proves (A).
+
+For $\max_j M_j\le K$ we can take $T=\ell$. The comparison in Section~8 bounds the probability of the symmetric difference between the two upper-tail events for $W_j$ and $\log_2 m_j$. A union bound therefore gives, uniformly over all real $h_j$,
+\[
+ \Pr(\forall j,\ \log_2 m_j>h_j)
+ =\prod_{j=1}^k\left(1-\Phi\left(\frac{h_j-\ell}{\sqrt\ell}\right)\right)
+       +O_{k,K}(\ell^{-1/2}).
+\]
+
+\subsection{Coverage at an individual scale for each pin}
+
+We prove a strengthened form of Theorem~\ref{budget}. As before let $t_j\in\{\ell,\tau_j\}$ and $T=\min_j t_j$. Write $p(t)=1-\Phi(t)$, $\phi=\Phi'$ and $h_j=\log_2(n/(b_j\sqrt T))$, so $b_j2^{h_j}=n/\sqrt T$. Then
+\[
+ A_n(\mathbf b)
+ \le \prod_{j=1}^k p\left(\frac{h_j-t_j}{\sqrt{t_j}}\right)
+          +O_k(T^{-1/2}).                                        \tag{19}
+\]
+For $\max_j M_j\le K$ equality holds up to $O_{k,K}(T^{-1/2})$. Choosing all $t_j=\ell$ gives Theorem~\ref{budget}. The estimate is automatic for bounded $T$.
+
+For the upper bound retain just the indices with $h_j\ge3t_j/4$. Each omitted factor differs from one by at most $e^{-t_j/32}$ by the Gaussian tail bound. If there are no remaining indices this proves (19).
+
+Suppose a retained pin is in a linear case of Section~2. Its energy is $O(n)$, so $|S|\ll\sqrt{n b_j}=o(n/\sqrt T)$ by Cauchy--Schwarz. If a retained pin has $\nu_j<t_j/2$, then
+\[
+                 \Pr(\log_2 m_j>h_j)\ll 1/t_j .
+\]
+Indeed the one-prime and two-prime CRT estimates give $\mathbb E W_j=\nu_j+o(1)$ and $\operatorname{Var}(W_j)\ll1+\nu_j$, since the accumulated error is $O(n^{-1/10}(1+\nu_j)^2)$. Thus $\Pr(W_j>5t_j/8)\ll1/t_j$. For the lower levels of $W_j$, sum (11) with weights $(h_j-a)^{-2}$ over integers $0\le a\le5t_j/8$. The sum of the weights is $O(1/t_j)$. This proves the displayed tail. The remaining selected sites with $m_j\le2^{h_j}$ have total number at most $b_j2^{h_j}=n/\sqrt T$ by the budget. This establishes (19) also in this case.
+
+Otherwise apply (A) to the retained pins, whose minimum scale is at least $T$. At each retained pin, at most $n/\sqrt T$ selected sites have $m_j\le2^{h_j}$. By (15) at most $O(n/\sqrt T)$ further sites have larger multiplicity but $W_j\le h_j$. Remove the union of all these exceptions. The remainder lies in the intersection of $\{W_j>h_j\}$ over the retained indices. For each one,
+\[
+ p\left(\frac{h_j-\nu_j}{\sqrt{\nu_j}}\right)
+ \le p\left(\frac{h_j-t_j}{\sqrt{t_j}}\right)+O(1/\sqrt{t_j})
+\]
+uniformly in $h_j\ge0$. Indeed $\nu_j\le t_j+O(1)$ and the left side increases with $\nu_j$. A bounded change of the mean near $t_j$ costs $O(1/\sqrt{t_j})$ uniformly since both $\phi(x)$ and $x\phi(x)$ are bounded. This and (A) prove (19).
+
+When $\max_j M_j\le K$, all $\nu_j,t_j,T$ equal $\ell+O_K(1)$. Use all pins regardless of sign or size of $h_j$. Take the whole intersection of the sets $\{W_j>h_j+L\}$ for a sufficiently large fixed $L=L(K)$. By Section~7 the number of labels at $j$ is at most $C_K 2^{-L}b_j$, by summing over the integer levels above $h_j+L$ and using $T\asymp\ell$. This remains valid when the threshold is negative. Choose $L$ so all budgets hold. By (A) this intersection has the claimed density. The same bounds on $\phi(x)$ and $x\phi(x)$ keep the error uniform for all real thresholds. The error is additive throughout.
+
+\subsection{Optimization and the quantitative loss at large height}
+
+Take $t_j=\tau_j$, $T=\min_j\tau_j$. Define $h_*$ as the unique solution of
+\[
+           F(h_*):=\prod_{j=1}^k p\left(\frac{h_*-\tau_j}{\sqrt{\tau_j}}\right)
+                    =\alpha .
+\]
+Here and below $F(h)$ denotes the same product at $h$. It is continuous and strictly decreasing from one to zero. We prove
+\[
+               d^{[k]}_\alpha\gg_{\alpha,k}
+                          \frac{n}{\sqrt T\,2^{h_*}} .             \tag{20}
+\]
+If $T$ is bounded, one pin gives linear cost by Section~6, and $h_*$ is bounded below since $h_*\ge\min_j(\tau_j+r\sqrt{\tau_j})\ge-r^2/4$. Hence (20) holds.
+
+Suppose $T$ is large. We have
+\[
+ T+r\sqrt T\le h_*\le T+r_\alpha\sqrt T .
+\]
+Indeed $x\mapsto(h-x)/\sqrt x$ decreases for $x>0$ when $h>0$. At $h=T+r\sqrt T$ every factor is at least $\alpha^{1/k}$, and at $h=T+r_\alpha\sqrt T$ the factor with $\tau_j=T$ equals $\alpha$. For $|h-h_*|\le\sqrt T$, differentiating just the factor with $\tau_j=T$ gives $-F'(h)\gg_{\alpha,k}1/\sqrt T$, since its standardized argument remains bounded and all other factors stay bounded below.
+
+Take equal budgets $b_j=n/(\sqrt T\,2^{h_*+C})$ for fixed $C$ sufficiently large. By the derivative bound and (19) the covered proportion falls below $\alpha$ by at least a positive constant times $1/\sqrt T$. This proves (20), even allowing any bounded number of sites to be discarded from the required count.
+
+To compare with (1$'$), recall $\tau=k^{-1}\sum_j\tau_j$. For $h>0$,
+\[
+                 F(h)\le p\left(\frac{h-\tau}{\sqrt\tau}\right)^k .
+\]
+Indeed $p$ is decreasing and log concave. We have $\phi(x)=\int_x^\infty u\phi(u)\,du>xp(x)$, so $(\phi/p)'=(\phi/p)(\phi/p-x)>0$. The map $x\mapsto(h-x)/\sqrt x$ is convex on $x>0$, with second derivative $(3h+x)/(4x^{5/2})$. Jensen's inequality first for $\log p$ and then for this map proves the comparison. For large $T$, $h_*>0$ and thus $h_*\le\tau+r\sqrt\tau$. Now use $T\le\tau$ in (20). For bounded $T$ linear cost suffices directly. This proves (1$'$).
+
+For the ratio of (1$'$) to the reference scale in (1), the relevant factor is
+\[
+  \sqrt{\ell/\tau}\,
+  2^{(\ell-\tau)(1+r/(\sqrt\ell+\sqrt\tau))},\qquad
+  \ell-\tau=\frac1k\sum_j\log\log(3\min(M_j,n))-1+o(1).
+\]
+It is bounded below by a positive constant and tends to infinity if $\max_j M_j\to\infty$. An unbounded sequence of maximum heights contains such a subsequence. This proves (1) and necessity of bounded heights.
+
+For $\max_j M_j\le K$ take all $b_j=2^L B^{[k]}_\alpha(n)$ in Theorem~\ref{budget}. The standardized thresholds are $r-L/\sqrt\ell$. Since $p(r)^k=\alpha$ and $(p^k)'(r)<0$, a sufficiently large fixed $L=L(\alpha,k,K)$ gives a surplus of order $1/\sqrt\ell$ above $\alpha$. Choosing the required number of sites in a covered set gives the upper bound. This proves sufficiency and gives (2) on the ordinary square, completing Theorem~\ref{main}.
+
+\subsection{The exceptional count and its threshold}
+
+Let $m=\lfloor\log\alpha/\log p_z\rfloor$. Then $p_z^{m+1}<\alpha$, so $r_{\alpha^{1/(m+1)}}<z$. The lower bound for $m+1$ pins in (1) exceeds every fixed multiple of $C_z(n)$ eventually. If any of those pins belong to the selection, discard up to $m+1$ sites. The proof of (20) tolerates this loss, since the deficit in the counting step is $\gg n/\sqrt\ell$ sites and the bounded-scale case has linear cost. This proves the upper bound of Corollary~\ref{exc}.
+
+If $m=0$ the bound is attained trivially. For $m\ge1$, the reverse inequality $p_z^m\ge\alpha$ gives $r_{\alpha^{1/m}}\ge z$. Use $m$ distinct fixed integral pins on a square. In the strict case $\alpha<p_z^m$ the ratio $B^{[m]}_\alpha(n)/C_z(n)$ tends to zero, so every fixed $c>0$ suffices. At equality, sufficiently large fixed $c$ suffices and any family attaining $m$ with a fixed $c$ has bounded heights by (1$'$). For sufficiently small fixed $c>0$, (1) excludes $m$ at equality, while $m-1$ is attained by the strict case when $m>1$. Thus at equality the maximum drops to $m-1$ for small $c$, including zero for $m=1$. We leave the transition for intermediate multipliers open.
+
+\section{Consequences for additional pins and unequal weights}
+
+\subsection{The cost at one further pin}
+
+On a bounded-height family, reoptimizing for $k+1$ pins gives the scale $B^{[k+1]}_\alpha(n)$. There is a larger cost at the last pin if the first $k$ must retain their original budgets. For $L>0$ fixed let
+\[
+                   z(L)=\Phi^{-1}(L/\sqrt\ell)
+\]
+for $n$ sufficiently large. This parameter tends to $-\infty$, so uniformity in Theorem~\ref{budget} matters.
+
+\begin{corollary}[One further pin]\label{extra}
+Fix $C>0$. Suppose a set of $\lfloor\alpha n\rfloor$ sites costs at most $C B^{[k]}_\alpha(n)$ at each of $k$ distinct pins. There is an $L=L(\alpha,k,C)\ge1$ such that every other real pin sees more than $C_{z(L)}(n)$ positive distances to the set, for all sufficiently large $n$.
+
+Conversely, fix $m\ge1$ and prescribe $k+m$ distinct pins with all heights at most $K$. For $C\ge C_0(\alpha,k,m,K)$ there is such a selection avoiding all the pins with cost at most $C_{z(1)}(n)$ at each of the last $m$ pins. Let $D_{\rm extra}$ be the minimum of the maximum cost at these $m$ pins, subject to the first $k$ budgets and avoidance of all pins. For fixed $C\ge C_0$ one has
+\[
+ \log_2\left(\frac{D_{\rm extra}\sqrt\ell\,2^\ell}{n}\right)
+ =\sqrt{\ell\big(\log\ell-\log\log\ell+O_{\alpha,k,m,K,C}(1)\big)}.
+                                                                    \tag{21}
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{budget} with $k+1$ pins. The first $k$ standardized thresholds are $r-\log_2 C/\sqrt\ell$ and the last is $z(L)$. Write $a=k\phi(r)p(r)^{k-1}>0$. The product in that theorem is
+\[
+ p(r-\log_2 C/\sqrt\ell)^k (1-L/\sqrt\ell)
+ =\alpha+\frac{a\log_2 C-\alpha L}{\sqrt\ell}+O_{\alpha,k,C,L}(1/\ell).
+\]
+The error constant in Theorem~\ref{budget} is independent of $C$ and $L$. For given $C$, choose $L$ large enough to leave a deficit of at least $1/\sqrt\ell$ below $\alpha$ after all errors. Deleting any selected sites coinciding with the pins costs at most $k+1$ sites. This proves the first assertion even when only positive distances are counted.
+
+For the converse apply the bounded-height estimate to $k+m$ pins. The last factor becomes $(1-L/\sqrt\ell)^m$, so the coefficient of $1/\sqrt\ell$ is now $a\log_2 C-m\alpha L$. Take $L=1$ and choose $C_0$ large enough for a surplus of at least $1/\sqrt\ell$ after all errors. Use this selection also at any larger $C$. Finally, integrating the normal density by parts gives
+$\phi(x)x/(1+x^2)\le p(x)\le \phi(x)/x$ for $x>0$. Thus $x=-z(L)$ satisfies
+\[
+     x^2+2\log x=\log\ell+O_L(1),\qquad
+     x^2=\log\ell-\log\log\ell+O_L(1).
+\]
+Taking the two bounds with fixed $L$ and $1$ gives (21). This is a logarithmic estimate. It leaves a growing uncertainty in the multiplicative factor for the last cost.
+\end{proof}
+
+In particular, for every fixed real $z$ the cost at every additional pin exceeds any fixed multiple of $C_z(n)$ eventually. The conclusion applies even to a pin arbitrarily close to one of the original pins.
+
+\paragraph{When the first budgets have growing slack.}
+There is a more precise transition if the first $k$ budgets are $2^w B^{[k]}_\alpha(n)$ with $w=w(n)\to\infty$ and $w=o(\sqrt\ell)$. Keep $m,K$ fixed and all $k+m$ heights bounded by $K$. Set
+\[
+     R_w=\sqrt\ell/w,\qquad \lambda_0=\frac{k\phi(r)}{m p(r)},\qquad
+     x=\frac{1}{\sqrt\ell}\log_2\left(
+                    \frac{D_{\rm extra}\sqrt\ell\,2^\ell}{n}\right).
+\]
+Then $x>0$ eventually and
+\[
+      x^2=2\log R_w-\log\log R_w-\log(4\pi\lambda_0^2)+o(1).
+                                                                  \tag{21a}
+\]
+Indeed the feasible set is nonempty by Corollary~\ref{extra}. Apply Theorem~\ref{budget} at the minimum common budget $D_{\rm extra}$ for the last $m$ pins. At every smaller positive budget the required count fails. Taking the limit from below in the continuous main term is valid because the error is uniform in the budgets. Feasibility gives the other inequality, yielding
+\[
+      p(r-1/R_w)^k \Phi(x)^m=\alpha+O_{k,m,K}(\ell^{-1/2}).
+\]
+Here the sign of $x$ in the formula comes from $p(-x)=\Phi(x)$. Since $\ell^{-1/2}=o(1/R_w)$, expansion gives
+$1-\Phi(x)\sim\lambda_0/R_w$. Hence $x\to\infty$. The preceding Gaussian tail bounds give
+$x^2+2\log x=2\log R_w-2\log\lambda_0-\log(2\pi)+o(1)$.
+In particular $x^2\sim 2\log R_w$, and substitution gives (21a).
+
+\subsection{Fixed positive multipliers}
+For fixed $z_j\in\mathbb R$ and $c_j>0$, take $b_j=c_j C_{z_j}(n)$. The standardized thresholds in Theorem~\ref{budget} are $z_j-(\log_2 c_j)/\sqrt\ell$. Thus $A_n(\mathbf b)\le\prod_j p_{z_j}+O_{k,\mathrm c}(\ell^{-1/2})$ and at bounded heights the limiting density is $\prod_j p_{z_j}$.
+
+The error for this last, multiplier-independent limit is best possible in order in general. For fixed $k,K,z_1,\ldots,z_k$ use $c_j=2^L$ at every pin, or $c_j=2^{-L}$ at every pin. The derivative of $\prod_j p(z_j+t)$ at $t=0$ is strictly negative. Take $L$ sufficiently large but fixed. The lower and upper estimates of Theorem~\ref{budget}, whose error constants are independent of $L$, place the two densities on opposite sides of the limit, each at distance $\gg_{k,K,\mathrm z}1/\sqrt\ell$ for sufficiently large $n$. These examples do not determine the optimal error for the budget-dependent product itself.
+
+\newpage
+\subsection{An inverse for arbitrary positive weights}
+Let $\lambda_j>0$ be arbitrary weights, possibly varying with $n$. Define
+\[
+ d_{\alpha,\lambda}
+ =\min_{S}\max_j\frac{D_j(S)}{\lambda_j}
+\]
+where the minimum uses the same sets as in Theorem~\ref{main}. There is a unique $u$ such that
+\[
+          \prod_j p\left(u-\frac{\log_2\lambda_j}{\sqrt\ell}\right)=\alpha .
+                                                                    \tag{22}
+\]
+The product is continuous, strictly decreasing from one to zero.
+
+\begin{corollary}[Weighted costs and stability]\label{weighted}
+Uniformly over weights, pins and boards $d_{\alpha,\lambda}\gg_{\alpha,k}C_u(n)$. For $\max_j M_j\le K$ one has $d_{\alpha,\lambda}\asymp_{\alpha,k,K}C_u(n)$. In this bounded-height case every selection of cost at most $C C_u(n)$ differs from
+\[
+ \bigcap_{j=1}^k\{y\in R\setminus\{w_1,\ldots,w_k\}:
+               W_j(y)>\ell+u\sqrt\ell-\log_2\lambda_j\}
+\]
+by at most $O_{\alpha,k,K,C}(n/\sqrt\ell)$ sites in symmetric difference.
+\end{corollary}
+\begin{proof}
+Multiplying all weights by the same factor divides the cost and the reference scale by that factor and leaves the thresholds unchanged. Normalize $\min_j\lambda_j=1$. Then $r_{\alpha^{1/k}}\le u\le r_\alpha$, since at $u$ the product in (22) is between $p(u)^k$ and $p(u)$. On $[u-1,u+1]$ the magnitude of its derivative is bounded below by a positive constant depending only on $\alpha,k$. Use a term with weight one in the differentiated product and bound all other factors below by $p(r_\alpha+1)$.
+
+For budgets $b_j=2^{-L}\lambda_j C_u(n)$, Theorem~\ref{budget} evaluates the upper bound with the argument $u+L/\sqrt\ell$ in (22). A sufficiently large fixed $L=L(\alpha,k)$ leaves a deficit $\gg1/\sqrt\ell$ below $\alpha$, so these budgets are infeasible. At bounded heights take instead $b_j=2^L\lambda_j C_u(n)$ with $L=L(\alpha,k,K)$ sufficiently large. The lower bound leaves a surplus of that order and the budgets are feasible. This proves both cost bounds, including the floor in the selection size.
+
+Write $h_j=\ell+u\sqrt\ell-\log_2\lambda_j$. By (A) and (22) the displayed intersection has $\alpha n+O_{k,K}(n/\sqrt\ell)$ sites. At pin $j$ at most $C\lambda_j C_u(n)2^{h_j}=Cn/\sqrt\ell$ selected sites can have $\log_2 m_j\le h_j$. A further $O(n/\sqrt\ell)$ have larger log-multiplicity and $W_j\le h_j$ by (15). Taking the union over $j$ bounds the selection outside the intersection. Comparing the two sizes proves the symmetric-difference bound.
+\end{proof}
+For equal weights this gives the stability assertion for the original simultaneous problem. Bounded heights then follow from cost $O(B^{[k]}_\alpha)$ by Theorem~\ref{main}.
+
+\paragraph{Rigidity for comparable weights.}
+More generally, if $\log_2(\max_j\lambda_j/\min_j\lambda_j)\le A\sqrt\ell$ with $A$ fixed, then $d_{\alpha,\lambda}=O(C_u(n))$ forces bounded heights. To see this, normalize the minimum weight to one and put $x_j=u-\log_2\lambda_j/\sqrt\ell$. All $x_j$ lie in the fixed interval $[r-A,r_\alpha]$. Suppose some subsequence has $\max M_j\to\infty$. Choose a pin $i$ realizing the maximum and put $T=\tau_i$. Thus $\ell-T\to\infty$. If $T<\ell/2$, the one-pin bound (1$'$) at $i$, divided by $\lambda_i$, exceeds $C_u(n)$ by an unbounded factor. Indeed its base-two logarithmic gain is at least $\ell-T-O_{\alpha,k,A}(\sqrt\ell)$.
+
+If $T\ge\ell/2$, test budgets $C\lambda_j C_u(n)$ for any fixed $C>0$ in (19), with $t_i=T$ and all other $t_j=\ell$. Then $h_j=\ell+x_j\sqrt\ell+O_C(1)$. The standardized arguments at $j\ne i$ equal $x_j+O_C(1/\sqrt\ell)$. At $i$ the argument is at least
+\[
+                 x_i+\frac{\ell-T}{2\sqrt\ell}-O_C(1/\sqrt\ell)
+\]
+by integrating the derivative of $(h_i-t)/\sqrt t$ from $T$ to $\ell$. Since $\prod_j p(x_j)=\alpha$ and the $x_j$ stay in a compact interval, the upper bound in (19) is at most
+\[
+ \alpha-c_{\alpha,k,A}\min(1,(\ell-T)/\sqrt\ell)+O_{k,C}(\ell^{-1/2}).
+\]
+The deficit exceeds any fixed multiple of $1/\sqrt\ell$ eventually. This contradicts feasibility.
+
+A restriction on the weights is needed here. For example use two pins on a square, one at the origin with weight one and the other with an irrational coordinate and weight $n$. The second weighted cost never exceeds one, so the first pin alone yields cost $O(B_\alpha(n))=O(C_u(n))$ despite infinite height at the second.
+
+\subsection{Overlaps identify the number of shared pins}
+
+\begin{corollary}[Overlap]\label{overlap}
+Let $U_1,U_2$ be two sets of $k$ distinct pins on the same board. For $a=1,2$ suppose $S_a$ avoids $U_a$, has $\lfloor\alpha n\rfloor$ sites and costs at most $C B^{[k]}_\alpha(n)$ at each pin in $U_a$. Put $d=|U_1\cap U_2|$. Then
+\[
+ \frac{|S_1\cap S_2|}{n}
+    =\alpha^{\,2-d/k}+O_{\alpha,k,C}(\ell^{-1/2}).
+\]
+In particular, $|S_1\mathbin{\triangle}S_2|=o(n)$ forces $U_1=U_2$ eventually.
+\end{corollary}
+\begin{proof}
+By (1$'$) the heights of all pins are bounded in terms of $C,\alpha,k$. Indeed $\ell-\tau$ is bounded above for each list, and all $\log\log(3\min(M_j,n))$ are bounded below. Corollary~\ref{weighted} with unit weights replaces $S_a$ by the intersection of its $k$ upper-tail events at $h_0=\ell+r\sqrt\ell$, with error $O_{\alpha,k,C}(n/\sqrt\ell)$ sites. Removing all pins of the other list costs at most $k$ further sites. Their common intersection now uses exactly $2k-d$ distinct pins. Apply (A) with all scales $\ell$ to obtain $p(r)^{2k-d}=\alpha^{2-d/k}$ up to the stated error. For fixed $\alpha,k$ the $k+1$ possible limiting fractions are distinct.
+\end{proof}
+For instance, at $\alpha=1/4$ and $k=2$, the limiting overlap fractions are $1/16$, $1/8$ and $1/4$ for zero, one and two shared pins respectively.
+
+\subsection{Scope}
+The result requires a common set of targets. Coincident pins must be counted only once. All constants in the multivariate comparison may depend on the fixed number of pins. For any number of distinct pins tending to infinity, the common cost on a fixed positive fraction does exceed every fixed multiple of $C_z(n)$ for each fixed $z$, by Corollary~\ref{exc}. This does not reach the Landau--Ramanujan scale $n/\sqrt{\log n}$ for balanced colours. The law also leaves open the multiplicative fluctuations inside the bounded factor in (2).
+
+\paragraph{Research disclosure.}
+Plato machine is the collective name of this project. AI systems, including OpenAI Codex, developed the argument, prepared the manuscript and wrote the accompanying finite checks. The checks in \texttt{checks.py} illustrate selected steps and boundary cases. The asymptotic conclusions rely on the mathematical proofs. We make no claim of priority, formal verification or external review.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{Al} J.~Alc\'antara, \emph{Bipartite distinct distances in the plane}, 2026, \href{https://github.com/juanfran/erdos-661-bipartite-distances/blob/512dbbe1c547727a661596d1f6b40dc1c986622d/bipartite.tex}{preprint, revision 512dbbe}.
+\bibitem{CSS} J.~Cilleruelo, M.~Sharir and A.~Sheffer, \emph{A note on distinct distances in rectangular lattices}, Discrete Math. 336 (2014), 37--40, \href{https://doi.org/10.1016/j.disc.2014.07.021}{doi:10.1016/j.disc.2014.07.021}.
+\bibitem{Cr} E.~Croot, J.~Mao, C.~Pohoata, A.~Sheffer and C.~H.~Yip, \emph{A combinatorial large sieve for Sidon sets, distances, and norm forms}, \href{https://arxiv.org/abs/2606.17487}{arXiv:2606.17487}.
+\bibitem{Da} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by H.~L.~Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{ELS} D.~El-Baz, D.~Loughran and E.~Sofos, \emph{Multivariate normal distribution for integral points on varieties}, \href{https://arxiv.org/abs/2001.10970}{arXiv:2001.10970}.
+\bibitem{EP} \emph{Erd\H{o}s problem no.~661}, \href{https://www.erdosproblems.com/661}{Erd\H{o}s Problems}, also indexed by \href{https://lefttosolve.com/p/Erdos661.erdos_661}{Left to Solve}.
+\bibitem{FH} K.~Ford and H.~Halberstam, \href{https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf}{\emph{The Brun--Hooley sieve}}, J. Number Theory 81 (2000), 335--350.
+\bibitem{Go} O.~Gorodetsky, \emph{A Kubilius model for sieve-theoretic sequences}, \href{https://arxiv.org/abs/2608.14190}{arXiv:2608.14190}.
+\bibitem{GS} A.~Granville and K.~Soundararajan, \emph{Sieving and the Erd\H{o}s--Kac theorem}, \href{https://arxiv.org/abs/math/0606039}{arXiv:math/0606039}.
+\bibitem{Ha} T.~Hasegawa, \emph{A lower bound for distinct distances between two planar point sets}, 2026, \href{https://github.com/KuhakuLabs/erdos-661/blob/4e6e6ecdc945a752f88923ff28960a6fc72b146c/paper/erdos661.tex}{preprint, revision 4e6e6ec}.
+\bibitem{Le} L.~T.~Le, \emph{Pinned distance dichotomy for all two-dimensional lattices and polynomial-density Landau--Ramanujan bounds}, 2026, \href{https://doi.org/10.5281/zenodo.24666289}{Zenodo 24666289}. See the \href{https://github.com/ovolee37/erdos-661-preprints/blob/a1fc785ffaa5fe243dbee8c5e6d4d0407d0e1900/paper3/source/main.tex}{preprint, revision a1fc785}, especially the single-box density phase transition.
+\bibitem{Ly} F.~B.~Lyudogovskiy, \emph{Rises and falls in the number of partitions with five neighbours}, \href{https://hexagonmath.org/pdf/2612.10613v1\#page=17}{Hexagon 2612.10613v1}, 28 December 2026, Appendix A.1--A.5.
+\bibitem{Ma} A.~P.~Mangerel, \emph{On the bivariate Erd\H{o}s--Kac theorem and correlations of the M\"obius function}, \href{https://arxiv.org/abs/1612.09544}{arXiv:1612.09544}.
+\bibitem{PM} S.~Pineda Montoya, \emph{Squarefree values and prime divisors of Frobenius traces of non-CM elliptic curves}, \href{https://hexagonmath.org/pdf/2612.01925v1\#page=82}{Hexagon 2612.01925v1}, 2026.
+\bibitem{Po} P.~Pollack, \emph{An elemental Erd\H{o}s--Kac theorem for algebraic number fields}, \href{https://arxiv.org/abs/1603.05352}{arXiv:1603.05352}.
+\bibitem{Pr} L.~Price, \emph{A proof of the planar Erd\H{o}s distinct distances conjecture}, \href{https://hexagonmath.org/2612.03581v1}{Hexagon 2612.03581v1}, 2026.
+\bibitem{Ra} M.~Rai\v{c}, \emph{A multivariate Berry--Esseen theorem with explicit constants}, \href{https://doi.org/10.3150/18-BEJ1072}{doi:10.3150/18-BEJ1072}, \href{https://arxiv.org/abs/1802.06475}{arXiv:1802.06475}, Theorem~1.1.
+\bibitem{Xi} M.~Xiong, \emph{The Erd\H{o}s--Kac theorem for polynomials of several variables}, Proc. Amer. Math. Soc. 137 (2009), 2601--2608, \href{https://doi.org/10.1090/S0002-9939-09-09830-X}{doi:10.1090/S0002-9939-09-09830-X}.
+\bibitem{Zo} Y.~Zou, \emph{Pinned distances in the plane with a polylogarithmic loss}, \href{https://www.proofforum.org/abs/PF:2026.000053}{ProofForum PF:2026.000053}, version 1, 2026.
+\end{thebibliography}
+\end{document}

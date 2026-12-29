@@ -1,0 +1,953 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathpazo}
+\usepackage[margin=25mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\usepackage[unicode,breaklinks=true]{hyperref}
+\definecolor{ink}{HTML}{135769}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+ pdftitle={Density and local counts near an elliptic brake orbit},
+ pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Density and local counts near an elliptic brake orbit}
+\fancyhead[R]{\small\sffamily Plato machine}
+\fancyfoot[C]{\small\thepage}
+\setlength\emergencystretch{2em}
+\setlength\parindent{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\jet}{\texttt{public\_jet.py}}
+\newcommand{\codeurl}{https://github.com/Dubrzr/three-body-proofs/blob/879664f1fc103bd498d3247795922cd072b199a4/results/37-a-trio-that-never-separates/coq}
+\newcommand{\vfile}[1]{\href{\codeurl/#1.v}{\texttt{#1.v}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\small\sffamily RESEARCH NOTE\quad /\quad PLANAR THREE-BODY DYNAMICS}\\[10pt]
+{\LARGE\bfseries Density and local counts near\\[3pt] an elliptic brake orbit}\\[9pt]
+{\large Plato machine}\\[4pt]
+{\small 29 December 2026 \quad$\cdot$\quad Preprint}
+\end{center}
+\begin{abstract}
+A brake orbit starts with all three velocities zero. We study the
+two-dimensional plane of such starts near a doubly elliptic periodic
+orbit. Under finite nonresonance and twist conditions the periodic
+closure contains a set of bounded aperiodic launches of density one
+at the periodic launch. We give a power bound on the missed area.
+Independently of KAM theory, we count \emph{all} short-period starts
+in shrinking windows when both diagonal twists are nonzero. For $r>6$ a window
+of radius $X^{-1/4}$ contains order $X^2$ launches of least
+period at most $X$. A second law at the critical radius $X^{-1/2}$
+includes contributions concentrating on the coordinate axes and needs
+an extra arithmetic hypothesis. For masses $(8,12,15)$ we compute a
+definite signed twist from published interval data. Subject to those
+inputs, the mean physical time per return of every sufficiently local
+noncentral periodic cycle is strictly shorter than the parent's.
+\end{abstract}
+\section{Which launches are counted?}
+Let the labelled bodies have positive masses $m_i$, with gravitational
+constant one. Work in the centre-of-mass frame. Write $K$ for kinetic
+energy and $U=\sum_{i<j}m_i m_j/|q_i-q_j|$. Fix $K-U=-e<0$. The brake
+plane consists of noncollinear triangles released from rest, modulo
+translations, rotations and positive scaling. The energy fixes scale
+uniquely. A local chart puts the first two vertices at $0,1$ and uses
+the complex position of the third. We keep both orientations distinct.
+For counting, choose one neighbourhood in this plane.
+
+Let $o$ be a collision-free periodic brake with least labelled inertial
+period $P_*$. The opposite brake is its state at $P_*/2$. We assume
+the two triangles are distinct up to similarity, even allowing
+reflection. This assumption fixes our choice of return. Let $F$ be the
+reduced return near time $P_*$ on the zero-dilatation section at $o$
+with zero angular momentum and rotation divided out. Suppose its
+multipliers are two simple pairs $e^{\pm i\theta_j}$, $0<\theta_j<\pi$.
+Assume for some integer $r\ge3$
+\begin{equation}\label{eq:nr}
+ k\cdot\theta\notin 2\pi\Z\qquad
+ (k\in\Z^2,\quad 0<|k|_1\le r+1).
+\end{equation}
+The complex modal coordinates $w$ of Section~\ref{sec:map} have
+velocity reversal $Rw=\bar w$, signed actions $I_j=\sigma_j|w_j|^2$
+with $\sigma_j=\pm1$, and the normal form
+\begin{equation}\label{eq:nf}
+ F_j(w)=w_j\exp(i\Omega_j(I))+O(|w|^{r+1}),\quad
+ \Omega(I)=\theta+TI+O(|I|^2),\qquad \det T\ne0 .
+\end{equation}
+The twist $T$ is symmetric. Denote the corresponding \emph{linear} real
+modes on the brake plane by $z$, so $z=w+O(|w|^2)$ there.
+
+\begin{theorem}[Density]\label{th:dense}
+Let $\mathcal D$ be the collision-free periodic launches and
+$\mathcal A$ the bounded, collision-free, aperiodic launches in
+$\overline{\mathcal D}$. In any regular shape chart, as $d\downarrow0$,
+\[
+ \vol^*(B(o,d)\setminus\mathcal A)
+           =O\bigl(d^{\,2+(r-2)/4}\bigr).
+\]
+The star denotes outer area. The launches used here can be chosen
+with a uniform positive separation of each pair of bodies for all time.
+\end{theorem}
+
+For a bounded Jordan measurable window $D\subset\R^2$, set
+\[
+ p(u)=(\sigma_1u_1^2,\sigma_2u_2^2),\qquad
+ J(D)=\frac{|\det T|}{(2\pi)^2}\int_D4|u_1u_2|\,\dd u .
+\]
+Let $N(X,D,\rho)$ count launches with $z/\rho\in D$ and collision-free
+least labelled period $P\le X$. This counts initial points. An
+unmarked motion need not have a single representative. Let $q$
+denote the least positive number of returns under $F$ for such a point.
+\begin{theorem}[All launches in a shrinking window]\label{th:bulk}
+Assume also $T_{11}T_{22}\ne0$. Take $\rho=X^{-\beta}$ with
+$2/(r+2)<\beta<1/2$. Then
+\begin{equation}\label{eq:bulk}
+ \frac{N(X,D,\rho)}{X^3\rho^4}
+           \longrightarrow \frac{J(D)}{3\zeta(3)P_*^3}.
+\end{equation}
+For $D$ of positive area and a uniformly sampled launch in this list,
+$u=z/\rho$ and $P/X$ converge jointly in law to independent variables
+with densities proportional to $|u_1u_2|$ on $D$ and $3t^2$ on $[0,1]$,
+respectively. Uniformly in this list,
+\begin{equation}\label{eq:shift}
+ \frac{P/q-P_*}{\rho^4}=-\frac{p(u)^{\mathsf T}T p(u)}{4e}+o(1).
+\end{equation}
+If $T$ is positive definite, every noncentral periodic brake cycle
+confined to a sufficiently small return neighbourhood has
+$P/q<P_*$, without a period cap.
+\end{theorem}
+Theorem~\ref{th:bulk} uses finite analytic normalization, with no
+invariant-torus hypothesis. It applies in a physical launch window
+after pulling the window back by the linear modal transformation.
+Theorem~\ref{th:critical} below treats the boundary exponent $1/2$.
+
+\paragraph{Status of the physical application.}
+We use the $(8,12,15)$ example from Dubiel's project
+\cite{six,inputs}. Its existence, ellipticity, positive-area
+nonescape and the idea of approximation by periodic points are prior
+work. We take the continuous flight enclosures as inputs. Our
+arithmetic postprocessing and the analytic deductions are described
+separately in Section~\ref{sec:example}. In particular the exponent
+in Theorem~\ref{th:dense} is an asymptotic statement with no effective
+starting radius. The results concern fixed unequal masses. They leave
+the equal-mass escape and area questions open.
+
+\section{The physical mark and the finite normal form}\label{sec:map}
+In canonical position and momentum variables put
+$\Lambda=\sum_i p_i\cdot\dd q_i$ and
+$D_0=\sum_i p_i\cdot q_i$. Thus $\dot D_0=K-e$, which equals $-e$
+at a brake. The energy section $D_0=0$ is transverse there.
+Translation reduction leaves phase dimension eight. Fixing zero
+angular momentum and dividing out rotations leaves six. Fixing
+energy and taking the section gives four. To see its symplectic form,
+use a local triangle coordinate together with log scale and orientation
+as position coordinates, and take the cotangent lift. The last two
+momenta are $D_0$ and angular momentum. Setting both to zero removes
+their terms in $\Lambda$. Energy determines scale analytically near
+the brake, since at rest its log-scale derivative is $U>0$. Thus
+zero shape momentum on this section means genuine physical rest.
+
+Transversality and the analytic flow give an analytic marked return
+$F$ and duration $\tau$. It is symplectic since the endpoint-time
+variation pairs with the energy differential, zero here. It is exact
+on a small ball. Time reversal satisfies $RFR=F^{-1}$. Each nearby
+complete flight has positive upper and lower bounds on pair distances
+and duration by compactness. Consecutive flights lift by rotation.
+There is precisely one visit to the small initial marked patch per
+flight, counting the ending visit. Indeed the parent has exactly two
+rests per least period by time reflection, and its other rest has a
+different shape. Off small endpoint intervals compactness separates
+the parent from the initial marked phase. Near each endpoint
+transversality isolates the crossing. The same separation holds on
+a smaller patch by continuity.
+
+\begin{lemma}[Physical closure]\label{lem:physical}
+A real launch with least discrete period $q$ and all its iterates in
+the patch has least physical period $\sum_{i=0}^{q-1}\tau(F^i w)$.
+Conversely a physical period in a segment of such flights returns to
+the initial mark.
+\end{lemma}
+\begin{proof}
+Write $H$ for the half-flight to the section at the opposite rest.
+The second leg is $RH^{-1}R$ with the appropriate reversals at
+the two ends. Thus $RF=H^{-1}RH$. If $q=2n$, $F^nw$ is a brake.
+If $q=2n+1$, then $F^nw$ is fixed by $RF$, so $HF^nw$ is a brake.
+These are actual rests of the physical lift, in every orientation.
+Time reversal from this rest retraces the ordered legs, by uniqueness
+of the nearby crossings, and returns the labelled bodies exactly to
+their initial state at the end of the $q$ flights. Any earlier physical
+period would be an earlier visit to the initial mark, contradicting
+the least discrete period. This also gives the converse.
+\end{proof}
+
+\paragraph{Normalization.}
+Simplicity lets us choose an eigenvector $v_j$ with $Rv_j=\bar v_j$
+by a phase change. The planes are symplectically orthogonal by
+invariance, and each restriction is nondegenerate. With real scaling
+on each mode one obtains
+\[
+ Rw=\bar w,\qquad
+ -\dd\Lambda=\sum_j\dd I_j\wedge\dd\varphi_j,\qquad
+ \varphi_j=\arg w_j,\quad I_j=\sigma_j|w_j|^2.
+\]
+The primitive $-\sum I_j\dd\varphi_j$ extends across the axes.
+Write $Lw=(e^{i\theta_j}w_j)_j$. To normalize through map degree $r$,
+suppose $N=L\exp X_H$ matches through degree $j-1$, initially $j=2$
+and $H=0$. Use $\iota_{X_H}(-\dd\Lambda)=-\dd H$ in modal coordinates.
+The first discrepancy in $F=N(\Id+X_A+\cdots)$ is Hamiltonian by
+linearizing symplecticity at its lowest degree and integrating the
+resulting closed form. The homogeneous polynomial $A$ has degree
+$j+1$. Reversibility gives $A\circ R=A\circ L^{-1}$. Its resonant
+part $A_0$ consists only of radial monomials by \eqref{eq:nr}.
+On the remaining monomials solve
+$G\circ L-G=A-A_0$ by division, with zero radial part.
+Then $G\circ R=-G$ by uniqueness. Conjugation by $\exp X_G$
+commutes with reversal and leaves discrepancy $X_{A_0}$ in this
+degree. Add $A_0$ to $H$, since commutators with the previous
+nonlinear terms are of higher degree. This constructs \eqref{eq:nf}
+with $\Omega$ a gradient and a real map in Cartesian coordinates.
+
+\section{A density estimate on the real modal plane}\label{sec:density}
+An estimate of four-dimensional section volume alone gives no lower
+bound on the area of launches. We use the parameter regularity and
+the frequency coverage in the KAM theorem for maps.
+
+\subsection{Small twist and stretched norms}
+Here are the precise inputs from Shang \cite{shang}, Theorem 1.1,
+its proof in Section~3 and the first remark following Theorem 1.2.
+Take dimension two, Diophantine exponent $\nu=7$, differentiability
+parameter $\lambda=9$ and auxiliary exponents $\sqrt2,\sqrt3$ outside
+the exceptional arithmetic set of the theorem. Let a mixed generating
+function on an action rectangle $B_p$ and a torus in radians be
+$H_0(p')+h(p',\varphi)$. The map reads
+\[
+ p=p'+h_\varphi,\qquad
+ \varphi'=\varphi+W(p')+h_{p'},\qquad W=\nabla H_0.
+\]
+Use an analytic $W$ with lower and upper Lipschitz bounds $b,B$ on
+a fixed complex collar, with $b/B$ bounded below. Stretch actions by
+$s=\gamma/B$. Suppose $h$ is smooth and bounded by $E$ in the
+stretched norms of orders $\lambda a+\lambda+\nu$ for both indicated
+exponents $a$. We use small $s$ and $0<\gamma\le1$. The smallness
+threshold in (1.7) of \cite{shang} is a constant times $\gamma^2 b/B^2$.
+Thus take $\Delta=BE/\gamma^2$ sufficiently small.
+
+There is a closed set $A$ of action parameters, a Whitney smooth
+family of embedded tori $(P_u(x),Q_u(x))$ conjugating the map to
+translations by $W_*(u)$, and \emph{every} frequency in $W(B_p)$ at
+distance at least $2\gamma$ from its boundary satisfying
+\begin{equation}\label{eq:dio}
+ |e^{ik\cdot W_*}-1|\ge\gamma |k|_1^{-\nu}
+ \quad(0\ne k\in\Z^2)
+\end{equation}
+is covered. Here $W_*(A)$ is exactly that set. Equations (2.3),
+(2.24)--(2.25) and (3.5)--(3.6) in \cite{shang} give bounds
+$C\Delta$ in supremum and first Whitney norms in $(u/s,x)$ for
+\begin{equation}\label{eq:kam}
+ (P_u(x)-u)/s,\qquad Q_u(x)-x,\qquad (W_*(u)-W(u))/\gamma .
+\end{equation}
+The bounds also give Lipschitz control at this scale, by the
+Whitney difference estimates at short distances and supremum bounds
+otherwise. Smoothness is needed only at each fixed scale.
+The shape of $W(B_p)$ enters no volume estimate here.
+
+\subsection{From the finite jet to these hypotheses}
+Set $I=\rho^2 p$, $W(p)=\Omega(\rho^2p)$. On a fixed bounded range
+of actions $b,B\asymp\rho^2$, by comparison with the invertible
+linear part on a fixed complex collar. Take
+\[
+ s=K_0\rho^{(r-2)/2},\quad \gamma=B s,\quad \eta=L_0s,\qquad
+ B_p=\{p:\ \eta<\sigma_jp_j<M_0,\ j=1,2\}
+\]
+for large fixed $K_0,L_0,M_0$. The two Cartesian representatives
+$w_j,\bar w_j$ in the complexification are independent and on the
+polar collar of action width $c\eta$ and fixed angular width both
+have size comparable to $\rho|p_j|^{1/2}$. The radial map preserves
+actions. Multiplying for the action and taking logarithms for angle
+increments in \eqref{eq:nf} gives
+\[
+ p'-p=O(\rho^r),\qquad
+ \varphi'_j-\varphi_j-W_j(p)=O(\rho^r|p_j|^{-1/2}).
+\]
+On a smaller collar the first relation inverts at fixed $(p',\varphi)$
+since the correction has derivative $O(\rho^r/\eta)=o(1)$. Action
+moduli remain comparable. Exactness supplies a periodic mixed
+generator. Indeed if $\dd V=p'\cdot\dd\varphi'-p\cdot\dd\varphi$,
+use $p'\cdot(\varphi'-\varphi)-V$ and subtract $H_0(p')$.
+Integrating the resulting angular derivative of $h$ costs $O(\rho^r)$.
+For the action derivative in coordinate $j$, integrate first on
+a signed real segment and then on the short complex segment. The
+factor $|p'_j|^{-1/2}$ has bounded integral uniformly. Consequently
+$\|h\|_\infty=O(\rho^r)$ after subtracting a constant. Cauchy
+estimates on the stretched collar give $E=O(\rho^r)$, and hence
+$\Delta=O(K_0^{-2})$. Fix $K_0$ sufficiently large.
+
+\subsection{Four intersections per torus and the lost area}
+In each chamber indexed by $h_0\in\{0,1\}^2$ solve
+$Q_u(x)=\pi h_0$. The angular map is a degree-one diffeomorphism
+by \eqref{eq:kam}. For the resulting action $p_h(u)$,
+\[
+ \sup|p_h(u)-u|=O(s\Delta),\qquad
+ \operatorname{Lip}(p_h-\Id)=O(\Delta).
+\]
+In fact the angular solution has Lipschitz bound $O(\Delta/s)$ in
+$u$ and $D_x P=O(s\Delta)$. The frequency margin keeps the parameter
+set and the image compactly in the rectangle. On this image put
+\[
+ e_h(p)=\rho^{-2}\big(W_*(p_h^{-1}(p))-W(p)\big).
+\]
+Its supremum is $O(s\Delta)$ and its Lipschitz constant is
+$O(\Delta)$ by \eqref{eq:kam} and the bounded second derivative
+of $W/\rho^2$. Extend each component by the infimum Lipschitz
+extension and clip it to its original range. The function
+$G_h=W/\rho^2+e_h$ on the whole rectangle is injective and
+uniformly bi-Lipschitz, by comparison with a translate of $Tp$.
+Except in a boundary layer of width $Cs$, $\rho^2G_h(p)$ belongs
+to $W(B_p)$ at distance at least $2\gamma$ from its boundary.
+If it passes \eqref{eq:dio}, surjectivity gives a preimage in $A$,
+and injectivity of $G_h$ forces $p\in p_h(A)$.
+
+Fix $m=|k|_1$ and choose $j$ with $|(T^{\mathsf T}k)_j|\ge c m$.
+On each line in direction $j$, $k\cdot G_h$ is strictly monotone
+with lower absolute slope $cm/2$ in the sense of differences.
+Failure of \eqref{eq:dio} lies in $O(1+\rho^2m)$ strips about
+multiples of $2\pi$ for $k\cdot \rho^2 G_h$, each meeting such
+a line in length at most $Cs m^{-\nu-1}$. On a real chamber
+the scaled brake area is
+\[
+  \frac{\dd p_1\,\dd p_2}{4\sqrt{|p_1p_2|}}.
+\]
+An interval of length $\ell$ in a half-axis costs at most
+$2\sqrt\ell$ with weight $|p_j|^{-1/2}$. Sum over the $4m$ indices
+at level $m$ and use the bounded integral in the other coordinate.
+The total lost scaled area, including the axes and boundary strips,
+is
+\[
+ O\left(\sqrt s\,\left[1+\sum_{m\ge1}
+   m(1+\rho^2m)\,m^{-(\nu+1)/2}\right]\right)=O(\sqrt s).
+\]
+The real chart has bounded Jacobian and inverse on a smaller patch.
+Restoring the factor $\rho^2$ and taking $\rho$ proportional to
+$d$ gives the required order once we prove aperiodicity and closure.
+
+\subsection{From stretches of the Cantor family to physical periods}
+We give the closing argument explicitly. Keep only the support of
+Lebesgue measure restricted to $A$. This discards a null set, whose
+brake image is null by the preceding estimates at fixed scale. Each
+torus is minimal by \eqref{eq:dio}. It is invariant under reversal
+since it contains a brake and the two-sided orbit of the brake is
+dense. Its angular conjugacy therefore takes reversal to $x\mapsto
+c(u)-x$, since the sum of $x$ and its image is translation-invariant.
+Center the parametrization at the solution of $Q_u(x)=0$.
+Reversal then acts by $x\mapsto-x$ and all four brake phases are
+the fixed points of this involution.
+
+Use turns in this paragraph and set $v=W_*(u)/(2\pi)$. The derivative
+in $u$ is nonsingular by \eqref{eq:kam}. The full embedding in
+$(u/s,x)$, using output action divided by $s$, has invertible
+derivative by the same estimate, also after the parameter-dependent
+angular shift. Take local smooth Whitney extensions and shrink the
+parameter patches. The embeddings extend on an open neighbourhood
+of each full torus as actual charts by the inverse function theorem,
+compactness and injectivity on that torus. Symmetrize the extension
+under reversal in the real actions and the periodic angular correction.
+This keeps its derivatives on the support. Indeed every smooth
+identity on a support has matching jets there. At each Lebesgue
+density point the first nonzero Taylor polynomial would violate
+density in a cone, and those points are dense in the support.
+Local extensions over the angular torus can equivalently be glued
+using a smooth partition of unity for the periodic corrections.
+In the resulting coordinates, for each supported $v_0$,
+\[
+ F(v,x)=(v,x+v)+f(v,x),\qquad R(v,x)=(v,-x),\qquad
+ |\partial^j f|\le C_{j,N}|v-v_0|^N
+\]
+for all finite orders $j,N$, by Taylor expansion. The error is
+periodic in $x$. This use of a full neighbourhood permits rational
+approximations outside the parameter set.
+
+Take any large even $q=2n$ and $k\in\Z^2$ nearest $qv_0$.
+In $|v-v_0|\le 3/q$ all iterates through $q$ stay within $4/q$ in
+frequency. The accumulated error in positions is bounded by
+$O_N(q^{2-N})$ by summing the frequency and angular errors.
+The corresponding first derivative error is smaller than any power
+of $1/q$. To see this, conjugate the product of derivatives by the
+successive powers of the unperturbed shear. Both powers and inverse
+powers have norm $O(q)$, giving a product of $q$ near-identity
+factors with individual errors $O_N(q^{2-N})$. Restore the final
+shear. Starting at $x=h_0/2$, the equation that after $n$ iterates
+the lifted angle equals $h_0/2+k/2$ is therefore
+$v=k/q+O_{C^1}(q^{-N})$ for every chosen $N$, after relabelling the
+error order. The right-hand side contracts on the closed ball
+of radius $1/q$ about $k/q$. Its fixed point starts at rest and
+returns to a rest. Reflection in time closes the physical motion.
+The launches tend to the specified brake.
+
+Conversely the minimal irrational torus yields no periodic physical
+orbit. A physical period would give only finitely many marked points,
+since the analytic function $D_0$ has isolated zeros on the period
+and is transverse at rest. Uniform compactness of nearby flights
+gives bounded motion with positive separation. Taking countably
+many shrinking scales gives the asserted area and proves
+Theorem~\ref{th:dense}.
+
+\section{The full local catalogue}\label{sec:bulk}
+We now work directly with the analytic germ \eqref{eq:nf}.
+There are two potential counting errors. A sample of resonant tori
+can miss other short-period releases. Near a vanishing mode the
+division by that mode in an ordinary phase test can also be singular.
+We control both effects by counting the zeros of the reversible
+equations on cells that reach the axes.
+
+\subsection{Half of the iteration suffices}
+For real initial $w$, $F^{2n}w=w$ exactly when $F^nw$ is real.
+Likewise $F^{2n+1}w=w$ exactly when $RF$ fixes $F^nw$.
+Both follow from $RF^j=F^{-j}R$. Write $N$ for the radial rotation
+in \eqref{eq:nf}. Set $A=N^{1/2}$ with angle $\Omega/2$ and
+$J'=A(RF)A^{-1}$. Then $J'=R+O(|w|^{r+1})$ and $J'^2=\Id$.
+The real analytic map $H=(\Id+RJ')/2$ is a local diffeomorphism
+and $HJ'=RH$. For $q=2n$ take $\Psi_q=\Id$ and for $q=2n+1$ take
+$\Psi_q=HA$. For the moment use $u=w/\rho$ on the initial real plane.
+The two equations are
+\begin{equation}\label{eq:half}
+             \Im(\Psi_q F^n(\rho u))=0.
+\end{equation}
+They extend holomorphically in the two initial real variables by
+using independent representatives for $w,\bar w$ and taking their
+difference divided by $2i$ at output.
+
+\subsection{An analytic bound through the axes}
+Take $1\le q\le CX$, $M=1+q\rho^2$, $a=q\rho^2/M$.
+In each real quadrant use cells $m_j\le M u_j^2\le m_j+1$ with
+nonnegative integers $m_j$. Parametrize by
+\[
+ u_j=\frac{\epsilon_j}{\sqrt M}
+     \left(\sqrt{m_j}+\frac{\xi_j}{\sqrt{m_j+1}}\right),
+\quad \epsilon_j=\pm1,\quad
+ \psi_m(\xi)=2\sqrt{\frac{m}{m+1}}\,\xi+\frac{\xi^2}{m+1}.
+\]
+Thus $0\le\xi_j\le1$ and $M u_j^2=m_j+\psi_{m_j}(\xi_j)$.
+Put $l_m=\sqrt{m/(m+1)}+\xi/(m+1)$,
+$b_j=\tfrac q2\Omega_j(\rho^2(\sigma_i m_i/M)_i)$ and
+$d_j=\max(a,|\sin b_j|)$. Divide the $j$th equation by
+$\rho\epsilon_j\sqrt{(m_j+1)/M}\,d_j$. Uniformly in a fixed
+complex neighbourhood of the cells in any bounded starting window
+it becomes
+\begin{equation}\label{eq:cell}
+ \frac{l_{m_j}(\xi_j)}{d_j}\,
+ \sin\left(b_j+\frac a2\sum_iT_{ji}\sigma_i\psi_{m_i}(\xi_i)
+                +O(a\rho^2)\right)+o(1)=0 .
+\end{equation}
+
+For the estimate, divide both complex representatives by $\rho$
+and form the signed products of corresponding components. Initially
+their imaginary parts are $O(1/M)$ on $|\xi_j|<3$. The products
+change by $O(\rho^r)$ per step on a fixed bounded set, since the
+radial factors cancel. Hence through $q$ steps the sum of absolute
+imaginary parts of the angles is bounded by
+$C_1 q\rho^2/M+C_2 q^2\rho^{r+2}$. For a bootstrap, keep the products
+in a fixed enlarged box first. The first constant uses only this box
+and the initial cell bounds. Choose a representative bound exceeding
+twice the initial bound multiplied by $\exp(C_1)$, then fix all
+error constants on that larger set. Since $q\rho^r$ and
+$q^2\rho^{r+2}$ tend to zero, scalar variation of constants keeps
+the representatives strictly within the chosen bound and the products
+in their box. The last half-rotation obeys the same estimates.
+
+The accumulated phase error from drifting products is
+$O(q^2\rho^{r+2})$ multiplied at output by the initial representative,
+of size $O(\sqrt{(m_j+1)/M})$. The scaled additive errors sum to
+$O(q\rho^r)$. After division the total is bounded by
+\[
+ C\frac{q^2\rho^{r+2}+q\rho^r\sqrt M}{a}
+      \le C'\rho^{r-2}M^2=o(1).
+\]
+This is where $\beta>2/(r+2)$ is used. Expansion at the cell corner
+gives the remaining $O(a\rho^2)$ phase term in \eqref{eq:cell}.
+The proof also applies at $\beta=1/2$.
+
+\begin{lemma}\label{lem:cells}
+There is a uniform upper bound on the number of zeros in a cell.
+In any bounded window the total fixed count is $O(M^2)$, and the part
+where some $u_j^2<\delta$ has at most $O(\delta M^2+M)$ zeros.
+\end{lemma}
+\begin{proof}
+Pass to subsequences in \eqref{eq:cell} with $m_j$ converging in
+$\mathbb N\cup\{\infty\}$, $a$ converging, and $b_j$ converging
+modulo $2\pi$. Take $\psi_\infty=2\xi$ and $l_\infty=1$.
+For a positive limit of $a$, the limiting systems are amplitude
+factors $l_m$ times sines of affine functions of the two $\psi$'s,
+up to constants. At $a\to0$ pass also to limits of
+$\sin b_j/d_j$ and $a\cos b_j/d_j$. At least one is nonzero for
+each $j$. The sine quotient limits are nonzero constants or
+nonconstant affine functions with rows proportional to the rows of
+$T\diag(\sigma_1,\sigma_2)$.
+
+In every case the limiting common complex zeros are isolated.
+With both amplitudes nonzero, invertibility of $T$ determines the
+two polynomial values up to discrete choices. With exactly one
+amplitude zero its coordinate is fixed and the other phase still
+depends on its own polynomial by the diagonal tests. With both zero
+both coordinates are fixed.
+
+Here is a direct stability argument for the zero count. Around
+an isolated zero of a limiting pair $(g,h)$ choose coordinates
+$(z,t)$ with $g(0,t)$ not identically zero. On a small circle in
+$t$ this factor is nonvanishing for small $z$, also for the
+approximating pairs. The number of its interior roots with
+multiplicities is fixed. The product of $h$ over these roots is
+holomorphic in $z$ and varies continuously with the pair. Indeed
+the power sums are contour integrals of $h^j g_t/g$ divided by
+$2\pi i$, and Newton identities give the product. For the limiting
+pair this product has an isolated zero at $z=0$. Apply Rouch\'e's
+theorem on a smaller circle in $z$. The number of zeros of the
+product is bounded, and for each there are boundedly many choices
+of $t$. Cover the compact real cell and use uniform convergence off
+these neighbourhoods. A putative sequence with unbounded counts
+contradicts this subsequence argument. Counting cells proves both
+estimates.
+\end{proof}
+
+\subsection{Lattice count and repetition}
+Suppose $q\rho^2\to\infty$ and restrict first to $u_j^2\ge\delta>0$
+in one quadrant. With $t_j=u_j^2$ put
+\[
+ V(t)=\frac q{2\pi}\Omega(\rho^2(\sigma_j t_j)_j).
+\]
+It is injective on a larger rectangle since its derivative divided
+by $q\rho^2/(2\pi)$ differs from $T\diag(\sigma_1,\sigma_2)$ by
+$O(\rho^2)$. Dividing by the nonzero amplitudes yields $\sin(\pi V_j)+o_{C^1(V)}(1)=0$. Indeed the complex estimate
+applies on $t$-boxes of radius $c/(q\rho^2)$ in this quadrant and
+Cauchy's estimate gives the derivative bound in scaled variables.
+Thus every root lies close to an integer vector in $V$. Each integer
+vector with a fixed interior margin gives exactly one real root
+nearby by the local inverse of sine and contraction.
+
+For finite unions of fixed rectangles the boundary grid error is
+$O(q\rho^2+1)$ per rectangle, by bounding the length of the image
+boundary. The area Jacobian for the squared coordinate map is
+$4|u_1u_2|$. Approximate the Jordan window from within and without
+by such unions, use Lemma~\ref{lem:cells} and let $\delta\to0$.
+The $O(\rho)$ change in scaled coordinates from $w$ to $z$ is
+absorbed by the same approximation. Counting all fixed points gives
+\[
+ N_q^{\rm fix}=J(D)q^2\rho^4+o(q^2\rho^4)
+ \qquad (q\le CX,\ q\rho^2\to\infty).
+\]
+Use M\"obius inversion at the same radius since each launch has
+least discrete period dividing every one of its return counts.
+The leading term for least $q$ becomes
+$J(D)\rho^4\sum_{a\mid q}\mu(a)(q/a)^2$. Summing through $Y\asymp X$
+gives $J(D)\rho^4(Y^3/(3\zeta(3))+O(Y^2))$. For divisors with
+$(q/a)\rho^2$ above a large fixed threshold, the total error is
+at most an arbitrarily small constant times $X^3\rho^4$ by the
+summable majorant $a^{-2}$. Below that threshold the error is bounded
+per divisor by the cell lemma and totals $O(X\log(2X))=o(X^3\rho^4)$.
+
+The complex estimate includes all real starts for any fixed multiple
+of $X$ steps. Choose this multiple large enough to cover time $X$
+by the minimum return duration. Hence no physical periods under the
+cap are lost. Lemma~\ref{lem:physical} and $\tau=P_*+o(1)$ uniformly
+sandwich the cap by discrete bounds $(1\pm o(1))X/P_*$. Applying
+the same argument to subwindows and subcaps proves \eqref{eq:bulk}
+and the joint distribution.
+
+\subsection{Physical time and the sign of the shift}
+The abbreviated action along a marked flight is
+$\int\Lambda=2\int K\,\dd t=2e\tau$ by integrating
+$\dot D_0=K-e$ between zeros. Its differential on the fixed energy
+surface is $F^*\Lambda-\Lambda$ by endpoint variation. Rotation
+changes pair with zero angular momentum. In the normal coordinates
+$\Lambda=-I\cdot\dd\varphi+\dd g$. Write $\Omega=\nabla\mathcal H$.
+For the radial map the difference of the first primitives is
+$-I\cdot\dd\Omega=\dd(\mathcal H-I\cdot\Omega)$. This primitive is
+linear as a one-form in Cartesian modes. Its pullbacks by $F$ and
+the radial map differ by $O(|w|^{r+1})$, using the derivative
+error $O(|w|^r)$. Integrating on a radius gives
+\begin{equation}\label{eq:time}
+ 2e(\tau-P_*)=g\circ F-g-\tfrac12 I^{\mathsf T}TI
+                         +O(|w|^6+|w|^{r+2}).
+\end{equation}
+The coboundary telescopes on a cycle. The scaled products vary by
+$O(X\rho^r)=o(1)$ throughout. This proves \eqref{eq:shift}.
+For positive definite $T$ the negative quartic term dominates the
+remainder at every sufficiently small nonzero point. No noncentral
+cycle passes through the parent. This proves Theorem~\ref{th:bulk}.
+
+The diagonal tests have content. An exactly radial reversible germ
+with $T_{11}=0$, $T_{12}=T_{21}=T_{22}=1$, first frequency in turns
+rational of denominator greater than $r+1$, and second irrational
+satisfies \eqref{eq:nr} and has invertible twist. Yet an entire real
+axis consists of periodic points of bounded period. This example
+concerns maps and makes no assertion about Newtonian realization.
+
+\section{The critical window and the role of the axes}
+A factor of $\rho$ in each real mode corresponds to $\rho^2$ in
+action. At the scale $X\rho^2=1$ a typical frequency cell fills
+the whole window. Limits of solutions with one small mode now
+contribute to leading order.
+
+\begin{theorem}[Critical window]\label{th:critical}
+Use the assumptions of Theorem~\ref{th:bulk}, with the additional
+condition that $1,\alpha_1,\alpha_2$ are rationally independent for
+$\alpha=\theta/(2\pi)$. Suppose $\partial D$ meets each coordinate
+axis in a set of zero linear measure. For unit coordinate vectors
+$e_j$ put
+\[
+ J_j(D)=\frac{|T_{jj}|}{2\pi}
+          \int_\R 2|t|\,\mathrm{1}_D(te_j)\,\dd t.
+\]
+Then
+\begin{equation}
+ \lim_{X\to\infty}\frac{N(X,D,X^{-1/2})}{X}
+  =\frac{J(D)}{3\zeta(3)P_*^3}
+       +\frac{J_1(D)+J_2(D)}{2\zeta(2)P_*^2}.
+\end{equation}
+The two terms have respective normalized period densities $3t^2$
+and $2t$ on $[0,1]$ in the limiting measure. The angular independence
+hypothesis is not asserted for the physical example.
+\end{theorem}
+\begin{proof}
+Remove the parent at all clocks and set $\rho=X^{-1/2}$. For
+$\varepsilon\le s=q/X\le C$, put $v_j=\{q\alpha_j\}$.
+After division by $\rho$ and possible component signs,
+\eqref{eq:half} converges in $C^1$ on bounded real sets, uniformly
+at the current parameters, to the model
+\[
+ u_j\sin\left(\pi v_j+\frac s2\sum_i T_{ji}\sigma_i u_i^2\right)=0.
+\]
+This follows from the complex estimate with bounded $M$.
+For a nonempty active set $A$ of $m$ nonzero coordinates,
+the active equations require
+\[
+ v_A+\frac{s}{2\pi}T_{AA}(\sigma_i u_i^2)_{i\in A}\in\Z^m .
+\]
+Every such principal matrix is nonsingular. For fixed $s>0$ and
+almost all $v$ every solution is simple and no nonzero solution is
+on $\partial D$. Indeed the active squares are determined affinely
+for each integer vector. A zero active square has measure zero, and
+a vanishing inactive sine imposes one scalar condition on its own
+unused phase. Images of window boundaries under the active squaring
+and affine maps are null by the stated boundary hypotheses. The
+parent itself is simple unless some $v_j=0$.
+
+Away from these exceptions the roots persist uniquely and no new
+roots appear, by compactness on a larger box. More explicitly, on
+a compact $s$-interval there are finitely many relevant integer
+vectors. Degeneracies and boundary events have closed null envelopes
+by projecting the compact conditions, including vanishing active
+squares in the exceptional set. This allows deletion of neighbourhoods
+of arbitrarily small volume, with null boundary. The estimate of
+Lemma~\ref{lem:cells} bounds the counts uniformly even there, and
+the shift from $w/\rho$ to $z/\rho$ is negligible.
+
+The pairs $(q/X,\{q\alpha\})$ are equidistributed with Lebesgue
+weight on each fixed time interval in units of $X$, by geometric
+summation at nonzero integral frequencies and time subdivision.
+Clocks below $\varepsilon X$ cost $O(\varepsilon X)$.
+Averaging over $v_A$ and integer translates tiles $\R^m$, giving
+a Jacobian $(s/2\pi)^m|\det T_{AA}|\prod_{i\in A}2|u_i|$ in each
+sign chamber. Thus the limiting mean count at $s$ before removing
+repetitions is $s^2J(D)+s(J_1(D)+J_2(D))$.
+
+For primitive counts, first exclude the primes up to $L$ from
+the repetition multiplicity by finite inclusion-exclusion. The term
+at divisor $a$ is the same fixed count with the time cap divided
+by $a$. Remaining excess can occur only at repeat multiplicities
+greater than $L$. Choose the largest initial mode of a nonparent
+solution. It remains at least half as large as its initial modulus
+through $CX$ iterates. In scaled variables the additive drift per
+step is at most $C'\rho^r|u|^{r+1}$ as long as the norm stays below
+twice its initial value, and $X\rho^r=o(1)$. This proves the bound
+by continuation, uniformly even at small amplitudes.
+
+The lifted angle increments of this persistent mode are
+$2\pi\alpha_j+O(X^{-1})$. Its integer winding $k$ in $q$ steps
+therefore gives $|\alpha_j-k/q|\le C''/X$. If this is a repeat of
+multiplicity greater than $L$, the same multiplicity divides the
+winding and the clock. The reduced denominator $b$ is at most
+$CX/L$. The smallest possible denominator $b_{\min}(X)$ tends to
+infinity by irrationality. In $B\le b<2B$ there are at most
+$O(1+B^2/X)$ possible fractions, by separation of distinct reduced
+fractions by at least $1/(4B^2)$. Each permits at most $CX/B$
+clocks and the number of roots per clock is bounded. Summing over
+dyadic $B$ costs $O(X/b_{\min}(X)+X/L)$. Hence one may first take
+$X\to\infty$ and then $L\to\infty$. The volume term of degree $m$
+in $s$ acquires the factor
+$\lim_{L\to\infty}\prod_{\ell\le L,\ \ell\text{ prime}}
+(1-\ell^{-m-1})=1/\zeta(m+1)$.
+Use Lemma~\ref{lem:physical} and the same cap comparison as before.
+The limiting components describe concentration near the axes.
+No invariant coordinate axis of the actual return is assumed.
+\end{proof}
+
+\section{An application at fixed unequal masses}\label{sec:example}
+\subsection{Input boundary and conclusion}
+Use the $(8,12,15)$ root of Result XXXVII in \cite{inputs}.
+The first two bodies form the base and the third is the moving vertex.
+In coordinates placing the base at $0,1$ the third vertex is near
+$(-0.71340089,0.19525957)$ up to reflection. Placing the moving body
+first as in \cite{survey} orders the masses as $(15,8,12)$.
+
+Here is the computational hypothesis used in this section. Accept
+the continuous enclosures for the single collision-free rest-to-rest
+solution of \vfile{Total4} and \vfile{Rel2}, the intermediate
+and terminal boxes and the directed Taylor inclusions of
+\vfile{Chaine3}, with the frame and remainder interpretations
+specified below. These data must all hold at the \emph{same} initial
+condition. In particular the two rest velocities are exactly zero.
+We rely on the external validation of the time integration and on
+its arithmetic and compiler assumptions. We did not repeat that
+integration or the Rocq build. The included program recomputes the
+following implications from four files of integers.
+\begin{corollary}[Conditional on the flight enclosures]
+The least labelled period at the source energy is
+\[
+ P_*=\frac{378239953457975}{281474976710656}.
+\]
+In the two upper-half-plane modes ordered by increasing
+$2\cos\theta_j$ the action signs are $(-,+)$ and
+\[
+\begin{aligned}
+ 13856<T_{11}<13857,\qquad &1623<T_{12}=T_{21}<1624,\\
+ 4792<T_{22}<4793,\qquad &63772526.172\le\det T\le63772526.173 .
+\end{aligned}
+\]
+In particular the positive definite case of Theorem~\ref{th:bulk}
+applies. One may take $r=508$ in Theorems~\ref{th:dense}
+and~\ref{th:bulk}. In the normalized real square
+$|z_j|\le X^{-1/4}$, the number of launches of least period at
+most $X$ is asymptotic to
+\[
+ \frac{4\det T}{3(2\pi)^2\zeta(3)P_*^3}\,X^2 .
+\]
+The missed area at radius $d$ is $O(d^{257/2})$.
+\end{corollary}
+In the last assertion the constants and the radius of validity
+are unspecified. The high exponent uses only a finite exclusion
+at the linear level followed by a finite normal form existence
+argument. It supplies no estimate for the size of a numerically
+visible stability island.
+
+\subsection{Ruling out a repeated orbit}
+Set $r_0=q_1-q_3$, $s=q_2-q_1$ and use the ordered distances
+$(|r_0|,|s|,|r_0+s|)$. From \vfile{Dep2} and \vfile{Etats4},
+time units for the step list are $31/2^{53}$.
+The 496 steps sum to $P=P_*/2$ with $.671<P<.672$. At the cut
+$t$ after 124 steps, $.270<t<.271$ and $|s(t)|<.04$.
+At both rests the three distances exceed $(.70,.99,1.66)$.
+The squared ratio $|r_0|^2/|s|^2$ exceeds $.54$ at launch and
+is below $.47$ at arrival. For a cut enclosure the physical deviation
+per component is bounded by twice the maximum row norm of its frame
+times its box radius as in \vfile{Chaine2}.
+
+If $2P$ were $n>1$ times the least period, $n$ would be odd
+by the different rest shapes. Every multiple of $P/n$ would be
+one of these two rests by reversal. There is such a multiple within
+$.048$ of $t$. Use $P/3$ and $2P/5$ for $n=3,5$, and
+$P/(2n)<.048$ for $n\ge7$. For $.048$ either way from a rest
+the distances stay above $b=(.4,.65,1.3)$. Indeed up to a first
+failure the relative acceleration bounds are
+\[
+ \begin{pmatrix}23&12&12\\15&20&15\\8&8&27\end{pmatrix}
+ (b_1^{-2},b_2^{-2},b_3^{-2})^{\mathsf T}.
+\]
+Multiplication by $.048^2/2$ puts each displacement inside the
+available margin. This contradicts the cut.
+
+\subsection{The corrected half-flight}
+The interval program \jet\ uses ordinary Taylor coefficients on
+a $2^{-416}$ grid with directed integer rounding. At scale
+$H=2^{400}$ read the incoming state, frame $B$ and final state,
+the initial mixing and directions in \vfile{Fin3}, and the twenty
+rows of higher transported coefficients in \vfile{Dirs4}.
+The table has a fixed digest. We use component errors at most
+$2^{70}/H$ at input and $2^{80}/H$ for the terminal position.
+
+For precision, the linear physical derivative is contained
+componentwise in $B+[-r_D,r_D]$, with $r_D$ evaluated from the
+frame and the two remainder fields of the terminal box.
+A transported higher coefficient in a vector box $V$ with scalar
+majorant $m$ gives the physical box $BV+[-r_Dm,r_Dm]^8$.
+These are the enclosure conventions of \vfile{Nomb2} and
+\vfile{Pas3b}. The code checks that both the frame and its
+symplectic adjoint have maximum row norm below 80 and that their
+product differs from the identity in this norm by less than
+$2^{-290}$. For the two rounded inverse refinements in \vfile{Pas2},
+an inverse norm bound $M$ and a residual $\epsilon$ are updated
+with errors bounded by $h=8(M+1)/H$. The next bounds are
+$M(1+\epsilon)+h$ and $\epsilon^2+80h$. With $24/H$ added to
+the last residual to allow for the eight rounded entries of each
+row, the resulting derivative error satisfies $r_D<2^{-250}$.
+The first derivative acts on the tangent vectors of \vfile{Depart3}.
+These finite estimates use the stated external meanings of the boxes.
+
+The half-flight is selected by stationarity of the base distance,
+$s\cdot\dot s=0$. Let $x=(r_0,s)$, $y=\dot x$ and
+$f(r)=r/|r|^3$. The acceleration is
+\[
+ a(x)=\big(12(f(s)-f(r_0+s))-23 f(r_0),\
+              15(f(r_0)-f(r_0+s))-20 f(s)\big).
+\]
+For initial ray parameter $h$, use a time correction $\delta=O(h)$.
+Modulo $h^4$, the corrected state is
+\[
+ X=x+\delta y+\tfrac12\delta^2 a,\qquad
+ Y=y+\delta a+\tfrac12\delta^2 Da\,y+\tfrac16\delta^3 Da\,a .
+\]
+The omitted cubic-time terms have zero constant coefficient since
+the reference velocity vanishes. In $X_s\cdot Y_s=0$ solve in
+degrees one to three, always dividing by the same positive base
+$s\cdot a_s$. The analytic implicit function theorem selects the
+local event. In complex notation the two output coordinates are
+\[
+ -X_{r_0}\bar X_s/|X_s|^2,\qquad
+ -Y_{r_0}\bar X_s/\sqrt{|X_s|}.
+\]
+They are similarity and rotation invariant. Positions are even and
+velocities odd under reversal at both ends. Transversality at
+arrival and the nonsingular four-dimensional derivative verified
+below ensure that the incoming fixed-energy parametrization and
+the outgoing chart are regular. Indeed the derivative of flow to
+the selected section on the five-dimensional reduced energy
+surface has a one-dimensional kernel along the flow. The rank of
+the composition forces the normalized input to be transverse and
+the output chart to have full rank. Stationarity itself defines a
+regular section at the incoming brake by varying the velocities
+in the direction of dilation. Short flow to the zero-dilatation
+section conjugates the full returns and respects reversal.
+
+The rays comprise the four coordinate directions, each pair
+with both relative signs and the four triples. Pure terms, sums
+and differences on pairs and then the triple residuals give the
+homogeneous coefficients through degree three. Re-evaluation on
+all twenty rays tests the reconstruction.
+
+\subsection{From the cubic jet to the signed twist}
+Write the blocks of the linear half-flight as $A,B,C,D$ in
+position and velocity order, reusing $B$. Diagonalize
+$-A^{-1}BD^{-1}C$ with eigenvector columns $U$ and distinct positive
+eigenvalues $l_j$. Put $h_j=\sqrt{l_j}$, $c_j=(1+l_j)^{-1/2}$ and
+$s_j=h_jc_j$. The incoming change has blocks
+$U,D^{-1}CU\diag(1/h_j)$. The outgoing change has blocks
+$\diag(c_j)(AU)^{-1},\diag(s_j)(CU)^{-1}$. Multiplication gives the
+half rotations $\lambda_j=c_j+i s_j$. The full reciprocal indices
+are $2(1-l_j)/(1+l_j)$. In their order they lie in
+$(-1.4653,-1.4652)$ and $(.8021,.8022)$.
+
+To check \eqref{eq:nr}, \texttt{check.py} uses tighter bounds from \jet. It encloses each angle in
+turns by comparing $2\cos(2\pi x)$ with the index interval endpoints.
+The cosine series through degree 121 uses integer rounding and
+the Taylor remainder, with $\pi$ bracketed by Machin's identity.
+The code checks every nonzero index of one-norm at most 509
+up to sign, testing the entire interval of the scalar product
+against the integers. None meet. As a control the broad cosine
+intervals of \cite{six} admit $(17,-8)$ with scalar product 5
+in turns, so they would not suffice.
+
+Let $Q_2,Q_3$ be the homogeneous terms of the half-flight after
+the linear changes, on two complex letters and their conjugates.
+Real-coefficient quadratic parametrizations $\Id+G,\Id+H$
+on the two sides solve
+\[
+ [Q_{2,j}]_m+\lambda_j G_{j,m}=\lambda^m H_{j,m}
+\]
+for each monomial $m$ by taking imaginary and real parts after
+division by $\lambda_j$. In the conjugacy the cubic term is now
+$Q_3+DQ_2 G$. A real cubic change removes the radial real part
+after division by $\lambda_j$. This leaves
+\[
+ b_{jk}=\Im\left(\bar\lambda_j
+       [Q_{3,j}+(DQ_2 G)_j]_{w_j w_k\bar w_k}\right).
+\]
+Other cubic terms are removable by the same two-sided equations,
+since the requisite imaginary parts are nonzero by full-return
+nonresonance. Reversal gives the full germ $R H_f^{-1}R H_f$ for
+the half-flight $H_f$, doubling the radial angular coefficients.
+The code also forms this full germ through degree three before
+normalizing, as an algebraic cross-check.
+
+In the two relative vectors the kinetic metric is
+\[
+ K_0=\frac{12}{35}\begin{pmatrix}25&15\\15&23\end{pmatrix}
+                \otimes \Id_2 .
+\]
+For a real modal direction at rest, the fixed-energy displacement is
+$\widehat{\delta x}=\delta x+x\,\delta U/e$ by similarity.
+An imaginary-mode velocity variation is unchanged at zero velocity.
+The signed modal coefficient and twist before normalizing amplitudes
+are therefore
+\[
+  2\kappa_j=\widehat{\delta x_j}^{\mathsf T} K_0\,\delta y_j,
+ \qquad I_j=\kappa_j|w_j|^2,\qquad T_{ij}=2b_{ij}/\kappa_j .
+\]
+The variations include the incoming linear mixing. The factor two
+follows by writing $\dd I_j\wedge\dd\varphi_j$ in Cartesian modes.
+The nonlinear coordinates used to extract $b$ need not be canonical.
+For the same linear modes the quadratic part of a change between
+two normalized germs vanishes by nonresonance and the cubic
+commutator has zero resonant projection. Thus the same coefficients
+hold in the symplectic normal form in signed action units. Rescale
+by $\sqrt{|\kappa_j|}$ for the normalization in \eqref{eq:nf}.
+
+The program gives $\kappa_1<0<\kappa_2$, the displayed twist intervals
+and determinant, and agreement of the two full linear trace tests
+and the corrected event calculation within $10^{-58}$. Positive
+definiteness follows by the diagonal and determinant tests.
+Theorems~\ref{th:dense} and~\ref{th:bulk} now yield the corollary.
+The time inequality refers to a common energy. A unit-base time
+normalization varying from launch to launch can change it.
+
+\section{Relation to the four questions}
+The angles supply an example for Question 2 of \cite{survey}
+when unequal masses are allowed. The conclusion concerns linear
+stability on the reduced section. It gives no claim of nonlinear
+Lyapunov stability or boundedness in the unreduced neutral directions. The density theorem gives bounded
+aperiodic launches for Question 3, and the hyperbolic escape set
+has density zero at the example, precluding full area in Question 4.
+For Question 5 we use $\mathcal H^2$ on the launch plane. The
+closure of periodic starts has density one at the example, while
+the periodic starts themselves have density zero there. These
+are conclusions on one fixed plane. No averaging over masses enters.
+
+The qualitative answers overlap earlier results and expectations
+in \cite{survey,six}. In particular, \cite{six} points out periodic
+approximation at the end of its discussion. The local density
+power, the full count in a shrinking window, the critical scaling
+under an extra hypothesis and the fixed-energy time comparison are
+the quantitative conclusions of this note. No priority is claimed.
+
+\paragraph{Methods and disclosure.}
+Plato machine is the project name. OpenAI Codex and other AI systems
+were used for formulation, derivations, programming, checks and
+drafting. The accompanying programs verify finite arithmetic on
+external enclosures. This preprint has no external peer review and
+contains no claim of a proof-assistant verification of its analysis.
+
+\begin{thebibliography}{9}
+\bibitem{survey}
+I. Hristov, R. Hristova, R. Montgomery and S. Trettel,
+\emph{Surveying three-body brake orbits}, Sections 3, 4 and 10,
+\href{https://arxiv.org/html/2612.31057v1\#S4}{arXiv:2612.31057v1} (2026).
+\bibitem{shang}
+Z.-J. Shang, \emph{A note on KAM theorem for symplectic mappings},
+\href{https://archive.mpim-bonn.mpg.de/id/eprint/375/1/preprint_1996_116.pdf}{MPI 96-116} (1996),
+Theorem 1.1 and Section 3. See also
+\href{https://doi.org/10.1023/A:1009068425415}{J. Dynamics and Differential Equations \textbf{12} (2000), 357--383}.
+\bibitem{six}
+J. Dubiel (project director and publisher), Claude (AI),
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex}{\emph{Six of the seven questions on brake orbits}} (29 December 2026).
+\bibitem{inputs}
+J. Dubiel's project with Claude,
+\href{https://github.com/Dubrzr/three-body-proofs/tree/879664f1fc103bd498d3247795922cd072b199a4/results/37-a-trio-that-never-separates/coq}{\emph{Three-body proofs}, Result XXXVII, data and source},
+revision \texttt{879664f1fc103bd498d3247795922cd072b199a4}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+family 1 8 loci, linear inverse ((12*z + 6)*y + 6)*x + (6*z*y - 6*z)
+family 2 8 loci, linear inverse ((z + 5)*y + (3*z - 5))*x + ((2*z + 4)*y - 4)
+family 3 8 loci, linear inverse ((z + 3)*y + (2*z - 2))*x + (2*z*y + (z - 1))
+PASS planes

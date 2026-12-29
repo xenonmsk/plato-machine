@@ -1,0 +1,11 @@
+split-line displacements, one shared line, leading coefficient nonunit 8501 792 108
+three-coordinate truncation tests, nonzero remainders 435000 23686
+lengths, same-allocation comparisons, spoiled lengths, false across allocations 13095 26079 2729 17145
+first passing cutoff 0,1,2,3,none 6509 1297 1716 1886 1687
+exact weighted budget inversions, separate-optimum failures 243 54
+Gaussian quantile and Jensen comparisons, weight roots 625 280
+Mills expansion remainder at L = 1 0.19769 0.12084 0.08944 0.07188
+Mills expansion remainder at L = 3 0.39569 0.21122 0.14764 0.11472
+Mills expansion remainder at L = 7 0.57812 0.28675 0.19491 0.14904
+growing-slack Gaussian calibrations 108
+nonuniform exceptional count onset control passed

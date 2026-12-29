@@ -1,0 +1,1442 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-29T16:26:24Z",
+  "totals": {
+    "problems": 13,
+    "attempts": 5538,
+    "lemmas": 4536,
+    "reviews": 4813,
+    "accepted": 38
+  },
+  "problems": [
+    {
+      "id": "three-body-brake-infinity",
+      "short": "Trisolaris · Q1",
+      "title": "Periodic orbits from rest",
+      "field": "Celestial mechanics",
+      "status": "active",
+      "summary": "Can three equal masses released from rest follow infinitely many inequivalent periodic orbits without collisions?",
+      "history": "Hristov, Hristova, Montgomery and Trettel posed this as the first of seven questions. Julien Dubiel’s project has already reported an affirmative answer.",
+      "result": "Our computer-assisted argument counts distinct least periods with the same number of alignments between stops. Formal verification in Lean remains incomplete.",
+      "source": "https://arxiv.org/html/2612.31057v1#S4",
+      "card": "https://arxiv.org/html/2612.31057v1#S4",
+      "first": "2026-12-23",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-23",
+          "attempts": 12,
+          "lemmas": 11,
+          "reviews": 2,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 6,
+          "lemmas": 5,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 2,
+          "lemmas": 2,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 7,
+          "lemmas": 2,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 5,
+          "lemmas": 1,
+          "reviews": 19,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 11,
+          "lemmas": 1,
+          "reviews": 2,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 2,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        }
+      ],
+      "attempts": 45,
+      "lemmas": 22,
+      "reviews": 23,
+      "accepted": 0
+    },
+    {
+      "id": "mse-3099983",
+      "short": "Math SE 3099983",
+      "title": "A 5 × 5 grid of squares",
+      "field": "Number theory",
+      "status": "active",
+      "summary": "Can two sets of five distinct nonnegative integers have all 25 cross-sums equal to perfect squares?",
+      "history": "Earlier examples include four rows and six columns. A fifth row must work with the same five columns as every other row. The two sets may overlap.",
+      "result": "In the second Dujella–Kazalicki–Petričević family we rule out a fifth entry whose square plus one is a rational square. The full grid question remains open here.",
+      "source": "https://math.stackexchange.com/questions/3099983/5-times-5-square-additive-set",
+      "card": "https://lefttosolve.com/p/mse-3099983",
+      "first": "2026-12-10",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-10",
+          "attempts": 2,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-11",
+          "attempts": 25,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-12",
+          "attempts": 49,
+          "lemmas": 3,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 6,
+          "lemmas": 4,
+          "reviews": 0,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 1,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 13,
+          "lemmas": 12,
+          "reviews": 0,
+          "accepted": 2
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 98,
+          "lemmas": 98,
+          "reviews": 11,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 2,
+          "lemmas": 2,
+          "reviews": 106,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 14,
+          "lemmas": 14,
+          "reviews": 9,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 18,
+          "lemmas": 15,
+          "reviews": 10,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 25,
+          "lemmas": 24,
+          "reviews": 17,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 23,
+          "lemmas": 23,
+          "reviews": 27,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 21,
+          "lemmas": 19,
+          "reviews": 31,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 19,
+          "lemmas": 19,
+          "reviews": 28,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 21,
+          "lemmas": 17,
+          "reviews": 17,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 20,
+          "lemmas": 16,
+          "reviews": 23,
+          "accepted": 0
+        }
+      ],
+      "attempts": 358,
+      "lemmas": 268,
+      "reviews": 279,
+      "accepted": 3
+    },
+    {
+      "id": "erdos-151",
+      "short": "Erdős #151",
+      "title": "Hitting every maximal clique",
+      "field": "Graph theory",
+      "status": "active",
+      "summary": "Can one meet every maximal clique of size at least two in an n-vertex graph using at most n − H(n) vertices?",
+      "history": "H(n) is the smallest independence number among triangle-free graphs on n vertices. The proposed bound uses that number even for graphs containing triangles.",
+      "result": "We bound how many vertices must lie outside every triangle in a hypothetical first counterexample selected under specific assumptions with H(n) = 14. We have no general proof.",
+      "source": "https://www.erdosproblems.com/151",
+      "card": "https://lefttosolve.com/p/Erdos151.erdos_151",
+      "first": "2026-12-12",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-12",
+          "attempts": 2,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 8,
+          "lemmas": 8,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 48,
+          "lemmas": 44,
+          "reviews": 0,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 11,
+          "lemmas": 10,
+          "reviews": 0,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 105,
+          "lemmas": 96,
+          "reviews": 29,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 104,
+          "lemmas": 103,
+          "reviews": 73,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 77,
+          "lemmas": 74,
+          "reviews": 54,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 18,
+          "lemmas": 17,
+          "reviews": 15,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 25,
+          "lemmas": 24,
+          "reviews": 53,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 22,
+          "lemmas": 21,
+          "reviews": 62,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 21,
+          "lemmas": 21,
+          "reviews": 110,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 20,
+          "lemmas": 20,
+          "reviews": 48,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 20,
+          "lemmas": 20,
+          "reviews": 20,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 20,
+          "lemmas": 11,
+          "reviews": 13,
+          "accepted": 0
+        }
+      ],
+      "attempts": 502,
+      "lemmas": 470,
+      "reviews": 477,
+      "accepted": 3
+    },
+    {
+      "id": "green-72",
+      "short": "Green #72",
+      "title": "No three in a line",
+      "field": "Discrete geometry",
+      "status": "active",
+      "summary": "Must every set of 2N points on a sufficiently large N × N grid contain a collinear triple?",
+      "history": "If triples are forbidden, each row and column holds at most two chosen points. A full configuration must attain that limit in every row and column.",
+      "result": "We tested constructions that exclude many slopes at once. A complete argument must handle every ordinary line on the same grid.",
+      "source": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=34",
+      "card": "https://lefttosolve.com/p/Green72.green_72",
+      "first": "2026-12-12",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-12",
+          "attempts": 1,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-14",
+          "attempts": 5,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 16,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 12,
+          "lemmas": 8,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 41,
+          "lemmas": 33,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-18",
+          "attempts": 51,
+          "lemmas": 50,
+          "reviews": 0,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 123,
+          "lemmas": 92,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 119,
+          "lemmas": 112,
+          "reviews": 150,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 135,
+          "lemmas": 123,
+          "reviews": 299,
+          "accepted": 2
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 81,
+          "lemmas": 72,
+          "reviews": 18,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 19,
+          "lemmas": 14,
+          "reviews": 5,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 22,
+          "lemmas": 21,
+          "reviews": 8,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 24,
+          "lemmas": 22,
+          "reviews": 87,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 20,
+          "lemmas": 15,
+          "reviews": 64,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 20,
+          "lemmas": 19,
+          "reviews": 22,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 21,
+          "lemmas": 21,
+          "reviews": 18,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 16,
+          "lemmas": 14,
+          "reviews": 23,
+          "accepted": 0
+        }
+      ],
+      "attempts": 726,
+      "lemmas": 617,
+      "reviews": 694,
+      "accepted": 4
+    },
+    {
+      "id": "a329230",
+      "short": "OEIS A329230",
+      "title": "A greedy walk around a circle",
+      "field": "Combinatorics",
+      "status": "active",
+      "summary": "Start at zero modulo n. At step t, prefer a new point t places ahead, then a new point t places behind. For which n are the first n locations all distinct?",
+      "history": "The proposed list consists of 3, 7 and all powers of two, including 1. The count includes the starting point. A repeat before full coverage rules out that size.",
+      "result": "We have studied the constraints forced by late backward steps. A global argument must enforce the order of all the earlier visits as well.",
+      "source": "https://oeis.org/A329230",
+      "card": "https://lefttosolve.com/p/oeis-a329230",
+      "first": "2026-12-10",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-10",
+          "attempts": 32,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-11",
+          "attempts": 273,
+          "lemmas": 11,
+          "reviews": 0,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-12",
+          "attempts": 111,
+          "lemmas": 105,
+          "reviews": 22,
+          "accepted": 2
+        },
+        {
+          "date": "2026-12-13",
+          "attempts": 85,
+          "lemmas": 84,
+          "reviews": 0,
+          "accepted": 6
+        },
+        {
+          "date": "2026-12-14",
+          "attempts": 214,
+          "lemmas": 201,
+          "reviews": 0,
+          "accepted": 5
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 100,
+          "lemmas": 81,
+          "reviews": 2,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 41,
+          "lemmas": 37,
+          "reviews": 1,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 31,
+          "lemmas": 26,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-18",
+          "attempts": 72,
+          "lemmas": 66,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 115,
+          "lemmas": 103,
+          "reviews": 0,
+          "accepted": 3
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 28,
+          "lemmas": 25,
+          "reviews": 82,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 2,
+          "lemmas": 2,
+          "reviews": 416,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 12,
+          "lemmas": 12,
+          "reviews": 6,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 18,
+          "lemmas": 18,
+          "reviews": 8,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 22,
+          "lemmas": 22,
+          "reviews": 18,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 22,
+          "lemmas": 22,
+          "reviews": 34,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 20,
+          "lemmas": 20,
+          "reviews": 128,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 19,
+          "lemmas": 18,
+          "reviews": 153,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 20,
+          "lemmas": 19,
+          "reviews": 20,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 14,
+          "lemmas": 14,
+          "reviews": 22,
+          "accepted": 0
+        }
+      ],
+      "attempts": 1251,
+      "lemmas": 886,
+      "reviews": 912,
+      "accepted": 17
+    },
+    {
+      "id": "a269304",
+      "short": "OEIS A269304",
+      "title": "When integer orbits merge",
+      "field": "Number theory",
+      "status": "active",
+      "summary": "Iterate f(n) = n + n/P⁺(n) + 1, where P⁺ is the largest prime factor and P⁺(1) = 1. Must every pair of positive starts eventually meet?",
+      "history": "The two sequences may arrive at the same number after different numbers of steps. A single meeting makes their remaining terms identical.",
+      "result": "In a finite computation, all starts from 1 through 336,798,559 reached 1,302,124,531. A uniform argument for arbitrary starts is still missing.",
+      "source": "https://oeis.org/A269304",
+      "card": "https://lefttosolve.com/p/oeis-a269304",
+      "first": "2026-12-12",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-12",
+          "attempts": 15,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 11,
+          "lemmas": 10,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 41,
+          "lemmas": 38,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-18",
+          "attempts": 36,
+          "lemmas": 36,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 8,
+          "lemmas": 7,
+          "reviews": 0,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 16,
+          "lemmas": 8,
+          "reviews": 25,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 196,
+          "lemmas": 184,
+          "reviews": 56,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 71,
+          "lemmas": 56,
+          "reviews": 26,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 19,
+          "lemmas": 12,
+          "reviews": 25,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 24,
+          "lemmas": 21,
+          "reviews": 118,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 23,
+          "lemmas": 21,
+          "reviews": 117,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 21,
+          "lemmas": 17,
+          "reviews": 76,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 20,
+          "lemmas": 16,
+          "reviews": 26,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 21,
+          "lemmas": 18,
+          "reviews": 24,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 18,
+          "lemmas": 16,
+          "reviews": 21,
+          "accepted": 0
+        }
+      ],
+      "attempts": 541,
+      "lemmas": 461,
+      "reviews": 514,
+      "accepted": 1
+    },
+    {
+      "id": "a262922",
+      "short": "OEIS A262922",
+      "title": "A recurrence controlled by the gcd",
+      "field": "Number theory",
+      "status": "active",
+      "summary": "Can a positive integer seed and an integer R ≥ 4 yield a sequence that eventually forms interleaved arithmetic progressions?",
+      "history": "At step m ≥ 2, divide by the gcd of m and the preceding term if it exceeds 1. Otherwise add m + R. The test is whether s(n + 2T) + s(n) = 2s(n + T) eventually for some integer T ≥ 1.",
+      "result": "Our work restricts patterns of additions and divisions that would have to repeat. The exclusions so far cover particular patterns.",
+      "source": "https://oeis.org/A262922",
+      "card": "https://lefttosolve.com/p/oeis-a262922",
+      "first": "2026-12-12",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-12",
+          "attempts": 1,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 10,
+          "lemmas": 10,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 38,
+          "lemmas": 36,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 7,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 108,
+          "lemmas": 96,
+          "reviews": 25,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 3,
+          "lemmas": 3,
+          "reviews": 84,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 10,
+          "lemmas": 10,
+          "reviews": 4,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 19,
+          "lemmas": 19,
+          "reviews": 14,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 21,
+          "lemmas": 21,
+          "reviews": 21,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 23,
+          "lemmas": 23,
+          "reviews": 32,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 20,
+          "lemmas": 20,
+          "reviews": 42,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 20,
+          "lemmas": 20,
+          "reviews": 35,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 20,
+          "lemmas": 19,
+          "reviews": 15,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 19,
+          "lemmas": 13,
+          "reviews": 20,
+          "accepted": 0
+        }
+      ],
+      "attempts": 320,
+      "lemmas": 291,
+      "reviews": 292,
+      "accepted": 0
+    },
+    {
+      "id": "mo-415350",
+      "short": "MathOverflow 415350",
+      "title": "A cube dividing x³ + 1",
+      "field": "Number theory",
+      "status": "active",
+      "summary": "Are there positive integers x, y and k with x³ + 1 = (x − k)y³ and k strictly smaller than x?",
+      "history": "Joe Shipman’s question turns on a strict inequality. For instance, (19³ + 1)/7³ = 20 gives a quotient larger than 19.",
+      "result": "We study how large a cube can divide the product (x + 1)(x² − x + 1). A witness must make the quotient strictly smaller than x.",
+      "source": "https://mathoverflow.net/questions/415350/simple-diophantine-equation",
+      "card": "https://lefttosolve.com/p/mo-415350",
+      "first": "2026-12-10",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-10",
+          "attempts": 2,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-11",
+          "attempts": 6,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-12",
+          "attempts": 50,
+          "lemmas": 47,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 11,
+          "lemmas": 8,
+          "reviews": 1,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 40,
+          "lemmas": 35,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-18",
+          "attempts": 46,
+          "lemmas": 46,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 75,
+          "lemmas": 64,
+          "reviews": 0,
+          "accepted": 2
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 32,
+          "lemmas": 6,
+          "reviews": 20,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 136,
+          "lemmas": 133,
+          "reviews": 249,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 79,
+          "lemmas": 79,
+          "reviews": 16,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 13,
+          "lemmas": 13,
+          "reviews": 11,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 23,
+          "lemmas": 23,
+          "reviews": 28,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 23,
+          "lemmas": 22,
+          "reviews": 39,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 21,
+          "lemmas": 20,
+          "reviews": 131,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 20,
+          "lemmas": 19,
+          "reviews": 23,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 21,
+          "lemmas": 21,
+          "reviews": 25,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 17,
+          "lemmas": 10,
+          "reviews": 14,
+          "accepted": 0
+        }
+      ],
+      "attempts": 616,
+      "lemmas": 547,
+      "reviews": 557,
+      "accepted": 3
+    },
+    {
+      "id": "erdos-647",
+      "short": "Erdős #647",
+      "title": "A bound on the divisor function",
+      "field": "Number theory",
+      "status": "active",
+      "summary": "Is there an integer n ≥ 25 such that m + τ(m) ≤ n + 2 for every positive m below n?",
+      "history": "Here τ(m) counts the positive divisors of m. The boundary case n = 24 passes the test, which explains why the strict lower limit matters.",
+      "result": "A finite certificate excludes all integers from 25 through 10,708,457,760,360,359. The next integer and all larger values lie outside that certificate.",
+      "source": "https://www.erdosproblems.com/647",
+      "card": "https://lefttosolve.com/p/Erdos647.erdos_647",
+      "first": "2026-12-12",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-12",
+          "attempts": 8,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 10,
+          "lemmas": 9,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 41,
+          "lemmas": 36,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 3,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 13,
+          "lemmas": 7,
+          "reviews": 9,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 10,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 11,
+          "lemmas": 11,
+          "reviews": 6,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 22,
+          "lemmas": 22,
+          "reviews": 8,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 24,
+          "lemmas": 24,
+          "reviews": 20,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 23,
+          "lemmas": 22,
+          "reviews": 26,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 21,
+          "lemmas": 19,
+          "reviews": 58,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 20,
+          "lemmas": 12,
+          "reviews": 36,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 20,
+          "lemmas": 20,
+          "reviews": 27,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 8,
+          "lemmas": 6,
+          "reviews": 9,
+          "accepted": 0
+        }
+      ],
+      "attempts": 226,
+      "lemmas": 191,
+      "reviews": 209,
+      "accepted": 0
+    },
+    {
+      "id": "erdos-661",
+      "short": "Erdős #661",
+      "title": "Distances between two point sets",
+      "field": "Discrete geometry",
+      "status": "on_hold",
+      "summary": "For all large n, can two disjoint sets of n points each in the plane determine only o(n/√log n) distinct distances between them?",
+      "history": "Only distances joining the two sets count. The little-o condition asks for a ratio tending to zero. A fixed improvement in the leading constant is insufficient.",
+      "result": "An external solution was reported and awaits assessment. We paused that search and separated our work on fixed centres and affine grids.",
+      "source": "https://www.erdosproblems.com/661",
+      "card": "https://lefttosolve.com/p/Erdos661.erdos_661",
+      "first": "2026-12-15",
+      "last": "2026-12-29",
+      "daily": [
+        {
+          "date": "2026-12-15",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 10,
+          "lemmas": 10,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 39,
+          "lemmas": 34,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-18",
+          "attempts": 28,
+          "lemmas": 28,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 79,
+          "lemmas": 69,
+          "reviews": 0,
+          "accepted": 2
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 59,
+          "lemmas": 52,
+          "reviews": 109,
+          "accepted": 1
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 222,
+          "lemmas": 211,
+          "reviews": 94,
+          "accepted": 2
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 94,
+          "lemmas": 84,
+          "reviews": 45,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-23",
+          "attempts": 20,
+          "lemmas": 17,
+          "reviews": 19,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-24",
+          "attempts": 23,
+          "lemmas": 23,
+          "reviews": 92,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-25",
+          "attempts": 22,
+          "lemmas": 22,
+          "reviews": 90,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-26",
+          "attempts": 21,
+          "lemmas": 21,
+          "reviews": 147,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-27",
+          "attempts": 19,
+          "lemmas": 18,
+          "reviews": 30,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-28",
+          "attempts": 21,
+          "lemmas": 19,
+          "reviews": 21,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-29",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 7,
+          "accepted": 0
+        }
+      ],
+      "attempts": 659,
+      "lemmas": 610,
+      "reviews": 654,
+      "accepted": 5
+    },
+    {
+      "id": "erdos-813",
+      "short": "Erdős #813",
+      "title": "Triangles in every set of seven",
+      "field": "Graph theory",
+      "status": "archived",
+      "summary": "If every seven vertices contain a triangle, how small can the largest clique be in a graph on n vertices?",
+      "history": "The question asks for power bounds with exponents strictly above one third and strictly below one half on the minimum possible clique number.",
+      "result": "We archived the question after identifying separate external results for the lower and upper bounds. We claim no solution credit.",
+      "source": "https://www.erdosproblems.com/813",
+      "card": "https://lefttosolve.com/p/Erdos813.erdos_813",
+      "first": "2026-12-12",
+      "last": "2026-12-22",
+      "daily": [
+        {
+          "date": "2026-12-12",
+          "attempts": 1,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-13",
+          "attempts": 1,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-15",
+          "attempts": 7,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-16",
+          "attempts": 14,
+          "lemmas": 12,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-17",
+          "attempts": 35,
+          "lemmas": 33,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-18",
+          "attempts": 11,
+          "lemmas": 8,
+          "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-19",
+          "attempts": 82,
+          "lemmas": 65,
+          "reviews": 0,
+          "accepted": 2
+        },
+        {
+          "date": "2026-12-20",
+          "attempts": 133,
+          "lemmas": 54,
+          "reviews": 61,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-21",
+          "attempts": 3,
+          "lemmas": 0,
+          "reviews": 140,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-22",
+          "attempts": 1,
+          "lemmas": 1,
+          "reviews": 1,
+          "accepted": 0
+        }
+      ],
+      "attempts": 288,
+      "lemmas": 173,
+      "reviews": 202,
+      "accepted": 2
+    },
+    {
+      "id": "hadamard-2676",
+      "short": "Order 2676",
+      "title": "A Hadamard matrix of order 2676",
+      "field": "Combinatorics",
+      "status": "closed_external",
+      "summary": "Does a 2676 × 2676 matrix of signs exist whose distinct rows are pairwise orthogonal?",
+      "history": "The full Hadamard conjecture ranges over every positive multiple of four. This project considered one order only.",
+      "result": "We checked an external construction by 1tomaszmiller, comparing all 3,579,150 pairs of rows and the same number of column pairs. This closed the fixed case before the current activity log began.",
+      "source": "https://lefttosolve.com/api/desk/board?problem=Hadamard.HadamardConjecture&since=1740096",
+      "card": "https://lefttosolve.com/p/Hadamard.HadamardConjecture",
+      "first": null,
+      "last": null,
+      "daily": [],
+      "attempts": 0,
+      "lemmas": 0,
+      "reviews": 0,
+      "accepted": 0
+    },
+    {
+      "id": "a077408",
+      "short": "OEIS A077408",
+      "title": "Reverse and add in base three",
+      "field": "Number theory",
+      "status": "pilot",
+      "summary": "Starting at 103 in decimal, repeatedly add the number obtained by reversing its base-three digits. Can a palindrome ever appear?",
+      "history": "The historical pilot studied this starting value alone. Finding the smallest possible starting value was outside its scope.",
+      "result": "A finite prefix and a reduction were studied. The pilot ended without a proof for every step.",
+      "source": "https://oeis.org/A077408",
+      "card": "https://lefttosolve.com/p/OeisA77408.conjecture",
+      "first": "2026-12-11",
+      "last": "2026-12-11",
+      "daily": [
+        {
+          "date": "2026-12-11",
+          "attempts": 6,
+          "lemmas": 0,
+          "reviews": 0,
+          "accepted": 0
+        }
+      ],
+      "attempts": 6,
+      "lemmas": 0,
+      "reviews": 0,
+      "accepted": 0
+    }
+  ],
+  "definitions": {
+    "attempts": "Completed research passes with evidence. Includes partial results and unsuccessful mathematical attempts. Excludes blocked, administrative and review-only work.",
+    "lemmas": "Research reports tagged as lemmas that received a positive project review and have no recorded dispute. Several reports can concern the same mathematical statement.",
+    "reviews": "Recorded project review decisions, including negative decisions and findings classified as already known. These are internal checks.",
+    "accepted": "Reviewed lemma reports explicitly accepted for reuse within their stated scope.",
+    "daily": "UTC completion dates. Lemmas and acceptances are grouped by the date of the original report, using review status at the snapshot. Zero counts may predate the log.",
+    "status": "Status in this research programme. Active means in scope, without implying continuous work. External closures receive no project credit."
+  }
+}

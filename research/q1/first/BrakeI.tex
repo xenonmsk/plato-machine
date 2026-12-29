@@ -1,0 +1,1461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=16pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,needspace}
+\definecolor{ink}{RGB}{15,75,82}
+\definecolor{muted}{RGB}{63,83,92}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Reversible flights in the equal-mass three-body problem. I. Brake orbits and exact counts in a binary subsystem},
+pdfsubject={Computer-assisted dynamics and Newtonian gravitation},pdfauthor={Plato machine},pdfkeywords={brake orbits, Newtonian three-body problem, symbolic dynamics, validated numerics}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\rheadtext}[1]{{\small\sffamily\color{muted}#1}}
+\fancyhead[L]{\rheadtext{Reversible flights in the equal-mass three-body problem}}
+\fancyhead[R]{\rheadtext{I\quad Brake orbits}}
+\fancyfoot[L]{\rheadtext{\href{https://github.com/xenonmsk/plato-machine/tree/main/research/q1}{Plato machine\quad / \quad Data and verification code}}}
+\fancyfoot[R]{\rheadtext{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Isec}[1]{\Needspace{6\baselineskip}\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\Itopic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mynorm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\upper}[1]{\left|#1\right|_*}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7.5pt plus 1pt minus 1pt}
+\emergencystretch=1.3em
+\linespread{1.035}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000
+\begin{document}
+\thispagestyle{opening}
+{\noindent\sffamily\color{ink}\bfseries CELESTIAL MECHANICS\hfill PART I\par}
+\smallskip\hrule\vspace{13pt}
+{\noindent\large Reversible flights in the equal-mass three-body problem\par}
+\vspace{6pt}
+{\noindent\fontsize{22}{25}\selectfont\bfseries
+Brake orbits and exact counts\\in a binary subsystem\par}
+\vspace{7pt}
+{\noindent\sffamily\color{muted}\small
+\href{https://platomachine.ru/three-body/}{\bfseries Plato machine}\quad / \quad Research preprint
+\hfill 29 December 2026\par}
+\vspace{8pt}
+
+\noindent\textbf{Abstract.}
+We give a computer-assisted construction of a compact collision-free
+subsystem of the planar
+Newtonian three-body problem. A section of its reduced flow carries
+a uniformly hyperbolic binary shift. Every primitive binary necklace
+of length $d$ with a reflection axis gives a periodic orbit with
+$7d$ syzygies between stops and two inequivalent brake triangles.
+We count these classes exactly, recover the binary code from raw
+syzygies and bound the Hausdorff dimension of the reduced return set.
+The construction persists for masses near equality. Eight local
+boundary-value problems suffice for every $d$.
+
+\Isec{Counting motions at a fixed number of syzygies}\label{I:intro}
+With unit masses and gravitational constant one, write $v_i=\dot q_i$ and
+\begin{equation}\label{I:newton}
+ \dot v_i=\sum_{j\ne i}\frac{q_j-q_i}{|q_j-q_i|^3},
+ \qquad q_i\in\R^2,\quad i=1,2,3 .
+\end{equation}
+We seek classical collision-free motions on $\R$. A \emph{brake}
+is an instant with $v_1=v_2=v_3=0$ in an inertial frame. A \emph{syzygy}
+is a collinear instant. We count distinct times even when consecutive
+events have the same middle body.
+
+Choose the centre of mass as origin and fix the energy $E=K-U=-1$,
+where $K=\tfrac12\sum_i |v_i|^2$ and $U=\sum_{i<j}|q_i-q_j|^{-1}$.
+A brake forces negative energy and zero linear and angular momenta. Write $P$ for the least positive period
+of all three \emph{labelled positions}. To count physical classes we
+identify two motions related by
+\begin{equation}\label{I:equivalence}
+ \widetilde q_i(t)=c+\lambda Oq_{\pi(i)}(b+\epsilon t/\lambda^{3/2}),
+ \quad \lambda>0,\quad O\in O(2),\quad \pi\in S_3,\quad \epsilon=\pm1 ,
+\end{equation}
+with all choices fixed for the whole motion. The invariant clock is
+$P|E|^{3/2}$. At our normalization $\lambda=1$.
+
+A nonconstant periodic motion has a least period because its period
+subgroup is closed and proper. Reflection about any brake preserves
+the positions by uniqueness. If there is a brake at zero, evenness and
+periodicity give another at $P/2$. Conversely, the product of two time
+reflections is a period translation. Thus these are the only two brake
+phases. In particular the number of syzygies between consecutive brakes
+is intrinsic and is preserved by \eqref{I:equivalence}.
+
+\begin{theorem}[Physical counts, computer-assisted]\label{I:count}
+For every integer $d\ge1$ there are at least
+\begin{equation}\label{I:necklace}
+ C_d=\frac12\sum_{e\mid d}\mu(d/e)
+       \left(2^{\lceil e/2\rceil}+2^{1+\lfloor e/2\rfloor}\right)
+\end{equation}
+physical classes with exactly $7d$ transverse syzygies between consecutive
+brakes. The subsystem has exactly $C_d$ such classes and $2C_d$
+distinct normalized brake triangles. The witnesses satisfy
+\[
+ 18.8344d<P<18.835d,\qquad
+ \inf_{t,i\ne j}|q_i(t)-q_j(t)|>1/20000 .
+\]
+\end{theorem}
+
+Here $\mu$ is the Möbius function. In particular, there are infinitely
+many collision-free periodic brake orbits for three equal masses.
+A normalized triangle is a shape modulo plane similarities and
+permutations, represented in the Anosova domain of \cite[\S5]{I:survey}.
+The first twelve class counts are $2$, $1$, $2$, $3$, $6$, $7$, $14$, $18$,
+$28$, $39$, $62$ and $81$. For odd $d$ the leading term is
+$2^{(d+1)/2}$, for even $d$ it is $3\cdot2^{d/2-1}$, and the error
+in either case is $O(d\,2^{d/4})$ since a proper divisor is at most
+$d/2$. Thus the exponential rate per syzygy along $k=7d$ is
+$(\log 2)/14$ for this family. For example, $d=203$ gives
+$2^{102}-32782$ classes at $1421$ events. Separating period values
+requires a further argument, given in Part~II \cite{I:partII}.
+
+\begin{theorem}[Dynamics and robustness]\label{I:dyn}
+After quotienting by plane isometries and relabelling, the coded flow is
+a suspension of the two-sided binary shift with a positive Hölder roof.
+The corresponding return on a four-dimensional section is uniformly
+hyperbolic along the coded set, with stable and unstable dimensions two.
+If $h$ denotes the entropy of the time-one map of this suspension and
+$M(P_0)$ counts its physical brake classes with $P\le P_0$, then
+\[
+ 0.03680163835<h<0.03680163883,\qquad
+ M(P_0)\asymp \exp(hP_0/2).
+\]
+For each ordered mass triple in some neighbourhood of $(1,1,1)$ there
+is a corresponding subsystem with the same counting formula, period
+window, clearance and hyperbolicity. Relabelling then carries the masses
+with their bodies. No numerical radius for the neighbourhood is asserted.
+\end{theorem}
+
+\Itopic{Relation to other work}
+Question~1 of Hristov, Hristova, Montgomery and Trettel
+\cite[\S\S 4, 8]{I:survey} asks for the infinitude asserted in
+Theorem~\ref{I:count}. Their numerical counts concern syzygies per half
+period. In our units the crossing time in their Appendix~B is
+$\tau=3^{5/2}/2^{3/2}$. Their cut-off $P/\tau=14.52$
+corresponds to $80.0248<P<80.0249$. At $k=28$ the three classes
+given here have $P<75.34$. At $k=35$ all six classes, accounting for
+twelve brake triangles, have $94.172<P<94.175$. Thus the latter
+six lie beyond that search window. The inequality does not establish
+novelty relative to other catalogues. We make no estimate for $k$
+outside the multiples of seven. The two numerical starting examples came from rows
+6--7 and 8--9 of the 24,582-launch table of Hristov and collaborators
+\cite{I:catalogue}. We verify the eight new boundary-value witnesses
+directly, without assuming exactness of any catalogue entry.
+
+The public account of Julien Dubiel's project \cite{I:dubiel}, dated
+24 December 2026, explicitly answered the existence question. It
+credits Claude and dates work on the collection to 22--24 December.
+The Coq theorem
+\texttt{chutes\_libres\_periodiques} in Result IX was recorded on
+25 December. It supplies collision-free periodic motions with
+$265+16n$ collinear instants between successive stops. The reflection
+argument above distinguishes the classes. The same project treats
+bounded aperiodic motions, ordered packets of $265+16e$ events and
+a binary coding at $265+578m$ events. Theorem~2(b) of the
+accompanying brake-orbit paper explicitly gives at least $2^m$
+physical classes there. Its proof combines the verified code with
+a separate argument reading repeated labels from a distinguished end.
+The separate interval proof of Result IX, Theorem A, gives existence
+for every count at least 17. Result XII prescribes a word up to
+cancellation of consecutive equal pairs. Section~\ref{I:axes}
+distinguishes our orbits from two specific families of Result IX.
+
+Our first argument, based on the first Euler entry of the centrally
+symmetric catalogue \cite{I:euler}, is recorded on 23 December 2026
+(UTC). The example and Takimoto's finite existence certificate A01
+\cite{I:takimoto} predate that work. The present eight-flight
+construction is a different proof, recorded on 28 December and revised
+on 29 December. Our internal chronology cannot settle the order of
+discovery. We claim no priority for infinitude or exponential growth
+of orbit counts.
+
+The construction is related to reversible covering arguments
+\cite{I:WZ} and weakly coupled discrete Lagrangians \cite{I:BT}.
+We prove the needed inequalities at the given physical parameters.
+The realization of reduced homotopy classes in \cite{I:MM} uses nonzero
+angular momentum. Here the path from one brake to the next is retraced,
+and repeated syzygy labels carry essential information. The entropy
+criterion in \cite{I:HLT} involves a saddle family with strongly
+transverse intersections. We work directly with matched flights,
+independently of local twist calculations near a single orbit.
+For instance, if the linear part acts by $(z,u)\mapsto
+(e^{\mathrm i\theta}z,\Lambda u)$ in centre and expanding coordinates,
+the term $|z|^2u$ in the expanding equation is resonant. We make no
+assumption that such terms can be removed.
+
+\Itopic{Disclosure on AI Use}
+The Plato machine project used AI systems, including OpenAI Codex,
+for mathematical construction, symbolic arguments, programming,
+numerical verification, literature comparison, internal critical
+reading and preparation of the manuscript. The eight shooting
+witnesses are checked by the supplied interval program. The auxiliary
+checks in Section~\ref{I:independent} use separate arithmetic for the
+geometry and times and share the physical equations and witness data.
+The two types of verification are distinguished throughout.
+
+\Itopic{Proof structure}
+Section~\ref{I:flights} states the finite estimates. Sections
+\ref{I:glue}--\ref{I:axes} deduce the coding and exact physical count.
+Sections \ref{I:hyper}--\ref{I:perturb} give its dynamical consequences.
+Sections \ref{I:ode}--\ref{I:checks} prove the flight estimates,
+including the interpretation of the supplied numerical checks. The
+proof is computer-assisted, with the arithmetic assumptions stated in
+Section~\ref{I:checks}. Section~\ref{I:quant} sharpens the dimension
+and contraction bounds using further entries of the same certificate.
+Section~\ref{I:independent} gives a second calculation of geometry
+and flight times conditional on the shooting zeros. Neither argument
+claims a full proof-assistant verification.
+
+\Isec{Eight local flights}\label{I:flights}
+\Itopic{A section with a physical test}
+Set $D=\sum_i q_i\cdot v_i$. Euler's identity for the potential gives
+\begin{equation}\label{I:virial}
+ \dot D=2K-U=K-1.
+\end{equation}
+We call an instant a \emph{marker} if
+\[
+ D=0,\qquad \max_i|v_i|<10^{-3}.
+\]
+Every brake is a marker. This speed restriction will distinguish the
+chosen returns from other zeros of $D$.
+
+At a marker in our construction take the longest side as base, its
+end nearer the third vertex on the right, and the third vertex above
+it. Call this the canonical order. Let the base length be $l$ and the
+third vertex in unit-base coordinates be $x=(x_1,x_2)$. In the chosen
+frame, with $e_1=(1,0)$,
+\[
+ (q_1,q_2,q_3)=l(-e_1/2-x/3,\,e_1/2-x/3,\,2x/3).
+\]
+Take $p=lv_3$ with components in the same frame. These are components
+of an inertial velocity. The equations for total momentum, $D$ and
+angular momentum give
+\[
+ (lv_1,lv_2,lv_3)=(u,-u-p,p),\qquad
+ u=((x_1-\tfrac12)p_1+x_2p_2,\ (x_1-\tfrac12)p_2-x_2p_1).
+\]
+Indeed, pairing the three scaled velocities with the uncentred unit
+positions by dot and cross products gives the two components of $u$.
+Writing $U_0=1+|x-e_1/2|^{-1}+|x+e_1/2|^{-1}$ and
+$K_0=|u|^2+|p|^2+u\cdot p$, the branch used is
+\begin{equation}\label{I:root}
+ l^2-U_0l+K_0=0,\qquad
+ l=\tfrac12\left(U_0+\sqrt{U_0^2-4K_0}\right).
+\end{equation}
+Thus $p=0$ means simultaneous rest.
+
+The phase quotient uses only plane isometries and simultaneous
+permutations. Translation of the time origin and time reversal enter
+\eqref{I:equivalence} only for classifying whole motions. Fixing
+centre of mass and total momentum removes four of the twelve
+Cartesian coordinates. Energy, angular momentum and $D$ impose three
+more scalar constraints. The angular momentum and dilation equations solve for $u$, and the energy
+equation has nonzero scale derivative $2l-U_0$ in \eqref{I:root}.
+Fixing the rotation of the base leaves the four coordinates $(x,p)$.
+The remaining discrete choices are locally constant, since the side
+order is strict and the height nonzero. No nonidentity spatial symmetry
+with a relabelling can stabilize a scalene marker. By uniqueness,
+this is true also at every phase along the same trajectory, since
+a stabilizer would persist up to the marker.
+
+\Itopic{How a leg is indexed}
+A block goes from a marker of type $Y$ through one of type $X$ to
+another $Y$. Its binary symbol $s$ is read at $X$. Between adjacent
+blocks the shared $Y$ is called a switch when their symbols differ.
+Each basic flight goes from $X$ to $Y$. Its index $sab$ comprises the
+symbol, the switch flag on the side of that flight, and the switch
+flag on the opposite side. Both flags are bits. Use closed axis-aligned
+shape rectangles
+\[
+ X_{sab}=X_{sba},\qquad Y_{s0}=Y_s,\qquad Y_{s1}=Y_* .
+\]
+The four input coordinates are $\alpha=(x,y)\in X_{sab}\times Y_{sa}$.
+The centres and radii are the second and third lines of the corresponding
+witness file, interpreted as binary64 numbers. The following enclosing
+ranges suffice to recognize the markers.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Patch & First coordinate & Second coordinate\\
+\midrule
+$X$ with $s=0$ & $(.19813,.199)$ & $(.138,.139)$\\
+$X$ with $s=1$ & $(.198,.19811)$ & $(.138,.139)$\\
+$Y$ & $(.00004,.00006)$ & $(.865,.8652)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All these triangles are scalene with the specified longest side. For
+example even $(.5+.00006)^2+.8652^2<1$. The two radii at each end are
+equal, approximately $10^{-10}$ at $X$ and $2\cdot10^{-9}$ at $Y$.
+Denote the actual four radii by $w_1,\ldots,w_4$ and use the norm
+$\max_i|z_i|/w_i$ for shape differences.
+
+\begin{theorem}[Flight theorem, computer-assisted]\label{I:flight}
+The following properties hold on the eight closed products just defined.
+
+\smallskip\noindent
+\textnormal{\textbf{A. Physical data.}}
+Each product has a smooth choice of flight on a neighbourhood of the
+product, from the marker at $x$ to the marker at $y$, with the branch
+\eqref{I:root} at both ends. There is no interior marker. At each end
+$\lVert p\rVert_\infty<10^{-4}$. All mutual distances exceed
+$5.48\cdot10^{-5}$. Each flight has seven simple interior syzygies.
+The duration $\tau$ and successive middle-body labels in the initial
+$X$ order obey
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$s$ & $\tau\in(l_s,u_s)$ & raw labels\\
+\midrule
+0 & $(9.41733204,9.41733216)$ & 3232132\\
+1 & $(9.41735040,9.41735052)$ & 3231231\\
+\bottomrule
+\end{tabular}
+\end{center}
+The canonical order at $Y$ in terms of that at $X$ is
+$(1,3,2)$ for $0$ and $(2,3,1)$ for $1$.
+
+\smallskip\noindent
+\textnormal{\textbf{B. Matching.}}
+Write $G^X_{sab}=-p_X$ and $G^Y_{sab}=p_Y$ in the respective
+canonical frames. For each of the three expressions
+\begin{align*}
+ \text{at }X\quad &G^X_{sab}(x,y)+G^X_{sba}(x,y'),\\
+ \text{at }Y_s\quad &G^Y_{s0b}(x,y),\\
+ \text{at }Y_*\quad &G^Y_{s1b}(x,y)+G^Y_{(1-s)1c}(x',y),
+\end{align*}
+the component corresponding to a coordinate of the indicated vertex is
+negative on its lower face and positive on its upper face, with magnitude
+greater than $2.11\cdot10^{-9}$. This holds for all allowable bits
+and all other arguments independently in their rectangles, including
+$y,y'$ in a pair of identical types.
+
+\smallskip\noindent
+\textnormal{\textbf{C. Action.}}
+The abbreviated action $A$ of a leg equals $2\tau$ and
+$\nabla A=(G^X,G^Y)$. Its Hessian $H$ is symmetric and satisfies
+\begin{equation}\label{I:row}
+ H_{ii}-\sum_{j\ne i}|H_{ij}|\,w_j/w_i>1.1365,\qquad
+ \sum_j |H_{ij}|\,w_j/w_i<32.115 .
+\end{equation}
+In particular $1.1365\,I<H<32.115\,I$ as quadratic forms.
+Reversal interchanges the arguments of the action.
+
+\smallskip\noindent
+\textnormal{\textbf{D. Interaction.}}
+If $i'$ denotes the other coordinate at the same vertex as $i$, then
+\begin{equation}\label{I:couple}
+ 23\sum_{j\ \mathrm{at\ the\ opposite\ end}}|H_{ij}|w_j
+       < H_{ii}w_i-|H_{ii'}|w_{i'} .
+\end{equation}
+
+\smallskip\noindent
+\textnormal{\textbf{E. Physical transitions.}}
+Use the max norm with components divided by the entries of
+\[
+ W_X=(34,7,1000,257),\qquad W_Y=(876,47,1000,53)
+\]
+in the chart $(x_1,x_2,p_1,p_2)$. For sufficiently close valid
+departures the marked passage has Lipschitz bounds $1\,500\,000$
+from $X$ to $Y$ and $38\,000\,000$ from $Y$ to $X$. The comparison
+radius can be taken uniform over all eight families.
+\end{theorem}
+
+The proof occupies Sections \ref{I:ode}--\ref{I:checks}.
+The distinction between the two sorts of weights matters. The $w_i$
+measure positions in a specified rectangle. The $W$'s measure phases
+that may come from different rectangles.
+
+
+\Isec{Matching words and lifting the motions}\label{I:glue}
+For a binary word write consecutive markers as
+\[
+   \cdots,Y_i,\ X_i,\ Y_{i+1},\ X_{i+1},\ Y_{i+2},\cdots
+\]
+with symbol $s_i$ at $X_i$. For a finite string of whole blocks take
+both exterior $Y$'s ordinary. At each interior $Y_i$ put
+$a_i=|s_{i-1}-s_i|$, with zero for either exterior flag.
+The legs incident to $X_i$ are
+\begin{equation}\label{I:flags}
+ Y_i \ \xrightarrow{\ \mathrm{reverse}\ (s_i,a_i,a_{i+1})\ }\ X_i
+ \ \xrightarrow{\ (s_i,a_{i+1},a_i)\ }\ Y_{i+1}.
+\end{equation}
+This explains the need for the interchange of flags at $X_i$.
+If an end of a trip is instead at $X$, give its missing side the
+flag of the retained side. The two identical types in the paired
+face test can take equal $Y$ arguments, proving the outward sign
+for that single residual. This convention handles truncations at
+either or both ends, provided there is at least one leg.
+
+On the product of the vertex rectangles sum the leg actions.
+Denote this function by $\calA$, and its gradient by $G$. At an
+ordinary interior $Y$ the two separate face signs add. At a switch
+we use the tested sum. Thus all coordinate faces point strictly
+outwards for $G$. A minimum exists and cannot lie on a face. It is an
+interior zero of $G$. Summing the quadratic bounds in
+Theorem~\ref{I:flight} over legs gives
+\begin{equation}\label{I:chainH}
+   1.1365\,I < \calA'' < 64.23\,I ,
+\end{equation}
+because each vertex occurs once or twice. The minimum is unique.
+Prescribing either terminal shape in its closed rectangle preserves
+the same face signs in every free variable, and the Hessian on the
+free variables is a principal submatrix. The resulting minimum and
+its value vary smoothly with the prescribed shape by the implicit
+function theorem. All local actions have bounded third derivatives
+on their rectangles, uniformly over the eight choices.
+
+\Itopic{The physical join}
+For a reversed leg the incoming velocity at $X$ is the negative of
+the original velocity there. Hence $-p_X^{\rm left}-p_X^{\rm right}=0$
+is exactly the velocity balance in the canonical frame. At $Y$ the
+equation is $p_Y^{\rm left}+p_Y^{\rm right}=0$. The common shape and
+opposite original momenta give the same scale in \eqref{I:root}.
+The formulas for all velocities now give equality of the full states
+after alignment. Starting from one representative, use the unique
+canonical alignment to put the \emph{whole} next leg into the current
+physical frame with the current labelling. Induction gives a single
+labelled solution of \eqref{I:newton}. The identifications choose the
+representatives of successive legs. They never permute the bodies of
+a solution at an intermediate time.
+
+A free outer vertex has a single residual, so it is a brake. Time
+reflection about the second brake retraces the same inertial positions
+with the same labels. A second reflection gives a period, with no
+condition on the angle accumulated during the outward journey. By
+Theorem~\ref{I:flight}C the value of $\calA$ is exactly the reflected
+period, which may be a multiple of the least period.
+
+\Itopic{A short proof of infinitude}
+Take all $2^n$ strings of $n$ whole blocks. Starting at the initial
+brake, one recovers the ordered marker list intrinsically, including
+every $X$ symbol. The two brake phases account for at most two
+different strings of this fixed length per class. Reading from a
+given brake in the opposite direction gives exactly the same
+positions. Thus there are at least $2^{n-1}$ classes with a period
+below $37.67n$. Even the convexity input can be omitted in this
+argument, since one interior minimum for each string suffices.
+
+\begin{lemma}[Decay]\label{I:decay}
+Compare two stationary chains where the incident types coincide.
+At a matched vertex let $e_i$ be the norm of its shape difference in
+units of the two radii. Then
+\begin{equation}\label{I:decayineq}
+ e_i\le \eta\max(e_{i-1},e_{i+1}),\qquad \eta=1/23,
+\end{equation}
+using only existing neighbours at a free end. The same estimate
+holds for a solution of the linearized stationary equations.
+\end{lemma}
+\begin{proof}
+Integrate the appropriate Hessian rows along the segment between the two
+sets of shapes in their common boxes. For the component attaining the
+maximum $e_i$, the diagonal times its radius, less the absolute value of
+the other same-vertex coefficient times its radius, is positive by
+\eqref{I:row}. By \eqref{I:couple}, after summing incident rows, this
+quantity exceeds $23$ times the weighted sum from the other vertices.
+The inequalities survive averaging by the triangle inequality.
+Subtract the two stationarity equations and use these bounds. The
+linearized version uses the same rows at a single point.
+\end{proof}
+
+\Itopic{Bilateral codes}
+For $s\in\Sigma=\{0,1\}^{\Z}$ use \eqref{I:flags} on the whole line
+and denote the local sums of the two residuals at each vertex by $G$.
+No infinite sum of actions is needed. In the complete metric given by
+the supremum of normalized shape differences, the map
+\[
+   z\ \longmapsto\ \operatorname{clamp}(z-G(z)/65)
+\]
+is a contraction. Indeed the row diagonal of the derivative of
+$z-G(z)/65$ is nonnegative by the upper bound in \eqref{I:row},
+and its weighted absolute row sum is at most $1-1.1365/65$ by the
+lower bound. This calculation is local even on the whole line.
+Coordinatewise projection to the intervals is nonexpanding.
+Part B excludes every boundary coordinate of a fixed point.
+This gives a unique matched chain in the specified boxes.
+
+One can lift the chain forward and backward from any chosen marker.
+Each leg takes more than $9.4172$ units of physical time. All lifted
+states belong to the union of the eight compact flight families
+and their reversals, including all orthogonal images and relabellings.
+Consequently the motions exist on the entire line and are uniformly
+bounded and separated from collision.
+
+Let $b(s)$ be the normalized phase at $Y_0$ and let $f(s)$ denote the
+time to $Y_1$. Both are Hölder in the usual exponential metric on codes.
+Indeed, agreement on $[-m,m]$ fixes all incident types on the central
+vertices up to at least $m-2$ legs in each direction from the block
+$Y_0 X_0 Y_1$ for $m\ge3$. Repeated application of \eqref{I:decayineq}
+gives $O(\eta^{m-2})$ discrepancies at those three vertices, since
+normalized differences in a common box are at most two. Smoothness of
+the finite flight families gives the claim.
+
+Write $\sigma$ for the left shift. Uniqueness identifies the next
+$Y$ phase with $b(\sigma s)$. In the symmetry quotient the map
+\begin{equation}\label{I:suspension}
+ (s,t)\longmapsto\Phi_t b(s),\quad 0\le t\le f(s),\qquad
+ (s,f(s))\sim(\sigma s,0)
+\end{equation}
+is a conjugacy onto its image. It is continuous, and taking
+$0\le t<f(s)$, the most recent $Y$ marker determines $t$. The
+trajectory in both time directions recovers every bit by the disjoint
+$X$ ranges. This proves injectivity, and compactness gives the
+continuous inverse. Here $\Phi$ is physical flow in the quotient.
+In particular no assertion about missing returns is made for zeros
+of $D$ outside the speed test.
+
+
+\Isec{From reflection axes to physical classes}\label{I:axes}
+Reversing a trajectory at $Y_0$ replaces $s_k$ by $s_{-1-k}$.
+At $X_0$ it replaces $s_k$ by $s_{-k}$. In both cases the vertex
+boxes are the reflected boxes, and the legs in \eqref{I:flags} are
+traversed in reverse. Uniqueness of the matched chain implies that a
+code invariant under the corresponding reflection has zero momentum
+at the fixed marker. Indeed the two velocities at the same scalene
+canonical shape are negatives of each other and must agree. Conversely
+a brake belongs to the marker list, and uniqueness for
+\eqref{I:newton} gives the indicated reflection of its code.
+
+A word of length $d$ is \emph{primitive} when its periodic extension
+has least symbolic period $d$. Suppose $s$ is such an extension and
+is invariant under one of the reflections after choosing an origin. Number all markers
+by the integers, with $Y_i$ numbered $2i$ and $X_i$ numbered $2i+1$.
+If the axis is at marker $j$, the condition is
+$s_k=s_{j-1-k}$. The same relation holds at marker $j+d$.
+The $d$ legs between the two brakes therefore reflect to a labelled
+period of $2d$ legs. A smaller positive labelled period would preserve
+the ordered intrinsic markers and their types, inducing a shift by
+$2r$ markers with $0<r<d$. This would give a smaller symbolic period.
+Thus the constructed period is least. Its half contains exactly $7d$
+syzygies by Theorem~\ref{I:flight}A. The time bounds follow by adding
+the $2d$ durations. Conversely a labelled periodic brake motion in
+the subsystem must have a periodic code with one of these axes.
+
+Two such codes related by a shift determine a single physical class.
+The matching is unique, and a canonical phase determines the lifted
+trajectory up to a fixed isometry and relabelling by uniqueness of
+\eqref{I:newton}. Conversely, equivalence preserves the intrinsic
+marker list up to a shift and possibly reversal. The scale has already
+been fixed. For a reflection-invariant necklace the reverse is another
+shift. This proves a bijection with primitive binary necklaces admitting
+a reflection, where a necklace is a word modulo cyclic rotation.
+
+For indexed words of period dividing $d$, the two reflections at
+$Y_0$ and $X_0$ fix respectively
+\[
+ 2^{\lceil d/2\rceil},\qquad 2^{1+\lfloor d/2\rfloor}
+\]
+words, by counting orbits of their index involutions modulo $d$.
+Both tests descend unchanged to every divisor $e\mid d$. Möbius
+inversion gives the two terms of \eqref{I:necklace} before division
+by two. In a primitive necklace two different reflection constants
+modulo $d$ are impossible, because composing the reflections gives a
+nonidentity shift. Moving the index origin by one changes this
+constant by two modulo $d$. Thus a primitive reflective necklace
+contributes two indexed tests in total, one of each type for odd $d$,
+or two of just one type for even $d$. This also handles $d=1$,
+where both tests apply to the same indexed word, and $d=2$, where
+the alternating necklace has only $X$ axes. A word with a single
+exceptional bit proves $C_d>0$ for $d\ge2$.
+
+\Itopic{Two distinct starting triangles}
+If the two brake triangles of a primitive reflective orbit were similar
+up to a fixed relabelling, their energy at rest would force unit scale.
+With all velocities zero the phases would agree in the spatial
+quotient. By uniqueness $P/2$ would then be a period in that quotient,
+shifting the intrinsic list by $d$ legs. For odd $d$ this interchanges
+the disjoint $X$ and $Y$ patches. For even $d$ it shifts the binary
+word by $d/2$ places. Both are impossible. Both canonical brake shapes are
+interior points of the equal-mass Anosova domain since the markers
+are scalene and noncollinear. A normalized triangle at rest determines
+the whole physical class by energy normalization and uniqueness.
+Consequently different classes share no starting point, and the
+number of normalized brake starts is exactly $2C_d$ in the subsystem.
+This proves Theorem~\ref{I:count}.
+
+For example, the primitive word $01$ gives a trip from a brake in
+$X_{011}$ through $Y_*$ to a brake in $X_{111}$. There are fourteen
+syzygies on the trip. A count that started only at $Y$ brakes
+would miss this entire class.
+
+\Itopic{The physical labels}
+Write the $X$ labels in the $Y$ frame using the inverse of the order
+permutation in Theorem~\ref{I:flight}A. Seven simple crossings reverse
+the labelled area sign. The permutation for bit zero is odd, so it
+restores the positive orientation without a frame reflection.
+For bit one the permutation is even, and the frame must be reflected.
+This agrees with the determinants of the two sign operations in
+\eqref{I:read}. The two outward words become
+$2323123$ and $2123123$. Both legs at the same $X$ use the same
+permutation independently of the flags. Hence each $YXY$ block
+restores the original $Y$ labelling. In a single fixed labelling,
+from a canonical $Y$ origin, its seven reversed and seven forward
+syzygies form the packets
+\begin{equation}\label{I:packets}
+ B_0=3213232\,2323123,\qquad B_1=3213212\,2123123.
+\end{equation}
+Every occurrence of $33$ in a bi-infinite concatenation is a packet
+boundary and every boundary has that mark. Each packet has a single
+internal double, $22$, at its centre. With an arbitrary labelling we
+can still tell the two types apart. The four symbols starting at the
+first letter of a double have one of the following patterns.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Gap & Canonical record & Equality pattern\\
+\midrule
+$Y$ junction & \texttt{3321} & $AABC$\\
+$X$ centre & \texttt{2232} or \texttt{2212} & $AABA$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last column different letters stand for different labels.
+The first and fourth entries agree precisely at a centre. At a
+junction all three names are recovered, with the packet starting
+on the second letter. This test survives any fixed renaming. Since
+each packet is a palindrome, reversing time reverses packet order.
+Thus the raw record recovers the binary necklace up to reversal.
+A nonidentity time translation on a period circle cannot fix an event.
+This gives a second proof of least labelled period for a primitive code.
+
+\Itopic{An alternative infinitude argument}
+The finite free trip of $n$ whole blocks with word $w$ has periodic
+raw record given by repeating $w\rev(w)$ in packets. Even when this
+is a proper power, the bi-infinite record determines its $2n$ bits up
+to rotation. Reversing this particular word leaves it unchanged.
+Consequently one physical class accounts for at most $2n$ choices of
+$w$, giving at least $2^n/(2n)$ classes. This proof uses neither
+the speed cutoff nor uniqueness of the matched infinite chain. The
+seven crossings, endpoint orders, variational identity and face signs
+suffice.
+
+With uniqueness of the bilateral match, the raw record also locates
+brakes. A brake cannot be collinear, since the solution would remain
+on a line. Reflection about a brake pairs the two events bounding its
+gap, so their middle labels agree. That gap contains the corresponding
+$X$ or $Y$ marker. If this is marker $j$ and event indices start at
+zero just after $Y_0$, reflection acts by $i\mapsto 14j-1-i$ on
+the event indices. The packet code therefore has the binary reflection
+$s_k=s_{j-1-k}$. Uniqueness of the matched chain makes the marker a
+brake. Two different brakes in the same gap would repeat an event-free
+segment forever by reflection. Thus the original brake is the marker.
+
+\Itopic{Scope of the comparison with Result IX}
+Two specific external families can be distinguished from ours.
+The interval Theorem A of \cite{I:dubiel} prescribes congruent stop
+triangles up to reflection and relabelling. The two-triangle argument
+excludes these examples. For the exponential family in
+\texttt{Expo9.v}, when $m\ge1$ the first consecutive equal middle labels
+in the specified direction straddle the cut after event 265.
+In \eqref{I:packets}, from either brake, such cuts occur precisely
+after $7,14,\ldots,7(d-1)$ events. For $m=0$ the total count 265
+itself is not divisible by seven. Hence the specified families of
+physical motions are disjoint. This observation does not separate
+their sets of period values or address other families in that project.
+
+
+\Isec{Hyperbolicity of the section}\label{I:hyper}
+For a leg in either orientation let $u,v$ be its initial and final
+shapes and $A_i(u,v)$ its action. The local reduced transition $F_i$
+is the first hit of the slow-marker section in the selected direction.
+The endpoint crossings are transverse by \eqref{I:virial}. This
+first-hit property persists near the whole compact set of selected
+legs. Indeed, the first and last subintervals have strictly decreasing
+$D$ and the intervening closed subintervals have a speed strictly above
+the cutoff, with uniform margins as in Section~\ref{I:monitor}.
+These bounds persist by continuous dependence, and the terminal zero
+continues by the implicit function theorem. In particular the $Y$
+return is the first return to the $Y$ part, through one $X$ hit.
+In the chosen charts,
+\begin{equation}\label{I:generator}
+ F_i(u,-\partial_1 A_i(u,v))=(v,\partial_2 A_i(u,v)).
+\end{equation}
+Differentiating the first component in $v$ gives
+$D_p F_i^{\rm shape}(-\partial_{12}A_i)=I$. Both factors are square.
+In particular the graph given by \eqref{I:generator} describes the
+entire tangent map, including perturbations that do not remain in the
+coded set. The corresponding mixed block for a reversed leg is its
+transpose. The local passages and their inverses are well defined in
+neighbourhoods of the selected hits by transversality. The uniform
+choice on the compact family is justified in Section~\ref{I:checks}.
+
+Fix a coded chain and vary its initial shape at marker zero by
+$\xi_0\in\R^2$. On the positive half-line solve for the bounded sequence
+of shape variations $\xi_j$, $j\ge1$, that satisfies the linearized
+matching equations there, with this boundary value. There is exactly
+one solution. In fact the operator on the unknowns has the same
+strict row bounds as in \eqref{I:row}, summed over incident legs and
+restricted to those unknowns. Subtracting the linearized residual
+divided by $65$ gives an affine contraction on bounded sequences,
+with forcing from $\xi_0$ at vertex one. Finite positive radii ensure
+equivalence of the weighted and ordinary supremum norms.
+
+By \eqref{I:decayineq}, any nonzero normalized discrepancy at $j\ge1$
+has a neighbouring value at least $23$ times as large. Following
+such a path must reach vertex zero, since the solution is bounded
+and no index can be revisited. Thus the normalized size at $j$ is
+bounded by $\eta^j$ times that at vertex zero.
+Using $-\partial_1 A_j$ in \eqref{I:generator} reconstructs the momentum
+variation at each $j\ge0$ from $\xi_j,\xi_{j+1}$. These variations
+obey the same exponential bound up to a fixed constant by
+\eqref{I:row}. The resulting two-dimensional graph over $\xi_0$ is
+exactly the space of initial variations with bounded forward images.
+
+The negative half-line gives a second two-dimensional graph, with
+uniform backward decay. Their intersection is zero, since a bounded
+bilateral homogeneous solution would contradict the same growing-path
+argument. Both graphs are invariant by their characterizations.
+They vary continuously with the code. Indeed, the contraction
+iterates at any fixed vertex depend continuously on finitely many
+local coefficients, and converge uniformly for unit boundary data.
+These coefficients depend continuously on the code by the matching
+already proved. The two graphs therefore give a continuous splitting
+with uniform angle on the compact set. Composing two successive
+transitions proves uniform hyperbolicity for the reduced $Y$ return.
+We have removed the time and rotation directions and fixed the
+conserved quantities throughout.
+
+
+\Isec{Counting by physical time}\label{I:time}
+Here $f$ is the $Y$-to-$Y$ roof in \eqref{I:suspension}. Put
+$a=18.8344$, $b=18.835$, so $a<f<b$. For a binary word $w$ of
+length $n$, write $[w]$ for the cylinder on indices $0,\ldots,n-1$ and set
+\[
+ t(w)=\min_{s\in[w]}\sum_{i=0}^{n-1} f(\sigma^i s),\qquad
+ Z_n(r)=\sum_{|w|=n}\exp(-r t(w)),\qquad r\ge0 .
+\]
+Take $t(\varnothing)=0$. On $[w]$ the sum varies by at most a fixed
+$V$ since the variation of the $i$th term is bounded by
+$C\theta^{\min(i,n-1-i)}$ for some $\theta<1$. It follows that
+\begin{align*}
+ 0&\le t(uv)-t(u)-t(v)\le2V,\\
+ e^{-2rV}Z_n(r)Z_m(r)&\le Z_{n+m}(r)\le Z_n(r)Z_m(r).
+\end{align*}
+Subadditivity gives the limit $p(r)=\lim n^{-1}\log Z_n(r)$.
+It begins at $\log 2$ and its secant slopes lie in $[-b,-a]$.
+Call its unique positive zero $h$. Applying both inequalities to
+multiples of $n$ yields
+\begin{equation}\label{I:zn}
+              1\le Z_n(h)\le e^{2hV}.
+\end{equation}
+
+\Itopic{A finite stopping argument}
+Use the words just crossing a threshold $T\ge0$, so $t(w)>T$ but
+the preceding prefix has time at most $T$. The words form a finite
+prefix-free partition of all futures. For any finite prefix-free
+family, extending to a common depth and applying \eqref{I:zn} gives
+a total weight $\sum_w e^{-ht(w)}\le e^{4hV}$. For a partition the
+same argument gives a lower bound $e^{-2hV}$. In fact the sum of
+extension weights of a given word lies between
+$e^{-ht(w)-2hV}$ and $e^{-ht(w)+2hV}$. A stopping word satisfies
+$t(w)\le T+V+b$, by using the variation bound on its parent.
+Hence the number of stopping words is $\asymp e^{hT}$.
+Also the number of all words with $t(w)\le T$ is $O(e^{hT})$.
+Group them in strips $(T-(j+1)a,T-ja]$ and sum the resulting
+geometric series. Each strip is prefix-free since each extension
+increases the time by at least $a$.
+
+\Itopic{Primitive brakes}
+Take $T=P_0/2$. A segment from a brake to the next has, after
+choosing an origin, first marker $Y_0$ or $X_0$ and last marker
+$Y_n$ or $X_n$. The complete symbols $s_0,\ldots,s_{n-1}$ have
+$t\le T+b$, since adjoining an initial partial block costs at most $b$.
+Together with the two endpoint types and at most one extra final
+symbol they determine the reflected code. This gives the desired
+$O(e^{hT})$ upper bound for $M(P_0)$.
+
+For the lower bound use the stopping partition at $T-b-2V$ for large
+$T$. Every extension of a stopping word $w$ of length $n$ takes at most
+$T$ for those $n$ blocks. Use the periodic extension of $w\rev(w)$.
+It has a $Y$ brake at both ends of the first $n$ blocks.
+If the extended word is imprimitive its shortest block has length
+$e\mid 2n$, $e\le n$, and inherits the initial reflection. The number
+discarded is at most $O(T^2 2^{T/(2a)})$, using $n\le T/a$ and
+$2^{\lceil e/2\rceil}$ choices. This is $o(e^{hT})$ since
+$h\ge(\log 2)/b$ and $b<2a$. Each remaining class contributes at most
+two words, one from each brake. Thus $M(P_0)\asymp e^{hP_0/2}$.
+
+\Itopic{Entropy}
+Use a fixed metric on the compact symmetry quotient, for instance
+the minimum Euclidean phase distance over the orthogonal and permutation
+group. The marker condition will keep close paths synchronized.
+At each marker every distance exceeds $1.4$. Indeed on $X$ the other
+two unit sides are in $(.33,.34)$ and $(.70,.72)$, so $U_0>5$.
+On $Y$ they exceed $.99$ and $U_0>3$. The momentum bounds in
+\eqref{I:root} give $l>U_0-.001$. While every distance exceeds one
+each acceleration has magnitude at most two. Thus for time $.01$ on
+either side of a marker all speeds are below $.022$ and no distance
+can reach one. In this window \eqref{I:virial} gives $\dot D<-1/2$.
+
+Let $\Delta>0$ be the separation of the two compact $X$ symbol sets.
+Choose $\epsilon_0>0$ with $2\epsilon_0+.0003<.01$ so that time
+displacements up to $2\epsilon_0$ move a point by less than
+$\Delta/3$. Take a phase tolerance below $\Delta/3$ forcing $D$
+discrepancy below $\epsilon_0$. For two paths starting at $Y$ and
+staying within this tolerance through time $T$, corresponding marker
+times up to that time drift by at most $2\epsilon_0$. Indeed a next
+pair initially differs by at most $2\epsilon_0+.0003$ from the leg
+window. At the earlier arrival the later path has $|D|<\epsilon_0$,
+so the derivative estimate restores the $2\epsilon_0$ bound.
+Consequently corresponding $X$ bits agree. Choosing one path from
+each stopping word at threshold $T-b-2V$ gives separated sets of
+cardinality $\gg e^{hT}$. Distinct stopping words differ before
+the shorter one ends, and all the relevant arrivals occur by time $T$.
+
+For the upper bound use the stopping partition at $T+b$, prescribe
+$m$ extra symbols on each side, and group initial times within their
+first $Y$ block on a fixed fine grid. Agreement on the enlarged
+block bounds the sum of all roof discrepancies through the stopping
+word by $C\theta^m$ by the same geometric series as for $V$.
+Corresponding $Y$ states are uniformly close as $m$ increases.
+For any time in $[0,T]$ use the preceding $Y$ index of the first path
+on both paths. Uniform continuity of the flow for local times
+in $[-1,b+1]$ gives arbitrarily small distance if $m$ and then the
+grid resolution are sufficiently large, independently of $T$.
+This covers the suspension by $O(e^{hT})$ sets at any fixed accuracy.
+Uniform continuity for times in $[0,1]$ equates these entropy bounds
+with those for the time-one map.
+
+Finally Theorem~\ref{I:flight}A yields
+\[
+ \log\!\sum_{s=0}^1 e^{-2ru_s}\le p(r)\le
+ \log\!\sum_{s=0}^1 e^{-2rl_s}.
+\]
+At $r=0.03680163835$ the first sum exceeds $1+10^{-10}$.
+At $r=0.03680163883$ the second is below $1-7\cdot10^{-11}$.
+These rational comparisons use the degree $19$ lower and degree
+$20$ upper alternating Taylor polynomials, respectively, with
+arguments in absolute value below one. A short check accompanies
+the paper.
+
+
+\Needspace{10\baselineskip}
+\begin{cor}[A Cantor set of brake starts]\label{I:dimension}
+At a $Y$ brake the normalized shapes of the subsystem form a Cantor
+set $C$ contained in the closure of the periodic brake starts. It satisfies
+\[
+ \frac{\log 2}{\log(57\cdot 10^{12})}
+ \ \le\ \dim_H C\ \le\ \frac{\log 2}{2\log23}.
+\]
+All but countably many points of $C$ yield bounded aperiodic motions.
+\end{cor}
+\begin{proof}
+Extend an arbitrary future by reflection about $Y_0$. Its starting
+shape depends continuously on the future and determines the whole
+motion, so this map is a homeomorphism onto $C$. The periodic
+extensions of $w\rev(w)$ are dense, and periodicity of a physical
+motion forces periodicity of its code.
+
+When the first $m$ bits agree, the equations agree from the initial
+brake through $X_{m-2}$, with $Y_{m-1}$ in a common rectangle.
+At the reflecting boundary one uses just the one incident residual
+on the right. Iteration of \eqref{I:decayineq} gives a cylinder
+diameter $O(23^{-2m})$. The $2^m$ cylinders give the upper bound.
+For the lower bound set $L=1\,500\,000\cdot38\,000\,000$.
+By Theorem~\ref{I:flight}E and separation of the $X$ patches,
+two starts at distance at most $cL^{-(m-1)}$ have identical first
+$m$ bits for a uniform $c>0$. Indeed the initial momenta vanish,
+and one pair of transitions costs at most $L$ until the first differing
+bit. Choose $c$ small enough to stay within the comparison radius
+and below the $X$ separation at each required step. The pushforward
+of fair coin measure assigns each such ball centred on $C$ at most
+$2^{-m}$. Interpolating between successive radii and summing over
+a cover gives the lower Hausdorff bound.
+\end{proof}
+These estimates concern a subset of the launch plane. They give no
+upper bound on the full periodic closure.
+
+\Isec{Persistence with the masses fixed to the bodies}\label{I:perturb}
+Let $m_1,m_2,m_3$ be positive masses near one. Work at zero mass
+centre and use physical momenta $m_i v_i$. The gravitational
+potential is now $\sum_{i<j}m_i m_j/|q_i-q_j|$ and the acceleration
+in \eqref{I:newton} has a factor $m_j$ in the $j$th summand.
+Define $D=\sum_i q_i\cdot m_i v_i$. At a marker take the same
+unit-base triangle, subtract its mass centre and scale by $l$.
+Put $p=lm_3 v_3$ and $u=lm_1 v_1$, using the masses in that chart's
+order. The two linear equations for $u$ are unchanged. In
+\eqref{I:root} use the new unit-base potential and
+\[
+ K_0=\tfrac12\left(|u|^2/m_1+|u+p|^2/m_2+|p|^2/m_3\right).
+\]
+The virial and action identities are unchanged in these coordinates.
+
+Fix one physical mass order at every $Y$. For symbol $s$ let
+$\pi_s$ be the order list in Theorem~\ref{I:flight}A, so that
+$Y$ slot $j$ is $X$ slot $\pi_s(j)$. Assign to that $X$ slot the
+mass in $Y$ slot $j$. Both incident flights at this $X$ prescribe
+the same order. Thus successive blocks restore the initial $Y$
+order. All labels now denote actual bodies carrying their masses.
+This does not require a permutation of unequal masses to be a symmetry.
+
+Use the \emph{Cartesian} Newtonian flow with these assignments.
+Near any original leg its local marked exit depends smoothly on
+masses and initial state by the positive clearance and transversality.
+The derivative of exit shape in initial momentum is invertible by
+\eqref{I:generator}. The implicit function theorem therefore continues
+the leg with both shapes held fixed. This continuation is coherent
+over an entire closed rectangle product. For detail, the initial
+momentum graph at equality is compact, and local uniqueness holds
+in a neighbourhood of every graph point. Arbitrarily close to
+equality, two distinct continuations approaching the graph at the same
+parameters would have a subsequence tending to the same graph point,
+contradicting that local uniqueness. A finite cover by smaller
+neighbourhoods with closures in the implicit charts gives existence
+and uniform convergence to the graph. Thus the local branches agree
+on overlaps after shrinking the mass neighbourhood.
+
+There are only eight compact families. All strict face, Hessian,
+interaction and duration inequalities persist after a common shrink.
+Simple interior syzygies persist with their middle bodies by compactness
+away from the isolated crossings. The marker exclusion also persists.
+The first and last subintervals have a strict negative bound on
+$\dot D$ and the intervening ones have a strict speed gap
+(Section~\ref{I:monitor}). Transport these subintervals by normalized
+physical time. The same arguments therefore give the coding, count,
+period window, clearance and transverse hyperbolicity for every
+triple in one open neighbourhood, independent of word length.
+This completes the deductions of Theorem~\ref{I:dyn} from
+Theorem~\ref{I:flight}.
+
+
+\Isec{The differential equations behind the certificate}\label{I:ode}
+We now prove Theorem~\ref{I:flight}. Only the unit-mass calculation
+is needed. The physical motions pass close to binary collisions.
+Regular time permits short rigorous Taylor steps in those passages.
+No collision continuation is used.
+
+\Itopic{Local coordinates}
+Identify the plane with $\mathbb C$. In a chart $(i,j,k)$ in cyclic
+order set
+\[
+ r=q_j-q_k=z^2,\qquad u=q_i-(q_j+q_k)/2,\qquad v=\dot u,\qquad
+ b=|z|^2,\quad \dd t=b\,\dd\sigma,\quad w=z'.
+\]
+Primes refer to $\sigma$. The variables $u,v,w$ in this section are
+local Jacobi and regularized variables. The inverse formulas are
+\[
+ q_i=2u/3,\quad q_j=(r-q_i)/2,\quad q_k=-q_i-q_j,\qquad
+ \dot r=2zw/b .
+\]
+The last identity and $\dot q_i=2v/3$ give all three velocities.
+Put $X=u-r/2,\ Y=u+r/2,\ F=X/|X|^3,\ G=Y/|Y|^3$ temporarily.
+Direct subtraction in \eqref{I:newton} gives
+\[
+ \ddot r=-2r/|r|^3+F-G,\quad \ddot u=-3(F+G)/2,\quad
+ K=|w|^2/b+|v|^2/3 .
+\]
+Differentiating $\dot r$ gives
+$b^2\ddot r=2zw'-2|w|^2z/\bar z$. The energy condition reads
+\[
+ |w|^2=1+b\big(|X|^{-1}+|Y|^{-1}-1-|v|^2/3\big).
+\]
+Substitution gives the field used for the state and clock,
+\begin{equation}\label{I:field}
+\begin{aligned}
+ z'&=w,
+ &w'&=z\big(|X|^{-1}+|Y|^{-1}-1-|v|^2/3\big)
+           +\tfrac12 b\bar z(F-G),\\
+ u'&=bv,
+ &v'&=-\tfrac32 b(F+G),\qquad t'=b .
+\end{aligned}
+\end{equation}
+The three separations are $b,|X|,|Y|$. The verifier encloses
+\eqref{I:field} as an ambient field even at trial points off the
+energy surface. At a matched zero of the shooting equations the
+initial data have the correct energy. The lift of the physical
+solution then satisfies \eqref{I:field}, so uniqueness identifies
+it with the verified solution locally. Positive lower bounds on all
+separations and the compact enclosures permit continuation through
+the entire segment. Repeat the argument at every node.
+
+At a change of pair, decode into Cartesian data and encode in the next
+chart, with $w=\dot r\bar z/2$. For $r=A+\mathrm i B$ choose either
+$z=c+\mathrm i B/(2c)$, $c=\sqrt{(|r|+A)/2}$, or
+$z=B/(2d)+\mathrm i d$, $d=\sqrt{(|r|-A)/2}$. The choice uses
+the central channel and stays fixed over the whole box at this
+occurrence. Strict positivity of the chosen radicand is verified.
+Thus each change is a single smooth map, without a discontinuous
+pointwise choice of square root.
+
+\Itopic{Reading the exit}
+Let $m$ be the designated apex at $Y$ and $j,k$ the remaining
+labels in cyclic order after $m$. Before final alignment use the
+base $e=q_k-q_j$ and the complex vectors
+\begin{equation}\label{I:read}
+         \frac{3q_m/2}{e},\qquad \bar e\, v_m .
+\end{equation}
+The first vector is the normalized shape and the second is $p$.
+Reversing the order of the base negates both vectors. Reflection
+across the base conjugates them. The same two component signs
+are applied to both. The exit code $4$ chooses $m=2$ and signs
+$(-,-)$, so the order is $(1,3,2)$. Code $1$ chooses $m=1$
+and signs $(+,-)$, so the order is $(2,3,1)$. Here the label
+numbers start at one. The code also tests $|e|^2>8$. At a zero
+the normalized $Y$ sides other than the base exceed $.99$, so
+$U_0<1+2/.99<3.03$. Thus $|e|>U_0/2$, selecting the larger
+root in \eqref{I:root} as required.
+
+\Itopic{The variational identity}
+For a physical leg write $A=\int\sum_i v_i\cdot\dd q_i$.
+Equation \eqref{I:virial} and zero endpoint values of $D$ give
+$\int K\,\dd t=\tau$, hence $A=2\tau$. Equivalently
+$A=\int_0^\tau(K+U)\,\dd t+E\tau$. Vary the leg at fixed $E$.
+Integration by parts cancels the interior terms by \eqref{I:newton}.
+When the terminal time varies, the fixed-time terminal variation
+of position is the actual endpoint variation minus $v_i\,\delta\tau$.
+Consequently the time coefficient in the ordinary action is
+$K+U-2K=-E$, cancelling $E\,\delta\tau$. The remaining terms
+are the final minus initial endpoint pairings.
+
+At either endpoint the form $\sum_i v_i\cdot\dd q_i$ pulls back to
+$p\cdot\dd x$. Translation pairs to zero with total momentum, change
+of log scale pairs to $D$, and frame rotation pairs to angular
+momentum. Moving the third unit vertex contributes exactly
+$lv_3\cdot\dd x$. The simultaneous sign operations in \eqref{I:read}
+preserve this identity. This proves the gradient formula on the smooth
+family constructed below, even before neighbouring flights have been
+matched. It gives Hessian symmetry and, by taking an exterior derivative,
+the symplecticity of the local marked passage in these coordinates.
+
+
+\Isec{Multiple shooting on independent boxes}\label{I:shoot}
+Each file \texttt{arc}$sab$\texttt{.dat} specifies 123 nodes, a
+subdivision count, Taylor order $21$, and an exit code. Next come
+the four shape centres and four shape radii. For each node the file
+gives its chart index (zero-based), reference regular duration (zero
+at the unused last node), eight state coordinates $(z,w,u,v)$ in
+real and imaginary parts, then eight radii. The final five centres
+and five radii belong to
+\[
+                 (p_X,\ \delta,\ p_Y),
+\]
+where $\delta$ corrects the last nonzero regular duration. All centres
+and radii represent exact dyadic numbers as specified in
+Section~\ref{I:checks}.
+
+Let $Z$ denote the $8\cdot123+5=989$ unknowns, with centres $Z_0$
+and positive radii $R$. Let $\alpha_0,w$ denote the centres and radii
+of the four external shape coordinates. Form the square system
+$\mathcal F(Z,\alpha)=0$ as follows.
+\begin{enumerate}
+\item At node zero subtract the encoded Cartesian launch
+\eqref{I:root} from the node state.
+\item At each subsequent node subtract the output obtained by flowing
+the preceding independent node for its regular duration and changing
+chart if necessary. Add $\delta$ to the duration on the last segment.
+\item On the final node take the two aligned exit shape errors, the
+scalar $D$ and the two aligned exit momentum errors, in that order.
+Subtract the prescribed $y$ in the first two and the unknown $p_Y$ in
+the last two.
+\end{enumerate}
+The last two charts agree. Differentiation of the last node residual
+with respect to $\delta$ gives minus the final regular field. The
+equal subdivisions compose the same autonomous flow, so this
+derivative is with respect to the \emph{total} corrected time.
+The two external $x$ columns occur only in the launch and the two
+$y$ columns only in the last comparison. In particular the momentum
+unknowns at the two ends enter different equations.
+
+\Itopic{Validated propagation}
+Each segment starts from its own trial box with local clock zero.
+There are $122\cdot12$ substeps per flight of symbol zero and
+$122\cdot20$ per flight of symbol one. The augmented system includes
+the eight coordinates, the clock, all their derivatives with respect
+to the eight node coordinates, and a second state and clock for the
+centre. The ten intervals in each scalar are the box value, eight
+derivative components, and the central value. Launch and exit algebra
+use the same slots with their indicated input variables. Spatial
+variations start with the identity at each node and the clock
+variations start with zero. All substeps of a segment keep the same
+node directions. The central channel uses the central duration and
+the spatial derivatives hold the regular duration fixed.
+
+For substep duration $h>0$, write the augmented normalized system as
+$V'=h\,\mathcal V(V)$ on $[0,1]$. An interval tube $B$ must satisfy
+\begin{equation}\label{I:tube}
+  V_{\rm in}+[0,1]h\,\mathcal V(B)\ \subset\ \operatorname{int} B
+\end{equation}
+componentwise, using the appropriate central or box interval for $h$.
+The duration varies over a strictly positive interval on the final
+segment. The tube proposal method is immaterial. The strict inclusion
+and smoothness on the tube exclude a first exit by the integral
+equation. Boundedness gives continuation throughout the step.
+In particular the variational components are derivatives of the
+actual initial-value map by smooth dependence.
+
+The Taylor coefficients include the factorial denominator. Use Cauchy
+products in \eqref{I:field} and divide the coefficient of index $k$
+in its scaled right-hand side by $k+1$ to obtain the next state
+coefficient. For $P=Y^{-a/2}$ with $Y$ a squared distance and
+$a=1,3$, the recurrence from $2YP'+aY'P=0$ is
+\[
+ P_k=-\frac{\sum_{j=1}^k (2k+(a-2)j)\,Y_jP_{k-j}}
+                 {2kY_0}.
+\]
+Evaluate the degree $20$ Taylor polynomial at normalized time one
+from the input intervals. Add the coefficient of order $21$
+computed with a starting state anywhere on the tube. Autonomy
+identifies that coefficient with the scaled derivative at each
+possible intervening time. Taylor's theorem component by component
+gives an enclosure, including for the clock and first variations.
+Differentiating the polynomial recurrences by the product rule
+computes precisely the coefficients for that augmented system.
+The clock intervals at the ends of all 122 segments are added to
+enclose the physical duration. They need only bound the same actual
+trajectory at a shooting zero.
+
+\subsection{Collinearities and the speed test}\label{I:monitor}
+In each cyclic chart use signed area $Q=r\times u$, where
+$\times$ is the planar determinant. A cyclic change preserves this
+area convention. Its regular derivative is
+\[
+              Q'=2zw\times u+b\,r\times v .
+\]
+Positive $b$ preserves the direction of time. The program checks
+strict signs of $Q$ at both ends of each step, with agreeing signs
+across adjacent steps. Equal endpoint signs suffice only if the
+whole tube excludes zero or $Q'$ has a strict sign throughout.
+Opposite endpoint signs require a strict derivative sign in the
+crossing direction. Thus such a step contains exactly one simple
+syzygy. At a crossing, compare $r\cdot u$ with $\pm |r|^2/2$.
+Strictly between the thresholds the middle body is $i$, above both
+it is $j$, below both it is $k$. Strict interval comparisons on the
+entire tube verify the readout. A second count groups consecutive
+tubes with uncertain area, requiring a common derivative sign and
+middle label within each group and reading the surrounding signs.
+The two counts must agree. These tests use the same underlying tubes.
+
+At both endpoints the larger-root reconstruction gives speeds below
+$.001$ and distances above $1.4$. In the first and last tubes every
+Cartesian velocity component has magnitude below $1/32$. Hence
+$\dot D\le3/1024-1<0$ and the respective endpoint is the only zero
+of $D$ on each of these tubes. In every other tube some component
+has magnitude above $1/256$, excluding a marker. This conclusion
+uses the norm of a velocity and remains valid after a change of
+spatial frame. There may be additional faster zeros of $D$.
+
+
+\Isec{From a finite inclusion to a smooth family}\label{I:newtonproof}
+Let $\mathcal J,\mathcal K$ be interval enclosures of
+$\mathcal F_Z,\mathcal F_\alpha$ on the \emph{whole} product of
+unknown and shape boxes, and let $f_0$ enclose
+$\mathcal F(Z_0,\alpha_0)$. The program takes a numerical square
+preconditioner $B$ and encloses
+\[
+ c=-Bf_0,\qquad T=I-B\mathcal J,\qquad M=-B\mathcal K .
+\]
+Use $\upper{\cdot}$ for entrywise upper magnitudes of intervals.
+For each row $i$ put $e_i=(\upper{T}R)_i$. The essential test is
+\begin{equation}\label{I:incl}
+     \upper{c_i}+e_i+(\upper{M}w)_i<R_i.
+\end{equation}
+Indeed the mean value integral along the segment from the joint
+centre shows that $Z\mapsto Z-B\mathcal F(Z,\alpha)$ maps the
+unknown box strictly inside itself at every fixed parameter. Its
+Lipschitz constant in the $R$-weighted maximum norm is bounded by
+$\max_i e_i/R_i<1$. Moreover $B\mathcal F_Z$ is invertible by the
+Neumann series, so both square factors are invertible. No accuracy
+assumption on the numerical inverse is involved. Each parameter
+therefore gives a unique zero within this box.
+
+All fields and branch choices extend smoothly around the pertinent
+compact inputs by the strict tests. The strict interior solution
+and invertibility give local smooth extensions in the parameters.
+These agree on overlaps close to the product by uniqueness in
+the box, including at boundary points. In particular this procedure
+selects one coherent graph on each stated product. It says nothing
+about solutions elsewhere. The shooting equations at a zero justify
+the physical interpretation in Sections~\ref{I:ode} and \ref{I:shoot}.
+
+\Itopic{Signed rows}
+A second use of the joint mean value integral gives
+\begin{equation}\label{I:affine}
+ Z_i(\alpha)\in Z_{0,i}+c_i+
+ \sum_j M_{ij}(\alpha_j-\alpha_{0,j})+[-e_i,e_i].
+\end{equation}
+Select the two initial and the two final momentum rows. Negate the
+initial rows and keep the final rows. Denote the resulting interval
+centres by $d_i$, the signed slopes by $S_{ij}$, and the corresponding
+error bounds again by $e_i$, indexed now by the four shape coordinates.
+For each face in Theorem~\ref{I:flight}B set the selected displacement
+to $\pm w_i$ and vary every other coordinate over its full range.
+Add the incident bounds \emph{before} taking the sign. This permits
+cancellation of the constant parts at a switch, with full error
+allowances for both legs. The checker independently compares the
+shared centres and radii. There are 16 indexed rows at $X$, eight
+single rows at ordinary $Y$, and 16 indexed rows at switches, including
+both orders, hence 80 face tests.
+
+\Itopic{A derivative bound for each entire row}
+For an input increment $\Delta\alpha$ of weighted norm at most one
+set $\Delta Z=Z_\alpha\Delta\alpha$ and
+$v=\max_i|\Delta Z_i|/R_i$. Differentiation of the fixed point equation
+gives
+\[
+ \Delta Z=T^{\rm act}\Delta Z+M^{\rm act}\Delta\alpha,\qquad
+ T^{\rm act}\in T,\quad M^{\rm act}\in M .
+\]
+If $v\ge1$, a maximizing row would give
+$vR_i\le ve_i+(\upper{M}w)_i<vR_i$ by \eqref{I:incl}.
+Thus $v<1$. For the selected rows this proves, by maximizing over
+all input signs,
+\begin{equation}\label{I:slope}
+     \sum_j |H_{ij}-S^{\rm act}_{ij}|\,w_j\le e_i,\qquad
+     S^{\rm act}_{ij}\in S_{ij}.
+\end{equation}
+Here $H$ is the actual Hessian by the variational identity.
+In particular for a row sum the error is charged once, even though
+it may affect every entry.
+
+With $\underline S_{ii}=\inf S_{ii}$, the tested inequalities are
+\begin{align}
+ \underline S_{ii}-\frac{e_i+\sum_{j\ne i}\upper{S_{ij}}w_j}{w_i}
+    &>1.1365,\qquad
+ \frac{e_i+\sum_j\upper{S_{ij}}w_j}{w_i}<32.115 ,
+ \label{I:gtest}\\
+ 23\left(e_i+\sum_{j\notin\{i,i'\}}\upper{S_{ij}}w_j\right)
+    &<\underline S_{ii}w_i-\upper{S_{ii'}}w_{i'} .
+ \label{I:dtest}
+\end{align}
+These give \eqref{I:row} and \eqref{I:couple} by \eqref{I:slope}.
+In \eqref{I:dtest} an error spent at the same end costs only its
+weighted size, so charging the whole budget at factor $23$ is safe.
+Gershgorin's theorem applied to
+$\operatorname{diag}(w)^{-1}H\operatorname{diag}(w)$ bounds the
+eigenvalues, and symmetry of $H$ gives the ordinary Euclidean
+quadratic bounds. Intersecting off-diagonal interval estimates with
+their transposes is a useful consistency test. Symmetry itself
+follows from the action.
+
+\Isec{The moving event and the finite checks}\label{I:checks}
+\Itopic{From the section to the next section}
+Consider a true $X$-to-$Y$ solution. Compose the launch derivative
+in $(x,p)$ with all fixed-regular-duration segment derivatives and
+chart changes to form an $8$ by $4$ transfer $P$. In taking this
+derivative the corrected final duration is fixed at its actual value.
+Let $E$ be the five-row derivative of the terminal readout
+$(y,D,p_Y)$ and put $h=E\mathcal V_{\rm end}$ with the endpoint
+regular field for the eight state coordinates. Write $J$ for the
+four rows excluding $D$. The actual transition derivative is
+\begin{equation}\label{I:passage}
+             A_{\rm hit}=(E_J-h_J E_D/h_D)P .
+\end{equation}
+Indeed the final regular-time variation required to keep $D=0$
+is $-E_D P\,\Delta(x,p)/h_D$. The test gives $h_D<-2.9$.
+Although enclosed on independent node boxes, the product is used
+only at an actual joined flight. At that point all the factors
+bound derivatives along the same trajectory. One may fix all
+intermediate regular times because their choice merely subdivides
+the physical trajectory before the selected hit.
+
+For the standard symplectic matrix $\mathbb J$ in two shape and two
+momentum coordinates,
+$A_{\rm hit}^{-1}=-\mathbb J A_{\rm hit}^{\mathsf T}\mathbb J$ by the
+variational identity. Equivalently the marked passage can be
+parametrized by the endpoint shapes as in \eqref{I:generator}, with
+invertible projection onto the incoming phase. Reversal conjugates
+the inverse by momentum sign changes. Thus the forward and reversed
+row bounds use, respectively, $\sum_j |(A_{\rm hit})_{ij}|W_{X,j}/W_{Y,i}$
+and the inverse expression with $X,Y$ interchanged. These are
+derivatives of \emph{physical} transitions. The derivative of the
+shooting solution with respect to four endpoint shapes would give
+a different matrix.
+
+For sufficiently close valid departures the bounds pass to
+differences. To see this, any two continuations from the same
+normalized state must hit the same next marker. Both are in the
+common time window of width $.0003$ and $\dot D<-1/2$ within
+$.01$ of a marker, as proved in Section~\ref{I:time}. This argument
+only uses the endpoint data of part A. For converging departures
+in the compact graphs, every limit of selected times is therefore
+the same. The implicit event map at the limiting state describes
+all sufficiently close valid departures. The derivative bounds have
+strict slack, so they hold with the constants of part E on a small
+convex neighbourhood of that state. Compactness gives a uniform
+comparison radius, also for the reverse directions. This avoids
+any assumption that the image of a shooting product in phase space
+is convex.
+
+
+\Itopic{Arithmetic and replay}
+The shared supplement is in the directory \texttt{flights/}.
+Its driver \texttt{run.py} builds \texttt{cert.cpp} with the numerical
+routines in \texttt{proof.hpp} and \texttt{validate.hpp}, and reads
+eight witnesses from \texttt{data/}. The supplied nodes are trial
+centres with radii. All flow enclosures are recomputed. In the
+supplement directory run
+\begin{verbatim}
+python3 -IB run.py --controls
+python3 -IB run.py --alternate --sanitize --controls
+\end{verbatim}
+The first command suffices for Theorem~\ref{I:flight}. The second is a
+cross-check with compiler diagnostics enabled. The driver verifies
+the file manifest, constructs nearest-even
+binary64 encodings from the decimal inputs with integer arithmetic,
+and checks agreement with the parsed values. Each dyadic input
+is used exactly as a centre or radius. Decimal thresholds in the
+tests are enclosed as integer ratios. The checks require a C++17
+compiler implementing the requested floating-point semantics,
+IEEE binary64 arithmetic with round to nearest and gradual underflow,
+correctly rounded basic operations and square root, no reassociation
+and no fused contractions.
+
+After each rounded scalar endpoint operation, the primary arithmetic
+expands to the adjacent representable number in the outward direction,
+using a larger displacement $2^{-990}$ at zero. This encloses the
+exact result even at subnormal magnitudes. For products the extreme
+endpoint products are chosen before expansion. Square roots and
+reciprocals have domain checks, and nonfinite bounds are rejected.
+The alternative uses \texttt{nextafter} and reverses the summation
+order in the generic product convolution \texttt{mul}. The squared-norm
+convolution and the explicit conjugate-force loop retain their order.
+It shares the equations, inputs and much of the code with the primary
+calculation. The independent mathematical checks of the counting
+constants are in \texttt{checks.py} beside this paper.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Uniform test across all eight witnesses & Required bound\\
+\midrule
+Normalized inclusion, left side of \eqref{I:incl} divided by $R_i$
+ & $<0.844$\\
+Normalized contraction $\max_i e_i/R_i$ & $<0.058$\\
+Minimum separation on enclosing tubes & $>5.4822\cdot10^{-5}$\\
+Face margin, 80 signed tests & $>2.11118\cdot10^{-9}$\\
+Weighted diagonal margin, 40 assembled rows & $>2.27\cdot10^{-9}$\\
+Single-leg lower and upper row bounds \eqref{I:gtest}
+ & $(1.1365,32.115)$\\
+Cross-end ratio in \eqref{I:dtest}, before multiplying by 23
+ & $<0.042508952$\\
+Final regular derivative of $D$ & $<-2.9$\\
+Weighted forward transition norm & $<1\,432\,674$\\
+Weighted inverse transition norm & $<36\,082\,231$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both profiles passed all tests on the supplied witnesses with
+Apple Clang 17 on arm64 and GNU C++ 13.2 on Linux AArch64.
+Each run rejected 37 negative controls. For each profile, the
+two compilers produced identical numerical transcripts.
+The duration tests in the program are tighter than part A by $10^{-8}$ at both
+ends of each interval. A successful replay checks 15,616 substeps
+and requires a zero exit status and the terminal driver message
+\texttt{eight-flight replay passed}. Printed decimal approximations
+are diagnostic. For instance, exchanging the two individually valid
+witnesses $010,011$ fails the common-rectangle test. Such controls
+test specific failure modes. They do not replace the positive
+inclusions or the analytical argument.
+
+The preceding derivations turn those checks into parts A--E, completing
+the proof of Theorem~\ref{I:flight}. Discovery software and catalogue
+data are unnecessary for replay. The stronger comparisons below do
+not enter the infinitude argument.
+
+\input{Bounds.tex}
+\input{Geometry.tex}
+
+
+\Itopic{Which parts to check}
+To verify the orbit count, start with the flight estimates in
+Section~\ref{I:flights}, check the gluing and reflection arguments
+in Sections~\ref{I:glue}--\ref{I:axes}, and reproduce the
+computations of Sections~\ref{I:ode}--\ref{I:checks}.
+For the period spectrum, use also the four ordered sheet comparisons
+from \texttt{spectrum.hpp} and the two-column separation argument
+of Part~II. The estimates in the present section give additional
+checks on the geometry and time. All three manuscripts, the numerical
+witnesses, the verifier and its input digests are distributed in
+the \href{https://github.com/xenonmsk/plato-machine/tree/main/research/q1}{shared research package}.
+
+\clearpage
+\begin{thebibliography}{12}
+\small\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{I:BT}
+S. Bolotin and D. Treschev,
+\emph{Anti-integrable limit},
+\href{https://arxiv.org/abs/1601.06093}{arXiv:1601.06093} (2016).
+
+\bibitem{I:dubiel}
+J. Dubiel (publisher),
+\emph{Three bodies, one AI}, December 2026.
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/CITATION.cff}{Software metadata},
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/12-from-rest-to-rest/paper/brake.tex}{\emph{Brake orbits of three equal masses realizing every reduced syzygy word}, Theorem 2(b)},
+and \href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex}{\emph{Six of the seven questions on brake orbits}}.
+Result~IX at revision \texttt{f164c54a},
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/ChuteLibre9.v}{\texttt{ChuteLibre9.v}},
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/Bornes9.v}{\texttt{Bornes9.v}},
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/DicteeLibre9.v}{\texttt{DicteeLibre9.v}} and
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/Expo9.v}{\texttt{Expo9.v}}.
+
+\href{https://github.com/Dubrzr/three-body-proofs/blob/11834c469d588b81e0666dfd916d80c0235716e6/index.html\#L544-L565}{Public account of 24 December}
+and \href{https://github.com/Dubrzr/three-body-proofs/blob/11834c469d588b81e0666dfd916d80c0235716e6/index.html\#L1076}{credits},
+\href{https://github.com/Dubrzr/three-body-proofs/blob/fc1a01231f0d0351c6cc4f1a4572a57a63f215f7/results/09-dropped-at-rest/coq/ChuteLibre9.v}{Coq theorem of 25 December},
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/interval/preuve.md}{interval Theorem A} and
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/12-from-rest-to-rest/coq/EveryBrake.v}{Result XII}.
+
+\bibitem{I:catalogue}
+I. Hristov, R. Hristova, V. Dmitra\v{s}inovi\'c and K. Tanikawa,
+\emph{Three-body periodic collisionless equal-mass free-fall orbits
+revisited}, Celest. Mech. Dyn. Astron. \textbf{136}, 7 (2024).
+\href{https://doi.org/10.1007/s10569-023-10177-w}{Article}
+and \href{https://db2.fmi.uni-sofia.bg/3bodyfree/}{Sofia data, full
+80-digit table}.
+
+\bibitem{I:euler}
+I. Hristov, R. Hristova, T. Puzynina, Z. Sharipov and Z. Tukhliev,
+\emph{Numerical search for three-body periodic free-fall orbits with
+central symmetry}, \href{https://arxiv.org/abs/2503.00432v1}{arXiv:2503.00432v1} (2025).
+
+\bibitem{I:survey}
+I. Hristov, R. Hristova, R. Montgomery and S. Trettel,
+\emph{Surveying three-body brake orbits},
+\href{https://arxiv.org/html/2612.31057v1}{arXiv:2612.31057v1} (2026).
+
+\bibitem{I:HLT}
+A. J. Homburg, J. Lamb and D. Turaev,
+\emph{Symmetric homoclinic tangles in reversible dynamical systems have
+positive topological entropy},
+\href{https://arxiv.org/abs/2207.10624v2}{arXiv:2207.10624v2} (2025).
+
+\bibitem{I:MM}
+R. Moeckel and R. Montgomery,
+\emph{Realizing all free homotopy classes for the Newtonian three-body problem},
+\href{https://arxiv.org/abs/1412.2263}{arXiv:1412.2263} (2014).
+
+\bibitem{I:partII}
+Plato machine,
+\emph{Reversible flights in the equal-mass three-body problem.
+II. Exponential growth of the least-period spectrum},
+\href{https://github.com/xenonmsk/plato-machine/tree/main/research/q1}{companion preprint and shared flight certificate} (2026).
+
+\bibitem{I:takimoto}
+T. Takimoto, \emph{Interval certification of selected three-body brake
+orbits}, \href{https://github.com/tkmt-lab/three-body-brake-orbit-certificates/releases/tag/v1.0.0}{version 1.0.0} (2026),
+\href{https://github.com/tkmt-lab/three-body-brake-orbit-certificates/blob/6f43f9eb90e21f0ea8c5ad219f15f57e9355d53d/data/certificates/A01.json}{certificate A01}.
+
+\bibitem{I:WZ}
+D. Wilczak and P. Zgliczy\'nski,
+\emph{Topological method for symmetric periodic orbits for maps with
+a reversing symmetry},
+\href{https://arxiv.org/abs/math/0401145}{arXiv:math/0401145} (2004).
+\end{thebibliography}
+\end{document}

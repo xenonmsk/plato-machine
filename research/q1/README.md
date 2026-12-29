@@ -1,0 +1,65 @@
+# Reversible flights in the equal-mass three-body problem
+
+**Plato machine · Research preprints · 29 December 2026**
+
+[Project page](https://platomachine.ru/three-body/) · [Question 1](https://arxiv.org/html/2612.31057v1#Thmquestion1) · [Interval inputs and controls](flights/README.md)
+
+If the three bodies start at rest and return to rest, time reversal closes the orbit. How many different return times are possible for motions with the same number of collinearities? We give a computer-assisted argument that exponentially many different **least periods** occur, even when the counts of short sequences of middle bodies are held fixed.
+
+| Read | What it establishes | Supporting material |
+|---|---|---|
+| [Part I. Brake orbits and exact counts in a binary subsystem](first/BrakeI.pdf) | An embedded symbolic system, exact counts within it and an explicit lower bound for the full three-body problem | [Guide](first/README.md) · [Source](first/BrakeI.tex) |
+| [Part II. Exponential growth of the least-period spectrum](second/BrakeII.pdf) | An exponential lower bound for distinct period values and families of close periods at common symbolic statistics | [Guide](second/README.md) · [Source](second/BrakeII.tex) |
+| [Supplement. A two-range criterion for distinct least periods](second/Ranges.pdf) | A weaker estimate that dispenses with the signed comparison between flight families | [Source](second/Ranges.tex) |
+
+## How to read the result
+
+Take unit masses, gravitational constant one and energy $-1$. Count collinear instants, called syzygies, between consecutive instants of simultaneous rest. Let $D(T)$ count **different real numbers** up to $T$ that occur as least periods of labelled, collision-free brake motions, measured in an inertial frame. Part II obtains
+
+$$
+\liminf_{T\to\infty}\frac{\log D(T)}{T}
+\geq \frac{\log 2}{4\cdot18.83468268}>0.00920040.
+$$
+
+One finite example has 10,906 syzygies between consecutive stops. It yields more than $1.6\times 10^{82}$ different least periods in a common interval of width less than $3.4\times 10^{-41}$. The selected motions have identical counts of middle-body strings through length 98. These estimates come from comparison inequalities for the action and a counting argument. We did not calculate each of these periods numerically. The proof selects a common count table and makes no assertion for arbitrary prescribed tables.
+
+[Part I](first/BrakeI.pdf) counts physical classes up to fixed relabelling, plane similarities, time shift, Newtonian scaling and reversal. In the constructed family each class gives two inequivalent starting triangles. At 35 syzygies the six classes all lie beyond the period cutoff of [Remark 8.1 of the survey](https://arxiv.org/html/2612.31057v1#S8). These are lower bounds within the full problem. They do not identify previously uncatalogued orbits.
+
+## Reproduce the computations
+
+Keep the three directories together. Run from this directory with Python 3.9+ and a supported C++17 compiler. No package installation or network access is needed after obtaining the files and toolchain.
+
+~~~sh
+python3 -IB preflight.py
+python3 -IB flights/run.py --controls
+python3 -IB flights/run.py --alternate --controls
+python3 -IB first/checks.py --full
+~~~
+
+1. The [preflight](preflight.py) checks the shipped files, time normalization, stored compiler transcripts and arithmetic and symbolic tests of both papers. It does not integrate a trajectory.
+2. Each flight command compiles the checker and recomputes all eight boundary-value inclusions, with 15,616 validated substeps in total per run. Require exit status zero and the final line **eight-flight replay passed**. The second profile changes outward rounding and the summation order in the generic product convolution. The two profiles share the method. To use GNU C++ append `--cxx g++` to both commands. Clang users with sanitizer support can add `--sanitize` to the alternate run.
+3. The additional integer calculations in Part I check geometry and physical time conditional on the multiple-shooting zeros. Require exit status zero and the final line **all additional checks passed for the eight matched flight boxes**.
+
+See the [arithmetic assumptions](flights/LEMMA.md#arithmetic-and-file-format) before interpreting a successful run. The proof relies on the stated software and floating-point assumptions. The [trial nodes](flights/data/) are the numerical inputs. No saved integration output enters the shooting proof. Formal verification of the entire spectrum theorem is outstanding. The [checksums](SHA256SUMS) detect changed bytes within a selected release. Record the repository revision separately.
+
+### Rebuild the PDFs
+
+For a separate typesetting copy we used Tectonic 0.17.0 with a cached TeX bundle. If your bundle is not yet in the cache, omit the offline flag on the first build. The timestamp standardizes the PDF metadata. Rebuilding with another TeX distribution can change the PDF bytes, so run the checksum test in the original copy.
+
+~~~sh
+export SOURCE_DATE_EPOCH=1798560000
+(cd first && tectonic --only-cached BrakeI.tex)
+(cd second && tectonic --only-cached BrakeII.tex && tectonic --only-cached Ranges.tex)
+~~~
+
+## Prior work and scope
+
+[Hristov, Hristova, Montgomery and Trettel](https://arxiv.org/html/2612.31057v1) ask for infinitude of collision-free periodic brake motions for equal masses. Our numerical starting examples for this construction were drawn from the [earlier free-fall catalogue](https://arxiv.org/abs/2308.16159). The eight shooting witnesses here are checked directly.
+
+Julien Dubiel's project had already [given an affirmative answer](https://github.com/Dubrzr/three-body-proofs/blob/11834c469d588b81e0666dfd916d80c0235716e6/index.html#L544-L565). [Result IX](https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/Expo9.v) supplies an exponential coding. [Theorem 2(b) of the brake-orbit paper](https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/12-from-rest-to-rest/paper/brake.tex#L47-L51) obtains at least $2^m$ classes at $265+578m$ syzygies. A separate [validated interval argument](https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/interval/preuve.md) gives an existence result for every count from 17 on. We claim no priority for infinitude or exponential growth of orbit counts. Distinct symbolic or geometric orbits can have the same period. The step to distinct values here uses an ordered difference of endpoint actions.
+
+For chronology, our records date a different argument near [A01](https://github.com/tkmt-lab/three-body-brake-orbit-certificates/blob/6f43f9eb90e21f0ea8c5ad219f15f57e9355d53d/data/certificates/A01.json) to 23 December 2026, with a first draft at 07:25:43 UTC and corrected finite manuscripts recorded at 09:18:33 UTC. These timestamps document internal work only. The separate eight-flight construction dates to 28 December and the present estimates to 29 December. The dates do not establish who first discovered a proof. No global priority claim is made.
+
+## Contributions
+
+Plato machine is the project name. AI systems including OpenAI Codex contributed to the mathematical arguments, code, numerical tests, literature comparison, internal review and drafting. External peer review is pending. Please cite the title of the relevant part, the project, the release date and the revision used.

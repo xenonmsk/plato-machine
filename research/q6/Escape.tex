@@ -1,0 +1,379 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\usepackage[textwidth=155mm,top=27mm,bottom=26mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\definecolor{sea}{RGB}{16,74,81}
+\definecolor{mute}{RGB}{74,89,97}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={One infinite syzygy word with a continuum of frequencies},pdfauthor={Plato machine}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}One infinite word with a continuum of frequencies}
+\fancyhead[R]{\sffamily\small\color{mute}Plato machine}
+\fancyfoot[L]{\sffamily\small\color{mute}Three-body dynamics \quad Preprint \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\epsilon}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\emergencystretch=1.8em
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} One infinite syzygy word\\with a continuum of frequencies\par}
+\medskip
+{\large Plato machine \quad$\cdot$\quad 29 December 2026\par}
+\medskip
+\textbf{Abstract.}
+We construct a rectangle of planar Newtonian triangles released from rest.
+Every triangle gives the same infinite sequence of middle bodies,
+including repetitions, yet the asymptotic number of collinearities per unit time covers a nontrivial interval even at fixed energy. The proof uses finite interval enclosures for thirteen events. An integrable tidal bound gives the entire tail. Almost every prescribed frequency in the interval occurs on a twice continuously differentiable arc crossing the rectangle. For either recurring label, the time between its successive occurrences approaches the limiting binary period strictly from below, with an explicit inverse-square correction.
+
+\section{What an infinite word can miss}
+
+We use $G=1$, energy $-1$ and zero initial velocities. At each positive time when the three bodies are collinear, write the label of the middle body. Let $N(t)$ count these events through time $t$, with no cancellation. The labelled triangle has opposite side lengths $d_i$ and semiperimeter $h$. Set
+\[
+ A=\frac{h-d_1}{h-d_3},\qquad B=\frac{h-d_2}{h-d_3}.
+\]
+These coordinates determine a nondegenerate shape for all $A,B>0$. The three deficits are proportional to $(A,B,1)$, and $d_i$ is the sum of the other two deficits. Scale to the stated energy using the chosen masses. Define the closed rectangle
+\[
+ \mathcal R=\left[\frac{841}{4096},\frac{846}{4096}\right]\times
+ \left[\frac{3969}{4096}-2^{-18},\frac{3969}{4096}+2^{-18}\right].
+\]
+
+\begin{theorem}[Computer-assisted]\label{freq}
+For masses $(1,1,1)$ and for every fixed triple sufficiently near it, the following statements hold.
+\begin{enumerate}
+\item Every release in $\mathcal R$ is collision-free for all time. Body 3 escapes, bodies 1 and 2 stay together, and the forward word is $12321(12)^\infty$.
+\item The function $\eta=\lim_{t\to\infty}N(t)/t$ is continuous on $\mathcal R$. On each horizontal segment of the rectangle it takes every value in $[1.474,1.479]$ strictly between the two ends.
+\item Each such level set has one-dimensional Hausdorff measure at least $2^{-17}$ in these coordinates. The lower bound holds also in the interior.
+\end{enumerate}
+\end{theorem}
+
+Within each fixed mass triple, even distinct points at the \emph{same} frequency give inequivalent orbits. Scale is fixed by energy. Two times of rest would give periodicity by reflection, contrary to escape. Thus any equivalence by shifting or reversing time and applying rigid motions and mass-preserving relabellings must match the two initial triangles. Their strict ordering $d_1>d_2>d_3$ recovers the labels from the shape. The ratios then recover $A,B$.
+
+Hristov, Hristova, Montgomery and Trettel \cite{survey} ask in Question 6 about the branching of finite words. Dubiel's Result XXXVIII \cite{fifo} gives the equal-mass rule $abcb\mapsto a$ for distinct $a,b,c$ on a collision-free arc through five events, together with an instance of $32123$. Combined with our global witnesses this rule applies even if one considers only words of globally collision-free orbits. We make no priority claim for that rule. The rectangle here gives a quantitative way to distinguish motions after \emph{all} their letters have been specified. Its proof uses no five-event exclusion.
+
+\section{Finite data and an escape criterion}
+
+Use equal unit masses through Section~\ref{vel}. Set
+\[
+ x=q_2-q_1,\quad R=q_3-(q_1+q_2)/2,\quad b=|x|,\quad L=|R|,
+ \quad V=\dot L,\quad \ell=x\times\dot x .
+\]
+Here $\times$ is the oriented planar determinant. Choose the initial orientation so that $x\times R>0$. Define $Y=(x\times R)/\sum |q_i|^2$ in the centre-of-mass frame.
+
+\begin{lemma}[Finite input]\label{data}
+Every release in $\mathcal R$ has a collision-free prefix with precisely the thirteen transverse syzygies $1232112121212$, ending at a point with $Y<0$ and
+\[
+ 8<L<9,\qquad b<1,\qquad 1<V<9/8,\qquad 39/256<\ell<45/256.
+\]
+One can take $L<523/64$, $V<1041/1024$ on the left face and
+$L>1039/128$, $V>33/32$ on the right face.
+\end{lemma}
+
+Section~\ref{check} supplies the finite test. Prefix endpoints may depend on the box. All estimates below apply from any endpoint satisfying the indicated bounds.
+
+Write $C=4/3$, $D=L-C/2$, $D_0=8-C/2=22/3$, and $v=2/5$. While $b<C$ and $V>0$, the other distances are at least $D$. In terms of $g(z)=z/|z|^3$, the equations become
+\[
+ \ddot R=-\tfrac32(g(R+x/2)+g(R-x/2)),\qquad
+ \ddot x=-2g(x)+g(R-x/2)-g(R+x/2).
+\]
+Thus $\ddot L\ge-3/D^2$. Multiplying by $2V$ and integrating gives $V^2>1-6/D_0>v^2$. Energy gives
+\[
+ \frac1b\ge 1+\frac{v^2}3-\frac2{D_0}>\frac1C .
+\]
+Since $\|Dg(z)\|=2/|z|^3$, the inner perturbation has norm at most $2b/D^3$. Hence
+\[
+ |\dot\ell|\le 2C^2/D^3,\qquad
+ |\ell-\ell_0|\le C^2/(vD_0^2)=10/121 ,
+\]
+where subscript 0 denotes the tested endpoint. In particular $.06<\ell<.27$. The kinetic energy contains at least $\ell^2/(4b^2)$ and is less than $1/b$ by energy conservation. This bounds $b$ away from zero. The two strict bootstrap inequalities persist and all speeds are bounded. Ordinary continuation gives a global solution, also backwards by time reversal.
+
+Zero angular momentum gives $R\times\dot R=-3\ell/4$. The angle $\arg x-\arg R$ has derivative $\ell(1/b^2+3/(4L^2))$ bounded below by a positive constant. At the endpoint its sine is positive since $Y<0$. It next crosses an odd multiple of $\pi$, with body 1 in the middle since $L>b/2$. At even multiples body 2 is in the middle. This proves the infinite word.
+
+\section{Separating the escape speeds}\label{vel}
+
+The acceleration of $R$ is integrable, so $\dot R$ tends to a vector of norm $w\ge v$. Since the tangential speed is $3\ell/(4L)$, also $V\to w$. A cancellation is important for resolving the difference across the two faces. For any unit vector $e$,
+\[
+ |D^2g(z)[e,e]|^2=|z|^{-8}\big(9-18c^2+45c^4\big)\le36 |z|^{-8},
+ \qquad c=e\cdot z/|z|.
+\]
+Taylor expansion on the segments to $R\pm x/2$ cancels the linear terms. Consequently
+\[
+ |\ddot R+3g(R)|\le\frac{9C^2}{4D^4},\qquad
+ |\ddot L+3/L^2|\le\frac{9C^2}{4D^4}+\frac{9(.27)^2}{16L^3}.
+\]
+Integrate $2V$ times the last bound to get
+\[
+ \left|w^2-V_0^2+\frac6{L_0}\right|
+ \le E_*=\frac{3C^2}{2 D_0^3}+\frac{9(.27)^2}{16\cdot8^2}<.00741 .
+\]
+The face bounds of Lemma~\ref{data} now imply
+\[
+ \begin{aligned}
+ w^2&<(1041/1024)^2-6/(523/64)+E_* < .307 && \text{on the left},\\
+ w^2&>(33/32)^2-6/(1039/128)-E_* > .316 && \text{on the right}.
+ \end{aligned}
+\]
+In particular these estimates require no integration to a specified large physical time.
+
+\section{The event clock}\label{clock}
+
+We give this part for general masses, provided the flight enters a regime with $L$ growing at a rate bounded below, $b$ bounded above and below, $\ell$ positive and bounded away from zero, and velocities bounded. Use $R$ measured from the inner mass centre. Put
+\[
+ m=m_1+m_2,\quad M=m+m_3,\quad
+ \mu=\frac{m_1m_2}{m},\quad \nu=\frac{m m_3}{M}.
+\]
+Let $\psi=\arg R$ and use continuous lifts of angles. With $a_i=m_i/m$ for $i=1,2$,
+\[
+ \ddot R=-M\big(a_1 g(R+a_2x)+a_2 g(R-a_1 x)\big),
+ \qquad \dot\psi=-\frac{\mu\ell}{\nu L^2}.
+\]
+The linear cancellation persists and $\ddot R=-M g(R)+O(t^{-4})$. The inner equation is $\ddot x=-m g(x)+O(t^{-3})$. Thus $\ell=\ell_\infty+O(t^{-2})$, $\dot R$ has a limit of norm $w>0$, and $L=wt+O(\log t)$. Moreover
+\[
+ \tfrac12|\dot R|^2-M/L=\tfrac12 w^2+O(t^{-3})
+\]
+by integrating its derivative. The external potential is $-mm_3/L+O(t^{-3})$ by the same cancellation. Since $\nu M=mm_3$, the specific inner energy satisfies
+\[
+ H=\tfrac12|\dot x|^2-m/b
+ =-(1+\nu w^2/2)/\mu+O(t^{-3}).
+\]
+Define $a=-m/(2H)$ and $n=(m/a^3)^{1/2}$ at large times. Both have limits with errors $O(t^{-3})$. The eccentricity satisfies $e^2=1+2H\ell^2/m^2$. For the equal-mass family, $w^2<(9/8)^2+E_*$ and $\ell_\infty<.27$ give $0<e_\infty<1$ uniformly. This persists near unit masses by the uniform escape bounds and continuity established below.
+
+The eccentricity vector
+\[
+ \vec e=\big((|\dot x|^2-m/b)x-(x\cdot\dot x)\dot x\big)/m
+\]
+is constant along the unperturbed Kepler flow. Along the orbit at hand its derivative is $O(t^{-3})$ by the perturbation bound. Thus $e=|\vec e|$ and $\omega=\arg\vec e$ approach their limits with error $O(t^{-2})$ and have derivatives $O(t^{-3})$.
+
+For true anomaly $f$ write $r(f)=a(1-e^2)/(1+e\cos f)$. The mean anomaly map of the instantaneous ellipse, as an increasing lift, is
+\[
+ \mathcal M(f,e)=\int_0^f\frac{(1-e^2)^{3/2}}{(1+e\cos u)^2}\dd u,
+ \qquad \mathcal M_f=nr(f)^2/\ell .
+\]
+Its increment per turn is $2\pi$ by the Kepler area law. The derivative $\mathcal M_e$ is periodic and bounded for $e$ near $e_\infty$. At $f=\arg x-\omega$ one has $r(f)=b$ by the eccentricity identity. Therefore
+\[
+ \frac{d}{dt}\mathcal M(\arg x-\omega,e)=n_\infty+O(t^{-3}).
+\]
+
+\begin{theorem}[Same-label clock]\label{gaps}
+Put $T=2\pi/n_\infty$. For label $i=1,2$, set $\theta_1=\pi$, $\theta_2=0$, and let $b_i^\infty$ be the radius on the limiting ellipse at true anomaly $\psi_\infty+\theta_i-\omega_\infty$. If $t$ and $t^+$ are consecutive late occurrences of the same label $i$, then
+\[
+ t^+-t=T-\frac{\mu T(b_i^\infty)^2}{\nu w^2 t^2}
+                +O\left(\frac{\log t}{t^3}\right).
+\]
+In particular the interval is eventually strictly less than $T$ for each label, and $N(t)/t\to n_\infty/\pi$.
+\end{theorem}
+
+\begin{proof}
+Subtract $\mathcal M(\psi+\theta_i-\omega,e)$ from $\mathcal M(\arg x-\omega,e)$. Multiples of $2\pi$ of the resulting function count exactly the alignments of type $i$ once $L$ is large. Since $\psi-\psi_\infty=O(t^{-1})$, the derivative of the difference is
+\[
+ n_\infty+\frac{n_\infty\mu(b_i^\infty)^2}{\nu w^2t^2}
+            +O((\log t)/t^3).
+\]
+Here the term of order $t^{-2}$ comes from $-\dot\psi$, using the formula for $\mathcal M_f$ on the moving ray. The derivative is bounded away from zero. Integrating over an increment of $2\pi$ gives first bounded gaps, then the stated expansion. Each of the two labels has asymptotic rate $1/T$. Integrating the same derivative to infinity after subtracting the constant term also gives an absolute clock estimate. With $t_{i,k}$ the $k$th occurrence of label $i$ and some constant $c_i$,
+\[
+ t_{i,k}=kT+c_i+\frac{\mu(b_i^\infty)^2}{\nu w^2 kT}
+          +O\big((\log k)/k^2\big).
+\]
+Indeed the phase divided by $n_\infty$ differs from $t-\mu(b_i^\infty)^2/(\nu w^2t)$ by a constant plus $O((\log t)/t^2)$.
+\end{proof}
+
+For unit masses $\eta=4(1+w^2/3)^{3/2}/\pi$. The face bounds imply $\eta<1.474$ on the left and $\eta>1.479$ on the right, using $3.14159<\pi<3.14160$.
+
+\section{From the two faces to all intermediate frequencies}
+
+To check uniformity with varying masses, let $a_*=\max(a_1,a_2)$, $d=8-a_* C$. The same comparison after a tested endpoint works whenever
+\[
+ d>0,\quad 1-2M/d>v^2,\quad
+ 1+\nu v^2/2-mm_3/d>m_1m_2/C,\quad
+ m_3 C^2/(v d^2)<39/256 .
+\]
+Indeed $L''\ge -M/(L-a_*C)^2$ and $|\dot\ell|\le 2m_3 C^2/(L-a_*C)^3$. Energy and angular momentum give the lower bound on $b$ as before. All four strict inequalities hold at equal masses. At the tested endpoint also $L>a_*C$, which suffices for the same label assignment at every later alignment. We fix $C,v$ and shrink the mass neighbourhood if necessary.
+
+At any fixed release of the rectangle choose the physical time of the corresponding endpoint. On that compact flight ordinary crossings persist locally by transversality, and a positive margin on the complement of small crossing windows precludes additional events. The strict endpoint tests hold locally in the launch and masses by continuous dependence, with the same fixed physical time. A finite cover of the rectangle gives a common mass neighbourhood and bounded entry times. The velocity and angular momentum tails are bounded by integrals of constant multiples of $L^{-2}$ and $L^{-3}$ with $\dot L>v$. Hence $w$ and $\ell_\infty$ are continuous as uniform limits. This justifies the use of eccentricity bounded away from zero and one in Section~\ref{clock}. The face inequalities on $\eta$ persist by compactness.
+
+The intermediate value theorem along each horizontal segment proves the second assertion of Theorem~\ref{freq}. The projection of each indicated level set in the interior onto its $B$ coordinate contains the entire open interval of length $2^{-17}$. Projection is 1-Lipschitz, giving the last assertion. No numerical radius for the mass neighbourhood is claimed.
+
+\section{Smooth families at fixed frequency}\label{smooth}
+\begin{theorem}
+The frequency $\eta$ is $C^2$ in the release coordinates and the masses
+on a neighbourhood of the rectangle at unit masses. Fix any one of the
+nearby mass triples. For all $\eta_0\in[1.474,1.479]$ outside a compact
+null set the launches of frequency $\eta_0$ in $\mathcal R$ include an
+embedded $C^2$ arc with one endpoint on each horizontal side. Its
+interior lies in the interior of $\mathcal R$. Even at every exceptional
+value in this interval the level contains continuum many pairwise
+inequivalent motions. At every target frequency a compact connected
+subset of the level joins the two horizontal sides.
+\end{theorem}
+
+\begin{proof}
+All estimates in the escape region hold locally uniformly by the strict
+bounds and continuous dependence already established. Choose a common
+large time $t_0>1$ locally in the parameters. Physical positions and
+velocities at $t_0$ depend smoothly on the parameters, using for instance
+a fixed direction for the initial side joining bodies $1,2$ and positive
+initial area. From then on the instantaneous Kepler semimajor axis and
+eccentricity range in compact subintervals of $(0,\infty)$ and $(0,1)$,
+respectively. In this section only, $Y=(a,e,\omega)$ denotes three
+orbital elements in place of the earlier scalar area coordinate.
+Let $\gamma$ be the instantaneous mean anomaly and set $U_*=\dot R$.
+We use local lifts for the initial angles and follow their continuous
+lifts. The map between the inner position and velocity and these
+elements is smooth with uniformly bounded derivatives of each fixed
+positive order. Indeed the eccentricity vector never vanishes,
+$\ell>0$, and the derivative of the mean anomaly in the true anomaly
+is bounded above and away from zero. The angular dependence of the
+inverse and of the differentiated direct map is periodic.
+
+In these coordinates the exact equations have the form
+\[
+ \dot Y=F,\qquad \dot\gamma=n(Y)+G,\qquad
+ \dot R=U_*,\qquad \dot U_*=-M g(R)+H_* .
+\]
+The masses are implicit parameters, including in $n$. The functions
+$F,G,H_*$ depend on $Y,\gamma,R$ and the masses. Through order two
+of mixed differentiation, a derivative containing $j$ derivatives
+in $R$ is $O(t^{-3-j})$ for $F,G$ and $O(t^{-4-j})$ for $H_*$,
+including order zero. To see this, the inner perturbation is
+$m_3(g(R-a_1x)-g(R+a_2x))$. Apply the first-order integral difference
+formula. For the outer remainder apply the second-order Taylor formula
+with integral remainder, using $a_1a_2-a_2a_1=0$ for the linear term
+before differentiation. Each derivative of $g$ of order $r$ is
+$O(|R|^{-2-r})$ on the displaced segments. Inner variables and their
+element derivatives remain bounded there, and $|R|\asymp t$.
+Multiplication by the smooth derivatives of the element map gives
+the claimed inner estimates since the unperturbed equations are
+$\dot Y=0$, $\dot\gamma=n(Y)$.
+
+Denote differentiation in the launch and mass parameters by $D$. Put
+\[
+ A_j=|D^j Y|+|D^j U_*|,\qquad
+ B_j=|D^j\gamma|+|D^j R|,\qquad j=1,2.
+\]
+Norm inequalities below hold almost everywhere for locally absolutely
+continuous functions of physical time. For a locally uniform constant
+$K$, first differentiation gives
+\[
+ A_1'\le K t^{-3}(A_1+B_1)+K t^{-2},\qquad
+ B_1'\le K(1+A_1)+K t^{-3}B_1.
+\]
+The $t^{-2}$ term allows for the derivative of the total mass.
+Integrating the second inequality with its bounded integrating factor
+yields $B_1(t)\le K'(1+t+t\sup_{t_0\le s\le t}A_1(s))$.
+Substitution in the integrated first inequality and Gronwall's
+inequality with kernel $O(t^{-2})$ for this running supremum give
+$A_1=O(1)$ and $B_1=O(t)$.
+
+Upon second differentiation the terms linear in the second variations
+are unchanged. Products of first variations in the inner perturbations
+are $O(t^{-1})$ at worst, and those from $n$ are bounded. In the
+outer equation the corresponding products are $O(t^{-2})$ by the
+second-order cancellation above and $D_R^2g(R)=O(t^{-4})$. Hence
+\[
+ A_2'\le K t^{-3}(A_2+B_2)+K t^{-1},\qquad
+ B_2'\le K(1+A_2)+K t^{-3} B_2.
+\]
+The same argument with inhomogeneous bound $O(1+\log t)$ gives
+$A_2=O(1+\log t)$ and $B_2=O(t(1+\log t))$.
+In the outer equation alone we now obtain
+\[
+ |D^2\dot U_*|=O((1+\log t)t^{-2}),\qquad
+ |D\dot U_*|+|\dot U_*|=O(t^{-2}).
+\]
+Here $D_R g(R)D^2 R=O((1+\log t)t^{-2})$, and the second angular
+derivative of $H_*$ is $O(t^{-4})$ before multiplication by
+$(D\gamma)^2$. We only need the growth bounds on the inner variations.
+In particular no integrability of $D^2 G$ is required.
+Both orders of differentiation can therefore pass under
+the integral for the limiting outer velocity. Since its norm is
+positive, $w$ is $C^2$. The formula for limiting inner energy then
+gives the same regularity for $\eta$.
+
+At fixed masses apply Sard's theorem to $\eta$ in the plane and to its
+restrictions to the horizontal sides. The exceptional values arising
+from critical points in the closed rectangle or on the two closed sides
+form a compact null set. The vertical sides avoid the entire target
+interval. At each remaining value the level is a compact $C^2$
+one-manifold with boundary on the horizontal sides. On each horizontal
+side the endpoint inequalities have opposite signs relative to the
+level, so there is an odd number of transverse intersections.
+A compact one-manifold consists of finitely many circles and intervals.
+If no interval joined opposite sides, each side would contain an even
+number of endpoints.
+
+Finally any two different points of $\mathcal R$ give inequivalent
+motions. The unique rest must match, and $0<A<B<1$ gives
+$d_1>d_2>d_3$. Sorting these lengths recovers both shape coordinates
+even after a relabelling. For every prescribed frequency in the
+interval, projection onto the $B$ axis already gives continuum many
+such points.
+
+Take any sequence of regular target values converging to a prescribed
+one. In the compact rectangle a subsequence of the spanning arcs
+converges in Hausdorff distance to a nonempty compact set (equivalently,
+extract a diagonal subsequence of their distance functions on finite nets).
+Both boundary intersections persist by compactness. Disconnection of
+the limit would separate it into two nonempty compact pieces with
+positive gap. A sufficiently late arc would lie in their disjoint
+neighbourhoods and meet both, which is impossible. Continuity of $\eta$
+puts the limit inside the prescribed level.
+\end{proof}
+
+A statistical consequence needs only the first derivative. Let
+$K_*=\max_{\mathcal R}|\partial_A\eta|$, finite and positive by the
+face inequalities. For any Borel subset $D$ of $[1.474,1.479]$,
+\[
+ \operatorname{area}\{(A,B)\in\mathcal R:\eta(A,B)\in D\}
+ \ \ge\ \frac{2^{-17}}{K_*}\operatorname{length}(D).
+\]
+Indeed the horizontal section at each $B$ maps onto $D$ with Lipschitz
+constant at most $K_*$. Apply the elementary length inequality on
+that segment and integrate. The estimate gives a positive absolutely
+continuous component for the frequency distribution of uniform
+launches on the rectangle. We have no numerical upper bound on $K_*$.
+
+
+\section{Verifying the finite flight}\label{check}
+
+Only equal masses are used in the finite calculation. The supplied \texttt{escape/Geometry.md} derives the equations in signed coordinates from the zero-angular-momentum kinetic energy, following the regularization of \cite{reg}. For side lengths $d_i$ and semiperimeter $h$, start with $u_i=+\sqrt{1-d_i/h}$. Heron's identity for signed area becomes $\Delta=h^2u_1u_2u_3$ after continuous changes of sign through ordinary events. A single zero $u_i=0$ is a crossing with middle body $i$. Two simultaneous zeros are excluded in every tube.
+
+Write $\rho^2=\sum |q_i|^2$ in the centre-of-mass frame and use regular time $s$, with primes denoting $\dd/\dd s$. The following identities fix the physical interpretation of the endpoint enclosures:
+\[
+ \begin{aligned}
+ T_*&=1+\sum u_i^4,& J&=\prod(1-u_i^2)/T_*^2,&
+ dt/ds&=2J\rho^{3/2},\\
+ D_i&=d_i/\rho=(1-u_i^2)\sqrt{3/T_*},&
+ l&=\sqrt{3/2-3D_3^2/4},& v_r&=\sqrt{\rho}\dot\rho,\\
+ X&=(D_1^2-D_2^2)/2,&Y&=6u_1u_2u_3/T_*,\\
+ L&=\rho l,& b&=\rho D_3,&
+ V&=(v_r l-3D_3D_3'/(8Jl))/\sqrt{\rho},\\
+ \ell&=\frac{\sqrt\rho}{3J}(XY'-YX').
+ \end{aligned}
+\]
+Indeed $X=-x\cdot R/\rho^2$, $Y=(x\times R)/\rho^2$. The argument of $X+iY$ has time derivative $\ell(1/b^2+3/(4L^2))$, giving the last expression since $\rho^2=b^2/2+2L^2/3$. Positive initial size stays positive on a finite regular arc by $\rho'=2Jv_r\rho$. Since simultaneous zeros are excluded, $J>0$ throughout this compact arc. The physical clock derivative is bounded above and away from zero. With no zero distance and speeds bounded by energy, ordinary continuation lifts the entire arc. The checker additionally scales time by an initial constant as detailed in the derivation.
+
+The program \texttt{escape/proof.cpp} partitions the $A$ interval into forty equal closed pieces and leaves the entire $B$ interval intact. It checks the two end faces separately. All input endpoints are dyadic. On each of the resulting 42 cells it encloses the solution by time Taylor series of order 12 with a majorant for the omitted coefficients. The coefficient enclosures use degree-four polynomials in the two input parameters, an eight-column linear error term, and a separate radius. The proof of the bounds and the arithmetic assumptions appear in \texttt{escape/Enclosures.md}.
+
+A step can contain a crossing only for a component whose enclosure contains zero. The test allows at most one such component and requires its derivative to have strict sign on the entire step. When a step endpoint has indefinite sign, the adjacent steps must have this same candidate and derivative direction until a definite sign is reached. The signs bracketing the resulting monotone interval count either zero or one event for the entire cell. Only a complete count at an endpoint can pass the final test. Thus the checker follows distinct physical instants without sampling at a grid of physical times.
+
+Two computations with regular step lengths $1/16$ and $3/32$ pass the tests of Lemma~\ref{data}. They share the same method. The floating-point assumptions include standard binary64 arithmetic, round to nearest and no unsafe reassociation. This is a computer-assisted proof subject to the implementation and these assumptions. No formal proof-assistant verification or independent acceptance is claimed.
+
+\medskip
+\textbf{Reproducibility.} Run \texttt{python3 -IB verify.py} from \texttt{escape/} to compile, rerun both calculations and check the rational inequalities. No saved trajectory enters the calculation. The sibling note on the first syzygy is logically independent.
+
+\textbf{Disclosure.} Plato machine is a project name. OpenAI Codex was used for the mathematical derivation, software, verification runs and preparation of this preprint. Internal tests are described here for further scrutiny. We make no claim of global priority.
+
+\begin{thebibliography}{9}
+\bibitem{survey} I. Hristov, R. Hristova, R. Montgomery and S. Trettel,
+\emph{Surveying three-body brake orbits}, 2026,
+\href{https://arxiv.org/abs/2612.31057v1}{arXiv:2612.31057v1}, \S\S\,3.3, 4.
+\bibitem{fifo} J. Dubiel (publisher), \emph{Three bodies, one AI}, Result XXXVIII,
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/38-first-in-first-out/coq/Fin38.v\#L2079-L2089}{\texttt{Fin38.v}},
+and \href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex}{\emph{Six of the seven questions on brake orbits}}, \S\,4, 2026.
+\bibitem{reg} R. Moeckel and R. Montgomery, \emph{Symmetric regularization, reduction and blow-up of the planar three-body problem},
+\href{https://arxiv.org/abs/1202.0972}{arXiv:1202.0972}, \S\S\,6.3.3--6.4.
+\end{thebibliography}
+\end{document}

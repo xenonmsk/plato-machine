@@ -1,0 +1,178 @@
+\Isec{A second enclosure of the physical flights}\label{I:independent}
+We now use integer arithmetic on a different mesh to recalculate
+clearances, the slow-marker test, syzygies and physical durations.
+The input for each segment is its two node boxes and regular duration.
+These calculations apply to \emph{every zero} of the shooting equations
+in those boxes. Existence of such zeros still uses \eqref{I:incl}.
+The second implementation does not recompute the 989-dimensional
+Jacobian enclosure.
+
+\begin{prop}[Physical enclosures]\label{I:clockcheck}
+The following strict bounds hold for each of the four flights with
+the specified symbol. The entry in the distance column is a lower
+bound over the entire flight and all three pairs.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$s$ & Distance & Lower time & Upper time\\
+\midrule
+$0$ & $0.000055034923$ & $9.417332056223$ & $9.417332143798$\\
+$1$ & $0.000055096087$ & $9.417350418036$ & $9.417350506549$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the entropy of Theorem~\ref{I:dyn} satisfies
+\[
+           0.03680163841504<h<0.03680163875911.
+\]
+\end{prop}
+
+\Itopic{Arithmetic and endpoint data}
+The four Python programs in this section use only integer and
+rational bounds after binary64 input conversion. The program
+\texttt{finite.py} checks that the rational value of each nonzero
+decimal token after the header belongs to the rounding cell of
+its conversion, testing both adjacent midpoints and the even
+significand rule for ties. Zero signs are checked separately.
+All 17,856 numbers lie after conversion on the grid $1/S$,
+$S=2^{160}$. An interval is stored as the integer pair representing
+$[l/S,r/S]$. For multiplication take all four endpoint products,
+divide the extrema by $S$ and round outwards by integer floor and
+ceiling. A square containing zero has lower endpoint zero. Positive
+reciprocals use $S^2/r,S^2/l$ rounded outwards. For positive square
+roots use $\lfloor\sqrt{Sl}\rfloor$ and $\lfloor\sqrt{Sr}\rfloor+1$.
+These are integer operations throughout.
+
+The 16 Cartesian endpoint boxes give the canonical orders directly
+from the three side lengths. The aligned shapes and momenta overlap
+the prescribed data, a consistency check. The momentum boxes also
+exclude two kinds of stops without integration. In the original
+$X$-to-$Y$ orientation,
+\begin{align*}
+ a=1&\ \Longrightarrow\ (-1)^s p_{Y,2}>7.45\cdot10^{-6},\\
+ a\ne b&\ \Longrightarrow\ (-1)^{s+a} p_{X,2}>8.74\cdot10^{-8}.
+\end{align*}
+Each bound follows by subtracting the component radius from the
+signed centre. Thus neither a switching $Y$ nor an $X$ with unequal
+flags can be a brake.
+
+\Itopic{Geometry with an explicit second-order remainder}
+In \texttt{geometry.py} the field $f$ for the eight coordinates
+of $q=(z,w,u,v)$ is \eqref{I:field}. Use here $L=u-z^2/2$,
+$R=u+z^2/2$, $A=L/|L|^3$, $C=R/|R|^3$,
+$g=|L|^{-1}+|R|^{-1}-1-|v|^2/3$, $H=\bar z(A-C)$.
+For a substep of regular length $h$ with positive lower bound,
+an enclosing tube $T$ for the input interval $Q$ must pass
+\[
+       Q+[0,\sup h] f(T)\ \subset\ \operatorname{int} T.
+\]
+Both far distances must be strictly positive. To start the next
+substep of the same segment take
+$Q+h f(Q)+\tfrac12 h^2 Df(T)f(T)$. The second derivative uses
+\begin{align*}
+ b'&=2z\cdot w,\qquad L'=bv-zw,\qquad R'=bv+zw,\\
+ A'&=L'/|L|^3-3L(L\cdot L')/|L|^5,\qquad
+ C'=R'/|R|^3-3R(R\cdot R')/|R|^5,\\
+ g'&=-(L\cdot L')/|L|^3-(R\cdot R')/|R|^3-2(v\cdot v')/3,\\
+ H'&=\bar w(A-C)+\bar z(A'-C'),\\
+ z''&=w',\qquad w''=wg+zg'+(b'H+bH')/2,\\
+ u''&=b'v+bv',\qquad v''=-3\big(b'(A+C)+b(A'+C')\big)/2 .
+\end{align*}
+Here juxtaposition of plane vectors denotes complex multiplication
+and $\cdot$ is their real inner product. On a failed trial restart
+the segment at its supplied node and double the subdivision count.
+The 976 successful segments used 2,164 substeps, with at most 32
+per segment. The bounds on $b,|L|,|R|$ give the distance column in
+Proposition~\ref{I:clockcheck}. The first and last \emph{entire
+segments} have $K<.0338$, so $\dot D<0$. On all intervening
+segments $K>.0042$ for bit zero and $K>.0009$ for bit one. A slow
+marker would require $K<1.5\cdot10^{-6}$.
+
+\Needspace{12\baselineskip}
+The area sign is strict at every supplied node. Within a segment all
+substeps possibly containing a zero have the same strict derivative
+sign for the area. Thus every zero is simple and all would cross
+in the same direction, so there is at most one. The endpoint signs
+determine existence. At a crossing the middle body is the one
+opposite the longest pair, identified by comparing the three squared
+separations $b^2,|R|^2,|L|^2$ opposite $i,j,k$, respectively.
+The zero-based segment numbers and middle labels are
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$s$ & Crossing segments & Labels in the $X$ order\\
+\midrule
+$0$ & $15,\ 25,\ 58,\ 72,\ 82,\ 91,\ 102$ & \texttt{3232132}\\
+$1$ & $14,\ 25,\ 58,\ 72,\ 81,\ 90,\ 102$ & \texttt{3231231}\\
+\bottomrule
+\end{tabular}
+\end{center}
+This calculation uses a different middle-body test from the
+projections in Section~\ref{I:monitor}.
+
+\Itopic{Time from both ends of a segment}
+The program \texttt{clock.py} takes the true regular duration $h$
+in each of its prescribed intervals, including the additive correction
+on segment 121. Write
+\[
+  \tau_{\rm seg}=\int_0^{h/2}b(s)\,\dd s+
+                        \int_0^{h/2}b(h-s)\,\dd s .
+\]
+For the second integral, if a chart changed at the end of the segment,
+decode the terminal node and re-encode it using the pair of the
+preceding segment. The 976 segments have 28 such changes.
+Negate $w,v$ to traverse the second half backwards. The simultaneous
+change $(z,w)\mapsto(-z,-w)$ leaves $b$ unchanged throughout, so
+either nonsingular root formula suffices. The two exact halves agree
+at their midpoint by the shooting-zero hypothesis. No inference of
+matching is made from the interval boxes at that midpoint.
+
+Divide each half into four equal regular substeps except on segments
+13--39 and 82--93 inclusive, where two suffice. This gives 6,560
+substeps. On a substep of duration $d$, use the normalized Taylor
+coefficients of \eqref{I:field}, now denoted by $q_k,b_k$ for the
+eight state coordinates and $b=|z|^2$. The index $k$ coefficient
+includes $d^k/k!$. With the same tube inclusion as in the geometry
+calculation the bounds are
+\begin{align*}
+ q_{\rm next}&\in Q+\sum_{k=1}^7 q_k(Q)+q_8(T),\\
+ \Delta\tau&\in d\left(\sum_{k=0}^6 \frac{b_k(Q)}{k+1}
+                             +\frac{b_7(T)}8\right).
+\end{align*}
+The second line is Taylor's theorem for the clock, whose normalized
+derivative is $d b$. On the last substep of each half only the second
+line is needed. The program pairs equal terms in the convolution for
+$|z|^2$ and uses the inverse-power identity of Section~\ref{I:shoot}.
+Summing the intervals proves the time bounds in the table.
+For the entropy use the comparison of Section~\ref{I:time} with
+these endpoints. At the two new proposed limits the degree 19
+lower and degree 20 upper sums differ from one in the required
+directions by more than $7.6\cdot10^{-14}$ and $4.6\cdot10^{-14}$,
+respectively, by exact rational arithmetic. This proves
+Proposition~\ref{I:clockcheck}.
+
+\Itopic{Reproduction and consistency checks}
+In the directory of this manuscript run
+\begin{verbatim}
+python3 -IB checks.py --full
+\end{verbatim}
+This command repeats the elementary calculations and the four
+integer-arithmetic programs, reading the trial data in the sibling
+directory \texttt{flights/}. It uses no saved numerical output.
+The program \texttt{challenge.py} checks that the 984 node boxes are
+compatible with the energy and angular momentum constraints. At
+their centres it compares the first two Taylor coefficients with
+the explicit field and its derivative, giving 15,744 component
+overlap tests. It also checks the endpoint one-form in 48 rational
+examples with unequal masses, varying frames and shapes.
+These comparisons are diagnostics. They do not prove the identities
+for all inputs or the existence of a shooting zero.
+
+\Needspace{7\baselineskip}
+The adverse controls include a tangent area zero, a degenerate pair,
+a tied longest side and reversed chart choices. On $010$ and $110$,
+omitting the final duration correction separates the resulting
+last-segment time intervals from the corrected ones by more than
+$5.449399\cdot10^{-6}$ and $4.916566\cdot10^{-6}$, respectively.
+This measures sensitivity at the stated boxes, without assuming
+that the modified shooting system has a solution.

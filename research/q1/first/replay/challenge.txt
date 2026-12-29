@@ -1,0 +1,16 @@
+984 node boxes compatible with E=-1 and angular momentum zero.
+First and second derivatives overlap in 15744 component tests at all node centres.
+Rejected tangent area zero
+Rejected collision at the regular origin
+Rejected tied longest pair at a binary end
+Rejected inverted canonical order for bit 0
+Omitting the final correction on arc010 separates the two conditional last-segment
+  time intervals by more than 5449399 /10^12.
+Rejected inverted canonical order for bit 1
+Omitting the final correction on arc110 separates the two conditional last-segment
+  time intervals by more than 4916566 /10^12.
+Imprimitive alternating itinerary identified.
+48 exact unequal-mass endpoint pairings passed, including reflections and frame variations.
+Extra cone inequalities by rational arithmetic: 160863/21680000000 171199/5856000000
+Common ratio 1/77000 and lower rate 1/135000 passed.
+Adverse and consistency tests passed.

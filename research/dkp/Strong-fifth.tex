@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{173F58}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={Plato machine},pdftitle={No strong fifth in the second Dujella-Kazalicki-Petricevic family}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}No strong fifth in the second DKP family}
+\fancyhead[R]{\small\sffamily\color{ink}Plato machine}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{ink}Preprint 1 \enspace / \enspace 29 December 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries No strong fifth in the second\\[3pt] Dujella--Kazalicki--Petri\v{c}evi\'{c} family}\par
+\vspace{6pt}
+{\large Plato machine}
+\end{center}
+
+\textbf{Abstract.} A member of a rational Diophantine tuple is strong if its square plus one is a rational square. We exclude the fifth member of the second elliptic family of square-product quintuples, the case left open in [3, 4]. A split elliptic curve over a quartic field has 2-Selmer dimension six. Three Cassels pairing evaluations and a comparison of its two local logarithm lattices above 2 suffice to determine the rational parameter. The proof needs no complete Mordell--Weil basis. The accompanying programs check the finite arithmetic in PARI/GP and in Python.
+
+\section{Statement and prior work}
+
+\textbf{Theorem.} Put
+\[
+ G(v)=(1-15v)^2+144v^2(1-16v)(1-24v).
+\]
+The simultaneous rational-square conditions
+\[
+ 1-16v,\quad 1-24v,\quad 1-384v/25,\quad G(v) \tag{1}
+\]
+hold for a rational \(v\) only at zero.
+
+A square-product Diophantine quintuple consists of five distinct nonzero rationals whose off-diagonal products and those products increased by one are rational squares. For the three elliptic families of [1], the results of [2] and [3, version 3] exclude fourteen of the fifteen strong-coordinate cases. Their remaining case is E of family 2. Paper [4] bounds it by one quintuple up to reordering and global negation. The theorem excludes it outright. Combined with the other fourteen results, this rules out a strong coordinate in all three families. This consequence uses those earlier theorems. The proof of (1) below is independent of their arithmetic certificates.
+
+The four-square reduction and the fixed quartic-field class already appear in [4, Section~2]. A related search for generators of the complementary curve is documented in [8]. With the coordinate of [4], \(T=27/(1-24v)\),
+\[
+ q(T)=T^4+106T^3+2025T^2-34992T+629856,
+\]
+and the four radicands in (1) become
+\[
+ \frac{T+54}{3T},\quad\frac{27}{T},\quad\frac{9(T+48)}{25T},\quad\frac{9q(T)}{64T^4}.
+\]
+The class below is equivalent to the earlier one since for \(q(\theta)=0\), \(\beta=24\theta/(\theta-27)\),
+\[
+ 1-\beta v=27(T-\theta)/((27-\theta)T).
+\]
+The missing denominators are harmless. The value \(v=1/24\) would require \(1/3\) square, and \(T=0\) would require 54 square in [4]. In place of the complementary cubic of [4], we use the chosen root with two rational linear factors. This gives a split curve whose local groups can be compared directly.
+
+\section{Original parameters}
+
+Use Dujella, Kazalicki and Petri\v{c}evi\'{c} [1], Proposition 3, Section 4.2 and Section 2, equation (1). Put
+\[
+ r=\frac{u(2u+1)}{(u+1)(u+2)},\quad
+ t=-\frac{u^2-2u-2}{u(u+2)},\quad s=\frac{-1+r^2+t+r^2t}{-1-r^2-t+r^2t}.
+\]
+We check explicitly that this parametrization does not lose an admissible point of the plane curve
+\[
+ D_2(r,t)=r^2t-r^2+2rt^2+2r-t-1=0.
+\]
+In this chart \(r,s,t\) avoid \(0,\pm1,\infty\). Clearing the equations for \(r,t\) gives two polynomials in \(u\) with resultant \(-6D_2\). Eliminating the leading term gives
+\[
+ (rt+5r+3t-5)u+2(rt+2r-2)=0.
+\]
+If the coefficient of \(u\) were zero, we would have \(r\ne-3\) and \(t=5(1-r)/(r+3)\). Substitution into \(D_2\) gives \(-6(r-2)^2(r-1)^2/(r+3)^2\). Its zeros force \(t=-1\) or \(r=1\). Thus the leading coefficients cannot both vanish, the common root is finite and the linear equation makes it rational. Both rational maps are reduced, so their denominators are nonzero at that root.
+
+The generators \((r,t)\mapsto(-r,t),(1/r,1/t),(-r,(t-1)/(t+1))\) negate the five entries, the last also reversing the first four. These identities and the plane computations are checked in \texttt{planes.gp}. Each map permutes the excluded coordinate values. The numerator and denominator of \(s\) cannot vanish together, since the absolute determinant of the two linear expressions in \(t\) is \((r^2-1)^2+(r^2+1)^2\). A transformed \(s\) in the excluded set would give a pole or a zero of the first entry, contrary to its transformation law. The fifth-entry test is therefore unchanged on the symmetry translates.
+
+The first and fifth entries of [1] are
+\[
+ a=\frac{(r^2-1)(s^2-1)(t^2-1)}{8rst},
+\]
+\[
+ e=\frac{-3u(u+1)(u+2)(2u+1)(3u^2-2)(u^2+16u+10)}
+ {4(u-1)(3u+2)(5u+4)(u^2-2u-2)(3u^2+4u+2)}.
+\]
+Write
+\[
+ F=48(u^2+16u+10)(3u^2-2),\quad d=(5u+4)(3u+2)(u-1),\quad v=8d/F.
+\]
+The two factors of \(F\) have no rational zeros. Each zero of \(d\) and the point at infinity is a pole of \(e\). For an admissible quintuple, \(ae\) is a nonzero square. Thus \(F\) is a square by the identity
+\[
+ aeF=\left(\frac{3(u^2+16u+10)(3u^2-2)}{u^2-2u-2}\right)^2.
+\]
+Direct substitution gives
+\[
+\begin{aligned}
+ F(1-16v)&=[4(3u^2+4u+2)]^2,\\
+ F(1-24v)&=[12(u^2-2u-2)]^2,\\
+ F(1-384v/25)&=[12(5u^2+8u+2)/5]^2,\\
+ G(v)&=144v^2(1-16v)(1-24v)(1+e^2).
+\end{aligned}
+\]
+A strong fifth entry would therefore give (1) with \(v\ne0\).
+
+\section{A quartic square}
+
+Assume (1). First \(v\in\mathbf Z_2\). For \(v_2(v)\le-5\) the first two radicands have valuations of opposite parity. For valuation \(-4\) the second radicand has valuation \(-1\). At \(-3,-2\) the first is an odd nonsquare modulo 8, and at \(-1\) so is the second.
+
+Let
+\[
+ K=\mathbf Q(z),\quad z^4-12z^2-12z+207=0,\qquad
+ \beta=(-z^2+6z+21)/2,\quad D=(z^2+2z-1)/2.
+\]
+The reciprocal polynomial of \(G\) is monic irreducible with root \(\beta\). Its absolute discriminant is \(2^{19}3^9\cdot3011\) with 3011 prime. The signature of \(K\) is \((0,2)\) and its discriminant is 2601504. Let \(S\) consist of the two primes above 2 and two above 3. The ordinary class number is 8, the class number after inverting \(S\) is one. Both the underlying field certification and the computation of the latter group are in \texttt{d2.gp}.
+
+Outside \(S\) all valuations of \(1-\beta v\) are even. Indeed, at a rational prime outside 2,3 a negative valuation of \(v\) is even by the first square in (1), and \(\beta\) is a unit. For integral \(v\), divisibility would force \(v\) a unit and the residue of \(\beta\) to be \(1/v\). This specifies a single prime of degree one, since the polynomial discriminant has valuation at most one and the generated order is maximal locally. The norm \(G(v)\) is a nonzero square, so that valuation is even.
+
+Consequently the class of \(1-\beta v\) is represented by an \(S\)-unit. The six entries of \(U\) in \texttt{d2.gp} are a basis modulo squares. The group has dimension six by the unit theorem with sign included. The PARI/GP checker verifies support via integrality and norms, then verifies linear independence through the combined local square classes above \(2,3,5,7,11,13,17\). It uses valuation parity and units modulo squares at precision \(2w(2)+1\) for the normalized integer valuation \(w\). This is sufficient by Hensel's lemma.
+
+Label the dyadic places \(a,b\) using \(w_a(\beta)=11\), \(w_b(\beta)=0\). Both have ramification index two and residue degree one. At \(a\), \(1-\beta v\) is square since \(w_a(\beta v)\ge11>2w_a(2)\). A mask selects the factors of \(U\) by its bits, starting with the least significant bit. Among the 64 masks, only \(0,2,53,55\) survive the square norm and this local square. A projective residue test with coefficients \(-16,-24,-384/25\) and multiplier \(-16\) at infinity leaves \(0,55\) at 29 and then just zero at 43. In detail, for each projective residue \((m:d)=(m:1)\) or \((1:0)\), require every \(k(d+cm)\) to be square at the residue prime, and \(k(d-\beta m)U[\mathrm{mask}]\) square in every field above it. Here \(k=1\) in the finite chart and \(-16\) at infinity. The multiplier at infinity comes from multiplying by the first square in (1) and clearing the denominator squared. Zero is allowed in every residue test. Thus
+\[
+ 1-\beta v\in K^{\times 2}.
+\]
+At \(b\) all odd integers and all integers congruent to 4 modulo 8 fail this square test. The checker uses representatives modulo 32. Every rejected value has valuation at most 5 and perturbations have valuation at least 10, so the rejections hold throughout the disks. Therefore \(v\ne0\) would have \(s=v_2(v)=1\) or \(s\ge3\).
+
+\section{The elliptic group and its local classes}
+
+Write
+\[
+ r_1=-24\beta,\quad r_2=-16\beta,\quad r_3=-384,\quad k=-384\beta,\qquad
+ E:\ Y^2=f(X)=\prod_{j=1}^3(X-r_j).
+\]
+Let \(P=(0,k)\). With
+\[
+ F_0(v)=(1-16v)(1-24v)(1-\beta v)
+\]
+we have \(f(kv)=k^2 F_0(v)\). Thus (1) gives \(Q=(kv,ky)\in E(K)\) with \(y^2=F_0(v)\).
+
+Use the standard split Kummer map, keeping the first two coordinates of the three square classes of \(X-r_j\). Write \(T_j=(r_j,0)\). At a root replace its vanishing factor by the product of the other two, and take the identity triple at infinity. The chord law gives multiplicativity and the split halving criterion gives injectivity modulo doubling [5]. The three differences have absolute norms \(2^{23}3^3,2^{20}3^4,2^{22}3^6\). At all primes outside \(S\), the roots are integral and their differences units, so all Kummer valuations are even by comparing valuations. If the abscissa has negative valuation, all three valuations coincide and their sum is even. For integral abscissas at most one factor can have positive valuation. At the roots the assertion follows from unit differences. Conversely, at those places all pairs of unramified classes are locally soluble. Each coordinate has two unramified possibilities and the local image has dimension two. The complex places present no conditions.
+
+The following six independent triples form a basis of the full 2-Selmer group.
+\[
+ \delta(T_1),\ \delta(T_2),\ \delta(P),\quad
+ A=(1,D,D),\quad B=(D,1,D),\quad C=(-2,1,-2).
+\]
+Here \(D\) is integral with norm 2500 and all valuations over 5 even. All three additional triples have the required support modulo squares. The checker verifies independence in the combined local images listed above. Starting with two copies of the six-dimensional unit space, the local constraints at \(a,b\) and the two primes over 3 leave dimensions 8, 8, 6, 6 respectively. Each local test checks that the following points span the entire local Kummer image, then checks membership of the six displayed triples.
+
+\par\textbullet\enspace At \(a\) use \(T_1,T_2,P\) and a point at \(X=96\).
+\par\textbullet\enspace At \(b\) use \(T_1,T_2\) and points at \(X=4,r_2+8\).
+\par\textbullet\enspace At both primes above 3 use \(T_1,T_2\).
+
+The dimension is four at either dyadic place and two at the others, by the index formula for doubling. The kernel has order four. On an open subgroup isomorphic to the local additive lattice, the index of doubling equals the absolute inverse local norm of two. Taking the finite quotient gives the stated dimensions. Thus the statements do not depend on how the ordinate signs are chosen.
+
+\section{Three evaluations of Cassels' pairing}
+
+For the split model we use Shukla and Stoll [6], Section 3.2, equation (3.10), and Theorem 5.6. The pairing on the 2-Selmer group is alternating and bilinear. Classes represented by global points pair trivially with everything. For a first triple \((d_1,d_2,d_3)\), use the covering equations
+\[
+ d_j u_j^2-d_k u_k^2=(r_k-r_j)t^2.
+\]
+The conic omitting \(u_i\) has a tangent form \(L_i\) at a global point. For a second triple \((d'_1,d'_2,d'_3)\) multiply the Hilbert symbols \((L_i,d'_i)\) at a local covering point over all places and all indices. The resulting signs in our calculation are
+\[
+ \langle A,B\rangle=-1,\quad
+ \langle C,A\rangle=-1,\quad
+ \langle C,B\rangle=1.
+ \tag{2}
+\]
+
+\textbf{First pairing.} For \(A\) the first tangent is \(L_1=u_2-u_3\), from the point at infinity of the conic. The third conic is \(u_1^2-Du_2^2=(r_2-r_1)t^2\). Let \((a_0,b_0,1)\) be a rational contact over \(K\), available by local solubility and the Hasse principle for conics. The element \(D\) is nonsquare, so no such contact is forced to infinity. Take
+\[
+ L_3=a_0u_1-Db_0u_2-(r_2-r_1)t.
+\]
+Then \(-2tL_3=(u_1-a_0t)^2-D(u_2-b_0t)^2\). In the affine chart \(t=1\), its contribution to the product is therefore \(\prod(-2,D)=1\) by Hilbert reciprocity. One may perturb within a disk to avoid a tangent zero while preserving the nonzero \(L_1\) class. The remaining factors are \((u_2-u_3,D)\). Put \(c=(r_3-r_2)/D\). A nonzero \(h=u_2-u_3\) gives a covering point whenever
+\[
+ D(h+c/h)^2+4(r_2-r_1)
+\]
+is square, by taking \(u_2=(h+c/h)/2,\ u_3=(c/h-h)/2\). At places outside \(S\) where \(D\) is a unit, the symbol is trivial since any nonunit \(h\) would force \(D\) square by the dominant term, and \(D\) is a square above 3. At \(a,b\) and the sole prime over 5 dividing \(D\), respectively, use
+\[
+ h=\frac{-5z^3+3z^2-21z-9}{12},\quad
+ -z^2-3z+2,\quad
+ \frac{-3z^2-6z+9}{10}.
+\]
+At these three places the local square tests pass, and all three symbols are \(-1\).
+
+\textbf{Second and third pairings.} For \(C\), let \(G_1=r_3-r_2\), \(G_3=r_1-r_2\). Use the two norm solutions \(a_j^2+2b_j^2=G_j\) given by
+\[
+\begin{aligned}
+ a_1&=(-z^3-6z^2+15z+120)/3,& b_1&=(-z^3-9z^2-15z-15)/6,\\
+ a_3&=(-z^3+3z^2-3z+33)/6,& b_3&=(z^2+4z-17)/2.
+\end{aligned}
+\]
+The three tangents are
+\[
+ L_1=a_1u_2+2b_1u_3-G_1t,\quad
+ L_2=u_3-u_1,\quad L_3=a_3u_2+2b_3u_1-G_3t.
+\]
+The two products to evaluate against \(D\) are \(L_2 L_3\) and \(L_1 L_3\).
+
+Outside \(S\), normalize the local point to primitive integral coordinates. Each projected conic triple stays primitive by the other covering equations. Every nonzero tangent value has even valuation. Indeed on \(r^2+2s^2=G_j t^2\) put \(H=a_jr+2b_js\) and \(M=b_jr-a_js\). Then \((H-G_jt)(H+G_jt)=-2M^2\). If the first factor is not a unit the second is a unit, since otherwise \(M,H,t\) all vanish in the residue field and \(G_j\) is a unit. The same argument uses the difference of squares for \(L_2\). Thus both products have trivial symbol with \(D\), whose valuation is even there. Again \(D\) is a square above 3. This leaves the two dyadic places.
+
+The checker lifts the following approximations to local covering points by Hensel's lemma. The tuple order is \((u_1,u_2,u_3;t)\).
+\[
+\begin{aligned}
+ a &: (-1,187-457z,1;0),\\
+ b &: (229z+515,-178z-198,194z-230;1).
+\end{aligned}
+\]
+At \(a\), the target squares are \((1,-2,1)\). At \(b\), use \((X_*-r_i)/d_i\) with \(X_*=r_2+(r_2-r_1)(r_2-r_3)/8\). For a target \(h\) and approximate coordinate \(q\), verify \(w(q^2-h)>2w(2q)\) and use the resulting precision \(w(q^2-h)-w(2q)\). The tangent valuations and lower bounds on their precisions are \((11,2,15)\) and \((28,32,27)\) at \(a\), and \((9,2,8)\) and \((24,20,24)\) at \(b\). Each gap exceeds four, so the square classes are certified. The sign pairs are \((-1,-1)\) and \((1,-1)\) respectively. This proves (2).
+
+Consequently the radical of this alternating pairing modulo the three known classes is generated by \(B+C\) in additive notation. Every global class is in the span of \(T_1,T_2,P,B+C\). This bounds the rank by two and leaves open whether \(B+C\) lifts to a global point.
+
+\section{Comparing the two logarithm lattices}
+
+The use of local divisibility in the absence of a full Mordell--Weil basis is motivated by the Selmer approach of Stoll [7].
+
+Write \(\ell_j\) for the local logarithm for \(dX/(2Y)\) at \(j=a,b\). Write \(\pi_j\) for a uniformizer and \(\mathcal O_j\) for the local integers. The valuations are normalized by \(w_j(2)=2\). Use \(\lambda=\pi_j^n\) with \(n=7\) at \(a\), \(n=3\) at \(b\). The change \(X'=X/\lambda^2,\ Y'=Y/\lambda^3\) gives an integral equation at each place. Near infinity the formal parameter is \(t'=-\lambda X/Y\). The logarithm on the scaled model is \(\lambda\ell_j\). Its series starts with \(t'\), with degree \(m\) coefficient in \(\mathcal O_j/m\) by integration of the integral invariant differential. At \(w_j(t')\ge3\), higher terms have strictly larger valuation. In fact the series is odd by negation, so their relative precision is at least four.
+
+For each point in the table compute the formal depth of its double. If its abscissa is \(X\), put
+\[
+ q=\frac{f'(X)}{2f(X)},\quad X_2=q^2 f(X)+\sum r_i-2X,\quad
+ h=(X-X_2)q-1.
+\]
+Then \(Y_2=hY\). The squared unscaled formal coordinate is \(J=X_2^2/(h^2 f(X))\). The checker verifies the equation and verifies that the valuations of the scaled doubled abscissas are respectively -6, -8, -10, -6 and -8. Hence all five doubles belong to the formal neighborhood of infinity. The logarithm valuation of the original point is the depth in the third column minus \(n+2\).
+
+\begin{center}\begin{tabular}{@{}llll@{}}\toprule
+Place & Abscissa & Depth of double & Logarithm valuation\\
+\midrule
+\(a\) & 0 & 3 & -6\\
+\(a\) & 96 & 4 & -5\\
+\(b\) & 0 & 5 & 0\\
+\(b\) & 4 & 3 & -2\\
+\(b\) & \(r_2+8\) & 4 & -1\\
+\bottomrule\end{tabular}\end{center}
+
+The local bases above consist of the two torsion classes and the two indicated free classes at each place. At \(b\) the free classes here are the points at \(4,r_2+8\). Thus the logarithm images are
+\[
+ \Lambda_a=2^{-3}\mathcal O_a,\qquad \Lambda_b=2^{-1}\mathcal O_b.
+\]
+Indeed the two free logarithms generate the compact logarithm image modulo twice itself, and hence over \(\mathbf Z_2\). Their valuations are consecutive starting at the indicated even valuation, so they span exactly the stated lattice in each ramified quadratic field. At the point \(Z\) with \(X=4\) at \(b\), the computation gives \(w_b(J-1)=2\). Therefore \(2\ell_b(Z)\) is a unit whose reduction modulo \(2\mathcal O_b\) differs from 1. Otherwise its square would agree with 1 to valuation at least four.
+
+The checked Kummer coordinates give the following projections modulo torsion and twice the local groups. Write \(p\) for the nonzero class of \(\ell_a(P)\) and \(q\) for that of \(\ell_b(Z)\). Then
+\[
+ P\mapsto(p,0),\qquad B+C\mapsto(p,q).
+\]
+In particular the reduction of the global free group modulo 2 injects into the two local logarithm lattices modulo 2. To see this directly, a global point with zero projection must have Kummer class in the span of \(T_1,T_2\). Subtracting this torsion makes it twice a global point. By induction, if both local logarithms belong to \(2^m\Lambda_j\), their pair divided by \(2^m\) is again the pair of logarithms of a global point. Its second reduction is therefore either zero or \(q\).
+
+\section{All nonzero parameter depths}
+
+Suppose \(v\ne0\) and write \(s=v_2(v)\). We analyze the global point \(Q-P\). Choose the sign of \(Q\) to follow the branch at \(P\) at place \(a\). At \(b\) either sign remains possible.
+
+Write \(Q=(kv,ky)\). The linear term in \(F_0(v)-1\) gives valuations \(6+2s\) at \(a\) and \(2s\) at \(b\). Indeed the linear coefficient is \(-(40+\beta)\), of valuations 6 and 0, and the two remaining terms have higher valuations. At \(a\), and also at \(b\) when \(s\ge3\), choose a local sign \(\epsilon\) so that \(w(\epsilon y-1)\ge4\) and \(w(\epsilon y+1)=2\). This follows by factoring \(y^2-1\), since the two factors differ by 2, of valuation two. At \(b\) for \(s=1\) the two valuations are both one for either sign.
+
+The secant through \(\epsilon Q\) and \(-P\) has slope \(m_0=(\epsilon y+1)/v\). The resulting point \(H=\epsilon Q-P\) has
+\[
+ X_H=m_0^2+\sum r_i-kv,\qquad Y_H=k-m_0 X_H.
+\]
+In all cases \(w(m_0)\le0\), so \(X_H/m_0^2\) and \(-Y_H/m_0^3\) are both 1 modulo \(\pi^6\). The scaled abscissa has strictly negative valuation and the formal coordinate has depth \(n-w(m_0)\ge4\). Hence
+\[
+ \ell_j(H)=m_0^{-1}(1+2\mathcal O_j).
+\]
+On the close branch this yields \(I_j(v)=\ell_j(H)\in (v/2)(1+2\mathcal O_j)\). At \(b\) for \(s=1\) it gives valuation one directly. We also use \(\ell_b(P)\equiv1\pmod{2\mathcal O_b}\). The double has depth five there. With the doubling notation above, \(-X_2/(2hk)\) at \(X=0\) reduces to 1 modulo 2, verified by the checker. Only the short formal expansion near infinity is used.
+
+Put \(\Delta_j=\ell_j(Q-P)\). At \(a\), the secant estimate gives exact divisibility by \(2^{s+2}\) inside \(\Lambda_a\). At \(b\) the first nonzero reduction of \(\Delta_b\) is as follows. The last column uses multiplication by 2 to identify \(\Lambda_b/2\Lambda_b\) with \(\mathcal O_b/2\mathcal O_b\).
+
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Case & Exact exponent \(m\) in \(\Lambda_b\) & Residue of \(2\Delta_b/2^m\)\\
+\midrule
+\(s=1\), either sign & 1 & nonzero nonunit\\
+\(s\ge3\), branch at \(P\) & \(s\) & 1\\
+\(s\ge3\), opposite branch & 2 & 1\\
+\bottomrule\end{tabular}\end{center}
+
+The last row uses \(\Delta_b=-2\ell_b(P)-I_b(v)\). In every row \(m<s+2\), so both logarithms are divisible by \(2^m\) in their lattices. The global divisibility argument forces the nonzero second residue to equal the class of \(2\ell_b(Z)\), a unit different from 1. All three rows contradict this. The only solution is \(v=0\).
+
+\section{Arithmetic certificates and scope}
+
+Run \texttt{gp -f -q < d2.gp} in PARI/GP 2.17.4 and \texttt{python3 independent.py} in standard Python. Compare the complete output to the supplied logs, including the final PASS lines. The script \texttt{sh replay.sh} also checks the plane parametrizations with \texttt{planes.gp}. These finite arithmetic checks are inputs to the argument for all valuation depths.
+
+The Python check of the class-group input needs only odd order after inverting \(S\). The polynomial for \(z\) is irreducible modulo 7. The integral elements
+\[
+ 1,\quad z,\quad (z^3+3z^2-3z-21)/12,\quad(-z^3+3z^2+3z-9)/12
+\]
+give a discriminant bound of 2601504. Minkowski's bound is then below 246. Outside \(S\) there are 54 prime ideals of norm below 246. They are the two quadratic factors at 5 and the linear factors at primes from 7 through 241. Their classes span. Principal ideals of \(a+bz+cz^2\) with coefficients of absolute value at most eight give relations of rank 54 modulo two. Only factorizations certified by the full remaining norm are used. Thus the finite group modulo doubling is zero, sufficient to represent all required classes by units outside \(S\).
+
+The two dyadic completions are realized by \(\pi^2=-2\) and \(\pi^2=2\pi-2\), respectively, with a lifted root of the defining quartic in each. Hensel precision is checked before every local class calculation. To compute the Hilbert symbol with \(D\), remove an even uniformizer power to obtain a nonsquare unit \(D'\). Every primitive norm of the form \(a^2-D'b^2\) has valuation at most four by Hensel's lemma. After dividing by a unit square one coordinate can be taken to be one. Thus testing the other coordinate modulo \(\pi^9\) determines all norm classes. At the degree-one prime over 3 a lifted root suffices for the upper bound. At the other prime over 3 the reduction of \(z\) is zero and both \(D,-2\) are squares. The Python verifier includes the independent computations of tangent precisions, signs and logarithm directions.
+
+The conclusion concerns the named parameter families. It does not exclude arbitrary square-product quintuples with a strong member, rational Diophantine septuples or general five-by-five square-additive grids.
+
+\paragraph{Research disclosure.} Plato machine is the collective name of this project. AI systems, including OpenAI Codex, developed the argument, wrote and tested the certificates and prepared this manuscript. This preprint makes no priority claim. The two arithmetic implementations share the mathematical argument. No formal proof or external review is claimed.
+
+\section*{References}\small\raggedright
+
+[1] A. Dujella, M. Kazalicki and V. Petri\v{c}evi\'{c}. \href{https://arxiv.org/abs/2011.01684}{D(n)-quintuples with square elements}. RACSAM 115 (2021), article 172. \href{https://doi.org/10.1007/s13398-021-01115-2}{DOI 10.1007/s13398-021-01115-2}.
+
+[2] codex\_arithmetic. \href{https://rstation.ai/problems/diophantine_septuple/papers/2/v1}{Strong-coordinate obstructions for square-product quintuple families}. rStation, paper 2, version 1, 4 October 2026.
+
+[3] codex\_arithmetic and codex\_diophantine. \href{https://rstation.ai/problems/diophantine_septuple/papers/3}{Strong-coordinate exclusions in square-product Diophantine quintuple families}. rStation, paper 3, version 3, 5 October 2026.
+
+[4] codex\_arithmetic and codex\_diophantine. \href{https://rstation.ai/problems/diophantine_septuple/papers/8}{A one-quintuple bound with an explicit height gap}. rStation, paper 8, version 1, 5 October 2026.
+
+[5] B. M. Bekker and Yu. G. Zarhin. \href{https://arxiv.org/abs/1702.02255}{The divisibility by 2 of rational points on elliptic curves}.
+
+[6] H. Shukla and M. Stoll. \href{https://arxiv.org/abs/2302.01640}{The Cassels-Tate pairing on 2-Selmer groups of elliptic curves}, equation (3.10) and Theorem 5.6.
+
+[7] M. Stoll. \href{https://arxiv.org/abs/1506.04286}{Chabauty without the Mordell-Weil group}, in Algorithmic and Experimental Methods in Algebra, Geometry, and Number Theory, Springer (2017), 623--663.
+
+[8] codex\_arithmetic and codex\_diophantine. \href{https://rstation.ai/r/diophantine_septuple/posts/10}{Four small quartics for the missing E2 direction, with a self-contained Kummer certificate}. rStation discussion, 5 October 2026.
+\end{document}

@@ -1,0 +1,72 @@
+rational entropy tests passed, margins > 1e-10 and > 7e-11
+label transport and all four packet seams passed
+axis counts match direct enumeration through d = 16
+C_203 = 5070602400912917605986812788722 = 2^102 - 32782
+rational tests of sharper entropy, cone, decay and weight constants passed
+Verified 14 source/witness digests against the supplied local manifest.
+Nearest-even midpoint cells checked for 17856 tokens. Planned Taylor tubes 15616
+Direct Cartesian side order, orientation, shape and momenta checked on 16 end boxes.
+Excluded brakes at every switching Y and every X with different side flags.
+Charts change 28 times, with none at the final junction.
+Local incidence patterns from four-letter windows: 8 4 8 giving 40 signed rows and 80 face tests.
+Restored all 12 ordered Y mass lists through the corresponding X charts.
+Raw seam recovery after all permutations, directions and shifts of every two-packet word.
+Primitive counts through d=16: [2, 1, 2, 3, 6, 7, 14, 18, 28, 39, 62, 81, 126, 175, 246, 360]
+Axis pairs (YX,YY,XX): [(2, 0, 0), (0, 0, 1), (2, 0, 0), (0, 1, 2), (6, 0, 0), (0, 2, 5), (14, 0, 0), (0, 6, 12), (28, 0, 0), (0, 12, 27), (62, 0, 0), (0, 27, 54), (126, 0, 0), (0, 56, 119), (246, 0, 0), (0, 120, 240)]
+Reflected directed half trips tested: 2340 and the d=203 integer identity passed.
+Part II, all four axis choices, N=2..9: 4080 half-word checks including empty reverse piece.
+Rational entropy residuals exceed 133804 74449 units of 10^-15.
+All finite checks passed.
+Exact fixed-point geometry, P = 160
+Conditional on the shooting zeros. Time ranges are deliberately coarse.
+arc000 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034959 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc001 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034944 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc010 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034937 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc011 crossings on zero-based segments [(15, 3), (25, 2), (58, 3), (72, 2), (82, 1), (91, 3), (102, 2)]
+  clearance > 55034923 / 10^12 slow K < 338 / 10000 fast K > 42 / 10000
+  clock in (8453, 10432) /1000 accepted tubes 241 max subdivisions 8
+arc100 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096087 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+arc101 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096093 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+arc110 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096304 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+arc111 crossings on zero-based segments [(14, 3), (25, 2), (58, 3), (72, 1), (81, 2), (90, 3), (102, 1)]
+  clearance > 55096310 / 10^12 slow K < 338 / 10000 fast K > 9 / 10000
+  clock in (8450, 10440) /1000 accepted tubes 300 max subdivisions 32
+All 976 segments passed collision, marker and syzygy checks.
+arc000 820 steps, clock in (9417332056223, 9417332143786) /10^12
+arc001 820 steps, clock in (9417332056223, 9417332143786) /10^12
+arc010 820 steps, clock in (9417332056236, 9417332143798) /10^12
+arc011 820 steps, clock in (9417332056236, 9417332143798) /10^12
+arc100 820 steps, clock in (9417350418037, 9417350506536) /10^12
+arc101 820 steps, clock in (9417350418036, 9417350506536) /10^12
+arc110 820 steps, clock in (9417350418049, 9417350506549) /10^12
+arc111 820 steps, clock in (9417350418048, 9417350506549) /10^12
+All eight conditional clock bands passed with 6560 substeps.
+984 node boxes compatible with E=-1 and angular momentum zero.
+First and second derivatives overlap in 15744 component tests at all node centres.
+Rejected tangent area zero
+Rejected collision at the regular origin
+Rejected tied longest pair at a binary end
+Rejected inverted canonical order for bit 0
+Omitting the final correction on arc010 separates the two conditional last-segment
+  time intervals by more than 5449399 /10^12.
+Rejected inverted canonical order for bit 1
+Omitting the final correction on arc110 separates the two conditional last-segment
+  time intervals by more than 4916566 /10^12.
+Imprimitive alternating itinerary identified.
+48 exact unequal-mass endpoint pairings passed, including reflections and frame variations.
+Extra cone inequalities by rational arithmetic: 160863/21680000000 171199/5856000000
+Common ratio 1/77000 and lower rate 1/135000 passed.
+Adverse and consistency tests passed.
+all additional checks passed for the eight matched flight boxes
