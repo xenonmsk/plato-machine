@@ -1,0 +1,1039 @@
+% Standalone analytic appendix, PDF build with Tectonic or repeated LaTeX runs.
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=157mm,top=25mm,bottom=26mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,fancyhdr,booktabs,needspace}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Binary collision curves on the time scale of the outer fall},
+ pdfauthor={Plato machine},pdfsubject={Planar Newtonian three-body problem. Analytic appendix, 29 December 2026},
+ pdfkeywords={brake orbits, syzygy, regularization, singular perturbations, collision curves}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Binary collision curves on the time scale of the outer fall}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[L]{\small\href{https://platomachine.ru/three-body/}{Plato machine}}
+\fancyfoot[R]{\small Analytic appendix}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{1.7pt}
+\emergencystretch=1.65em
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dg}{\delta}
+\newcommand{\la}{\lambda}
+\newcommand{\gm}{\gamma}
+\newcommand{\dd}{\,d}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sect}[1]{\Needspace{6\baselineskip}\section{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{19}{22.5}\selectfont\bfseries
+Binary collision curves on the time scale\\
+of the outer fall\par}
+\vspace{6pt}
+{\large Plato machine\par}
+\vspace{2pt}
+{\small Analytic appendix to the brake-to-syzygy study
+\enspace$\cdot$\enspace 29 December 2026\par}
+\end{center}
+\smallskip
+
+\noindent\textbf{Abstract.}
+Release three masses from rest. The close pair starts a unit distance
+apart. The third body starts at distance $A$ from their centre of mass,
+near the perpendicular. Before any fixed fraction of the limiting
+radial fall, the pair has order $A^{3/2}$ encounters.
+For unequal inner masses we prove that the corresponding binary
+collision curves are strictly ordered and their successive angular
+spacings strictly increase. We give one relative spacing
+estimate from the first encounter through this entire range, uniform as
+the two masses approach equality. Counting a binary once produces a discontinuity whenever
+the earlier collision changes the index in the observed event list. We
+count the discontinuity curves and determine both large and small
+time jumps. A limiting law describes the location of the change in
+middle-body order and the sizes of its two neighbouring time gaps.
+The proof uses an exact cancellation in an auxiliary system with
+fixed outer vector. The asymptotic proofs are analytic. A
+separate interval calculation tests three successive encounters.
+
+\sect{Launches, windows and results}\label{intro}
+Take the gravitational constant equal to one. Identify the plane with
+$\mathbb C$ and use Jacobi vectors
+\[
+ x=q_2-q_1,\qquad R=q_3-\beta q_1-\alpha q_2,\qquad
+ M=m_1+m_2,\quad C=M+m_3,
+\]
+\[
+ \beta=m_1/M,\qquad \alpha=m_2/M,\qquad
+ \gm=\beta-\alpha,\qquad Q=7/16.
+\]
+Label the close pair with $m_1\ge m_2>0$ and $m_3>0$. Initial positions and velocities
+are specified, up to translation, by
+\begin{equation}\label{launch}
+ x=e^{i\ep},\qquad R=iA,\qquad \dot x=\dot R=0.
+\end{equation}
+The clock starts at zero. Each body initially has zero velocity.
+Let
+\[
+ \dg=A^{-1},\qquad \la=\dg^{3/2},\qquad c=\sqrt{M/2},
+ \qquad h=\pi/(2c),\qquad \tau=h/2 .
+\]
+Write $x=z^2$, with $z(0)=e^{i\ep/2}$, and use regular time
+$dt=|z|^2\dd\sigma$. Continue through isolated binaries by this
+regularization. The $k$th window is
+$[2(k-1)h,2kh]$ in $\sigma$. A syzygy is a collinear configuration.
+Count a binary once and write $B_{12}$ for it. Record at each ordinary
+syzygy the label of the body in the middle.
+
+The limiting outer distance in scaled physical time $u$ solves
+\[
+ y''=-C/y^2,\qquad y(0)=1,\quad y'(0)=0.
+\]
+Its first zero is at $u_{\rm end}=\pi/(2\sqrt{2C})$ by the energy
+integral $(y')^2=2C(1/y-1)$. For $0\le u<u_{\rm end}$ set
+\[
+ U_j(u)=\int_0^u y(v)^{-j}\dd v,\qquad P(u)=U_4(u)/U_3(u),\quad P(0)=1.
+\]
+The profile $P$ is even and analytic
+at zero. Since $P$ averages $1/y$ against the positive weight $y^{-3}$,
+\begin{equation}\label{P}
+ P'(u)=\frac{y(u)^{-3}}{U_3(u)}(1/y(u)-P(u))>0\quad(u>0),\qquad
+ P(u)=1+Cu^2/6+O(u^4).
+\end{equation}
+Fix $0<u_*<u_{\rm end}$ and put
+\[
+ S_k=(2k-1)h,\qquad u_k=(2k-1)\tau\la,\qquad
+ \rho_k=\dg^2+\la u_k,\qquad
+ N=\max\{k:u_k\le u_*\}.
+\]
+The mesh $u_{k+1}-u_k$ equals $2\tau\la$. Only windows $1,\ldots,N$ are used. In particular $N\sim
+u_*A^{3/2}/(2\tau)$. All constants can be chosen uniformly for
+$M,m_3$ in positive compact intervals, $0\le\gm\le\gm_0<1$
+and $u_*$ in a compact positive range bounded away from the
+corresponding fall times. The cutoff refers to the unperturbed
+clock. We will also show that the true scaled physical times
+of the events in window $k$ differ from $u_k$ by $O(\la u_k^2)$.
+
+\begin{theorem}[Uniform spacing]\label{spacing}
+There is $\ep_0>0$ such that, for sufficiently large $A$, exactly one
+angle $\ep=g_k$ in $[-\ep_0,\ep_0]$ gives a binary in window $k$.
+Each $g_k$ is locally analytic in $\dg>0$. At this angle the binary
+is the only event of the window. Otherwise there are exactly two
+transverse ordinary syzygies, in order $21$ for $\ep>g_k$ and $12$
+for $\ep<g_k$. No collision involving body 3 occurs through window $N$.
+For $\gm>0$ write $a_k=g_k/(\gm\dg)$. Then
+\begin{align}
+ a_k&=QP(u_k)+O(\dg^2+\la u_k^3),\label{positions}\\
+ a_{k+1}-a_k&=Q\big(P(u_{k+1})-P(u_k)\big)(1+O(\rho_k))\quad(k<N).
+ \label{gaps}
+\end{align}
+For $\gm>0$, $g_1<\cdots<g_N$, and the $N+1$ open strips in order of
+increasing $\ep$ have words $(21)^j(12)^{N-j}$ for $j=0,\ldots,N$.
+At $\gm=0$ all the graphs coincide at $\ep=0$.
+\end{theorem}
+
+For $\gm>0$, $g_{k+1}-g_k\asymp\gm k\dg^4$ uniformly. For
+$k=o(A^{3/2})$ the leading term is
+\[
+ \frac{4C Q\tau^2}{3}\,\gm k\dg^4 .
+\]
+The relative error here is $O(\dg^2+\la^2 k^2)$, by \eqref{P}
+and the derivative of its analytic remainder. The single estimate
+\eqref{gaps} also resolves the much smaller spacings near the
+beginning of the fall. Subtracting the error bounds in
+\eqref{positions} would not do so.
+
+\begin{theorem}[Physical scales]\label{physical}
+Let $\gm>0$, $\ep=\gm\dg a$ with $a$ in a fixed bounded interval, and
+$b=5/16$. In window $i$ put
+\[
+ D_i=6m_3 b\gm\dg\la\, U_3(u_i)|a-a_i| .
+\]
+Let $G_i$ be the physical time gap between the two ordinary events
+in window $i$, extended by zero at a binary. Let $d_i$ denote
+the minimum distance of bodies 1 and 2 there. Then
+\begin{equation}\label{times}
+ G_i=\frac{D_i^3}{3c^4}(1+O(\rho_i)),\qquad
+ d_i=\frac{D_i^2}{4c^2}(1+O(\rho_i)).
+\end{equation}
+Both are zero at a binary. Off the collision curve the relative errors
+are uniform even for arbitrarily small $|a-a_i|$.
+\end{theorem}
+
+At the midpoint of strip $(g_k,g_{k+1})$, either neighbouring
+window has
+\[
+ G_i\asymp \gm^3 k^6 A^{-21},\qquad
+ d_i\asymp \gm^2 k^4 A^{-14}\qquad (i=k,k+1).
+\]
+In the interior of the scaled fall, where $u_k$ stays away from zero,
+these orders become $\gm^3 A^{-12}$ and $\gm^2 A^{-8}$.
+
+\topic{Relation to the brake questions}
+The survey of Hristov, Hristova, Montgomery and Trettel
+\cite[\S\S6--7]{HHMT} discusses collisions and the partition of
+initial shapes by the middle-body record.
+Tanikawa, Saito and Mikkola \cite{TSM} discuss binary curves bounding
+cylinders. We use Levi-Civita regularization of a bound pair,
+as in Moeckel, Montgomery and Venturelli \cite{MMV}.
+Our concern is the ordered spacing and event times as the number
+of encounters grows with $A$. Corollary~\ref{jumps} concerns
+continuity at earlier binaries. The extension question at a subsequent
+triple collision in \cite{main} is different.
+\href{https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex\#L101-L121}{Dubiel's note on Question 7}
+discusses counting a binary twice in a separate remark. Our estimates
+here do not reach the end of the limiting radial fall or determine
+global orbit itineraries.
+
+
+\sect{Two independent small parameters}\label{estimates}
+
+Separate the tidal strength $\la^2$ from the ratio of the two
+length scales. Denote the latter ratio temporarily by $r$.
+The physical values are $r=\dg$ and $\la=\dg^{3/2}$. The estimates
+will use small $r$ of either sign with $\la$ held positive.
+Put $W=\dg R$, $V=\dg^{-1/2}\dot R$ for the physical values and
+$f(v)=v/|v|^3$. With the value at $r=0$ obtained by continuation, set
+\begin{align}
+ H_r(W,x)&=-C\{\beta f(W+\alpha r x)+\alpha f(W-\beta r x)\},\\
+ K_r(W,x)&=\frac{m_3}{r}\{f(W-\beta r x)-f(W+\alpha r x)\}.
+\end{align}
+Directly from Newton's equations,
+$\ddot R=-C(\beta f(R+\alpha x)+\alpha f(R-\beta x))$ and
+$\ddot x=-M f(x)+\la^2 K_\dg(W,x)$. For the inner relative energy
+$\cE=|\dot x|^2/2-M/|x|$ away from binaries, the regular equations
+are, with primes in $\sigma$,
+\begin{align}
+ W'&=\la |z|^2 V,\qquad V'=\la |z|^2 H_r(W,z^2),\label{outer}\\
+ z''&=\tfrac12(\cE z+\la^2 |z|^2\bar z K_r(W,z^2)),\qquad
+ \cE'=2\la^2\re(\overline{zz'}K_r(W,z^2)).\label{inner}
+\end{align}
+Use $W(0)=i$, $V(0)=z'(0)=0$, $z(0)=e^{i\ep/2}$ and $\cE(0)=-M$.
+The inner equations follow by using $\dot x=2z'/\bar z$,
+and preserve $2|z'|^2=M+\cE |z|^2$ by differentiation. They remain
+regular at $z=0$, where $|z'|=c$ on the real solution. Thus the
+clock is strictly increasing across such an isolated zero.
+An auxiliary frozen solution $z^f,\cE^f$ solves just \eqref{inner}
+with $W=i$ at all times and the same inner initial data.
+
+Let
+\[
+ B=\cos^2(c\sigma),\qquad z_0=e^{i\ep/2}\cos(c\sigma),\qquad
+ t_0=\frac{\sigma}{2}+\frac{\sin(2c\sigma)}{4c},\qquad
+ u=\la t_0,\quad v=\la(1+\sigma).
+\]
+In particular $t_0'=B$ and $u(S_k)=u_k$. In the following proof
+$u$ is always the reference clock and $v$ a bound on its size.
+Choose an auxiliary cutoff $u_*<u_{\rm max}<u_{\rm end}$.
+Work on the whole interval $0\le u\le u_{\rm max}$,
+which contains all the stated windows for small $\dg$.
+We have $u\le v=O(1)$, and $v\asymp u_k$ throughout window $k$.
+Constants may depend on the chosen margins but not on the window.
+
+\begin{lemma}[Estimates with parameters]\label{uniform}
+For $\la$ small the solutions exist on this interval, and
+\begin{align}
+ z-z_0,\ z^f-z_0&=O(\la v), &
+ z-z^f&=O(\la v^3),\label{z}\\
+ W-i y(u)&=O(|r|^2v^2+\la v^3),&
+ W-i&=O(v^2).\label{W}
+\end{align}
+The $z$ estimates include one regular-time derivative.
+They hold on a fixed complex neighbourhood of the real launch
+angles and inner mass contrasts, and on a fixed small complex disc
+in $r$. In particular one may take boundedly many derivatives in
+$\ep$ on a smaller neighbourhood.
+\end{lemma}
+
+\begin{proof}
+Complexify the Cartesian coordinates separately. All conjugations
+in planar notation extend as the linear reflection of the second
+coordinate. Scalar products are bilinear, estimates use the usual
+complex vector norm, and inverse powers use the branch positive on
+real configurations. The reference vector $iy(u)$ stays in a compact
+set away from zero. On a fixed tube about it and for bounded $z$,
+sufficiently small $|r|$ gives uniform analyticity. We keep $M,C$
+real and fixed during complexification. The bounds are uniform
+on the compact mass ranges. In particular
+\[
+ H_r=-C f(W)+O(r^2),\qquad K_r=\nabla_x\mathcal V_r,
+\]
+where
+\[
+ \mathcal V_r=\frac{m_3}{r^2}\left(
+ \frac{1/\beta}{|W-\beta r x|}+\frac{1/\alpha}{|W+\alpha r x|}
+ -\frac{1/\beta+1/\alpha}{|W|}\right).
+\]
+The linear terms cancel in $H_r$ and the constant and linear
+terms in the parentheses cancel in $\mathcal V_r$.
+Thus $K_r,\mathcal V_r$ and their spatial derivatives are bounded.
+The notation $|\cdot|^{-1}$ in the potential designates the analytic
+extension just described, whereas estimates of differences use a
+positive norm.
+
+Bootstrap bounded $z,z'$ near $z_0,z_0'$ and $W,V$ in a tube about
+$iy(u),iy'(u)$. Equation \eqref{outer} gives $V=O(v)$,
+$W'=O(\la v)$ and $W-i=O(v^2)$. The energy identity
+\[
+ \cE+M=\la^2\left(
+ \mathcal V_r(W,x)-\mathcal V_r(i,x(0))
+ -\int_0^\sigma \nabla_W\mathcal V_r\cdot W'\dd s\right)
+\]
+gives $O(\la^2)$. It holds by \eqref{inner} even through a binary.
+The harmonic oscillator $z''+c^2 z=0$ has a bounded propagator for
+real time, so the two estimates against $z_0$ follow. In particular
+$|z|^2-B=O(\la v)$ in the bilinear convention.
+
+Subtract from \eqref{outer} the reference equations with $B$ in place
+of $|z|^2$ and $-C f$ in place of $H_r$. The velocity difference is
+bounded by
+\[
+ K\int_0^\sigma \la\big(|W-iy(u)|+|r|^2+\la v\big)\dd s
+\]
+and the position difference by
+\[
+ K\int_0^\sigma \la\big(|V-iy'(u)|+\la v^2\big)\dd s .
+\]
+Here and below the integrands use the clock at the integration
+variable. Gronwall's inequality gives $O(|r|^2 v+\la v^2)$ for
+their sum. Substitution into the second bound gives \eqref{W}.
+The estimates close the bootstrap upon shrinking the fixed $r$-disc
+and then taking $\la$ small. This also proves continuation on the
+required real-time parameter interval in $\sigma$.
+
+Subtract the frozen energy identity. The energy difference is
+$O(\la^2(|z-z^f|+v^2))$, and the difference of the $K_r$ terms
+is $O(|z-z^f|+v^2)$. The oscillator estimate now bounds the supremum
+of the inner differences through $\sigma$ by $O(\la v)$ times
+itself plus $O(\la v^3)$. Absorption proves the remaining estimate.
+Analytic dependence on the parameters for finite $\sigma$ and
+the just established uniform domains justify the use of Cauchy's
+bounds. The proof never needs to invert a complex clock.
+\end{proof}
+
+\sect{Reading the two events}
+
+Return first to real physical parameters. Write $\phi=\arg W$,
+with the branch close to $\pi/2$, and $X+iY=e^{-i\phi/2}z$.
+Since $x\times R=-2|R|XY$, a zero of either component is a syzygy.
+Here $v_1\times v_2=\im(\bar v_1v_2)$. The outer distances are
+bounded below by a positive constant times $A$ by \eqref{W}, so
+the third body cannot take part in a collision.
+In window $k$ the two components differ in $C^1$ from
+\[
+ \cos(\ep/2-\pi/4)\cos(c\sigma),\qquad
+ \sin(\ep/2-\pi/4)\cos(c\sigma)
+\]
+by $O(\la u_k)$, using $\dg^2\le\la$ and $\phi'=O(\la v)$.
+This remains true after an angle derivative by Lemma~\ref{uniform}
+and the smooth argument function on the tube. For fixed
+$0<\ep_0<\pi/8$ each component has a unique simple root in the window,
+as the displayed cosines have that property with uniform margins.
+Write these roots $\sigma_{X,k}$ and $\sigma_{Y,k}$.
+Their shifts from $S_k$ and the $\ep$ derivatives of those shifts
+are $O(\la u_k)$. For the derivatives, differentiate the implicit
+equations, noting that both reference components vanish at $S_k$
+for every $\ep$. The frozen equations have identical estimates
+with $\phi=\pi/2$. For either actual component root $\sigma_*$ we obtain
+\[
+ \la t(\sigma_*)-u_k
+ =\la\int_0^{\sigma_*}(|z|^2-B)\dd s
+     +\la\big(t_0(\sigma_*)-t_0(S_k)\big)
+ =O(\la u_k^2).
+\]
+Indeed the two terms are $O(\la u_k^2)$ and $O(\la^2u_k)$,
+and $\tau\la\le u_k$. Thus the event range in the original
+scaled clock also tends to the prescribed cutoff.
+
+Let $L=x\times\dot x=2z\times z'$ and
+\[
+ T_r(W,z)=|z|^2(z^2\times K_r(W,z^2)),\qquad
+ I_k(\ep)=L(\sigma_{Y,k})=\la^2\int_0^{\sigma_{Y,k}}T_\dg(W,z)\dd\sigma .
+\]
+The last identity follows from the torque equation, also across
+isolated binaries by regularity. At the $Y$ root,
+$L=2XY'+X^2\phi'$. Factoring $X$ at its root gives
+\begin{equation}\label{factor}
+ I_k=(\sigma_{X,k}-\sigma_{Y,k})
+ \big(c^2\cos\ep+O(\la u_k)\big).
+\end{equation}
+Indeed, the product of the limiting slopes is
+$-c^2\cos\ep/2$. Here $\ep$ is restricted to the stated interval around zero.
+Thus zero torque there is exactly a binary,
+and positive torque gives $Y$ first. At $Y=0$, $x$ points towards
+the distant body and label 2 is in the middle. At $X=0$, $x$ points
+away and label 1 is in the middle. At separated roots the area
+crossings are simple in physical time since $dt/d\sigma>0$.
+
+At $r=0$ one has $K_0=-m_3 Df(W)x$. Consequently
+\[
+ T_\dg(W,z)=3m_3 B^3y(u)^{-3}\sin\ep\cos\ep+O(\dg)
+\]
+with one angle derivative. Replacing the terminal root by $S_k$
+in the torque integral costs $O(\la u_k)$ before multiplying by
+$\la^2$, also for the angle derivative. Since
+$\int_0^{S_k} B^3\dd\sigma=b S_k$ and
+$\cos(2\ep)$ has a positive lower bound, $I_k$ is strictly
+increasing on $[-\ep_0,\ep_0]$ with opposite signs at the ends.
+Its unique zero is locally analytic at positive $\dg$ by the
+implicit function theorem. Coincident roots are allowed in the
+regular equations. For $\gm=0,\ep=0$, reflection makes $z$ real
+and $W$ imaginary, so all these zeros are at $\ep=0$.
+This proves the event and uniqueness assertions.
+
+
+\sect{Cancelling the frozen train}\label{cancel}
+
+A direct approximation of each zero has an error larger than the
+first spacings. Instead compare at an angle for which an auxiliary
+motion makes an exact binary at every encounter. Two symmetries let
+us retain the factor $\gm$ even arbitrarily close to equal inner masses.
+
+\topic{Scaled angles and parity}
+For bounded $a$ set $\ep=\gm r a$. Temporarily regard $r$ and $\gm$
+as independent complex parameters, with $M,m_3$ real as before.
+The estimates hold for $a$ in any fixed bounded disc upon reducing
+the $r$-disc. The margin here depends on the bound on $a$. Put
+\[
+ w_j(\sigma)=B^j/(2b_j),\qquad b_3=b=5/16,\qquad
+ b_4=35/128=(7/8)b .
+\]
+Thus $b_j$ is the mean of $B^j$ over a regular period $2h$.
+Define the normalized integrand and the frozen version by
+\[
+ H=\frac{T_r(W,z)}{6m_3 b\,\gm r},\qquad
+ H^f=\frac{T_r(i,z^f)}{6m_3 b\,\gm r}.
+\]
+The symbols $H,H^f$ denote scalars in this section.
+The apparent singularities are removable. Reversing the sign of
+$r$ alone, or of $\gm$ alone, sends
+\[
+ (z,W,V,\cE)\longmapsto(\bar z,-\bar W,-\bar V,\cE).
+\]
+Indeed $K_r$ transforms by ordinary conjugation and the outer force
+by negative conjugation under the corresponding change. The second
+symmetry interchanges $\alpha$ and $\beta$. Both transformations
+preserve the initial conditions in the changed parameters. When using
+the symmetry in $\gm$, extend the parameter tube to a neighbourhood
+of $[-\gm_0,\gm_0]$. The same bounds hold there, since both inner
+mass fractions stay uniformly positive on the real interval.
+Each torque is therefore odd in each variable separately.
+The same holds on inserting $z_0$ and any purely vertical reference
+vector $i y(u)$ or $i$. A holomorphic function bounded by $K$
+on the fixed domains and odd in each of $r,\gm$ has a quotient
+by $r\gm$ bounded by a constant times $K$ on smaller domains.
+This follows from Cauchy estimates near the two axes and ordinary
+division away from them. The quotient is even in $r$.
+
+For any real $p$ in the compact positive range of $y$ the reference
+integrand is
+\begin{equation}\label{ref}
+ \frac{T_r(ip,z_0)}{6m_3 b\,\gm r}
+     =w_3 a p^{-3}-Q w_4 p^{-4}+O(r^2).
+\end{equation}
+To compute it, the two squared distances divided by $p^2$ are
+$1-2\beta (r/p)B\sin\ep+\beta^2(r/p)^2B^2$ and
+$1+2\alpha (r/p)B\sin\ep+\alpha^2(r/p)^2B^2$.
+The difference of their inverse $3/2$ powers begins at
+$3\gm r^2(Ba/p-B^2/(2p^2))$.
+The factor multiplying that difference in $T_r$ is
+$m_3 B^2\cos\ep/(r p^2)$. This proves \eqref{ref} by parity,
+including one derivative in $p$ or $a$.
+
+\begin{lemma}[Uniform torque estimates]\label{torque}
+At $r=\dg$ the estimates
+\begin{align}
+ H&=w_3a y^{-3}-Qw_4y^{-4}
+          +O(\dg^2+\la v),\label{basicH}\\
+ H-H^f&=w_3a(y^{-3}-1)-Qw_4(y^{-4}-1)
+          +O\big((\dg^2+\la v)v^2\big)\label{diffH}
+\end{align}
+hold with a derivative in $a$. For $H^f$ in \eqref{basicH} replace
+$y$ by $1$.
+\end{lemma}
+
+\begin{proof}
+Before division by $r\gm$ let $F$ denote the error of using
+$iy(u),z_0$ instead of $W,z$ in $T_r$. On the complex domains
+Lemma~\ref{uniform} and bounded spatial derivatives give
+$F=O(|r|^2v^2+\la v)$. On subtracting the analogous frozen error,
+the difference is $O(|r|^2 v^2+\la v^3)$. In fact the outer
+replacement costs $O(|r|^2v^2+\la v^3)$. Once this is done replace
+$z$ by $z^f$ at cost $O(\la v^3)$. The remaining mixed difference
+is bounded by a constant times $|y-1|\,|z^f-z_0|=O(\la v^3)$.
+
+In either bound write the right hand side as $O(|r|^2v^2+E)$.
+At $r=0$ the derivative in $r$ of the error is $O(E)$.
+To justify this sharper coefficient, for the position conclusion
+\eqref{W} the perturbation $H_r+C f(W)$ has a double zero in $r$.
+More directly, in the preceding comparisons all replacements except
+$W-iy$ already cost $O(E)$ on the entire disc. For this last
+replacement compare $W$ with $i y(\la t)$, where
+$t=\int_0^\sigma |z|^2\dd s$. The latter radial function is
+analytic at the values in question since
+$\la t-u=O(\la v^2)$ in a fixed complex tube.
+Its difference from $iy(u)$ is $O(\la v^3)$.
+In the equations for $W-i y(\la t)$ and $V-i y'(\la t)$ the same
+clock occurs on both sides, so the forcing difference is
+$O(|r|^2)$ plus a Lipschitz term in the position difference.
+Two integrations as in Lemma~\ref{uniform} give
+$W-i y(\la t)=O(|r|^2v^2)$. This term has zero first derivative
+at zero. The others have derivatives $O(E)$ by Cauchy's formula.
+
+Thus for each odd error the coefficient of $r$ is $O(E)$,
+and its remainder is $O(|r|^3(v^2+E))$ by Cauchy's formula
+on the fixed disc and oddness. The same bounds hold after division
+by $\gm$ on a smaller domain. Consequently the quotient by
+$r\gm$ is $O(E+|r|^2v^2)$. The factorization through the radial solution at the moving clock
+is essential here. It removed the perturbation with a double zero in
+$r$ before we bounded the first Taylor coefficient.
+Now use \eqref{ref}, applying its $p$ derivative
+to the difference from $p=1$. Cauchy estimates in $a$ preserve
+the resulting bounds.
+\end{proof}
+
+\topic{The frozen angle}
+For $\gm>0$ the first frozen binary angle can be written
+$\ep_f=\gm\dg a_f$, with
+\begin{equation}\label{af}
+ a_f=Q+O(\dg^2).
+\end{equation}
+Indeed, integrate $H^f$ to the frozen $Y$ root in the first window.
+The integral is $\tau(a-Q)+O(\dg^2+\la^2)$ on any bounded interval
+of $a$. The endpoint shift is $O(\la^2)$. The signs at $a=0,1$
+and the strict monotonicity argument of the preceding section
+give the assertion. At this angle $z^f$ first vanishes at
+$h_f=h+O(\la^2)$. The solution is even about zero by reversibility.
+The sign symmetry $z^f\mapsto-z^f$ combined with reversal at $h_f$
+makes it odd about $h_f$, with even energy there.
+Thus $z^f(\sigma+2h_f)=-z^f(\sigma)$ and
+\begin{equation}\label{vanish}
+ z^f(S_k^f)=0,\qquad \int_0^{S_k^f} H^f\dd\sigma=0,\qquad
+ S_k^f=(2k-1)h_f .
+\end{equation}
+All the integral identities follow from vanishing angular momentum
+at the two ends. This removes the common shift of the collision curves
+before the smaller differences are estimated.
+
+
+\sect{Averaging up to a moving root}\label{averaging}
+
+Write $\Delta F_k=F_{k+1}-F_k$. For a smooth even function $F$ on
+$[-u_{\rm max},u_{\rm max}]$ and $j=3,4$, let
+\[
+ \cB_{j,k}(F)=\la\int_0^{S_k}w_j(\sigma)F(\la t_0(\sigma))\dd\sigma .
+\]
+For the small spacings the quadratic term of the averaging error
+matters. Its coefficient is the same for every encounter.
+
+\begin{lemma}\label{average}
+For even $F\in C^4$,
+\begin{align}
+ \cB_{j,k}(F)&=\int_0^{u_k}F(u)\dd u+
+ \tfrac12 F''(0)\mu_j\la^2 u_k+R_{j,k},\label{avg}\\
+ |R_{j,k}|&\le K\la^2u_k^3,\qquad
+ |\Delta R_{j,k}|\le K\la^3 u_k^2,\nonumber\\
+ \mu_j&=\frac{1}{2\tau}\int_{-h}^h w_j(s)t_0(s)^2\dd s
+                  -\frac{\tau^2}{3}.\nonumber
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Reflect the integral to $[-S_k,S_k]$ and divide by two. Partition
+that interval into cells of length $2h$ centred at $2mh$,
+$1-k\le m\le k-1$. On a cell put $\sigma=2mh+s$.
+Then $w_j(\sigma)=w_j(s)$ and $t_0(\sigma)=2m\tau+t_0(s)$.
+The measure $\la w_j(s)\dd s$ in the coordinate $\la t_0(s)$
+and Lebesgue measure on $[-\tau\la,\tau\la]$ both have mass
+$2\tau\la$ and zero first moment. Their normalized second
+moments differ by $\mu_j\la^2$. This proves the asserted formula
+on constants and quadratics. After subtracting
+$F(0)+F''(0)u^2/2$, the second derivative is $O(u^2)$.
+Taylor's theorem at the cell centre now gives an error
+$O(\la^3u_k^2)$ per cell, and there are $O(u_k/\la)$ cells.
+In a difference only two outer cells remain, with $u_{k+1}\le3u_k$.
+\end{proof}
+
+For $\gm>0$ at $r=\dg$ normalize the torque integral by
+\[
+ \cI_k(a)=\frac{I_k(\gm\dg a)}{6m_3 b\gm\dg\la}
+         =\la\int_0^{\sigma_{Y,k}}H\dd\sigma.
+\]
+Put $U_{j,k}=U_j(u_k)$ and
+$\chi=(QC/2)(3\mu_3-4\mu_4)$.
+
+\begin{lemma}\label{remainder}
+Uniformly for bounded $a$, one has
+\begin{align}
+ \partial_a\cI_k&=U_{3,k}+O(\rho_k u_k),&
+ \partial_a\Delta\cI_k&=\Delta U_{3,k}+O(\rho_k\la),\label{jac}\\
+ \cI_k(a_f)&=Q(U_{3,k}-U_{4,k})+
+             \chi\la^2u_k+e_k,\label{fixed}\\
+ |e_k|&\le K\rho_k u_k^3,&
+ |\Delta e_k|&\le K\rho_k\la u_k^2.\nonumber
+\end{align}
+\end{lemma}
+
+\begin{proof}
+In \eqref{jac} move the upper endpoint to $S_k$.
+Before and after taking a derivative in $a$, the resulting error
+in $\cI_k$ is $O(\la^2u_k)$ by the component estimates and boundedness
+of $H,\partial_a H$. This is admissible in either formula since
+$\rho_k\ge\la u_k$ and $u_k\ge\tau\la$.
+Use \eqref{basicH}, integrating its differentiated error on the whole
+interval or just $[S_k,S_{k+1}]$, respectively. Apply
+Lemma~\ref{average} with $F=y^{-3}$.
+The constant in $\Delta U_{3,k}=O(\la)$ is uniform.
+
+At $a=a_f$ the $Y$ root of the actual motion differs from $S_k^f$
+by $O(\la u_k^3)$ since $z^f(S_k^f)=0$ and
+$z-z^f=O(\la u_k^3)$ there, with component slope bounded away
+from zero. Move to $S_k^f$ and subtract the zero in \eqref{vanish}.
+In the remaining integral of $H-H^f$, move the endpoint to $S_k$.
+This last shift is $O(\la u_k)$ and the integrand is $O(u_k^2)$
+near those ends by \eqref{diffH}. The total endpoint cost in
+$\cI_k$ is $O(\la^2 u_k^3)$. It is admissible even in the
+difference bound in \eqref{fixed}.
+
+Use \eqref{af} in \eqref{diffH}. Up to the stated errors the result is
+\[
+ Q\left(\cB_{3,k}(y^{-3}-1)-\cB_{4,k}(y^{-4}-1)\right).
+\]
+Indeed the integrated error uses $v=O(u_k)$ over the whole interval
+of length $O(u_k/\la)$, and for the difference one integrates just
+over the additional length $2h$. Finally
+$(y^{-j})''(0)=jC$. Apply \eqref{avg} to get \eqref{fixed}.
+\end{proof}
+
+\sect{Proofs of the spacing and clock laws}
+
+\begin{proof}[Proof of Theorem~\ref{spacing}, continued]
+The roots of $\cI_k$ stay in a fixed bounded interval of $a$.
+To see this use \eqref{fixed} to bound $|\cI_k(a_f)|\le K u_k^3$.
+Obtain $K$ using \eqref{fixed} on $[0,1]$, which contains $a_f$.
+Now choose one fixed bounded interval containing
+$[-2Ku_*^2,1+2Ku_*^2]$. For sufficiently small $\dg$,
+\eqref{jac} gives $\partial_a\cI_k\ge u_k/2$ throughout that interval.
+Thus $a_f\pm2Ku_k^2$ bracket the root and $|a_k-a_f|\le 2K u_k^2$.
+
+Set
+\[
+ L_k(a)=(a-a_f)U_{3,k}+Q(U_{3,k}-U_{4,k})+\chi\la^2 u_k .
+\]
+Its zero is
+\[
+ A_k=a_f+Q(P(u_k)-1)-\chi\la^2 u_k/U_{3,k}.
+\]
+For $|a-a_f|=O(u_k^2)$, integration of \eqref{jac} in $a$ gives
+\begin{align*}
+ \cI_k(a)-L_k(a)&=O(\rho_k u_k^3),\\
+ \Delta\cI_k(a)-\Delta L_k(a)&=O(\rho_k\la u_k^2).
+\end{align*}
+Here the difference is evaluated at the \emph{same} $a$.
+Consequently
+\[
+ a_k=A_k+O(\rho_k u_k^2),
+\]
+which proves \eqref{positions}. To subtract the zeros, first
+evaluate the second bound at $a_k$. Since
+$\Delta U_{3,k}=O(\la)$, replacing $a_k$ by $A_k$ in
+$\Delta L_k$ costs only $O(\rho_k\la u_k^2)$. Hence
+\[
+ \cI_{k+1}(a_k)=\Delta L_k(A_k)+O(\rho_k\la u_k^2)
+ =-U_{3,k+1}\Delta A_k+O(\rho_k\la u_k^2).
+\]
+The quotient $u/U_3(u)$ is smooth and even at zero, with derivative
+$O(u)$ on the whole interval. Thus
+$\Delta A_k=Q\Delta P(u_k)+O(\la^3 u_k)$, where
+$\Delta P(u_k)=P(u_{k+1})-P(u_k)$.
+By \eqref{P}, $P'(u)/u$ has positive continuous extension at zero.
+Thus $\Delta P(u_k)\asymp\la u_k$.
+Now apply the mean value theorem with \eqref{jac} at index $k+1$.
+Using $u_{k+1}\asymp u_k$, $\rho_{k+1}\asymp\rho_k$ and
+$\la^2\le\rho_k$ gives \eqref{gaps}. Positivity and the strip
+words follow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{physical}]
+The mean value theorem and \eqref{jac} give
+$|I_i|=D_i(1+O(\rho_i))$. By \eqref{factor}, the absolute root
+separation $s_i$ in regular time is
+$D_i c^{-2}(1+O(\rho_i))$, since $\ep^2=O(\dg^2)$.
+At every point of the interval between the roots, the two
+component slopes are, up to an overall sign,
+\[
+ c\cos(\ep/2-\pi/4)+O(\la u_i),\qquad
+ c\sin(\ep/2-\pi/4)+O(\la u_i).
+\]
+Let $A_0,B_0$ be the squares of their leading terms. In the affine
+coordinate $\xi\in[0,1]$ from the $X$ root to the $Y$ root we have
+\[
+ |z|^2=s_i^2\{A_0 \xi^2+B_0(1-\xi)^2+O(\la u_i)\}.
+\]
+This follows by factoring at each actual root and averaging the
+slopes. We have $A_0+B_0=c^2$ and
+$A_0B_0=c^4\cos^2\ep/4$. The integral of the quadratic on $[0,1]$
+is $c^2/3$, and its minimum is $c^2\cos^2\ep/4$.
+For the physical gap multiply the integral by $s_i^3$,
+and for the minimum distance multiply the minimum by $s_i^2$.
+The latter is also the minimum on the window. Indeed both components
+are strictly monotone near $S_i$ and have increasing absolute
+values as one moves away on either side of the two roots. Outside
+this neighbourhood the modulus is bounded below by a fixed constant.
+This proves \eqref{times}, including the zero case by continuity.
+\end{proof}
+
+
+\sect{Discontinuities at a growing number of encounters}
+
+For fixed $A$ let $t_n$ be the time of the $n$th syzygy,
+counting a binary once, and let $F_n$ be its configuration.
+We use labelled physical configurations modulo Euclidean
+motions, retaining size. A common fixed negative energy can be
+imposed by Newtonian scaling of each release. For time asymptotics
+in this paper we keep the launch units \eqref{launch}.
+
+\begin{cor}[The discontinuity set on each slice]\label{jumps}
+Suppose $\gm>0$ and $1\le n\le 2N-1$. The functions $t_n,F_n$
+on $[-\ep_0,\ep_0]$ have discontinuities exactly at
+\[
+ g_1,\ldots,g_{\lfloor n/2\rfloor}.
+\]
+At each such $g_j$ both one-sided limits agree. Write
+$J_n(j)=t_n(g_j)-\lim_{\ep\to g_j}t_n(\ep)$. Then
+\begin{align}
+ J_{2i}(j)&=2\tau+O(\la),&&j\le i<N,\label{even}\\
+ J_{2i-1}(j)&=\frac{1}{3c^4}
+ \left[6m_3 b\gm\dg\la Q\, U_3(u_i)
+                   (P(u_i)-P(u_j))\right]^3
+                    (1+O(\rho_i)),&&j<i\le N.\label{odd}
+\end{align}
+The discontinuity locations are unchanged on imposing fixed negative
+energy.
+\end{cor}
+
+\begin{proof}
+Form a second event list by repeating each binary. In each window
+its two entries depend continuously on the angle since they are the
+ordered continuous component roots, evaluated along the regularized
+flow. At $g_j$ exactly one entry of this list is deleted for the
+physical count. Thus there are at least $2N-1$ distinct events for
+every launch. For $n<2j$ the $n$th entry agrees with the continuous
+list. At $n\ge2j$ the value at the curve is the next entry of that
+list, strictly later. There are no other discontinuities.
+
+For different event times the configurations differ because
+$|R|$ decreases strictly on this interval. In fact $R(t)$ and
+both $R(s)+\alpha x(s)$ and $R(s)-\beta x(s)$ lie in a fixed cone
+of aperture less than $\pi/2$ about the upward vertical for any two
+times $s,t$. This follows from \eqref{W}, bounded $x$ and the positive
+lower bound for $y$. By the outer acceleration equation
+$R(t)\cdot\ddot R(s)<0$, whence $R(t)\cdot\dot R(t)<0$
+for $t>0$ by integration. Binary regularization preserves the outer
+velocity. The length $|R|$ is recoverable from a labelled configuration.
+Scaling to a prescribed energy multiplies lengths and times by
+continuous positive factors depending only on the launch.
+
+For even $n=2i$ the jump goes from the last entry of window $i$
+to the first of window $i+1$. The endpoint shifts from
+$S_i,S_{i+1}$ are $O(\la)$, and integrating $B+O(\la)$ between
+them gives \eqref{even}. For odd $n=2i-1$ the jump is the gap
+within window $i$ at scaled angle $a_j$.
+Since all profile increments are positive, summing \eqref{gaps}
+gives $a_i-a_j=Q(P(u_i)-P(u_j))(1+O(\rho_i))$.
+Apply \eqref{times}.
+\end{proof}
+
+Thus the even jumps stay macroscopic. For $u_i$ in a compact part
+of $(0,u_{\rm end})$ the odd jump from the adjacent curve $j=i-1$
+has order $\gm^3\dg^{12}$. If $u_i-u_j$ stays bounded below by a
+positive number, the odd jump instead has order
+$\gm^3\dg^{15/2}$. These conclusions concern the actual value on
+the collision curve versus the common limiting value from either
+side. They do not assert incompatible one-sided limits.
+
+\sect{Distribution of the switch and its two time gaps}
+
+Fix $M,m_3,u_*$ as before. Allow $\gm>0$ to vary with $\dg$ in
+the stated range. To evaluate the profile put
+$y=\cos^2\theta$ and $w=\tan\theta$, $0\le\theta<\pi/2$.
+The radial energy identity gives
+\begin{align*}
+ u&=(\theta+\sin\theta\cos\theta)/\sqrt{2C},\\
+ U_3(u)&=2(w+w^3/3)/\sqrt{2C},\\
+ U_4(u)&=2(w+2w^3/3+w^5/5)/\sqrt{2C}.
+\end{align*}
+Put $D(u)=6m_3 b Q\tau U_3(u)P'(u)$.
+
+\begin{cor}[Switch law]\label{switch}
+Draw the scaled angle $a=\ep/(\gm\dg)$ uniformly from
+$[Q,QP(u_*)]$. Let $j$ be the number of $21$ pairs before
+the change to $12$, allowing $0,N$. Then
+\[
+ \Pr(j/N\le x)=\frac{P(xu_*)-1}{P(u_*)-1}+O(\la),
+                  \qquad 0\le x\le1
+\]
+uniformly in $x$. For $1\le j<N$ put
+$z_*=(a-a_j)/(a_{j+1}-a_j)$.
+In distribution,
+\[
+ \left(u_j,z_*,\frac{G_j}{\gm^3\dg^{12}},
+                  \frac{G_{j+1}}{\gm^3\dg^{12}}\right)
+ \ \longrightarrow\
+ \left(U,Z,\frac{(2D(U)Z)^3}{3c^4},
+              \frac{(2D(U)(1-Z))^3}{3c^4}\right),
+\]
+where $U$ has density $P'(u)/(P(u_*)-1)$ on $[0,u_*]$ and
+$Z$ is independent and uniform on $[0,1]$. Assigning zero to the
+vector on the exterior strips gives the same limit.
+\end{cor}
+
+\begin{proof}
+Ignore the finitely many collision angles, a null set.
+For $x<1$, the angular cutoff for $j\le\lfloor Nx\rfloor$ is
+$a_{\lfloor Nx\rfloor+1}$. Truncate it to the sampling interval.
+By \eqref{positions} it equals $QP(xu_*)+O(\la)$ since
+$u_{\lfloor Nx\rfloor+1}=xu_*+O(\la)$ and $P'$ is bounded.
+The endpoint $x=1$ is immediate. In particular the exterior
+intervals have total probability $O(\la)$, using also
+$P'(u)=O(u)$ near zero.
+
+On a full strip the conditional fractional position $z_*$ is
+uniform. The two strips possibly cut by the sampling endpoints have
+total probability $O(\la)$ by \eqref{gaps}.
+For all full strips, their probability weights are proportional
+to $Q\Delta P(u_j)(1+O(\la))$. Ordinary Riemann sums against
+bounded continuous tests yield the joint limit $(U,Z)$.
+For either neighbouring index the normalized quantity
+$D_i/(\gm\dg^4)$ differs from $2D(u_j)$ times the corresponding
+fraction $z_*$ or $1-z_*$ by $o(1)$ uniformly. Indeed
+$\la^2=\dg^3$ and
+$\Delta P(u_j)/\la=2\tau P'(u_j)+O(\la)$.
+Theorem~\ref{physical} gives the result.
+\end{proof}
+
+For a fixed $a\in(Q,QP(u_*))$ the same bracketing, off the
+curves, gives $2\tau j\la\to P^{-1}(a/Q)$.
+At the midpoint of a strip with $u_k$ bounded away from zero, each of
+the two adjacent time gaps is
+$\gm^3\dg^{12}(D(u_k)^3/(3c^4)+o(1))$.
+The distance is $\gm^2\dg^8(D(u_k)^2/(4c^2)+o(1))$.
+For an ordinary pair, $G_i/d_i^{3/2}\to8/(3c)$ even along
+angles approaching a collision curve.
+The sampling law here is specified in angle. There is no assertion
+of uniformity in a different parametrization of initial shapes.
+
+\sect{Strict increase of the angular spacings}
+
+The first differences in Theorem~\ref{spacing} are positive.
+One can also compare consecutive spacings, even at the far end of
+the range where their difference has size comparable to the error
+allowed by \eqref{gaps}. The following is a further consequence
+of cancellation over one full regular-time window.
+
+\begin{theorem}\label{convex}
+For $1\le k\le N-2$ and $\gm>0$,
+\[
+ \Delta^2 g_k
+ =\gm\dg Q(2\tau\la)^2 P''(u_k)\big(1+O(\dg^{1/3})\big)>0
+\]
+for all sufficiently large $A$. The bound is uniform under the
+conventions of Section~\ref{intro}.
+\end{theorem}
+
+\begin{proof}
+The radial parametrization of Corollary~\ref{switch} gives
+\[
+ P=\tfrac15+\tfrac35 w^2+\frac{4/5}{1+w^2/3},\qquad
+ \frac{dP}{dw}=2w\left(\tfrac35-\frac{4/15}{(1+w^2/3)^2}\right),\qquad
+ \frac{du}{dw}=\frac{2}{\sqrt{2C}(1+w^2)^2}.
+\]
+It follows that $P''(u)$ is positive, including at zero, and has
+a positive lower bound on the interval in use. Thus
+$\Delta^2P(u_k)=(2\tau\la)^2(P''(u_k)+O(\la))\asymp\la^2$.
+
+First take $u_k\le\dg^{1/6}$. Subtracting \eqref{gaps} gives
+\[
+ \Delta^2 a_k-Q\Delta^2P(u_k)=O(\la u_k\rho_k)
+       =O\big(\la^2(\dg^{1/2}u_k+u_k^2)\big).
+\]
+This suffices on the indicated range.
+
+For larger $u_k$ we establish, uniformly for bounded $a$,
+\begin{equation}\label{second}
+ \Delta^2\cI_k(a)=a\Delta^2 U_{3,k}-Q\Delta^2 U_{4,k}
+       +O(\la^3/\dg).
+\end{equation}
+Let a subscript $+$ mean translation in $\sigma$ by $2h$.
+Keep $r=\dg$ fixed, but allow $\gm$ and $a$ in their complex
+neighbourhoods. Variation of constants over this bounded interval
+gives $z_++z=O(\la^2)$ since the unperturbed oscillator changes
+sign. Writing $W_0=iy(u)$, we have
+\[
+ W-W_0=O(\la),\qquad
+ (W_+-W)-(W_{0,+}-W_0)=O(\la^2).
+\]
+Indeed $W'-W_0'=\la(|z|^2 V-Biy'(u))=O(\la^2)$ by the
+position and velocity estimates in Lemma~\ref{uniform}.
+The reference inner solution changes sign exactly.
+Bounded first and second spatial derivatives and the invariance of
+$T_r$ under $z\mapsto-z$ therefore give
+\[
+ \big[T_\dg(W,z)-T_\dg(W_0,z_0)\big]_+
+        -\big[T_\dg(W,z)-T_\dg(W_0,z_0)\big]=O(\la^2).
+\]
+For example, change the translated arguments to
+$(W+W_{0,+}-W_0,-z)$ at that cost. The remaining difference
+is bounded by $K |W_{0,+}-W_0|(|W-W_0|+|z-z_0|)$.
+Divide the odd difference by $\gm$ using the fixed complex
+neighbourhood, and by $\dg$ directly. For the reference integrand
+the translated remainder in \eqref{ref} changes by
+$O(\dg^2\la)$ by the $p$ derivative. This is within
+$O(\la^2/\dg)$.
+
+Thus the difference between the errors in \eqref{basicH} on
+corresponding points of consecutive full cells is $O(\la^2/\dg)$.
+For the moving endpoints, throughout $|\sigma-S_i|\le K\la$,
+the complexified $z$ is $O(\la)$ uniformly in the parameters.
+Here $K_r(W,z^2)=O(|z|^2)$ and $T_r=O(\la^6)$.
+For this endpoint estimate we again allow $r$ in its fixed complex
+disc before imposing $r=\dg$. The bound on $z$ there follows from
+\eqref{z} with $v=O(1)$ and the zero of $z_0$ at $S_i$.
+Cauchy division by $r\gm$ shows $H=O(\la^6)$ there.
+Replacing the endpoints of $\cI_i$ by $S_i$ therefore costs
+$O(\la^8)$. Integrating the translated error over $2h$ and
+multiplying by $\la$ gives the error in \eqref{second}.
+For the reference terms, Lemma~\ref{average} gives the stated
+second differences with error $O(\la^3)$, since its explicit
+bias is linear in $u_k$. This proves \eqref{second}.
+
+Finally $\partial_a^2\cI_i=O(\la)$ by \eqref{basicH} and Cauchy
+estimates in $a$, since its leading term is affine.
+The moving endpoint adds $O(\la^2)$ here. The required first two
+derivatives of the root shift are $O(\la)$ by the implicit equation
+and the component estimates with two angle derivatives.
+In the identity $\Delta^2(\cI_k(a_k))=0$, Taylor expand both
+later terms at $a_k$. As the changes in $a$ are $O(\la)$, this gives
+\[
+ 0=\Delta^2\cI_k(a_k)
+ +2(\partial_a\Delta\cI_{k+1})(a_k)\Delta a_k
+ +(\partial_a\cI_{k+2})(a_k)\Delta^2 a_k+O(\la^3),
+\]
+where the first term takes differences at a fixed argument.
+By \eqref{positions}, \eqref{gaps} and \eqref{jac}, the first two
+terms together equal
+\[
+ Q\left(P(u_k)\Delta^2U_{3,k}-\Delta^2U_{4,k}
+         +2\Delta U_{3,k+1}\Delta P(u_k)\right)
+          +O(\la^3/\dg).
+\]
+The expression in parentheses is $-U_{3,k+2}\Delta^2P(u_k)$
+by the product rule for differences. The last derivative is
+$U_{3,k+2}(1+O(\la))$, so the relative error in
+$\Delta^2a_k$ is $O(\la+\la/(\dg u_k))=O(\dg^{1/3})$
+for $u_k\ge\dg^{1/6}$. This completes both ranges.
+\end{proof}
+
+\sect{A numerical test of the scales}
+
+This diagnostic is independent of the torque quadrature. Use $M=m_3=1$.
+Eliminate $\cE$ in \eqref{inner} by conservation of total energy in
+Jacobi coordinates. With $v_R=\dot R$, this gives
+\[
+ \cE=\mathrm{constant}+\frac{1/\alpha}{|R+\alpha x|}
+ +\frac{1/\beta}{|R-\beta x|}-\frac{|v_R|^2}{4\alpha\beta},
+\]
+where the constant is set by $\cE(0)=-1$.
+The accompanying \texttt{diagnostic.cpp} uses modified midpoint
+extrapolation in regular time through order eight. For a trial angle
+it locates the zero of $\re z$ near $S_k$, then adjusts the angle to
+zero $\im z$ there. This gives estimates of $a_k,a_{k+1},a_{k+2}$.
+At the strip midpoint it computes the component roots and the distance
+minimum relative to a local origin. Simpson quadrature between those
+roots avoids subtracting nearly equal absolute physical times.
+
+The columns compare the computed first and second differences of
+$a_k$ to the corresponding differences of $QP(u_k)$, and the first
+window's gap $G_k$ to $D_k^3/(3c^4)$, using the computed strip
+width in $D_k$. Values are rounded outputs on a mesh of 48 steps
+per $h$. The final column gives the largest absolute change from
+24 to 48 steps among these ratios and the analogous two distance
+and second time ratios. Values in this table reproduce the diagnostic, including its
+roundoff-sensitive fourth row.
+\begin{center}
+\small
+\begin{tabular}{rrrcccc}
+\toprule
+$A$ & $\gm$ & $k$ & spacing & curvature & gap & mesh change\\
+\midrule
+24 & $1/2$ & 1 & .999125 & .999115 & .997768 & $3.7\cdot10^{-7}$\\
+24 & $1/2$ & 16 & .998623 & .997797 & .997538 & $5.0\cdot10^{-9}$\\
+24 & $1/256$ & 16 & .998424 & .997517 & .997052 & $9.2\cdot10^{-9}$\\
+96 & $1/256$ & 1 & .999941 & 1.000036 & .998472 & $3.1\cdot10^{-3}$\\
+96 & $1/256$ & 131 & .999934 & .999902 & .999822 & $2.4\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{An interval cross-check}
+In the fourth row even the sign of the curvature ratio's deviation
+from one is lost. For $A=96$, $\gm=1/256$ and $k=1$, a separate
+real-ball calculation brackets the first three scaled collision angles
+to radius $10^{-25}$ in $0\le a\le1$. It gives
+\[
+ .99995921894<
+ \frac{a_3-2a_2+a_1}{Q(P(u_3)-2P(u_2)+P(u_1))}
+ <.99995921895 .
+\]
+Both time ratios lie between $.99983798$ and $.99983800$.
+The supplementary folder \texttt{check/} contains the analytic
+monotonicity argument on this finite launch interval, two-mesh
+enclosures, software assumptions and exact input values.
+It doubles all masses, scaling time by $1/\sqrt2$ and preserving
+these dimensionless ratios. The check concerns this single row.
+None of the calculations gives a numerical cutoff for the
+asymptotic theorems.
+
+\topic{Scope and provenance}
+The asymptotic theorems are analytic. The supplementary finite bounds
+in Section~10 use the supplied interval software. The analytic
+proofs do not depend on these bounds.
+The Plato machine project used AI systems, including OpenAI Codex,
+for the construction, independent calculations, internal criticism,
+literature comparison and writing. External peer review is pending.
+No priority claim is made.
+
+\begin{thebibliography}{4}
+\small\raggedright
+\bibitem{HHMT}
+I. Hristov, R. Hristova, R. Montgomery and S. Trettel,
+\emph{Surveying three-body brake orbits},
+\href{https://arxiv.org/html/2612.31057v1}{arXiv:2612.31057v1} (2026).
+
+\bibitem{MMV}
+R. Moeckel, R. Montgomery and A. Venturelli,
+\emph{From brake to syzygy},
+\href{https://doi.org/10.1007/s00205-012-0502-y}{Arch. Ration. Mech.
+Anal. \textbf{204} (2012), 1009--1060}.
+See also \href{https://arxiv.org/abs/1109.1089}{arXiv:1109.1089}.
+
+\bibitem{TSM}
+K. Tanikawa, M. M. Saito and S. Mikkola,
+\emph{A search for triple collision orbits inside the domain of the
+free-fall three-body problem},
+\href{https://doi.org/10.1007/s10569-019-9902-8}{Celest. Mech. Dyn.
+Astron. \textbf{131} (2019), 24}.
+
+\bibitem{main}
+Plato machine,
+\href{https://github.com/xenonmsk/plato-machine/blob/main/research/q7/Q7.pdf}{\emph{Discontinuities of brake-to-syzygy maps with binary collisions
+counted once}}, research preprint (2026), especially Sections 2--3.
+\end{thebibliography}
+\end{document}

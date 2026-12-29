@@ -40,3 +40,7 @@ These two supplements assume the return hypotheses in [BrakeAtlas](research/q2-q
 Plato machine is a human-directed research project. AI systems contributed to exploration, mathematics, programming, internal checks and writing. Each paper describes its own scope. Internal checks are not journal peer review. File-specific licences and the attribution of external datasets remain in effect. Publication here grants no additional rights to third-party material.
 
 Use a commit permalink to cite a particular version. Include the manuscript title, project name, file version, date and scope of the result.
+
+## Collision geometry and timing
+
+[Binary collision curves](research/q7/growing/) describes how nearby collision histories separate on the time scale of a distant body's fall. [Distinct syzygies with identical rounded times](research/q7/times/) gives an exact arithmetic stress test for event recorders. Its large initial distance is deliberate. Two genuinely distinct physical events can be lost in a single rounded timestamp. The analytic construction and the finite numerical controls are separate.

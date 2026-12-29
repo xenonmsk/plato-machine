@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,fancyhdr,booktabs,xcolor}
+\usepackage[textwidth=156mm,top=27mm,bottom=26mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\definecolor{sea}{RGB}{16,74,81}
+\definecolor{mute}{RGB}{74,89,97}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Distinct syzygies with identical rounded times},pdfauthor={Plato machine}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}Distinct syzygies with identical rounded times}
+\fancyhead[R]{\sffamily\small\color{mute}Plato machine}
+\fancyfoot[L]{\sffamily\small\color{mute}Celestial mechanics \quad Preprint \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\emergencystretch=1.8em
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} Distinct syzygies with identical rounded times\par}
+\medskip
+{\large Plato machine \quad$\cdot$\quad 29 December 2026\par}
+\medskip
+\textbf{Abstract.}
+An exactly representable Newtonian release gives $2^{52}$ consecutive
+pairs of distinct collinearities. In each pair both physical times
+round to one value in binary64, and also to one value in binary128.
+The positive time difference itself rounds to zero in binary64,
+although the minimum separation of the close bodies lies in its
+normal range. We give an analytic proof with explicit constants.
+A separate interval calculation demonstrates a change of middle-body
+order at a distance ratio of only 16. We show how to retain the order,
+the short physical gap and the minimum distance without subtracting
+two absolute times. For launches that change the order of the two labels, two such local gaps determine the switch index through every fixed compact fraction of the outer fall under the asymptotic hypotheses of the companion paper.
+
+\section{A release with exact coordinates}
+Use gravitational constant one, masses $(3/2,1/2,2)$, and positions
+\[
+ q_1=(-1/4,0),\qquad q_2=(3/4,0),\qquad q_3=(0,A).
+\]
+Release all bodies from rest at time zero. Let $\delta=1/A$.
+At each ordinary collinearity (syzygy) write the label of the middle
+body, without cancellation. Times below refer to the launch units and
+to the exact trajectory. We use rounding to nearest, including
+subnormals, in the binary formats with significand precisions 53
+and 113 \cite{ieee}.
+
+\begin{theorem}\label{main}
+For every $A\ge 2^{120}$ the first $2^{52}$ pairs have word
+$(12)^{2^{52}}$, without collision through the last pair.
+In pair $k$, put $j=2k-1$. If $G_k$ is the time from its first
+event to its second and $d_k$ is the minimum inner separation
+in the corresponding window defined below, then
+\[
+ .08\,j^3\delta^{12}<G_k<.10\,j^3\delta^{12},\qquad
+ .10\,j^2\delta^8<d_k<.11\,j^2\delta^8 .
+\]
+Both times in every pair round to the same binary64 value and to
+the same binary128 value. Each $G_k$ rounds to zero in binary64.
+For $A=2^{120}$ all input coordinates and masses are exactly
+representable in binary64, and every $d_k$ is in its normal range.
+\end{theorem}
+
+Closely spaced syzygies occur already in the numerical survey of
+Hristov et al.~\cite[Appendix A.2]{hhmt}. Sampling the area before and
+after two successive crossings can miss the pair. Here a second issue
+arises even when both events have been found. Rounding their exact
+physical times can erase the distinction. The large scale allows
+elementary uniform estimates. Only the illustrations in
+Section~\ref{finite} require interval integration.
+The theorem concerns a long finite word. It does not prescribe
+the itinerary after that word or imply that the motion is periodic.
+
+\section{The regular clock}
+Identify the plane with $\mathbb C$ and write
+\[
+ x=q_2-q_1=z^2,\quad R=q_3-(3q_1+q_2)/4,\quad f(v)=v/|v|^3.
+\]
+Use the Levi-Civita time $dt=|z|^2\dd\sigma$ as in
+\cite{regular,growing}. Primes denote derivatives in $\sigma$,
+dots those in physical time, and $U=\dot R$. For
+$\mathcal E=|\dot x|^2/2-2/|x|$ and
+$F=2(f(R-3x/4)-f(R+x/4))$, the equations are
+\begin{align*}
+ R'&=|z|^2 U,\qquad
+ U'=-|z|^2(3f(R+x/4)+f(R-3x/4)),\\
+ z''&=(\mathcal E z+|z|^2\bar z F)/2,\qquad
+ \mathcal E'=2\operatorname{Re}(\overline{zz'}F).
+\end{align*}
+They follow from $\ddot x=-2f(x)+F$ using
+$\dot x=2z'/\bar z$ and preserve $2|z'|^2=2+\mathcal E|z|^2$.
+Start with $z=1$, $R=iA$, $z'=U=0$, $\mathcal E=-2$.
+These equations extend regularly through $z=0$. We will
+exclude all such zeros in the stated windows.
+
+Let $W=\delta R$, $\phi=\arg W$ and $X+iY=e^{-i\phi/2}z$.
+The determinant $x\times R=-2|R|XY$ vanishes at the zeros of
+$X,Y$. Whenever $|R|>|x|$, a separated $X$ zero places body 1 in
+the middle, and a separated $Y$ zero places body 2 in the middle.
+The $k$th window in regular time is $[(k-1)\pi,k\pi]$. Set
+\[
+ S=j\pi/2,\quad B=\cos^2\sigma,\qquad
+ t_0(\sigma)=\sigma/2+\sin(2\sigma)/4,\qquad \Omega=\delta^3 k^2 .
+\]
+Then $t_0(S)=j\pi/4$, $\Omega\le2^{-256}$ and
+$\Omega/\delta\le2^{-136}$ throughout the ranges of Theorem~\ref{main}.
+
+\begin{lemma}\label{control}
+For $0\le\sigma\le k\pi$,
+\[
+ |W-i|\le2^{11}\Omega,\qquad
+ |z-\cos\sigma|,\ |z'+\sin\sigma|\le2^{15}\Omega,\qquad
+ |t-t_0|\le 2^{19} k\Omega.
+\]
+\end{lemma}
+\begin{proof}
+Assume $|z|,|z'|\le2$ and $|R-iA|\le1$ up to the first possible
+exit. The two arguments of $f$ and the segment between them have
+modulus greater than $A/2$. The physical time is at most $16k$,
+so $|U|\le16\delta^2 t$ and
+$|R-iA|\le8\delta^2t^2\le2^{11}\delta^2 k^2$.
+These comparisons follow by integrating the regular equations,
+including at zeros of $z$.
+Since $\|Df(v)\|=2/|v|^3$, we have
+$|F|\le128\delta^3$. Thus
+$|\mathcal E+2|\le4096k\delta^3$ and
+$|z''+z|\le8192 k\delta^3$. The unit oscillator integral gives
+the two inner estimates. They and the outer bound are strict
+at the proposed exits, which proves continuation.
+Integrate $\big||z|^2-B\big|\le 3\cdot2^{15}\Omega$ to obtain the clock bound.
+\end{proof}
+
+There is one zero of each component in the window.
+Here are explicit margins. We have $|\phi-\pi/2|\le2^{12}\Omega$
+and $|\phi'|\le2^{11}\Omega$ by the velocity estimate.
+Thus the components and their derivatives differ from those
+of $e^{-i\pi/4}\cos\sigma$ by at most $2^{16}\Omega$.
+Outside $|\sigma-S|\le1/10$ the signs are fixed by this comparison.
+Inside, each derivative has constant sign and magnitude above $.70$.
+Both components change sign, so each root lies within
+$2^{18}\Omega$ of $S$. In this smaller interval their derivative
+magnitudes differ from $1/\sqrt2$ by less than $2^{-200}$.
+Write the roots as $\sigma_X,\sigma_Y$. Either physical time
+$t_\bullet$ therefore satisfies
+\begin{equation}\label{clock}
+ |t_\bullet-j\pi/4|<2^{20} k\Omega .
+\end{equation}
+
+\section{Torque resolves the order}
+The inner angular momentum $L=2z\times z'$ equals $x\times\dot x$
+off a binary. Its derivative $L'=|z|^2(x\times F)$ holds everywhere
+by the equations. Put
+\[
+ a=|W-3\delta x/4|^2,\quad b=|W+\delta x/4|^2,\quad
+ J=\int_0^1 (a+\theta(b-a))^{-5/2}\dd\theta .
+\]
+Since $b-a=\delta(2W\cdot x-\delta|x|^2/2)$, an exact formula is
+\[
+ \delta^{-4}L'=3 |z|^2(x\times W)
+       \left(2W\cdot x/\delta-|x|^2/2\right)J .
+\]
+Here the small component of $x$ transverse to its initial axis
+needs its own error estimate. We have
+$|x-B|,\big||z|^2-B\big|\le2^{17}\Omega$,
+$|x\times W-B|,|W\cdot x|\le2^{18}\Omega$ and
+$\big||x|^2-B^2\big|\le 5\cdot 2^{17}\Omega$.
+The lengths $\sqrt a,\sqrt b$ differ from one by at most $8\delta$.
+Consequently $|J-1|\le128\delta$ by the derivative of $s^{-5}$.
+The three preceding factors differ from $B,B,-B^2/2$
+by at most $2^{-116}$ each, using $\Omega/\delta\le2^{-136}$.
+Bounding each factor by two and telescoping products gives
+\[
+ \big|\delta^{-4}L'+3 B^4/2\big|<2^{-100}.
+\]
+Since $L(0)=0$ and $\int_0^S B^4\dd\sigma=35j\pi/256$, it follows that
+\[
+ \left|\frac{L(\sigma_Y)}{j\delta^4}+\frac{105\pi}{512}\right|<2^{-90}.
+\]
+Indeed the integration interval has length at most $4k$ and
+the endpoint shift is at most $2^{18}\Omega$.
+
+Write $s=\sigma_Y-\sigma_X$. At $Y=0$,
+\[
+ L=2XY'+X^2\phi'=s(2\overline{X'}Y'+s\overline{X'}{}^2\phi'),
+\]
+where the bar over $X'$ denotes the average real derivative
+between the roots. Coincidence would give $L=0$, already excluded.
+By the slope estimates the parenthesized factor differs from $-1$
+by less than $.001$. Hence
+\[
+ .64\,j\delta^4<s<.65\,j\delta^4 .
+\]
+In particular body 1 is in the middle first. There is no binary
+collision, and the ordinary roots are transverse in physical time
+because the clock derivative is strictly positive.
+
+For $\sigma=\sigma_X+\xi s$, $0\le\xi\le1$, factor each component
+at its own zero. Both squared slopes are in $(.499,.501)$.
+Thus $|z|^2/s^2$ is bounded below and above by
+$\xi^2+(1-\xi)^2$ times $.499$ and $.501$, respectively.
+For $G_k$ multiply its integral in $\xi$ by $s^3$, and for
+$d_k$ its minimum by $s^2$. The minimum over the whole window
+lies here since both components grow in absolute value moving
+outwards until $|\sigma-S|=1/10$, and farther away $|z|$ is
+bounded below by $.09$. These bounds give the constants of
+Theorem~\ref{main}.
+
+\section{The rounding cells}
+For $k\le 2^{52}$, $j<2^{53}$, so the preceding bound for
+$G_k$ is smaller than $2^{-1075}$, half the smallest positive
+binary64 subnormal. At $\delta=2^{-120}$ every $d_k$ exceeds
+$2^{-964}$ and is less than one.
+
+Being closer than one grid step need not put two times in the same
+rounding cell. We use a rational exclusion for the boundaries. For any
+rational $m/q$ with $1\le q\le 2^{113}$,
+\begin{equation}\label{rational}
+ |\pi-m/q|>2^{-230}.
+\end{equation}
+Indeed, the following two fractions bracket $\pi$ with margins
+greater than $2^{-230}$.
+\[
+ \frac{17872569142100116747518989441504411}
+      {5689015449433817447221222422292025},\quad
+ \frac{20533555410160514780543921870453703}
+      {6536033685556752639387611326002634}.
+\]
+For the margins use $\pi=16\arctan(1/5)-4\arctan(1/239)$
+and the alternating series through 72 and 71 terms. The cross
+determinant has absolute value one, and the sum of denominators
+exceeds $2^{113}$. A fraction strictly between them requires
+at least that sum in its denominator, by expressing its numerator
+and denominator vector in this unimodular basis. The accompanying
+\texttt{bounds.py} repeats these rational checks.
+
+In either normal format let $p=53$ or $113$. If a rounding boundary
+$\theta$ lies between the two times, including the endpoints, write
+$2^e\le\theta<2^{e+1}$. Both times are in the normal range.
+Thus $\theta=(2m+1)2^{e-p}$ for an integer $m$.
+Equation \eqref{clock} gives
+\[
+ |4\theta/j-\pi|<2^{22} k^2\delta^3\le2^{-234}.
+\]
+In particular $j<4\cdot 2^e$. When $p-e-2\ge0$ the denominator
+of $4\theta/j$ is at most $j\,2^{p-e-2}<2^p$. Otherwise it is
+at most $j$. Either case contradicts \eqref{rational}.
+This completes the analytic proof. It also shows that two different
+pairs never acquire a common timestamp. In fact \eqref{clock} puts each
+time within $2^{-184}$ of $j\pi/4$. All times lie between $1/2$ and
+$2^{53}$, where the maximum rounding error in either format is $1/2$.
+Consecutive windows are separated in physical time at the events by
+at least $\pi/2-2^{-183}>1$. Thus each format yields exactly $2^{52}$
+distinct timestamps for these $2^{53}$ events, independently of any
+integration error.
+
+\section{A local test for an orbit generator}\label{finite}
+The separation method also applies when the two event times are
+individually inaccurate compared with their difference. In an
+integration step work with
+\[
+ \widehat X+i\widehat Y=(|R|+\overline R)z,\qquad
+ Z=2|R|(|R|+\operatorname{Re}R).
+\]
+For $\operatorname{Im}R>0$ these components are $\sqrt Z$ times
+$X,Y$. Suppose the two roots have certified disjoint brackets.
+Denote their absolute regular-time separation by $s$.
+Over the interval spanning both brackets, let $P,Q$ be positive
+intervals containing the squared derivatives of $\widehat X,\widehat Y$
+and let $\mathcal Z$ contain $Z$, bounded away from zero. Then
+interval arithmetic gives
+\begin{equation}\label{local}
+ G\ \in\ \frac{s^3(P+Q)}{3\mathcal Z},\qquad
+ \min_{\text{between roots}} |x|\ \in\
+          \frac{s^2 PQ}{\mathcal Z(P+Q)} .
+\end{equation}
+For the second expression one can use monotonicity of $pq/(p+q)$
+in its positive arguments to tighten the result. The proof of both
+inclusions is the component factorization of Section 3 with unequal
+slope bounds, using $|x|=(\widehat X^2+\widehat Y^2)/Z$.
+In particular, no subtraction of absolute physical clocks is required.
+
+The separate C++ verifier uses FLINT's real balls \cite{arb} to check
+finite examples. Retain the Jacobi initial data of Section 1 but
+allow $x(0)=e^{i\ep}$ while $R(0)=iA$. Equivalently replace the initial
+positions of bodies 1 and 2 by $-e^{i\ep}/4$ and $3e^{i\ep}/4$,
+leaving body 3 at $iA$. Both tilted inputs below use the entire
+printed decimal angle in radians. The first example is
+exactly the launch of Theorem~\ref{main} at $A=2^{120}$.
+The second uses $A=16$ and the exact angle
+$\ep=0.014765200330642693$ radians. For the third take $A=2^{60}$ and
+\[
+ \ep=1.897353801849632759513042401522397994974440182070093381960618
+       \times10^{-19}.
+\]
+The respective certified finite words are $1212$, $(21)^{12}12$
+and $2112$. Selected enclosures, with rounding towards wider bounds,
+are
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & Window & Physical gap & Minimum distance\\
+\midrule
+$2^{120}$ & 1 & $(2.9301686,2.9301688)\,10^{-435}$ & $(1.0648356,1.0648358)\,10^{-290}$\\
+$16$ & 12 & $(5.18166,5.18168)\,10^{-18}$ & $(1.5568,1.5569)\,10^{-12}$\\
+$16$ & 13 & $(7.54054,7.54057)\,10^{-18}$ & $(1.9992,1.9993)\,10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both displayed windows for $A=16$, the two exact physical
+times have a common binary64 rounding. For the third input
+the first gap belongs to $(1.99865,1.99866)\,10^{-380}$ and the
+second to $(5.39635,5.39637)\,10^{-379}$. Here the launch angle
+itself must be specified with high precision. All three computations
+use two step subdivisions. Only the first two windows of the
+large-$A$ examples are integrated. The count $2^{52}$ in the
+theorem comes entirely from the analytic argument.
+
+\section{Recovering the switch from two local gaps}
+The following inverse result uses the asymptotic theorems
+of \cite{growing}. It is logically independent of Theorem~\ref{main}
+and of the finite enclosures. Let $M=m_1+m_2$, $C=M+m_3$,
+$\gamma=(m_1-m_2)/M>0$, $c=\sqrt{M/2}$, $b=5/16$,
+$Q=7/16$ and $\tau=\pi/(4c)$. The masses and $A$ are known. Use release from rest with
+$x(0)=e^{i\ep}$ and $R(0)=iA$, now with
+$R=q_3-(m_1q_1+m_2q_2)/M$.
+Use $\lambda=A^{-3/2}$, $\omega=2\tau\lambda$ and
+$u_i=(i-\tfrac12)\omega$. Write
+\[
+ y''=-C/y^2,\quad y(0)=1,\quad y'(0)=0,\qquad
+ U(u)=\int_0^u y^{-3}\dd v,\quad P(u)=\frac{\int_0^u y^{-4}\dd v}{U(u)}.
+\]
+Here the derivatives are in scaled physical time and $y$ in the
+integrals is evaluated at $v$. The launch angle is $\ep=\gamma\delta a$.
+Suppose $a_j<a<a_{j+1}$, where $a_i$ are the scaled collision
+angles of \cite{growing}, and $u_{j+1}\le u_*$ for a fixed
+$u_*<\pi/(2\sqrt{2C})$. In the order switch $21,12$, retain only
+the two positive time gaps $G_-,G_+$ within those two windows.
+Do not use the absolute times, the launch angle or the index $j$.
+Put
+\[
+ V_\pm=\frac{(3c^4G_\pm)^{1/3}}{6m_3 b\gamma\delta\lambda},
+ \quad z=\frac{a-a_j}{a_{j+1}-a_j},
+ \quad \rho_j=\delta^2+\lambda u_j .
+\]
+
+\begin{theorem}[Two-gap inversion]\label{inverse}
+For sufficiently large $A$ there is a unique solution $s>0$,
+before the end of the radial fall minus $\omega$, of
+\begin{equation}\label{inv}
+ \frac{V_-}{U(s)}+\frac{V_+}{U(s+\omega)}
+      =Q\big(P(s+\omega)-P(s)\big).
+\end{equation}
+It satisfies, uniformly in $j$ and $0<z<1$,
+\[
+ |s-u_j|=O(u_j\rho_j),\qquad
+ \frac{V_-/U(s)}{V_-/U(s)+V_+/U(s+\omega)}
+     = z+O\big(z(1-z)\rho_j\big).
+\]
+For some fixed $u_0>0$ and all sufficiently large $A$, every switch
+with $u_j\le u_0$ has $j$ equal to the nearest integer to
+$s/\omega+1/2$. The number of windows in this earlier part is
+proportional to $A^{3/2}$.
+\end{theorem}
+
+\begin{proof}
+The spacing and gap laws in \cite{growing}, Theorems 1 and 2, imply
+\[
+ \frac{V_-}{U(u_j)}=z\,D(u_j)(1+O(\rho_j)),\qquad
+ \frac{V_+}{U(u_j+\omega)}=(1-z)\,D(u_j)(1+O(\rho_j)),
+\]
+where $D(s)=Q(P(s+\omega)-P(s))$ and $\rho_{j+1}\le3\rho_j$.
+The left side of \eqref{inv} strictly decreases. The right side
+strictly increases because $P''>0$. In fact for
+$w=\sqrt{y^{-1}-1}$ we have
+\[
+ P=\tfrac15+\tfrac35 w^2+\frac{4/5}{1+w^2/3},
+ \qquad \frac{du}{dw}=\frac{2}{\sqrt{2C}(1+w^2)^2}.
+\]
+In particular $dP/dw=2w(3/5-(4/15)(1+w^2/3)^{-2})$.
+The factor in parentheses is increasing for $w\ge0$ and starts at
+$1/3$. Since $dw/du$ is positive and increasing, $P'(0)=0$ and $P''$
+has a positive lower bound on any compact initial segment of the fall. In particular $D(u_j)=O(\omega u_j)$
+since $\omega\le 2u_j$, while $D'\ge c_0\omega$ in a compact
+neighbourhood of the range for a constant $c_0>0$.
+The residual at $u_j$ is $O(\omega u_j\rho_j)$, so evaluating at
+$u_j\pm K u_j\rho_j$ for a sufficiently large fixed $K$ gives
+opposite signs, proving the first estimate and existence.
+
+Since $U'/U=O(1/u)$ on the same segment, changing $u_j$ to $s$
+in either denominator costs a relative $O(\rho_j)$. Normalizing
+the two positive terms gives the estimate for $z$, including its
+vanishing endpoint factor. Finally
+\[
+ \left|s/\omega+1/2-j\right|=O(\delta^{1/2}u_j+u_j^2).
+\]
+Choose the constant on one fixed compact range, then choose $u_0$
+small and finally take $A$ large. The error is then less than $1/2$.
+\end{proof}
+
+The local estimates of Theorem~\ref{inverse} retain these orders when each observed gap has
+relative error $O(\rho_j)$, by the same proof. It requires the local
+gaps themselves. The two switching examples of Section 5 demonstrate loss of
+this information under differencing of rounded timestamps.
+The inversion bound does not specify a numerical threshold $u_0$.
+
+For the two switching examples of Section 5, direct interval
+evaluation of \eqref{inv} gives
+\[
+ 11.97<s/\omega+1/2<11.98\quad(A=16),\qquad
+ .999<s/\omega+1/2<1.001\quad(A=2^{60}).
+\]
+The verifier brackets the solution using the enclosed gaps, and the
+resulting nearest integers agree with the observed indices $12,1$.
+These finite examples require no choice of an asymptotic threshold.
+
+\section{Recovery on every compact fraction of the fall}
+
+In fact the integer conclusion holds with $u_0=u_*$ for every
+fixed choice of cutoff in Section 6. The point is to remove a
+first-order phase change when integrating over a radial cell.
+
+\begin{theorem}\label{all}
+Keep the hypotheses of Theorem~\ref{inverse} with exact input
+gaps. Then for all sufficiently large $A$ the nearest integer to
+$s/\omega+1/2$ is the correct switch index for every strip with
+$u_{j+1}\le u_*$. On compact subintervals of the open radial
+time interval the error in the index estimate is $O(\delta^{1/2})$.
+\end{theorem}
+
+\begin{proof}
+Here $\sigma$ is Levi-Civita time, $h=\pi/(2c)=2\tau$,
+$S_i=(2i-1)h$, $X+iY=e^{-i\arg W/2}z$, and $\sigma_{Y,i}$
+denotes the $Y$ root near $S_i$.
+We use the regular equations and parameter estimates from
+Sections 2--6 of \cite{growing}. We spell out the extra cancellation.
+Here $z$ again denotes the Levi-Civita variable, and the
+letter $a$ denotes only the scaled launch angle. Work on the
+fixed complex neighbourhoods of \cite{growing}, shrinking them if
+necessary. In particular, temporarily separate the geometric
+parameter $r$ from $\lambda$, keep $M,C$ real, and take
+$\ep=\gamma r a$. Identify conjugation on the real plane with its
+complex-linear extension on the two Cartesian components. Dot
+products extend bilinearly. In this proof $B=\cos^2(c\sigma)$,
+$t_0' =B$, $u=\lambda t_0$ and $W$ is the scaled outer vector
+of \cite{growing}. All big O estimates in this proof are uniform
+up to a compact cutoff slightly beyond $u_*$. Write
+\[
+ \begin{gathered}
+ z_0=p_0\cos(c\sigma),\qquad p_0=e^{i\ep/2},\\
+ z=p\cos(c\sigma)+q\sin(c\sigma),\qquad
+ z'=c(-p\sin(c\sigma)+q\cos(c\sigma)).
+ \end{gathered}
+\]
+Initially $p=p_0$, $q=0$. For $D=z''+c^2z$ one has
+$p'=-D\sin(c\sigma)/c$, $q'=D\cos(c\sigma)/c$.
+
+In the notation for $K_r,\mathcal V_r$ of \cite{growing}, put
+\[
+ Z_*(\sigma)=\mathcal V_r(i,x(0))+
+   \int_0^\sigma\nabla_W\mathcal V_r(W,x)\cdot W'\dd s .
+\]
+The energy identity and the inner equation give
+\[
+ 2D/\lambda^2=
+  (\mathcal V_r(W,z^2)-Z_*)z+|z|^2\bar z K_r(W,z^2).
+\]
+The estimates in \cite{growing} imply $D=O(\lambda^2)$,
+$W',Z_*'=O(\lambda)$ and $z-z_0=O(\lambda)$, so $q=O(\lambda)$.
+Divide time into cells of length $\pi/c$, starting at zero.
+On any one cell, freeze $W,Z_*$ at its left endpoint and replace
+$z$ by $z_0$ on the right hand side. The cost there is $O(\lambda)$.
+What remains has the form $\cos(c\sigma)F_m(B)$ with bounded
+smooth $F_m$, since every occurrence of $z^2$ is replaced by
+$p_0^2 B$. The integral of
+$\sin(c\sigma)\cos(c\sigma)F_m(B)$ vanishes on a full cell by
+$B'=-2c\sin(c\sigma)\cos(c\sigma)$. The net change in $p$ on each
+cell is thus $O(\lambda^3)$. There are $O(1/\lambda)$ cells and
+an incomplete one costs $O(\lambda^2)$. It follows that
+\begin{equation}\label{amp}
+ p-p_0=O(\lambda^2),\qquad q=O(\lambda),\qquad q'=O(\lambda^2).
+\end{equation}
+
+On a full cell with $q_m$ the left endpoint value of $q$,
+\[
+ |z|^2-B=2(p_0\cdot q_m)\cos(c\sigma)\sin(c\sigma)+O(\lambda^2).
+\]
+The leading term integrates to zero. A partial cell contributes
+$O(\lambda)$. Consequently $\lambda t-u=O(\lambda^2)$ on the
+entire interval, for $t' = |z|^2$. The common-clock comparison
+in the proof of the uniform torque estimates in \cite{growing}
+gives $W-iy(\lambda t)=O(|r|^2)$. In particular the difference
+is analytic in $r$ with a double zero at zero. The remaining
+term $iy(\lambda t)-iy(u)$ is $O(\lambda^2)$ on the fixed parameter
+domains by analyticity of $y$ in a neighbourhood of the compact
+radial arc.
+
+Write $T_r(W,z)=|z|^2(z^2\times K_r(W,z^2))$. Now use a cell
+from $S_i=(2i-1)\pi/(2c)$ to $S_{i+1}$.
+The following estimate is before normalizing the torque:
+\[
+ F(r,\gamma,a)=
+ \int_{S_i}^{S_{i+1}}\!
+  [T_r(W,z)-T_r(iy(u),z_0)]\dd\sigma
+ =O(|r|^2+\lambda^2).
+\]
+Indeed, replacing $W$ first by $iy(\lambda t)$ costs $O(|r|^2)$
+and then by $iy(u)$ costs $O(\lambda^2)$. In the remaining
+difference Taylor expand in $z$ using \eqref{amp}.
+The only possible term of order $\lambda$ is the integral of
+\[
+ D_zT_r(iy(u),p_0\cos(c\sigma))\,q(S_i)\sin(c\sigma).
+\]
+Freezing $u$ here at $u_i$ costs $O(\lambda^2)$, since $q(S_i)$
+is $O(\lambda)$. The integrand then changes sign on reflection
+in the cell centre. This proves the bound.
+
+In addition, $\partial_r F(0,\gamma,a)=O(\lambda^2)$, since
+the first replacement has a double zero and all remaining
+estimates of order $\lambda^2$ apply on a fixed complex disc.
+By the reflection symmetries of \cite{growing}, $F$ is odd
+separately in $r,\gamma$. Cauchy estimates for its first
+coefficient and the higher odd coefficients, then division by
+$\gamma$ on a smaller domain, give
+\[
+ F/(r\gamma)=O(\lambda^2+|r|^2).
+\]
+This bound persists under a derivative in $a$.
+
+Set $r=\delta$. Use the same normalization of the torque as
+\cite{growing}, namely
+\[
+ \mathcal I_i(a)=\lambda\int_0^{\sigma_{Y,i}}
+ \frac{T_\delta(W,z)}{6m_3b\gamma\delta}\dd\sigma .
+\]
+The initial half-cell contributes an error $O(\lambda^2)$ in the
+comparison with the radial integral by the pointwise torque estimate
+there. On a full cell the reference integrand after normalization is
+\[
+ w_3 a\,y^{-3}-Qw_4 y^{-4}+O(\delta^2),
+ \qquad w_l=\frac{B^l}{2\,\operatorname{mean}(B^l)} .
+\]
+The reference averaging error on one full cell after multiplying
+by $\lambda$ is $O(\lambda^3)$, since the two measures match in
+mass and first moment about the cell centre. Moving the terminal
+root to $S_i$ costs $O(\lambda^8)$. On a neighbourhood of width
+$O(\lambda)$ one has $z=O(\lambda)$, so $T_r=O(\lambda^6)$ on
+the fixed complex domains and the same holds after odd division.
+The root shift and its $a$ derivative are $O(\lambda)$.
+Consequently, writing $U_4=UP$, at fixed $a$ we have
+\[
+ \begin{aligned}
+ \mathcal I_i(a)&=aU(u_i)-Q U_4(u_i)+O(\delta^2),\\
+ \Delta\mathcal I_i(a)&=a\Delta U(u_i)-Q\Delta U_4(u_i)
+                      +O(\lambda\delta^2).
+ \end{aligned}
+\]
+The estimates include one $a$ derivative. Here the first line
+uses the sum over $O(1/\lambda)$ cells, and the second uses only
+the new full cell and endpoint corrections.
+
+Stay now on $u_i$ bounded below by a positive constant.
+Thus $a_i=QP(u_i)+O(\delta^2)$ and evaluation of the second line
+at $a_i$ yields
+\[
+ \mathcal I_{i+1}(a_i)=-QU(u_{i+1})\Delta P(u_i)+O(\lambda\delta^2).
+\]
+The mean value theorem and $\Delta P\asymp\lambda$ improve the
+relative error in the spacing to $O(\delta^2)$.
+For the time gap, the derivative estimate for $\mathcal I_i$
+likewise gives this relative error in the torque. On the root
+neighbourhood $\cos(c\sigma)=O(\lambda)$, so by \eqref{amp}
+the derivative of $z$ is $\pm cp_0+O(\lambda^2)$. The axis rotation
+differs from its reference by $O(\delta^2)$, and its derivative
+times $z$ is $O(\lambda^2)$. Up to a common sign, the two component slopes thus differ from
+$c\cos(\ep/2-\pi/4)$ and $c\sin(\ep/2-\pi/4)$ by $O(\delta^2)$.
+The reference slopes retain the tilt. Their squared sum is $c^2$,
+and minus twice their product is $c^2\cos\ep=c^2+O(\delta^2)$.
+The torque factor and the integrated squared terms in the gap
+proof of \cite{growing} therefore give relative error $O(\delta^2)$.
+
+Repeat the bracketing proof of Theorem~\ref{inverse} with these
+estimates. It gives $s-u_j=O(\delta^2)$ and hence index error
+$O(\delta^2/\lambda)=O(\delta^{1/2})$ on the compact interval
+starting at the fixed early cutoff $u_0$. The earlier windows
+were already handled in Section 6.
+\end{proof}
+
+\textbf{Reproduction and scope.} See \texttt{README.md} for the
+enclosure proof, controls, arithmetic requirements and commands.
+The finite computations depend on the software implementation.
+They do not formally verify the general asymptotic estimates
+in \cite{growing}. These examples give tests of event detection,
+without asserting a failure in any particular software.
+
+\textbf{Disclosure.} Plato machine is a project name. OpenAI Codex
+was used for mathematical analysis, implementation, checking and
+writing. This preprint awaits independent scientific review.
+No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{hhmt} I. Hristov, R. Hristova, R. Montgomery and S. Trettel,
+\emph{Surveying three-body brake orbits},
+\href{https://arxiv.org/html/2612.31057v1\#A1.SS2}{arXiv:2612.31057v1,
+Appendix A.2} (2026).
+\bibitem{ieee} Oracle, \emph{Numerical Computation Guide},
+\href{https://docs.oracle.com/cd/E19059-01/stud.9/817-6702/ncg_math.html}{IEEE arithmetic and formats}.
+\bibitem{regular} R. Moeckel, R. Montgomery and A. Venturelli,
+\href{https://arxiv.org/abs/1109.1089}{\emph{From brake to syzygy}}, 2012.
+\bibitem{growing} Plato machine,
+\emph{Binary collision curves on the time scale of the outer fall},
+analytical companion preprint, 29 December 2026.
+\bibitem{arb} F. Johansson,
+\href{https://doi.org/10.1109/TC.2017.2690633}{\emph{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic}},
+IEEE Transactions on Computers \textbf{66} (2017), 1281--1292.
+\end{thebibliography}
+\end{document}
