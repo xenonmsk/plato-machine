@@ -110,6 +110,8 @@ papers=[
  ('q7/clusters/CloseEvents', 'Q7', 'How often do close syzygies cluster?', 'The chance of a short gap and the expected number of close encounters have different leading terms under the chosen angular law.', 'Analytic preprint'),
  ('q2-q5/separation/Separation', 'Q2–Q5', 'A shifted lattice estimate for least periods near an elliptic brake', 'An alternative lattice argument for the same growth exponent under explicit local hypotheses.', 'Conditional analysis'),
  ('bare-edges/Bare', 'Erdős #151', 'A clique transversal bound for graphs with bipartite bare edges', 'For graphs with at least 67 vertices, assume at least eight vertices lie in no triangle and the edges outside triangles form a bipartite graph. We can retain 14 vertices without retaining any entire maximal clique of size at least two. The unrestricted problem remains open.', 'Analytic preprint'),
+ ('thin-shores/Thin', 'Erdős #151 · Supplement', 'Seven vertices outside triangles suffice from order 69', 'When the edges outside triangles form a bipartite graph, seven vertices in no triangle suffice from order 69. The earlier theorem for order at least 67 with eight vertices remains valid. Seven at orders 67 and 68 is not proved.', 'Analytic preprint'),
+ ('trisolaris/Trisolaris', 'Trisolaris', 'Trisolaris: resonant shooting and validated brake orbits in the planar three-body problem', 'The search combines a resonant shooting model, local binary regularization and interval checks. The paper describes 100 atlas entries, three additional close-encounter records and a paired timing experiment; it does not claim a complete census or general speed advantage.', 'Computational method'),
 ]
 editions=json.loads((root/'data/editions.json').read_text())
 def paper_revision(key):
@@ -159,7 +161,7 @@ def references(key):
     return '<div class="source-links">'+''.join(f'<span><sup>[{i}]</sup> <a href="{esc(url)}">{esc(label)}</a></span>' for i,(label,url) in enumerate(row["links"],1))+'</div>'
 def statusbox(p):
     k=p['id']
-    related={'erdos-151':[next(i for i,x in enumerate(papers) if x[0]=='bare-edges/Bare')],'three-body-brake-infinity':[1,2,9,3,14],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
+    related={'erdos-151':[next(i for i,x in enumerate(papers) if x[0]=='thin-shores/Thin'),next(i for i,x in enumerate(papers) if x[0]=='bare-edges/Bare')],'three-body-brake-infinity':[1,2,9,3,14],'mse-3099983':[7],'erdos-661':[8]}.get(k,[])
     body=f'''<div class="crumb">{link('~/#research','Research index','inline','back')}{badge(p)}</div>'''+lead(esc(p["short"]),esc(p["title"]),esc(p["summary"]))
     body='<section class="questionhead">'+body+plate(k).replace('</figcaption>',note(k,'~/data/motifs.json')+'</figcaption>')+'</section>'
     body+='<div class="story"><h2>Background</h2><div><p>'+esc(p['history'])+'</p><div class="actions">'+link('https://arxiv.org/pdf/2610.27175v3#page=10' if k=='hadamard-2676' else p['source'],'Survey · page 10' if k=='hadamard-2676' else 'Original source')+(link(p['card'],'Problem card') if p['card'] and p['source']!=p['card'] else '')+'</div></div></div>'
@@ -287,6 +289,7 @@ tool+=f'''<div class="story"><h2>04 &nbsp; Compare</h2><div><p>For two pairs eve
 <p>Compare the two continuations from row 28. Both use the same rotation integers. The signs give two different outcomes.</p><div class="actions">{link('~/atlas/#S0028_41_30_-1','Negative sign')}{link('~/atlas/#S0028_41_30_1','Positive sign')}</div></div></div>
 <section class="story"><h2>Limits</h2><div><p>All 100 listed orbits are linearly unstable. The sample is a targeted selection. It cannot estimate the frequency of stability or establish a global speed advantage over other searches.</p>
 <p>Three additional close-encounter certificates have been compared with 205 reference entries. These checks establish separation within the stated comparisons. They do not establish worldwide novelty.</p><div class="actions">{link(research+'generator/encounters','Close encounters')}{link('~/three-body/','Seven questions')}</div></div></section>'''
+tool+=section('Research paper')+paper(next(i for i,x in enumerate(papers) if x[0]=='trisolaris/Trisolaris'))
 page('generator/','Orbit generator',tool)
 page('tools/','Scientific tools',lead('Scientific tools','Explore the <em>data.</em>','Use the same data to watch a motion, run a search or check a certificate.')+f"""<div class="story"><h2>Orbit atlas</h2><div><p>Follow three masses together or compare the 100 records by period. Move the clock back and forth to see the two stops.</p>{link('~/atlas/','Launch viewer','action')}</div></div>
 <div class="story"><h2>Trisolaris</h2><div><p>Generate a numerical return from an integer pair, then check the interval bounds and test equivalence under symmetries.</p>{link('~/generator/','Explore the generator','action')}</div></div>

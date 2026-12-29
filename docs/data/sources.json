@@ -68,8 +68,25 @@
       [
         "Research record",
         "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ],
+      [
+        "Eight-vertex theorem",
+        "https://github.com/xenonmsk/plato-machine/blob/689a212a5c943905ce283a47bded56d2dc4e4b03/research/bare-edges/Bare.pdf"
+      ],
+      [
+        "Seven-vertex supplement",
+        "https://github.com/xenonmsk/plato-machine/blob/d7c78d827a0674cfe5bac4f248d35d7ef9f33b73/research/thin-shores/Thin.pdf"
       ]
-    ]
+    ],
+    "statement": {
+      "date": "2026-12-29",
+      "commit": "d7c78d827a0674cfe5bac4f248d35d7ef9f33b73",
+      "file": "research/thin-shores/Thin.md",
+      "lines": [
+        3,
+        5
+      ]
+    }
   },
   "green-72": {
     "id": "grid-wavefront-bound",

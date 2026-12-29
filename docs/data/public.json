@@ -225,7 +225,7 @@
       "status": "active",
       "summary": "Can one meet every maximal clique of size at least two in an n-vertex graph using at most n − H(n) vertices?",
       "history": "H(n) is the smallest independence number among triangle-free graphs on n vertices. The proposed bound uses that number even for graphs containing triangles.",
-      "result": "We bound how many vertices must lie outside every triangle in a hypothetical first counterexample selected under specific assumptions with H(n) = 14. We have no general proof.",
+      "result": "For graphs with bipartite bare edges, eight vertices outside triangles suffice for order at least 67, or seven for order at least 69. In either case a set of 14 vertices contains no whole inclusion-maximal clique of size at least two. The unrestricted problem remains open.",
       "source": "https://www.erdosproblems.com/151",
       "card": "https://lefttosolve.com/p/Erdos151.erdos_151",
       "first": "2026-12-12",

@@ -19,6 +19,10 @@ python3 -m http.server --bind 127.0.0.1 --directory docs 8080
 
 Review the exact file list. Review the English, Russian and Simplified Chinese mirrors for scope. Update the exact phrase keys in locales when the English text changes. Retain original-language manuscripts and source references. Commit the inputs, generated pages and manifest together. Never commit a draft, even on a temporary public branch. New scientific claims require a separate publication decision. Do not change code or permissions to resolve a data mismatch.
 
+## Publish verified improvements continuously
+
+A materially stronger, independently checked result in the scope of an existing manuscript triggers a new release. Compare the exact theorem, hypotheses, conclusion and affected cases; a conditional or incomparable result must be labeled separately, not called a stronger unrestricted proof. Rigorous checked manuscripts may be released before full proof-assistant formalization, with the checking level stated. Preserve earlier files, dates, links and scope; create a dated supplement or revision, with a precise comparison and reproducible evidence. Update all language editions and the corresponding problem page. A new public paper must not expose internal review logs or private repository material. Internal checks do not imply external peer review or priority. Publish the exact ready set, verify Git and live manifest, and do not republish a duplicate. See the existing editorial protocol.
+
 ## Stable links and reproducible builds
 
 Link to page paths, for example [the atlas](https://platomachine.ru/atlas/?orbit=s1367_5_2_1). A selected orbit and a catalogue anchor can travel together. Do not put a release number in a link. Cite a specific revision of a scientific document with a Git permalink.

@@ -32,7 +32,9 @@ These two supplements assume the return hypotheses in [BrakeAtlas](research/q2-q
 
 * [A clique transversal bound for graphs with bipartite bare edges](research/bare-edges/Bare.pdf) gives a free set of size 14 for graphs of order at least 67 with at least eight vertices in no triangle, provided the edges in no triangle form a bipartite graph. The unrestricted [Erdős problem 151](https://www.erdosproblems.com/151) remains open. [Source and finite checks](research/bare-edges/).
 
-- [Trisolaris](research/generator/) includes a 100-orbit catalogue, interval witnesses and reproduction code. The [five animations](docs/orbits/CREDITS.md) illustrate separate trajectories. Their samples are numerical.
+* [Seven vertices outside triangles suffice from order 69](research/thin-shores/Thin.pdf) strengthens the previous bound: for order at least 69, seven rather than eight vertices in no triangle suffice if the bare-edge graph is bipartite. The eight-vertex theorem at orders 67 and 68 remains valid. [Proof and independent controls](research/thin-shores/).
+
+- [Trisolaris](research/generator/) includes a 100-orbit catalogue, interval witnesses and reproduction code. The [five animations](docs/orbits/CREDITS.md) illustrate separate trajectories. Their samples are numerical. [Research paper: resonant shooting and validated brake orbits](research/trisolaris/Trisolaris.pdf) · [reproduction guide](research/trisolaris/).
 - [A Diophantine obstruction](research/dkp/) concerns one elliptic family. The general square-grid question remains outside its scope.
 - [Exceptional pins](research/pins/) treats fixed centres in an affine grid. This is a restricted result related to Erdős #661.
 - [Counting method](docs/data/METHODOLOGY.md) · [Dated problem data](docs/data/public.json) · [Site build](UPDATING.md).

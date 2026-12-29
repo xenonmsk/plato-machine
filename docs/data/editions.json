@@ -41,7 +41,8 @@
   },
   "q2-q5/separation/Separation": {
     "commit": "0cb4f045b170b0a6718c2012cb628b544cdc0527",
-    "date": "2026-12-29"
+    "date": "2026-12-29",
+    "revision": "7f23f3543876fd507e0c24ba7fdc263463564dc5"
   },
   "q6/Escape": {
     "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
@@ -75,5 +76,15 @@
     "date": "2026-12-29",
     "commit": "689a212a5c943905ce283a47bded56d2dc4e4b03",
     "revision": "689a212a5c943905ce283a47bded56d2dc4e4b03"
+  },
+  "thin-shores/Thin": {
+    "date": "2026-12-29",
+    "commit": "d7c78d827a0674cfe5bac4f248d35d7ef9f33b73",
+    "revision": "d7c78d827a0674cfe5bac4f248d35d7ef9f33b73"
+  },
+  "trisolaris/Trisolaris": {
+    "date": "2026-12-29",
+    "commit": "7f23f3543876fd507e0c24ba7fdc263463564dc5",
+    "revision": "7f23f3543876fd507e0c24ba7fdc263463564dc5"
   }
 }

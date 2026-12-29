@@ -149,5 +149,15 @@
   "Research statistics": "研究统计",
   "Research reports are dated by their public versions. The activity counts below record work on a question and cannot measure how close it is to a proof.": "文章所列日期为公开版本的日期。研究记录的数量反映工作量，不能衡量离证明还有多远。",
   "Each bar counts completed studies on one day. The height is relative to the busiest day for that problem.": "每根柱子代表一天内完成的研究次数。高度按该问题最繁忙的一天归一化。",
-  "alphaXiv": "alphaXiv"
+  "alphaXiv": "alphaXiv",
+  "For graphs with bipartite bare edges, eight vertices outside triangles suffice for order at least 67, or seven for order at least 69. In either case a set of 14 vertices contains no whole inclusion-maximal clique of size at least two. The unrestricted problem remains open.": "若不属于任何三角形的边构成二分图，则对于至少 67 个顶点的图，只需有八个不在任何三角形中的顶点；若图至少有 69 个顶点，只需七个。两种情况下都可以选出 14 个顶点，使其不完整包含原图中任一大小至少为二的极大团。一般问题仍未解决。",
+  "Seven vertices outside triangles suffice from order 69": "当图的阶至少为 69 时，七个不在三角形中的顶点即为充分条件",
+  "When the edges outside triangles form a bipartite graph, seven vertices in no triangle suffice from order 69. The earlier theorem for order at least 67 with eight vertices remains valid. Seven at orders 67 and 68 is not proved.": "如果不属于任何三角形的边构成二分图，那么当图至少有 69 个顶点时，七个不在任何三角形中的顶点即为充分条件。此前至少 67 个顶点且有八个此类顶点的定理仍然有效。阶为 67 或 68 时的七顶点情形尚未证明。",
+  "Trisolaris: resonant shooting and validated brake orbits in the planar three-body problem": "Trisolaris：平面三体问题中的共振打靶法与制动轨道验证",
+  "The search combines a resonant shooting model, local binary regularization and interval checks. The paper describes 100 atlas entries, three additional close-encounter records and a paired timing experiment; it does not claim a complete census or general speed advantage.": "搜索方法结合共振打靶模型、局部二体正则化和区间验证。论文介绍了图集中 100 条轨道、三个额外的近距离遭遇实例与配对计时实验；不主张目录完备性或普遍的速度优势。",
+  "Erdős #151 · Supplement": "埃尔德什第 151 题 · 补充材料",
+  "Computational method": "计算方法",
+  "Research paper": "研究论文",
+  "Eight-vertex theorem": "八顶点定理",
+  "Seven-vertex supplement": "七顶点补充结果"
 }
