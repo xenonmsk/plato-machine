@@ -70,5 +70,10 @@
   "q7/times/Times": {
     "commit": "8ecb83c2a85a42b6b589efe878299b410b9e190d",
     "date": "2026-12-29"
+  },
+  "bare-edges/Bare": {
+    "date": "2026-12-29",
+    "commit": "689a212a5c943905ce283a47bded56d2dc4e4b03",
+    "revision": "689a212a5c943905ce283a47bded56d2dc4e4b03"
   }
 }

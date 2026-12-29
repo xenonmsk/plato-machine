@@ -37,6 +37,7 @@ function showOrbit(){
    $("#toggle .pause").style.display=go?"block":"none";
    $("#toggle .play").style.display=go?"none":"block";
  }
+ let density=0;
  function geom(){
    if(!track)return;
    const w=c.clientWidth,h=c.clientHeight,r=Math.min(2,window.devicePixelRatio||1);
@@ -50,8 +51,16 @@ function showOrbit(){
      ctx.strokeStyle="#f0f1f1";ctx.lineWidth=1;
      for(let j=0;j<Math.max(w,h);j+=30){ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j,h);ctx.moveTo(0,j);ctx.lineTo(w,j);ctx.stroke()}
    }
+   // Total outbound length in units of the orbital bounding diagonal.
+   // This affects only drawing density, never the projection or flight clock.
+   let length=0;
+   for(let i=1;i<pos.length&&pos[i][0]<=.500001;i++){
+     for(let v=1;v<=5;v+=2)length+=Math.hypot(pos[i][v]-pos[i-1][v],pos[i][v+1]-pos[i-1][v+1]);
+   }
+   density=length/Math.max(1,k*Math.hypot(bounds[2]-bounds[0],bounds[3]-bounds[1]));
+   const weight=Math.min(1,Math.sqrt(10/Math.max(1,density)));
    for(let j=0;j<3;j++){
-     ctx.beginPath();ctx.setLineDash(flat?[[],[5,3],[2,3]][j]:[]);ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.37:.27;ctx.lineWidth=w>550?.7:.61;ctx.lineJoin="round";
+     ctx.beginPath();ctx.setLineDash(flat?[[],[5,3],[2,3]][j]:[]);ctx.strokeStyle=colors[j];ctx.globalAlpha=flat?.21*weight:.145*weight;ctx.lineWidth=w>550?.61:.54;ctx.lineJoin="round";
      for(let i=0;i<pos.length&&pos[i][0]<=.500001;i++)ctx.lineTo(pos[i][2*j+1],pos[i][2*j+2]);
      ctx.stroke();
    }
@@ -91,10 +100,10 @@ function showOrbit(){
        for(let i=strokeAt(a,v);i<pos.length&&pos[i][0]<b;i++)g.lineTo(pos[i][v],pos[i][v+1]);
        strokeAt(b,v);g.stroke()
      };
-     let tail=Math.min(.042,4.7/track.period);
+     let tail=Math.min(.031,3.2/track.period,.54/Math.max(density,1));
      for(let k=0;k<40;k++){
        const u=clock-tail*(1-k/40),v1=clock-tail*(1-(k+1)/40);
-       const u2=(k+1)/40;g.globalAlpha=.77*u2*u2*(3-2*u2);g.lineWidth=.40+u2*.78;
+       const u2=(k+1)/40;g.globalAlpha=.78*u2*u2*(3-2*u2);g.lineWidth=.32+u2*.81;
        if(u<0){arc(1+u,Math.min(1,1+v1));if(v1>0)arc(0,v1)}else arc(u,v1);
      }
    }

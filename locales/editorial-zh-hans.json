@@ -110,5 +110,7 @@
   "Set G and the three masses to 1. Place the bodies at (−r, 0), (r, 0) and (rx, ry), up to translation. At rest and energy −1 the side lengths fix the scale. The diagram plots z = 1/r over the shape coordinates x and y. Binary collisions are excluded.": "取引力常数 G 和三个质量均为 1。忽略整体平移，三个天体的位置分别为 (−r, 0)、(r, 0) 和 (rx, ry)。当三者静止且能量为 −1 时，三角形的形状决定其尺度。图中以形状坐标 x 和 y 为横轴和纵轴，高度为 z = 1/r。两体碰撞点除外。",
   "The blue curve is the section r = 5/2. Its crossing is the saddle of this graph at (0, 0). The marker compares configurations with the same separation of the first two bodies. It does not trace a physical orbit.": "蓝线为 r = 5/2 的截线，在曲面的鞍点 (0, 0) 自交。标记依次展示前两个天体间距相同的构型，不代表天体的实际轨迹。",
   "Q1 · E = −1": "Q1 · E = −1",
-  "r = ½ + 1/√((x + 1)² + y²) + 1/√((x − 1)² + y²)": "r = ½ + 1/√((x + 1)² + y²) + 1/√((x − 1)² + y²)"
+  "r = ½ + 1/√((x + 1)² + y²) + 1/√((x − 1)² + y²)": "r = ½ + 1/√((x + 1)² + y²) + 1/√((x − 1)² + y²)",
+  "A clique transversal bound for graphs with bipartite bare edges": "三角形外的边构成二分图时的团横截数上界",
+  "For graphs with at least 67 vertices, assume at least eight vertices lie in no triangle and the edges outside triangles form a bipartite graph. We can retain 14 vertices without retaining any entire maximal clique of size at least two. The unrestricted problem remains open.": "设一个图至少有 67 个顶点，其中至少 8 个顶点不属于任何三角形，且所有不属于三角形的边构成二分图。此时可以选出 14 个顶点，使其不完整包含任何至少有两个顶点的极大团。一般问题仍未解决。"
 }

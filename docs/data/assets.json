@@ -1,6 +1,6 @@
 {
   "assets": {
-    "assets/app.js": "assets/app-c66f9b534fb1.js",
+    "assets/app.js": "assets/app-66a71bebe987.js",
     "assets/favicon.svg": "assets/favicon-579b56e7321a.svg",
     "assets/figures.css": "assets/figures-176a007ee46a.css",
     "assets/landscape.js": "assets/landscape-25dcb1961455.js",
@@ -33,8 +33,6 @@
     "orbits/s1367_5_2_1.json": "orbits/s1367_5_2_1-34bc0decff38.json",
     "orbits/s1367_5_2_1.svg": "orbits/s1367_5_2_1-42cef8461197.svg"
   },
-  "previous": [
-    "assets/landscape-6156fbeb5f31.js"
-  ],
-  "revision": 14
+  "previous": [],
+  "revision": 15
 }
