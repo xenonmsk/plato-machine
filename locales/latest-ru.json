@@ -1,8 +1,19 @@
 {
-  "Q2–Q5 · Critical scale": "Q2–Q5 · Критический масштаб",
-  "Q2–Q5 · Spectrum": "Q2–Q5 · Спектр",
-  "Counting brake launches without an irrationality test": "Подсчёт стартов из состояния покоя без проверки иррациональности",
-  "For masses 8, 12 and 15, all limiting coefficients of the local count lie within a short interval. Convergence to one value remains open.": "При массах 8, 12 и 15 все предельные значения коэффициента в локальной оценке числа стартов лежат в узком интервале. Сходимость к единственному значению пока не доказана.",
-  "Nine points on a translated lattice": "Девять точек на сдвинутой решётке",
-  "In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.": "При указанных предположениях об отображении возврата число различных наименьших периодов в сужающейся окрестности точки остановки эллиптической орбиты растёт с показателем два."
+ "Q2–Q5 · Critical scale": "Q2–Q5 · Критический масштаб",
+ "Q2–Q5 · Spectrum": "Q2–Q5 · Спектр",
+ "Counting brake launches without an irrationality test": "Подсчёт стартов из состояния покоя без проверки иррациональности",
+ "For masses 8, 12 and 15, all limiting coefficients of the local count lie within a short interval. Convergence to one value remains open.": "При массах 8, 12 и 15 все предельные значения коэффициента в локальной оценке числа стартов лежат в узком интервале. Сходимость к единственному значению пока не доказана.",
+ "Nine points on a translated lattice": "Девять точек на сдвинутой решётке",
+ "In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.": "При указанных предположениях об отображении возврата число различных наименьших периодов в сужающейся окрестности точки остановки эллиптической орбиты растёт с показателем два.",
+ "Binary collision curves on the time scale of the outer fall": "Кривые двойных столкновений на временно́м масштабе внешнего падения",
+ "When one body begins far away, the theory tracks a growing number of binary encounters up to a fixed fraction of the limiting fall time.": "Если одно тело изначально далеко, теория описывает растущее число тесных сближений на любом фиксированном отрезке до предельного момента падения.",
+ "Distinct syzygies with identical rounded times": "Разные сизигии с одинаковым округлённым временем",
+ "In one extreme configuration, the first 2⁵³ alignments produce only 2⁵² timestamps in both binary64 and binary128. Analytic estimates establish the count.": "В одном предельном по масштабу примере первые 2⁵³ выстраивания дают всего 2⁵² отметок времени в форматах binary64 и binary128. Число событий доказано аналитически.",
+ "Q7 · Geometry": "Q7 · Геометрия",
+ "Q7 · Timing": "Q7 · Измерение времени",
+ "A continuous mathematical surface. A conceptual illustration.": "Непрерывная математическая поверхность. Концептуальная иллюстрация.",
+ "The opening illustration traces a moving family of curves over a folded coordinate surface. It is a visual metaphor for exploring a connected mathematical landscape.": "На главной странице семейство кривых движется вдоль изогнутой координатной поверхности. Эта иллюстрация передаёт идею исследования связей между областями математики.",
+ "The orbit viewer uses a different method. It plays back numerical solutions at a common physical time. You can inspect the observations and repeat the calculation.": "Атлас орбит воспроизводит численные решения в общем физическом времени. Исходные данные и код доступны для повторения расчётов.",
+ "Square grids": "Квадраты 5 × 5",
+ "Q7 · Supplement": "Q7 · Приложение"
 }

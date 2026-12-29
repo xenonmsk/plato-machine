@@ -8,7 +8,7 @@ problems=info['problems']
 totals=info['totals']
 asof=info['asOf'].replace('T',' ')[:16]+' UTC'
 repo='https://github.com/xenonmsk/plato-machine'
-release="909cadc43afb447409efce2a5b10ea3cd012c34f"
+release="8ecb83c2a85a42b6b589efe878299b410b9e190d"
 research=repo+f"/tree/{release}/research/"
 survey='https://arxiv.org/html/2612.31057v1#S4'
 dub='https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/'
@@ -38,7 +38,7 @@ def page(path,title,body,descr='Open research in mathematics. Explore the three-
 <main class="wrap">{body}</main>
 <footer class="footer wrap">{logo}<div class="group">{link('~/about/','About','inline','')}{link('~/data/public.json','Research data')}{link(repo,'GitHub')}</div><div class="micro">© Plato machine · 2026 · R{rev}</div></footer></body></html>"""
     script='<script defer src="~/assets/cinema.js"></script>'
-    if 'id="terrain"' in text:text=text.replace(script,script.replace('cinema.js','landscape.js'))
+    if 'id="relief"' in text:text=text.replace(script,script.replace('cinema.js','landscape.js'))
     elif 'data-orbits=' not in text:text=text.replace(script,'')
     def versioned(m):
         attr,target=m.groups()
@@ -96,7 +96,9 @@ papers=[
  ("pins/ExceptionalPins","Discrete geometry","Exceptional pins in dense subsets of affine lattice rectangles","How few distances can a fixed number of centres see in a common dense set? This paper treats a restricted lattice model related to Erdős #661.","Analytic preprint"),
  ("q1/response/Response","Q1 · Further results","Three endings and the scale of the least-period spectrum","Comparing three ways to end a trip raises the exponent above one quarter for the same eight-flight system. The strict gain is qualitative.","Computer-assisted"),
  ("q2-q5/critical/Critical","Q2–Q5 · Critical scale","Counting brake launches without an irrationality test","For masses 8, 12 and 15, all limiting coefficients of the local count lie within a short interval. Convergence to one value remains open.","Conditional analysis"),
- ("q2-q5/conic/Conic","Q2–Q5 · Spectrum","Nine points on a translated lattice","In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.","Conditional analysis")
+ ("q2-q5/conic/Conic","Q2–Q5 · Spectrum","Nine points on a translated lattice","In a shrinking launch window near the elliptic brake, the number of distinct least periods has growth exponent two under the stated return hypotheses.","Conditional analysis"),
+ ('q7/growing/Growing', 'Q7 · Geometry', 'Binary collision curves on the time scale of the outer fall', 'When one body begins far away, the theory tracks a growing number of binary encounters up to a fixed fraction of the limiting fall time.', 'Analytic preprint'),
+ ('q7/times/Times', 'Q7 · Timing', 'Distinct syzygies with identical rounded times', 'In one extreme configuration, the first 2⁵³ alignments produce only 2⁵² timestamps in both binary64 and binary128. Analytic estimates establish the count.', 'Analytic preprint')
 ]
 def pdf(i):
     return f'https://raw.githubusercontent.com/xenonmsk/plato-machine/{release}/research/{papers[i][0]}.pdf'
@@ -107,24 +109,18 @@ def paper(i):
 <div class="group">{link(pdf(i),'PDF')}{link(research+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
     return f'<header class="lead"><div class="eyebrow">{pre}</div><h1>{title}</h1><p class="intro">{desc}</p></header>'
-def hero(left,first=None):return f'<section class="hero"><div class="copy">{left}</div>{(player(first) if first else cartography())}</section>'
+def hero(left,first=None):return f'<section class="hero {"" if first else "splash"}"><div class="copy">{left}</div>{(player(first) if first else cartography())}</section>'
 def cartography():
-    return f'''<figure class="land">
-<div class="landplot">
-<img src="~/assets/scenery.png" alt="" width="720" height="498">
-<canvas role="img" aria-label="An illustrated map of four research topics. The paths are navigation, not proof dependencies."></canvas>
-<a href="~/problems/mse-3099983/" class="mtile">Square grids {icon('ne')}</a>
-<a href="~/three-body/" class="mthree">Three bodies {icon('ne')}</a>
-<a href="~/problems/erdos-151/" class="mgraph">Erdős #151 {icon('ne')}</a>
-<a href="~/problems/a329230/" class="mwalk">Circular walks {icon('ne')}</a>
-</div>
-<figcaption class="maplegend"><div class="micro">Research map</div><a href="~/about/#map">About this illustration</a><button id="map-toggle" aria-label="Pause map animation" aria-pressed="false">{icon("pause")}{icon("play")}</button></figcaption></figure>'''.replace('<canvas role=', '<canvas id="terrain" role=')
-
+    return f"""<figure class="optical">
+<img src="~/assets/scenery.png" alt="" width="1110" height="560">
+<canvas id="relief" role="img" aria-label="A continuous mathematical surface. A conceptual illustration."></canvas>
+<figcaption><a href="~/about/#map">About this illustration</a><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
+</figure>"""
 overview=hero(f'''<div class="eyebrow">An independent research project</div>
 <h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">Plato machine is an AI-assisted research laboratory exploring open problems through proofs, experiments and reproducible computation.</p>
 <div class="actions">{link('#research','Explore research','action','down')}{link('~/atlas/','Orbit atlas')}</div>''')
 focus=f'''<section class="block focus">{section("Selected research",link('~/papers/','All papers','inline','arrow'))}
-{paper(0)}{paper(1)}</section>'''
+{paper(0)}{paper(1)}{paper(9)}</section>'''
 feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","Open the atlas","inline","arrow"))}<div class="feature">
 <a href="~/atlas/#catalogue"><h3>Trisolaris</h3><p>Inspect 100 periodic motions from 26 starting orbits, compare their periods and test their certificates.</p></a>
 <a href="~/about/#metrics"><h3>Inside the laboratory</h3><p>Trace {fmt(totals['attempts'])} research passes across {totals['problems']} questions. Learn how we test a claim and what a review can establish.</p></a></div></section>'''
@@ -219,7 +215,7 @@ about=intro+f'''<section class="story"><h2>From question<br>to paper</h2><div><p
 <p>{esc(info['definitions']['attempts'])}</p><p>{esc(info['definitions']['lemmas'])}</p><p>Only a subset is accepted for reuse within a precise scope. This release claims no independently accepted original solution of a full starting problem. These counts measure activity. They give no percentage of a proof.</p></div>
 <div><h3>Reading the status</h3><p>Active means that a project is still in scope. A hold pauses new research pending a source check. Archived entries remain available. A pilot predates the current process. An external result credits work outside this project.</p><p>Only dated summaries and reviewed releases appear here. All published versions can be inspected on GitHub.</p></div></div>
 <div class="actions">{link(repo+'/blob/main/docs/data/METHODOLOGY.md','Counting method')}{link(repo+'/issues','Report a correction')}</div></section>'''
-about+='<section class="story" id="map"><h2>The research map</h2><div><p>The moving surface is a conceptual illustration. Its paths connect topics for navigation. They do not assert that one result proves another.</p><p>The inset for three bodies traces the Sofia S1367 orbit of Hristov and collaborators. The circular walk shows successive forward steps of length 1 through 15 modulo 16. The grid and graph illustrate two other questions.</p>'+link(repo+'/blob/main/docs/orbits/CREDITS.md','Orbit data and credits')+'</div></section>'
+about+='<section class="story" id="map"><h2>The research map</h2><div><p>The opening illustration traces a moving family of curves over a folded coordinate surface. It is a visual metaphor for exploring a connected mathematical landscape.</p><p>The orbit viewer uses a different method. It plays back numerical solutions at a common physical time. You can inspect the observations and repeat the calculation.</p>'+link(repo+'/blob/main/docs/orbits/CREDITS.md','Orbit data and credits')+'</div></section>'
 page('about/','About',about)
 def diagram():
     def pt(x,y):return (34+float(x)*1.008,308-275*float(y)/.866)

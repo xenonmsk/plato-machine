@@ -8,6 +8,10 @@ missing={k:set() for k in languages}
 def tr(k,v,d):
     if k=='en' or not re.search(r'[A-Za-z]',v):return v
     if v in d:return d[v]
+    captures=re.fullmatch(r'Trace ([0-9,]+) research passes across ([0-9,]+) questions\. Learn how we test a claim and what a review can establish\.',v)
+    if captures:
+        a,b=captures.groups()
+        return f'Задач в журнале — {b}, исследовательских проходов — {a.replace(",", " ")}. Как мы проверяем результат и что показывает рецензия.' if k=="ru" else f'在 {b} 个问题上开展了 {a} 轮研究。了解我们如何检验命题，以及评审能确认什么。'
     if re.match(r"^.+ · 20[0-9]{2}-",v) and v.split(' · ')[0] in d: return d[v.split(' · ')[0]]+' · '+v.split(' · ')[-1]
     if v.startswith('Fig. '):return ('Рис. ' if k=='ru' else '图 ')+v[5:]
     if v.startswith('Trisolaris · from Sofia '):return ('Trisolaris · София ' if k=='ru' else 'Trisolaris · 索非亚 ')+v.split()[-1]
