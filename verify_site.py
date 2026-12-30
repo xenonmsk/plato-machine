@@ -93,6 +93,26 @@ def main():
     check(set(sources) == {q['id'] for q in questions} | {r['problem'] for r in records},
           'missing scientific attribution')
     check(len(sources) == len({r['id'] for r in sources.values()}), 'repeated record ID')
+    current = {record['problem']: record for record in records}
+    for slug, item in current.items():
+        citation = sources[slug]
+        check((citation['id'], citation['date']) == (item['id'], item['date']),
+              (slug, 'outdated research record'))
+    editions = json.loads((ROOT/'data/editions.json').read_bytes())
+    archives = json.loads((ROOT/'data/archives.json').read_bytes())
+    check(set(archives) <= set(editions) and len(set(archives.values())) == len(archives),
+          'orphan or duplicate archive link')
+    research = ROOT.parent / 'research'
+    if research.is_dir():
+        actual = {f.relative_to(research).with_suffix('').as_posix() for f in research.rglob('*.pdf')}
+        check(actual == set(editions), ('unlisted or missing papers', actual ^ set(editions)))
+    for lang in ('', 'en/', 'ru/', 'zh-hans/'):
+        catalogue = pages[lang+'papers/index.html'].links
+        for key in editions:
+            suffix = '/research/'+key+'.pdf'
+            check(any(u.startswith('https://raw.githubusercontent.com/xenonmsk/plato-machine/')
+                      and u.endswith(suffix) for u in catalogue), (lang, key, 'missing PDF'))
+        check(all(u in catalogue for u in archives.values()), (lang, 'missing preprint link'))
     for q in questions:
         credit = dict(sources[q['id']]['links'])
         check(q['source'] in credit.values() and credit.get(q['citation']) == q['prior'], q['id'])

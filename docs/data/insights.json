@@ -161,8 +161,8 @@
     "date": "2026-12-30",
     "explanation": "A hypothetical full ordinary grid gives a common matrix of bounded signed weights with independent unit pivots. A simultaneous bank of prime directions yields exact polynomial moments on every actual scaled residue cell.",
     "scope": "The matrix has pivots on at least 8 percent of retained rows, with growing global and local moment degrees. The same weights yield actual incidence and selector inequalities, not full polynomial evaluation at the medium prime.",
-    "gap": "Neither parity of the original eventual upper-bound question is decided. A configuration that attains the full size would need to violate the new constraints or meet them; no global contradiction has been proved.",
-    "url": "https://github.com/xenonmsk/plato-machine/blob/23feeb2afed2ee8794dee538e8a6ef02669f1be3/research/row-moments/Moments.pdf"
+    "gap": "For both even and odd N, the moment conditions still allow the possibility of 2N points on an N × N grid.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/row-moments/Moments.pdf"
   },
   {
     "id": "square-grid-local-obstruction",
@@ -190,11 +190,11 @@
     "id": "triangle-cover-eight-high",
     "problem": "erdos-151",
     "title": "Eight higher sites in every optimal cover of a K₄-free minimal obstruction",
-    "kind": "Analytic preprint",
+    "kind": "Computer-assisted",
     "date": "2026-12-30",
     "explanation": "The remaining seven-high-vertex class is excluded by a physical label conflict graph, uniform independent transversal after contracting binary paths, and an exact lift to a spanning triangle-free graph that hits every maximal clique.",
     "scope": "Arbitrary graph order and maximum degree. Applies to a K₄-free vertex-minimal induced obstruction to the sufficient maximal-clique-hitting criterion.",
-    "gap": "An upper bound on the number of high vertices in a hypothetical numerical counterexample is still missing, as is the K₄-containing case. The original problem is open.",
+    "gap": "The result concerns minimal failures of a sufficient condition. It leaves open the numerical problem and graphs containing K₄.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/5c07e1705a3e633a7968d83890b68ac739ba86a1/research/eight-high-vertices/High.pdf"
   },
   {
@@ -228,7 +228,7 @@
     "explanation": "A large-base polynomial identity and exact parity constraints exclude all same-class narrow squarefree pairs with r≥3, across the 415 coherent multiplier profiles. Simultaneous approximation bounds their number per fixed r.",
     "scope": "All sufficiently large n in the explicit relaxed family under the stated factor clustering assumptions. A separate theorem excludes such narrow factors on fixed power rays except the square/twin boundary.",
     "gap": "Neither narrow factors nor a power ray are forced for an arbitrary endpoint; no actual residual-zero sample or full nonexistence proof is known.",
-    "url": "https://github.com/xenonmsk/plato-machine/blob/5b8c81d76ce6176318de5bc7d9abbbb1464f75d1/research/narrow-factor-rigidity/Rigidity.pdf"
+    "url": "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/narrow-factor-rigidity/Rigidity.pdf"
   },
   {
     "id": "a262922-least-prime-skeleton",
@@ -244,13 +244,13 @@
   {
     "id": "erdos-151-unbounded-high-cover",
     "problem": "erdos-151",
-    "title": "No absolute high-vertex cap for structural obstructions",
+    "title": "No uniform bound on the number of high vertices",
     "kind": "Analytic preprint",
     "date": "2026-12-30",
-    "explanation": "A corrected Folkman random-host argument and an exact common-neighbor incidence moment give h=Ω(N^(1/8)/√log N) at every optimal cover of an actual minimal obstruction inside an N-vertex host.",
-    "scope": "Arbitrary graph order, K4-free induced minimal failures of a triangle-free edge payer. Separate conditional 2-SAT and bank inequalities allow arbitrary clique rank.",
-    "gap": "This is not a counterexample to the numerical Erdős 151; a favorable palette or sufficient bank must still be forced on an actual first numerical failure.",
-    "url": "https://github.com/xenonmsk/plato-machine/blob/b42e171022f490f1d5055e7b3787c9fc4823c3e6/research/unbounded-high-cover/Cover.pdf"
+    "explanation": "For every sufficiently large N, some N-vertex graph contains a minimal induced obstruction U without a K₄. Every optimal triangle cover of U has h = Ω(N^(1/8)/√log N) vertices with at least three neighbours outside the cover in U.",
+    "scope": "An obstruction has no triangle-free spanning subgraph containing an edge of every maximal clique of size at least two. An optimal cover meets every triangle with the fewest vertices and then minimizes the number of edges among those vertices.",
+    "gap": "Such an obstruction may still satisfy the numerical inequality in Erdős #151. The general problem remains open.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/unbounded-high-cover/Cover.pdf"
   },
   {
     "id": "a262922-rank100-excluded",
@@ -272,17 +272,28 @@
     "problem": "mse-3099983",
     "kind": "Computer-assisted preprint",
     "date": "2026-12-30",
-    "url": "https://github.com/xenonmsk/plato-machine/blob/dc6b1311f44f07194ac27bee0e7d5e52ceb263ae/research/edge-ratio-covers/Covers.pdf"
+    "url": "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/edge-ratio-covers/Covers.pdf"
   },
   {
     "id": "a269304-finite-cutset",
-    "title": "Every odd ray hits a decidable defect family",
-    "explanation": "An orphan at 27 and unique actual tag-3 lifts force a failure of a finite hierarchy of genuine lower paths. The original assertion reduces exactly to directed coalescence on the ternary-saturated defects.",
-    "scope": "Every odd starting point s≥9, with an actual defect origin at most (81/25)s; adaptive exhaustion is bounded by (108/25)s.",
-    "gap": "The directed transfer condition on defects and cofinal rooted blocker property remain unpaid. A finite missed carry is not a permanent separation.",
+    "title": "A finite test for unavoidable projection failures in OEIS A269304",
+    "explanation": "For every odd start s ≥ 9, a projection fails at a step whose starting value n satisfies n ≤ 81s/25. The set of such failures is infinite, but membership can be tested in finitely many steps.",
+    "scope": "The bound controls where a projection fails. The two original trajectories may still merge.",
+    "gap": "The common-tail conjecture reduces to a directed comparison on this set. That comparison remains unproved.",
     "problem": "a269304",
     "kind": "Computer-assisted preprint",
     "date": "2026-12-30",
-    "url": "https://github.com/xenonmsk/plato-machine/blob/6aab860824640c16c1ece0e903c399e0b0dbb7c7/research/finite-defect-cutset/Cutset.pdf"
+    "url": "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/finite-defect-cutset/Cutset.pdf"
+  },
+  {
+    "problem": "a262922",
+    "id": "affine-period-primes",
+    "date": "2026-12-30",
+    "kind": "Computer-assisted preprint",
+    "title": "All 330 primes up to 2213 must divide the least mixed affine period",
+    "explanation": "Fix an integer R ≥ 4 and a positive integer seed. Suppose that, beyond some index, the recurrence splits into constant and increasing arithmetic progressions along residue classes, with both types present. The least such stride is divisible by the product of all 330 primes up to 2213, a 933-digit number.",
+    "scope": "The 330-prime bound concerns the period. For the reduced parameter Δ we prove a different bound of at least 101 distinct prime factors.",
+    "gap": "It is unknown whether a mixed affine tail can occur.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/affine-periods/AffinePeriods.pdf"
   }
 ]

@@ -176,10 +176,10 @@ function showOrbit(){
    $("#attribution").textContent=name.includes("_")?words("Trisolaris · from Sofia ","Trisolaris · София ","Trisolaris · 索非亚 ")+Number(name.slice(1,5)):words("Sofia seed · Hristov et al.","София · Христов и соавт.","索非亚 · Hristov 等");
    $("#period-label").textContent="T = "+track.period.toFixed(5);
    if(atlas){
-     $("#source").textContent=track.source;$("#period").textContent=track.period.toFixed(8);
+     $("#source").textContent=name.includes("_")?words(track.source,"Атлас Trisolaris · ","Trisolaris 图集 · ")+(lang==="en"?"":track.name):words(track.source,"Софийский каталог · "+track.name,"索非亚目录 · "+track.name);$("#period").textContent=track.period.toFixed(8);
      $("#download").href=resource(name,"json");
      all("[data-track]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.track===name));
-     $("#desc").textContent=words(track.description, name.includes("_")?"Продолжение в атласе Trisolaris. Три тела равной массы.":"Три равные массы от остановки до остановки и обратно.",name.includes("_")?"Trisolaris 图集中的延拓解。三个等质量天体。":"三个等质量天体从静止出发，再次静止后沿原路返回。");$("#orbname").textContent=track.name;
+     $("#desc").textContent=words(name.includes("_")?"Found by Trisolaris using Sofia row "+Number(name.slice(1,5))+" as a starting point. Three equal masses.":track.description, name.includes("_")?"Орбита трёх равных масс, найденная в Trisolaris по данным софийского каталога.":"Три равные массы от остановки до остановки и обратно.",name.includes("_")?"Trisolaris 从索非亚目录条目出发找到的等质量三体轨道。":"三个等质量天体从静止出发，再次静止后沿原路返回。");$("#orbname").textContent=track.name;
      const chosen=new URL(location.href);
      if (chosen.searchParams.has("orbit")||name!==el.dataset.default) chosen.searchParams.set("orbit",name);
      history.replaceState(null,"",chosen.pathname+chosen.search+chosen.hash);

@@ -74,117 +74,146 @@
   },
   "bare-edges/Bare": {
     "date": "2026-12-29",
-    "commit": "689a212a5c943905ce283a47bded56d2dc4e4b03",
-    "revision": "689a212a5c943905ce283a47bded56d2dc4e4b03"
+    "commit": "689a212a5c943905ce283a47bded56d2dc4e4b03"
   },
   "thin-shores/Thin": {
     "date": "2026-12-29",
     "commit": "d7c78d827a0674cfe5bac4f248d35d7ef9f33b73",
-    "revision": "d7c78d827a0674cfe5bac4f248d35d7ef9f33b73"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "trisolaris/Trisolaris": {
     "date": "2026-12-29",
-    "commit": "7f23f3543876fd507e0c24ba7fdc263463564dc5",
-    "revision": "7f23f3543876fd507e0c24ba7fdc263463564dc5"
+    "commit": "7f23f3543876fd507e0c24ba7fdc263463564dc5"
   },
   "critical-primes/Critical": {
     "date": "2026-12-30",
     "commit": "99340b865123f5011d430443404ffe6314b35779",
-    "revision": "99340b865123f5011d430443404ffe6314b35779"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "void-moments/Moments": {
     "date": "2026-12-30",
     "commit": "3fdea6ebfb43086db41589ac7c91d773bdb525f5",
-    "revision": "3fdea6ebfb43086db41589ac7c91d773bdb525f5"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "triangle-transversals/Transversals": {
     "date": "2026-12-30",
     "commit": "d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78",
-    "revision": "d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "square-pencils/Pencils": {
     "date": "2026-12-30",
     "commit": "0e8faa1be2465a80fb8687144819d86a6feb0dad",
-    "revision": "0e8faa1be2465a80fb8687144819d86a6feb0dad"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "rare-weights/Rarity": {
     "date": "2026-12-30",
     "commit": "18efb1253e5ddd1b246402459393518d14519b18",
-    "revision": "0bbf04c6224606f0da9dc1f3801b6743197d2528"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "strong-palettes/Palettes": {
     "date": "2026-12-30",
     "commit": "599af231a4f51fc232436cabebae67c4d2e1cdae",
-    "revision": "599af231a4f51fc232436cabebae67c4d2e1cdae"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "safe-progressions/Progressions": {
     "date": "2026-12-30",
     "commit": "93e66bf486eba367ef9edf2dac95a0f70c9a29ec",
-    "revision": "93e66bf486eba367ef9edf2dac95a0f70c9a29ec"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "reciprocal-grids/Grids": {
     "date": "2026-12-30",
     "commit": "3e8208c7689997775ad20eab0a54b105f6b7fa66",
-    "revision": "3e8208c7689997775ad20eab0a54b105f6b7fa66"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "row-moments/Moments": {
     "date": "2026-12-30",
     "commit": "23feeb2afed2ee8794dee538e8a6ef02669f1be3",
-    "revision": "23feeb2afed2ee8794dee538e8a6ef02669f1be3"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "local-grid-obstruction/Local": {
     "date": "2026-12-30",
     "commit": "3cb2b12834fc06e6529c509b6caf91eb76d1fe79",
-    "revision": "3cb2b12834fc06e6529c509b6caf91eb76d1fe79"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "ternary-portals/Portals": {
     "date": "2026-12-30",
     "commit": "545cc432ca75c3fb1f98da137c1417d12473ec69",
-    "revision": "545cc432ca75c3fb1f98da137c1417d12473ec69"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "eight-high-vertices/High": {
     "date": "2026-12-30",
     "commit": "5c07e1705a3e633a7968d83890b68ac739ba86a1",
-    "revision": "5c07e1705a3e633a7968d83890b68ac739ba86a1"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "sparse-portal-gates/Gates": {
     "date": "2026-12-30",
     "commit": "6739b708617df97c68bbcc2246f34681ab69995e",
-    "revision": "6739b708617df97c68bbcc2246f34681ab69995e"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "grid-rank/Rank": {
     "date": "2026-12-30",
     "commit": "ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3",
-    "revision": "ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "narrow-factor-rigidity/Rigidity": {
     "date": "2026-12-30",
     "commit": "5b8c81d76ce6176318de5bc7d9abbbb1464f75d1",
-    "revision": "5b8c81d76ce6176318de5bc7d9abbbb1464f75d1"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "least-calendar/Skeleton": {
     "date": "2026-12-30",
     "commit": "a00ef27e9992404de126ff3b3934340413064248",
-    "revision": "a00ef27e9992404de126ff3b3934340413064248"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "unbounded-high-cover/Cover": {
     "date": "2026-12-30",
     "commit": "b42e171022f490f1d5055e7b3787c9fc4823c3e6",
-    "revision": "b42e171022f490f1d5055e7b3787c9fc4823c3e6"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "least-calendar-rank/Rank": {
     "date": "2026-12-30",
     "commit": "495dbaf4d213c5dff520028f2f0b322792d09b13",
-    "revision": "495dbaf4d213c5dff520028f2f0b322792d09b13"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "edge-ratio-covers/Covers": {
     "date": "2026-12-30",
     "commit": "dc6b1311f44f07194ac27bee0e7d5e52ceb263ae",
-    "revision": "dc6b1311f44f07194ac27bee0e7d5e52ceb263ae"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   },
   "finite-defect-cutset/Cutset": {
     "date": "2026-12-30",
     "commit": "6aab860824640c16c1ece0e903c399e0b0dbb7c7",
-    "revision": "6aab860824640c16c1ece0e903c399e0b0dbb7c7"
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
+  },
+  "affine-periods/AffinePeriods": {
+    "commit": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "date": "2026-12-30"
+  },
+  "mandatory-prime-spectrum/Spectrum": {
+    "commit": "b4ebd7d58294a16ece29cb26cba05cde4f0878c1",
+    "date": "2026-12-30",
+    "revision": "182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b",
+    "correctionDate": "2026-12-30"
   }
 }

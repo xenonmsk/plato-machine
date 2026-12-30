@@ -31,8 +31,8 @@
     }
   },
   "mse-3099983": {
-    "id": "dkp-strong-fifth",
-    "date": "2026-12-29",
+    "id": "mse-3099983-five-covers",
+    "date": "2026-12-30",
     "links": [
       [
         "Problem statement",
@@ -44,23 +44,23 @@
       ],
       [
         "Square-pencil theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/0e8faa1be2465a80fb8687144819d86a6feb0dad/research/square-pencils/Pencils.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/square-pencils/Pencils.pdf"
       ],
       [
         "Cubic norm characterization",
-        "https://github.com/xenonmsk/plato-machine/blob/3e8208c7689997775ad20eab0a54b105f6b7fa66/research/reciprocal-grids/Grids.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/reciprocal-grids/Grids.pdf"
       ],
       [
         "Finite-place obstruction",
-        "https://github.com/xenonmsk/plato-machine/blob/3cb2b12834fc06e6529c509b6caf91eb76d1fe79/research/local-grid-obstruction/Local.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/local-grid-obstruction/Local.pdf"
       ],
       [
         "Global rank certificates and exact frames",
-        "https://github.com/xenonmsk/plato-machine/blob/ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3/research/grid-rank/Rank.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/grid-rank/Rank.pdf"
       ],
       [
         "Joint squareclass descent",
-        "https://github.com/xenonmsk/plato-machine/blob/dc6b1311f44f07194ac27bee0e7d5e52ceb263ae/research/edge-ratio-covers/Covers.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/edge-ratio-covers/Covers.pdf"
       ]
     ],
     "statement": {
@@ -74,8 +74,8 @@
     }
   },
   "erdos-151": {
-    "id": "clique-maximal-neighbourhoods",
-    "date": "2026-12-29",
+    "id": "erdos-151-unbounded-high-cover",
+    "date": "2026-12-30",
     "links": [
       [
         "Problem statement",
@@ -87,7 +87,7 @@
       ],
       [
         "Research record",
-        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+        "https://github.com/xenonmsk/plato-machine/blob/ab7c51a7a4a7badeb1b743415e96dc2d80c1edc3/docs/data/insights.json"
       ],
       [
         "Eight-vertex theorem",
@@ -95,23 +95,23 @@
       ],
       [
         "Seven-vertex supplement",
-        "https://github.com/xenonmsk/plato-machine/blob/d7c78d827a0674cfe5bac4f248d35d7ef9f33b73/research/thin-shores/Thin.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/thin-shores/Thin.pdf"
       ],
       [
         "Triangle-cover theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78/research/triangle-transversals/Transversals.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/triangle-transversals/Transversals.pdf"
       ],
       [
         "Structural core theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/599af231a4f51fc232436cabebae67c4d2e1cdae/research/strong-palettes/Palettes.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/strong-palettes/Palettes.pdf"
       ],
       [
         "Eight-high-vertex obstruction",
-        "https://github.com/xenonmsk/plato-machine/blob/5c07e1705a3e633a7968d83890b68ac739ba86a1/research/eight-high-vertices/High.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/eight-high-vertices/High.pdf"
       ],
       [
         "Unbounded high-vertex theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/b42e171022f490f1d5055e7b3787c9fc4823c3e6/research/unbounded-high-cover/Cover.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/unbounded-high-cover/Cover.pdf"
       ]
     ],
     "statement": {
@@ -125,8 +125,8 @@
     }
   },
   "green-72": {
-    "id": "grid-wavefront-bound",
-    "date": "2026-12-29",
+    "id": "grid-local-integer-moments",
+    "date": "2026-12-30",
     "links": [
       [
         "Problem statement",
@@ -138,11 +138,11 @@
       ],
       [
         "Research record",
-        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/row-moments/Moments.pdf"
       ],
       [
         "Local moment theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/23feeb2afed2ee8794dee538e8a6ef02669f1be3/research/row-moments/Moments.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/row-moments/Moments.pdf"
       ]
     ]
   },
@@ -165,8 +165,8 @@
     ]
   },
   "a269304": {
-    "id": "orbit-merger-offset",
-    "date": "2026-12-29",
+    "id": "a269304-finite-cutset",
+    "date": "2026-12-30",
     "links": [
       [
         "Problem statement",
@@ -174,25 +174,25 @@
       ],
       [
         "Research record",
-        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/finite-defect-cutset/Cutset.pdf"
       ],
       [
         "Directed root transport",
-        "https://github.com/xenonmsk/plato-machine/blob/545cc432ca75c3fb1f98da137c1417d12473ec69/research/ternary-portals/Portals.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/ternary-portals/Portals.pdf"
       ],
       [
         "Sparse gate reductions",
-        "https://github.com/xenonmsk/plato-machine/blob/6739b708617df97c68bbcc2246f34681ab69995e/research/sparse-portal-gates/Gates.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/sparse-portal-gates/Gates.pdf"
       ],
       [
         "Finite hierarchical defect cutset",
-        "https://github.com/xenonmsk/plato-machine/blob/6aab860824640c16c1ece0e903c399e0b0dbb7c7/research/finite-defect-cutset/Cutset.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/finite-defect-cutset/Cutset.pdf"
       ]
     ]
   },
   "a262922": {
-    "id": "gcd-four-step-reset",
-    "date": "2026-12-29",
+    "id": "affine-period-primes",
+    "date": "2026-12-30",
     "links": [
       [
         "Problem statement",
@@ -200,15 +200,15 @@
       ],
       [
         "Research record",
-        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/affine-periods/AffinePeriods.pdf"
       ],
       [
         "Retained prime skeletons",
-        "https://github.com/xenonmsk/plato-machine/blob/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/Skeleton.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/least-calendar/Skeleton.pdf"
       ],
       [
         "Rank 100 exclusion",
-        "https://github.com/xenonmsk/plato-machine/blob/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/Rank.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/least-calendar-rank/Rank.pdf"
       ]
     ]
   },
@@ -227,8 +227,8 @@
     ]
   },
   "erdos-647": {
-    "id": "divisors-interval-witness",
-    "date": "2026-12-29",
+    "id": "erdos-647-narrow-powerclass",
+    "date": "2026-12-30",
     "links": [
       [
         "Problem statement",
@@ -240,23 +240,23 @@
       ],
       [
         "Research record",
-        "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/narrow-factor-rigidity/Rigidity.pdf"
       ],
       [
         "Critical prime theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/critical-primes/Critical.pdf"
       ],
       [
         "Moment obstruction theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/3fdea6ebfb43086db41589ac7c91d773bdb525f5/research/void-moments/Moments.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/void-moments/Moments.pdf"
       ],
       [
         "Rare arithmetic events",
-        "https://github.com/xenonmsk/plato-machine/blob/0bbf04c6224606f0da9dc1f3801b6743197d2528/research/rare-weights/Rarity.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/rare-weights/Rarity.pdf"
       ],
       [
         "Uniform progression theorem",
-        "https://github.com/xenonmsk/plato-machine/blob/93e66bf486eba367ef9edf2dac95a0f70c9a29ec/research/safe-progressions/Progressions.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/safe-progressions/Progressions.pdf"
       ],
       [
         "External finite exclusion report, 20 December 2026",
@@ -264,7 +264,7 @@
       ],
       [
         "Narrow-factor rigidity",
-        "https://github.com/xenonmsk/plato-machine/blob/5b8c81d76ce6176318de5bc7d9abbbb1464f75d1/research/narrow-factor-rigidity/Rigidity.pdf"
+        "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/narrow-factor-rigidity/Rigidity.pdf"
       ]
     ],
     "statement": {
@@ -315,6 +315,10 @@
       [
         "Research record",
         "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ],
+      [
+        "Bucić & Sudakov (2023), Theorem 1.3",
+        "https://arxiv.org/pdf/2007.03667#page=2"
       ]
     ]
   },

@@ -15,7 +15,7 @@
  .crumb{margin-top:24px;gap:12px;flex-wrap:wrap}.crumb .inline{font-size:14px}
  .paper,.story,.case,.year,.feature{grid-template-columns:minmax(0,1fr);gap:13px;padding:23px 0;overflow-wrap:anywhere}
  .paper .group,.case>:last-child,.year>:last-child{grid-column:auto}
- .paper .micro br{display:none}.paper .micro span:before{content:' · '}
+ .paper .micro br{display:none}.paper .micro span:before{content:' · '}.paper .micro a{display:inline-block;margin-left:.85em;white-space:nowrap}
  .paper .group .inline{min-height:36px}.paper h3,.case h3,.story h3{font-size:26px}
  .story p{font-size:16px}.story p:last-child{margin-bottom:0}.case>span{font-size:15px}
  .case .actions,.story .actions,.paper .actions{gap:13px 18px}

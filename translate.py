@@ -50,6 +50,12 @@ def mirror(root):
             if p.is_file():books[lang].update(json.loads(p.read_text()))
     for lang in languages:
         books[lang].update(json.loads((locale/('editorial-'+lang+'.json')).read_text()))
+    reader=json.loads((locale/'reader-ru.json').read_text())
+    def edited(lang,value):
+        if lang!='ru':return value
+        if value.startswith("Исследовательские проходы · "):
+            return value.replace('Исследовательские проходы','Завершённые исследования',1)
+        return reader.get(value,value)
     originals=[p for p in sorted(root.rglob('index.html')) if p.relative_to(root).parts[0] not in languages]
     rev=json.loads((root/'data/version.json').read_text())['revision']
     for file in originals:
@@ -64,12 +70,12 @@ def mirror(root):
             def tx(v):
                 inner=unescape(v).strip()
                 if not inner:return v
-                trans=tr(k,inner,d)
+                trans=edited(k,tr(k,inner,d))
                 return v if inner==trans else v[:len(v)-len(v.lstrip())]+escape(trans,quote=False)+v[len(v.rstrip()):]
             def attr(m):
                 name,value=m.groups()
                 if name in ('placeholder','aria-label','alt','title') or (name=='content' and 'width=' not in value):
-                    value=escape(tr(k,unescape(value),d),quote=True)
+                    value=escape(edited(k,tr(k,unescape(value),d)),quote=True)
                 elif lang:
                     if name in ('data-base','src'):value='../'+value
                     elif name=='href' and value.startswith(base) and value[len(base):].startswith(('assets/','orbits/','data/','fonts/')):value='../'+value
