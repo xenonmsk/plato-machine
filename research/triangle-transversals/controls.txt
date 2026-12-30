@@ -1,0 +1,18 @@
+CORE CENSUS 1 1 1 0 {0: 1} []
+CORE CENSUS 2 2 2 0 {0: 2} []
+CORE CENSUS 3 4 8 0 {0: 7, 1: 1} []
+CORE CENSUS 4 11 64 0 {0: 41, 1: 22, 2: 1} []
+CORE CENSUS 5 34 1024 0 {0: 388, 1: 480, 2: 145, 3: 10, 5: 1} []
+CORE CENSUS 6 156 32768 1 {0: 5789, 1: 13265, 2: 10225, 3: 3057, 4: 260, 5: 96, 6: 60, 7: 15} []
+CORE CENSUS 7 1044 2097152 421 {0: 133501, 1: 498421, 2: 723275, 3: 507948, 4: 177215, 5: 30464, 6: 14952, 7: 5880, 8: 2415} [(113631, 105), (113663, 420), (262143, 35), (375791, 210), (376319, 840), (376830, 105), (393151, 420), (458751, 420), (1015807, 105)]
+SIX actual core shape and wedges 113631 twins [(4, 5)] cN []
+SIX actual core shape and wedges 113663 twins [(4, 5)] cN [0]
+SIX actual core shape and wedges 375791 twins [(0, 5)] cN [0]
+SIX actual core shape and wedges 376319 twins [(1, 5)] cN [0, 1]
+SIX actual core shape and wedges 376830 twins [(0, 1)] cN [0, 1]
+SIX actual core shape and wedges 393151 twins [(1, 2)] cN [0, 1, 2]
+isolated repeated-pair exact charts 312
+joint contact bound all q 0..4
+four literal owner/triangle adverse and positive controls
+literal random graph tests 480 certified payer 480
+ALL EXACT CONTROLS PASS

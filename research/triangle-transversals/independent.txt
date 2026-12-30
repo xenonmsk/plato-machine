@@ -1,0 +1,20 @@
+independent all-permutation vertex-extension census 1 1 1 0 {}
+independent all-permutation vertex-extension census 2 2 2 0 {}
+independent all-permutation vertex-extension census 3 4 8 0 {}
+independent all-permutation vertex-extension census 4 11 64 0 {}
+independent all-permutation vertex-extension census 5 34 1024 0 {}
+independent all-permutation vertex-extension census 6 156 32767 1 {}
+independent all-permutation vertex-extension census 7 1044 2094071 421 {113631: 105, 113663: 420, 262143: 35, 375791: 210, 376319: 840, 376830: 105, 393151: 420, 458751: 420, 1015807: 105}
+independent all wedge bitsets 262143 30 required 12
+independent all wedge bitsets 458751 50 required 18
+independent all wedge bitsets 1015807 30 required 18
+six independent explicit quotient wedge bank 113631 52 52
+six independent explicit quotient wedge bank 113663 52 52
+six independent explicit quotient wedge bank 375791 52 52
+six independent explicit quotient wedge bank 376319 52 52
+six independent explicit quotient wedge bank 376830 52 52
+six independent explicit quotient wedge bank 393151 52 52
+independent union8 contact bound: impossible sizes 28 attained at8 with disjoint sizes1,1,2,2,2
+independent full actual hosts 450 certified 450 fixed odd C7 exteriors 225 actual active universal pair hosts 43
+independent K2 residual all compatible exclusive witness allocations 344 all fail cross conflict
+ALL INDEPENDENT CHECKS PASS
