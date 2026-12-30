@@ -13,7 +13,7 @@
 .motif .cycle{opacity:.52}
 .motif .distance{opacity:.18}
 .motif text.distance{opacity:.8}
-.motif .hint.hair{opacity:.32}
+.motif .hint.hair{opacity:.51}
 .motif .equation math{font-size:clamp(16px,1.52vw,22px)}
 .motif[data-visual="a262922"] .equation math{font-size:clamp(13px,1.36vw,21px)}
 .motif .equation{scrollbar-width:thin}
@@ -27,8 +27,10 @@
  .motif .retain{animation:proof-hold 20s infinite}
  .motif .first{animation:proof-row 20s infinite}
  .motif .second{animation:proof-column 20s infinite}
- .motif .cycle{animation:proof-pair 24s infinite}
+ /* Keep one complete triangle (seven rings) or one selected line in every frame. */
+ .motif .cycle{animation:proof-pair 24s steps(1,end) infinite}
  .motif .distance{animation:proof-group 24s infinite}
+ .motif[data-visual="erdos-661"] .distance{animation-name:proof-distance;animation-timing-function:steps(1,end)}
  .motif .cycle.c1{animation-delay:-16s}
  .motif .cycle.c2{animation-delay:-8s}
  .motif .distance.c1{animation-delay:-18s}
@@ -40,7 +42,8 @@
 @keyframes proof-hold{0%,55%,100%{opacity:.12}68%,88%{opacity:.94}}
 @keyframes proof-row{0%,86%,100%{opacity:.1}16%,53%{opacity:.85}}
 @keyframes proof-column{0%,26%,93%,100%{opacity:.05}45%,69%{opacity:.9}}
-@keyframes proof-pair{0%,33.33%,100%{opacity:.07}7%,26%{opacity:1}}
+@keyframes proof-pair{0%{opacity:1}33.333333333333%,100%{opacity:0}}
+@keyframes proof-distance{0%{opacity:.92}25%,100%{opacity:.05}}
 @keyframes proof-group{0%,25%,100%{opacity:.055}5%,20%{opacity:.91}}
 @media(prefers-reduced-motion:reduce){.motif .animate{display:none}}
 @media(max-width:480px){.motif .hair.draw{stroke-width:.82}}
@@ -49,5 +52,6 @@
 @media(prefers-reduced-motion:reduce),(scripting:none){
  .motif .cycle,.motif .distance{opacity:.08}
  .motif .cycle.c0,.motif .distance.c0{opacity:.95}
- .motif text.distance{opacity:.74}
+ .motif text.distance:not(.c0){opacity:.34}
+ .motif[data-visual="erdos-813"] .cycle:not(.c0){opacity:0}
 }

@@ -24,6 +24,7 @@ Only records tied to the corresponding question are included. The activity log c
 ## Status
 
 - **Active** means the question or its extensions remain in the research programme. It makes no assertion of worldwide novelty or continuous activity.
+- **Under review** means that the project is checking the formulation and evidence for this question. This is an internal status.
 - **On hold** indicates a pending review of an outside report or of the source.
 - **Archived** preserves the record of an investigation removed from the current programme.
 - **Closed externally** credits a result obtained outside the project for the stated problem.

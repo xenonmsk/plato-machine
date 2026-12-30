@@ -101,3 +101,5 @@ def mirror(root):
             dest.parent.mkdir(exist_ok=True,parents=True)
             dest.write_text(out)
     print('Localized',len(originals),'pages. Untranslated strings', {k:len(v) for k,v in missing.items()})
+    if any(missing.values()):
+        raise ValueError('Missing translations '+repr({k: sorted(v)[:4] for k, v in missing.items() if v}))

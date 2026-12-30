@@ -16,7 +16,7 @@ function filter(){
   let n=0,q=$("#find").value.toLowerCase();
   all(".entry").forEach(el=>{
     const s=el.dataset.status;
-    el.hidden=!(stage==="all"||s===stage||stage==="past"&&!["active","on_hold"].includes(s))||!el.innerText.toLowerCase().includes(q)&&!el.textContent.toLowerCase().includes(q);
+    el.hidden=!(stage==="all"||s===stage||stage==="past"&&!["active","on_hold","audit"].includes(s))||!el.innerText.toLowerCase().includes(q)&&!el.textContent.toLowerCase().includes(q);
     if(!el.hidden)n++;
   });
   $("#research sup").textContent=n;
@@ -149,6 +149,18 @@ function showOrbit(){
    track=lay=null;g.clearRect(0,0,c.width,c.height);still.src=resource(name,"svg");still.hidden=false;
    $("#tag").textContent=name.toUpperCase();$("#fig").textContent=words("Fig. 0","Рис. 0","图 0")+(id+1);
    $("#inspect").href=atlas?resource(name,"json"):(document.body.dataset.local||base)+"atlas/?orbit="+name;
+   // Never leave the previous orbit's period or download next to the new image.
+   $("#period-label").textContent="T = —";
+   $("#attribution").textContent="";
+   ctl.disabled=true;
+   if(atlas){
+     $("#orbname").textContent=name.toUpperCase();
+     for(const selector of ["#period","#phase","#source"]) $(selector).textContent="—";
+     $("#desc").textContent="";
+     $("#download").hidden=true;
+     $("#download").removeAttribute("href");
+     all("[data-track]").forEach(b=>b.setAttribute("aria-pressed","false"));
+   }
    let dto;
    try{
      const r=await fetch(resource(name,"json"));
@@ -163,6 +175,7 @@ function showOrbit(){
      return;
    }
    if(token!==seq)return;
+   ctl.disabled=false;
    track=dto;let n=dto.points.length-1;
    values=dto.points.map((p,i)=>[i,...p]).concat(dto.detail||[]).sort((a,b)=>a[0]-b[0]);
    bounds=[Infinity,Infinity,-Infinity,-Infinity];
@@ -176,10 +189,10 @@ function showOrbit(){
    $("#attribution").textContent=name.includes("_")?words("Trisolaris · from Sofia ","Trisolaris · София ","Trisolaris · 索非亚 ")+Number(name.slice(1,5)):words("Sofia seed · Hristov et al.","София · Христов и соавт.","索非亚 · Hristov 等");
    $("#period-label").textContent="T = "+track.period.toFixed(5);
    if(atlas){
-     $("#source").textContent=track.source;$("#period").textContent=track.period.toFixed(8);
-     $("#download").href=resource(name,"json");
+     $("#source").textContent=name.includes("_")?words(track.source,"Атлас Trisolaris · ","Trisolaris 图集 · ")+(lang==="en"?"":track.name):words(track.source,"Софийский каталог · "+track.name,"索非亚目录 · "+track.name);$("#period").textContent=track.period.toFixed(8);
+     $("#download").href=resource(name,"json");$("#download").hidden=false;
      all("[data-track]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.track===name));
-     $("#desc").textContent=words(track.description, name.includes("_")?"Продолжение в атласе Trisolaris. Три тела равной массы.":"Три равные массы от остановки до остановки и обратно.",name.includes("_")?"Trisolaris 图集中的延拓解。三个等质量天体。":"三个等质量天体从静止出发，再次静止后沿原路返回。");$("#orbname").textContent=track.name;
+     $("#desc").textContent=words(name.includes("_")?"Found by Trisolaris using Sofia row "+Number(name.slice(1,5))+" as a starting point. Three equal masses.":track.description, name.includes("_")?"Орбита трёх равных масс, найденная в Trisolaris по данным софийского каталога.":"Три равные массы от остановки до остановки и обратно.",name.includes("_")?"Trisolaris 从索非亚目录条目出发找到的等质量三体轨道。":"三个等质量天体从静止出发，再次静止后沿原路返回。");$("#orbname").textContent=track.name;
      const chosen=new URL(location.href);
      if (chosen.searchParams.has("orbit")||name!==el.dataset.default) chosen.searchParams.set("orbit",name);
      history.replaceState(null,"",chosen.pathname+chosen.search+chosen.hash);
@@ -261,3 +274,44 @@ all("details.explain").forEach(note=>note.addEventListener("toggle",()=>{
      button.id==="toggle" && button.querySelector(".pause")?.style.display!=="none" ||
      button.matches("[data-es=play]") && panel.querySelector("[data-es=pause-icon]")?.style.display!=="none") button.click();
 }));
+
+// A plotted coordinate can stand for multiple catalogue rows. Keep every
+// physical coordinate unchanged and offer links for overlapping markers.
+const scatter=$(".scatter svg");
+if(scatter&&typeof HTMLDialogElement!=="undefined"&&HTMLDialogElement.prototype.showModal){
+ const points=Array.from(scatter.querySelectorAll("a circle"),c=>({
+   link:c.parentNode,x:+c.getAttribute("cx"),y:+c.getAttribute("cy"),r:+c.getAttribute("r"),
+   label:c.querySelector("title").textContent
+ }));
+ const picker=document.createElement("dialog");
+ picker.className="record-picker";
+ picker.setAttribute("aria-labelledby","picker-title");
+ const title=document.createElement("h3"),close=document.createElement("button"),list=document.createElement("div");
+ title.id="picker-title";
+ title.textContent=words("Choose a record","Выберите запись","选择记录");
+ close.textContent=words("Close","Закрыть","关闭");
+ picker.append(title,close,list);
+ scatter.after(picker);
+ listen(close,()=>picker.close());
+ listen(picker,e=>{if(e.target===picker){
+   const b=picker.getBoundingClientRect();
+   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)picker.close();
+ }});
+ for(const p of points){
+   const nearby=points.filter(q=>Math.hypot(p.x-q.x,p.y-q.y)<=p.r+q.r)
+     .sort((a,b)=>a.x-b.x||a.label.localeCompare(b.label));
+   if(nearby.length<2)continue;
+   p.link.setAttribute("aria-haspopup","dialog");
+   listen(p.link,e=>{
+     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;
+     e.preventDefault();
+     list.replaceChildren(...nearby.map(q=>{
+       const a=document.createElement("a");
+       a.href=q.link.getAttribute("href");
+       a.textContent=q.label.replace(" · "," · T* = ");
+       return a;
+     }));
+     picker.showModal();
+   });
+ }
+}

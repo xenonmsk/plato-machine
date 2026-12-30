@@ -1,15 +1,15 @@
 {
   "assets": {
-    "assets/app.js": "assets/app-d5c5e52a4a9d.js",
+    "assets/app.js": "assets/app-3965535276e0.js",
     "assets/favicon.svg": "assets/favicon-579b56e7321a.svg",
-    "assets/figures.css": "assets/figures-176a007ee46a.css",
-    "assets/landscape.js": "assets/landscape-25dcb1961455.js",
+    "assets/figures.css": "assets/figures-4ccef6b426da.css",
+    "assets/landscape.js": "assets/landscape-25356435473a.js",
     "assets/mark.svg": "assets/mark-5d3d4f6bf923.svg",
-    "assets/pages.css": "assets/pages-235d25a33113.css",
+    "assets/pages.css": "assets/pages-f78ba0ead2a3.css",
     "assets/scenery.png": "assets/scenery-71a758eedd52.png",
-    "assets/strip.css": "assets/strip-84cc61817608.css",
-    "assets/strip.js": "assets/strip-999ab29edea0.js",
-    "assets/style.css": "assets/style-dd4d67a462eb.css",
+    "assets/strip.css": "assets/strip-ddcb6622a657.css",
+    "assets/strip.js": "assets/strip-19e0aac40850.js",
+    "assets/style.css": "assets/style-51e41610ab67.css",
     "fonts/dm-sans-latin-wght-normal.woff2": "fonts/dm-sans-latin-wght-normal-1bb6b63b6ed0.woff2",
     "fonts/ibm-plex-mono-latin-400-normal.woff2": "fonts/ibm-plex-mono-latin-400-normal-8e78b2a9c6e0.woff2",
     "fonts/newsreader-latin-wght-italic.woff2": "fonts/newsreader-latin-wght-italic-54195c9aabdb.woff2",
@@ -34,8 +34,13 @@
     "orbits/s1367_5_2_1.svg": "orbits/s1367_5_2_1-42cef8461197.svg"
   },
   "previous": [
-    "assets/app-883e8acd2d63.js",
-    "assets/pages-e99149412f48.css"
+    "assets/app-d5c5e52a4a9d.js",
+    "assets/figures-176a007ee46a.css",
+    "assets/landscape-25dcb1961455.js",
+    "assets/pages-235d25a33113.css",
+    "assets/strip-84cc61817608.css",
+    "assets/strip-999ab29edea0.js",
+    "assets/style-dd4d67a462eb.css"
   ],
-  "revision": 36
+  "revision": 37
 }

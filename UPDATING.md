@@ -42,3 +42,13 @@ Submit corrections as [issues](https://github.com/xenonmsk/plato-machine/issues)
 Use one ID per result across languages in [sources.json](docs/data/sources.json). Cite the original question and distinguish a contemporary claim from independent verification. A working paper can be useful evidence even before formal verification. Link a version of the theorem that actually supports the stated scope. Keep the public activity feed separate from edited prose.
 
 The first dated version in this public Git history is the basis of [editions.json](docs/data/editions.json). Check the exact file at that commit before adding an entry. It records neither the date of discovery nor a priority ruling. On a substantive revision, keep that link and date and cite the revision separately. Never date an external theorem by when we added a note about it. Review the three rendered editions. The editorial dictionary is applied last, using the original text as its key.
+
+## Keeping accounts of the same result consistent
+
+The concise answer on a question page comes from that entry’s `result` in [public.json](docs/data/public.json). Link it to the relevant manuscripts in [reading.json](docs/data/reading.json). Give the precise assumptions, method and remaining question in the corresponding record in [insights.json](docs/data/insights.json). Keep its ID and date aligned with [sources.json](docs/data/sources.json). A numerical example and a result that holds uniformly have different scopes.
+
+A new manuscript belongs to one section in [subjects.json](docs/data/subjects.json). Its stable key is its path under `research/` without the extension. Record the first public commit and PDF digest, and the current PDF digest, in [editions.json](docs/data/editions.json). For a revision, keep the first version and pin the new one. A copy on an external platform is current only after a public download matches the new bytes. Retain evidence for earlier versions in the edition history. An AI Track listing is distinct from arXiv submission and peer review.
+
+An update to the activity counts preserves the scientific text. A change of status requires its own evidence. Here “active” means included in the research programme. It carries no claim about who solved a problem, whether a computation is running, or the date of the latest external source check. The date of the data snapshot is reported separately.
+
+Check all language mirrors. A build with missing translations stops before publication. As a final check, run the build twice and compare the two copies of `docs/MANIFEST.json` byte for byte. In the published edition the manifest must match on both the main site and the GitHub Pages mirror.

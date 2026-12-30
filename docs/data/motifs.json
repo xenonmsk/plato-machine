@@ -1860,18 +1860,18 @@
   "mathml": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mn>10211</mn><mn>3</mn></msub><mo>+</mo><msub><mn>11201</mn><mn>3</mn></msub><mo>=</mo><msub><mn>22112</mn><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">10211_3+11201_3=22112_3</annotation></semantics></math></span>"
  },
  "three-body-brake-infinity": {
-  "tex": "\\liminf_{T\\to\\infty}\\frac{\\log D(T)}{T}>0.00920040",
-  "formula": "liminf log D(T) / T > 0.00920040",
+  "tex": "N_{10\\,906}\\ge 1.6\\times10^{82}",
+  "formula": "N₁₀₉₀₆ ≥ 1.6 × 10⁸²",
   "role": "Computer-assisted lower bound",
-  "source": "https://github.com/xenonmsk/plato-machine/blob/7987c3ed8edb6f5fe8002850796e9b0e87943e1e/research/q1/second/BrakeII.pdf",
+  "source": "https://github.com/xenonmsk/plato-machine/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L1016-L1121",
   "label": {
-   "en": "D(T) counts distinct least periods at energy −1. The example traces one numerical orbit, S1367. The stroke follows arc length, not physical time.",
-   "ru": "D(T) считает различные наименьшие периоды при энергии −1. На рисунке — одна численная орбита S1367. Линии вычерчиваются по длине дуги, без учёта физического времени.",
-   "zh-hans": "D(T) 统计能量为 −1 时不同的最小周期。图中为数值轨道 S1367，沿弧长绘制，描线进度并非物理时间。"
+   "en": "At energy −1, N counts distinct least periods in a single interval of width below 3.4 × 10⁻⁴¹ for orbits with 10,906 syzygies between stops. S1367 illustrates one motion. The curves are traced by arc length, not by time.",
+   "ru": "При энергии −1 число N показывает, сколько различных наименьших периодов попадает в один интервал ширины менее 3,4 × 10⁻⁴¹ у орбит с 10 906 сизигиями между остановками. На рисунке — отдельный пример S1367. Линии прорисованы по длине дуги, без учёта времени.",
+   "zh-hans": "在能量为 −1 时，N 表示相邻两次全体静止之间有 10,906 次共线的轨道在宽度小于 3.4 × 10⁻⁴¹ 的同一区间内的不同最小周期数。图中 S1367 仅为运动示例。曲线按弧长绘制，描线进度不代表时间。"
   },
   "data": {
    "orbit": "S1367"
   },
-  "mathml": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mrow><mi mathvariant=\"normal\">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>T</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></msub><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>D</mi><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mrow><mi>T</mi></mfrac><mo>&gt;</mo><mn>0.00920040</mn></mrow><annotation encoding=\"application/x-tex\">\\liminf_{T\\to\\infty}\\frac{\\log D(T)}{T}&gt;0.00920040</annotation></semantics></math></span>"
+  "mathml": "<span class=\"katex\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>N</mi><mn>10 906</mn></msub><mo>≥</mo><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mn>82</mn></msup></mrow><annotation encoding=\"application/x-tex\">N_{10\\,906}\\ge 1.6\\times10^{82}</annotation></semantics></math></span>"
  }
 }

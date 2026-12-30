@@ -5,10 +5,10 @@
     "date": "2026-12-29",
     "title": "Identical short records can hide different periods",
     "kind": "Project preprint",
-    "explanation": "With 10,906 alignments between stops, the paper derives more than 1.6 × 10⁸² distinct least periods in a band narrower than 3.4 × 10⁻⁴¹. The orbits agree on the frequency of every string of up to 98 middle-body labels.",
+    "explanation": "At 10,906 syzygies between consecutive stops, at least 1.6 × 10⁸² distinct least periods occur in one interval of width less than 3.4 × 10⁻⁴¹. All the selected orbits have identical counts for every word of at most 98 middle-body labels.",
     "scope": "Three unit masses at energy −1. Action inequalities separate the periods without computing each one. The proof uses eight validated flight families.",
     "gap": "The interval computation remains a dependency. The separate Lean proof of infinitude is incomplete.",
-    "url": "https://github.com/xenonmsk/plato-machine/tree/main/research/q1/second"
+    "url": "https://github.com/xenonmsk/plato-machine/blob/f2c5927cfb8c486cb8c85b35c6e9427cdbb3e8fd/research/q1/README.md#what-the-period-estimate-counts"
   },
   {
     "id": "dkp-strong-fifth",

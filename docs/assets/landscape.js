@@ -40,7 +40,7 @@
       c.globalAlpha=1;
       c.fillStyle='white';c.fillRect(-left/unit,-top/unit,cw/unit,ch/unit);
       // Let q1=(-r,0), q2=(r,0), q3=r(x,y), up to translation.
-      // With G=m_i=1, K=0 and E=-1 the potential equals 1. Plot z=1/r.
+      // With G=m_i=1 and K=0, the potential energy is -1. Plot z=1/r.
       // Grid spacing avoids the two punctures. The heights never depend on time.
       const t=tau*f,theta=-.33+.095*sin(t)+.025*hint,ct=cos(theta),st=sin(theta);
       const X=compact?687:761,Y=compact?215:213,k=compact?134:114;
@@ -124,6 +124,9 @@
  const c=document.querySelector("#relief");
  if(!c||!c.getContext("2d"))return;
  const render=window.relief(c), btn=document.querySelector("#still");
+ const lang=document.documentElement.lang;
+ const pauseLabel=btn.getAttribute('aria-label');
+ const playLabel=lang==='ru'?'Запустить анимацию карты':lang.startsWith('zh')?'播放地图动画':'Play map animation';
  const media=matchMedia("(prefers-reduced-motion: reduce)");
  let paused=media.matches,visible=false,frame,last=0,f=.38,h=0,v=0,h1=0,v1=0;
  function paint(){render.draw(f,h,v)}
@@ -137,6 +140,7 @@
  }
  function update(){
    cancelAnimationFrame(frame);btn.setAttribute('aria-pressed',String(paused));
+   btn.setAttribute('aria-label',paused?playLabel:pauseLabel);
    paint();if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(animate);
  }
  new ResizeObserver(()=>{render.resize();paint()}).observe(c);
@@ -146,7 +150,7 @@
  });
  c.addEventListener('pointerleave',()=>{h1=v1=0});
  document.addEventListener('visibilitychange',update);
- media.addEventListener('change',()=>{paused=media.matches;update()});
+ media.addEventListener('change',()=>{if(media.matches){paused=true;update()}});
  btn.addEventListener('click',()=>{paused=!paused;update()});
  paint();c.classList.add('painted');
 })();

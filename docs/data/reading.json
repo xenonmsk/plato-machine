@@ -1,0 +1,54 @@
+{
+  "three-body-brake-infinity": [
+    "q1/second/BrakeII",
+    "q1/first/BrakeI",
+    "q1/response/Response",
+    "q1/second/Ranges",
+    "q1/brake-key/BrakeKeys"
+  ],
+  "mse-3099983": [
+    "edge-ratio-covers/Covers",
+    "grid-rank/Rank",
+    "local-grid-obstruction/Local",
+    "reciprocal-grids/Grids",
+    "square-pencils/Pencils",
+    "dkp/Strong-fifth"
+  ],
+  "erdos-151": [
+    "thin-shores/Thin",
+    "bare-edges/Bare",
+    "unbounded-high-cover/Cover",
+    "eight-high-vertices/High",
+    "strong-palettes/Palettes",
+    "triangle-transversals/Transversals"
+  ],
+  "green-72": [
+    "row-moments/Moments"
+  ],
+  "a329230": [],
+  "a269304": [
+    "finite-defect-cutset/Cutset",
+    "sparse-portal-gates/Gates",
+    "ternary-portals/Portals"
+  ],
+  "a262922": [
+    "affine-periods/AffinePeriods",
+    "mandatory-prime-spectrum/Spectrum",
+    "least-calendar-rank/Rank",
+    "least-calendar/Skeleton"
+  ],
+  "mo-415350": [],
+  "erdos-647": [
+    "critical-primes/Critical",
+    "narrow-factor-rigidity/Rigidity",
+    "safe-progressions/Progressions",
+    "rare-weights/Rarity",
+    "void-moments/Moments"
+  ],
+  "erdos-661": [
+    "pins/ExceptionalPins"
+  ],
+  "erdos-813": [],
+  "hadamard-2676": [],
+  "a077408": []
+}

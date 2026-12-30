@@ -56,6 +56,10 @@
     svg.append(bars);
     row.append(svg);
   });
+  // Mark the return partner on the opposite half-strip at event 465−i.
+  const mirror = document.createElement("span");
+  mirror.dataset.mirror = "";
+  mirror.style.cssText = "position:absolute;top:0;bottom:0;width:2px;background:#626d78;pointer-events:none";
   function draw(i) {
     index = Math.max(0, Math.min(463, i));
     const start = Math.floor(index/29)*29;
@@ -72,6 +76,10 @@
       row.style.setProperty("--echunk", percent((chunk%232)/232));
       row.style.setProperty("--etick", "calc(" + percent((index%232+.5)/232) + " - 1px)");
     });
+    const partner = 463-index;
+    const otherRow = rows[Math.floor(partner/232)];
+    if (mirror.parentNode !== otherRow) otherRow.append(mirror);
+    mirror.style.left = "calc("+percent((partner%232+.5)/232)+" - 1px)";
     get("index").textContent = prefix(index+1);
     get("body").textContent = word[index];
     get("mirror").textContent = prefix(464-index);

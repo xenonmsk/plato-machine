@@ -365,6 +365,22 @@
       [
         "Dubiel · Result IX",
         "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/ChuteLibre9.v#L10-L16"
+      ],
+      [
+        "Dubiel · Existence theorem",
+        "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L191-L197"
+      ],
+      [
+        "12 Dec draft · Theorem 1",
+        "https://drive.google.com/file/d/1ASooOQal4u8jbBgnPzKFIYr7E83Sd_JU/view?usp=drivesdk"
+      ],
+      [
+        "13 Dec · Public announcement",
+        "https://x.com/jzlegion/status/2132188392905695656"
+      ],
+      [
+        "Period window · Part II",
+        "https://github.com/xenonmsk/plato-machine/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L1016-L1121"
       ]
     ],
     "statement": {
@@ -387,7 +403,7 @@
       ],
       [
         "Dubiel · A stable brake orbit",
-        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L52-L60"
+        "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L54-L59"
       ]
     ],
     "statement": {
@@ -410,7 +426,7 @@
       ],
       [
         "Dubiel · Equal masses",
-        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L173-L181"
+        "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L191-L197"
       ]
     ],
     "statement": {
@@ -433,7 +449,7 @@
       ],
       [
         "Dubiel · Orbits which never escape",
-        "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L72-L80"
+        "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L74-L76"
       ]
     ],
     "statement": {
@@ -461,6 +477,10 @@
       [
         "Coq · Enonce39.v",
         "https://github.com/Dubrzr/three-body-proofs/blob/2f06fe71cc1b3982dd1fc7d034fda5ecd09e3039/results/39-a-corner-full-of-refrains/coq/Enonce39.v"
+      ],
+      [
+        "Dubiel · Closure theorem",
+        "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L101-L105"
       ]
     ],
     "statement": {
@@ -507,6 +527,14 @@
       [
         "Dubiel · Result XVI",
         "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/16-next-to-a-triple-collision/coq/Question7.v#L7-L11"
+      ],
+      [
+        "Dubiel · Counting a bounce twice",
+        "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L117-L137"
+      ],
+      [
+        "Two limiting configurations",
+        "https://github.com/xenonmsk/plato-machine/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q7/Q7.tex#L939-L947"
       ]
     ],
     "statement": {

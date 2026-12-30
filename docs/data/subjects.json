@@ -1,0 +1,81 @@
+[
+  {
+    "id": "brakes",
+    "title": "Brake orbits and syzygies",
+    "papers": [
+      "q1/second/BrakeII",
+      "q1/first/BrakeI",
+      "q1/second/Ranges",
+      "q1/response/Response",
+      "q1/brake-key/BrakeKeys",
+      "q7/Q7",
+      "q7/growing/Growing",
+      "q7/times/Times",
+      "q7/register/Registers",
+      "q7/clusters/CloseEvents",
+      "q2-q5/BrakeAtlas",
+      "q2-q5/critical/Critical",
+      "q2-q5/conic/Conic",
+      "q2-q5/separation/Separation",
+      "q6/Escape",
+      "q6/FirstSyzygy",
+      "trisolaris/Trisolaris"
+    ]
+  },
+  {
+    "id": "graphs",
+    "title": "Cliques and triangle covers",
+    "papers": [
+      "bare-edges/Bare",
+      "thin-shores/Thin",
+      "triangle-transversals/Transversals",
+      "eight-high-vertices/High",
+      "unbounded-high-cover/Cover",
+      "strong-palettes/Palettes"
+    ]
+  },
+  {
+    "id": "squares",
+    "title": "Square sums",
+    "papers": [
+      "edge-ratio-covers/Covers",
+      "grid-rank/Rank",
+      "local-grid-obstruction/Local",
+      "reciprocal-grids/Grids",
+      "square-pencils/Pencils",
+      "dkp/Strong-fifth"
+    ]
+  },
+  {
+    "id": "sequences",
+    "title": "Integer recurrences",
+    "papers": [
+      "affine-periods/AffinePeriods",
+      "mandatory-prime-spectrum/Spectrum",
+      "least-calendar/Skeleton",
+      "least-calendar-rank/Rank",
+      "finite-defect-cutset/Cutset",
+      "sparse-portal-gates/Gates",
+      "ternary-portals/Portals"
+    ]
+  },
+  {
+    "id": "divisors",
+    "title": "Divisor counts",
+    "papers": [
+      "critical-primes/Critical",
+      "void-moments/Moments",
+      "rare-weights/Rarity",
+      "narrow-factor-rigidity/Rigidity",
+      "safe-progressions/Progressions"
+    ]
+  },
+  {
+    "id": "geometry",
+    "title": "Discrete geometry",
+    "papers": [
+      "pins/ExceptionalPins",
+      "row-moments/Moments"
+    ]
+  }
+]

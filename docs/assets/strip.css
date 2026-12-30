@@ -42,3 +42,12 @@
 @media(max-width:855px){#event-strip .es-layout{grid-template-columns:minmax(0,1fr);gap:32px}#event-strip .es-links{margin-top:16px}#event-strip .es-tools button{width:42px;height:42px}}
 @media(max-width:540px){#event-strip .es-major{padding-left:18px;height:116px}#event-strip .es-top .micro{font-size:10px;letter-spacing:.015em}#event-strip .es-tools input{margin:0 3px}#event-strip .es-top strong{font-size:20px}#event-strip h2{font-size:clamp(30px,8.1vw,39px);text-wrap:balance}#event-strip .es-jump{align-self:stretch}#event-strip .es-text p{margin-top:11px}#event-strip .es-track{gap:2px}}
 @media(forced-colors:active){#event-strip .es-tools input{appearance:auto}#event-strip .es-marks i{background:CanvasText;forced-color-adjust:none}#event-strip .es-marks i.es-now{outline:2px solid Highlight;outline-offset:1px}}
+
+/* Record labels and rounded periods are copied from the chart's own links. */
+.record-picker{margin:auto;width:min(360px,91vw);max-height:80vh;padding:18px;border:1px solid var(--ink);color:var(--ink);background:white}
+.record-picker::backdrop{background:rgba(28,38,48,.18)}
+.record-picker h3{font-size:22px;letter-spacing:-.02em;padding-right:67px}
+.record-picker button{position:absolute;top:15px;right:16px;min-height:40px;font-size:13px}
+.record-picker div{max-height:54vh;overflow:auto;margin-top:19px;border-top:1px solid var(--line)}
+.record-picker a{display:flex;align-items:center;min-height:42px;border-bottom:1px solid var(--line);font:12px var(--mono)}
+.record-picker a:hover,.record-picker a:focus-visible{color:#265baf;text-decoration:underline}

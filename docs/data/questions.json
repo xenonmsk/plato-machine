@@ -3,10 +3,10 @@
     "id": "q1",
     "title": "How many orbits return?",
     "question": "Can three equal masses released from rest follow infinitely many different periodic orbits without ever colliding?",
-    "globalStatus": "The cited Coq statement for equal masses gives 265 + 16n alignments between consecutive stops for every integer n ≥ 0. This distinguishes orbits. Counting distinct period values requires a separate argument.",
-    "ourStatus": "How many different least periods occur?",
-    "finding": "At energy −1 the number of distinct least periods up to T grows at least exponentially in T. For every sufficiently large integer d we find orbits with 7d alignments between stops. Their least periods differ even though the cyclic counts of all middle-body words of length at most 14⌊log₂ d⌋ agree.",
-    "gap": "The bound uses eight interval calculations. The separate Lean proof of infinitude is incomplete.",
+    "globalStatus": "An earlier draft shared on 13 December [5, 6] reports distinct least periods increasing to 5π from below at energy −1. If confirmed, this would make the unrestricted count below 5π infinite. Dubiel also reports infinitely many orbits [3, 4]. Our bound fixes the syzygy count.",
+    "ourStatus": "How many periods at a fixed syzygy count?",
+    "finding": "At unit masses and energy −1, fix any sufficiently large integer d. Among orbits with exactly 7d syzygies between stops, the number of distinct least periods within one shrinking interval grows at least exponentially with d. The cyclic counts of every word of length up to 14⌊log₂ d⌋ agree.",
+    "gap": "The proof uses eight interval calculations. A finite example with 10,906 syzygies is given in [7]. The separate Lean formalization is incomplete.",
     "source": "https://arxiv.org/html/2612.31057v1#Thmquestion1",
     "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/09-dropped-at-rest/coq/ChuteLibre9.v#L10-L16",
     "citation": "Dubiel · Result IX"
@@ -20,7 +20,7 @@
     "finding": "For this orbit we check the least period with fixed body labels and compute how the two frequencies change as the oscillations grow. The resulting twist matrix is positive definite.",
     "gap": "The calculation uses published interval bounds for these unequal masses. Linear stability alone does not establish nonlinear stability.",
     "source": "https://arxiv.org/html/2612.31057v1#Thmquestion2",
-    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L52-L60",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L54-L59",
     "citation": "Dubiel · A stable brake orbit"
   },
   {
@@ -32,7 +32,7 @@
     "finding": "For masses 8, 12 and 15, consider bounded, nonrepeating motions whose starts are limits of periodic starts. Their share of a shrinking disc around one periodic start tends to one.",
     "gap": "This local result depends on interval bounds for that orbit. It gives no such density estimate for three equal masses.",
     "source": "https://arxiv.org/html/2612.31057v1#Thmquestion3",
-    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L173-L181",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L191-L197",
     "citation": "Dubiel · Equal masses"
   },
   {
@@ -44,14 +44,14 @@
     "finding": "For masses 8, 12 and 15, consider shrinking discs around one periodic start in the plane of initial triangle shapes. The fraction of this area that can lead to escape tends to zero.",
     "gap": "The argument uses the published bounds for this particular orbit. The equal-mass question remains separate.",
     "source": "https://arxiv.org/html/2612.31057v1#Thmquestion4",
-    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/15-seven-questions/paper/six-questions.tex#L72-L80",
+    "prior": "https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/15-seven-questions/paper/seven-questions.tex#L74-L76",
     "citation": "Dubiel · Orbits which never escape"
   },
   {
     "id": "q5",
     "title": "How much area do periodic starts fill?",
     "question": "If we include every limit of periodic starts, does the resulting set have positive Hausdorff measure in the plane of initial triangles?",
-    "globalStatus": "The Coq statement in Result XXXIX [2, 3] concerns the closure for masses 8, 12 and 15. It leaves open whether the periodic starts alone have positive area.",
+    "globalStatus": "For masses 8, 12 and 15, Dubiel’s result [2–4] gives positive area for the closure of the periodic starts. The area of the periodic starts themselves remains a separate question.",
     "ourStatus": "Conditional area bound for unequal masses",
     "finding": "For masses 8, 12 and 15, take a disc of radius r around the chosen start. The area outside the closure is at most a constant times r^(257/2) for small r. The closure thus has positive area.",
     "gap": "This requires the original interval enclosures. It gives neither an explicit starting radius nor an area result for equal masses.",
@@ -65,7 +65,7 @@
     "question": "Write down the middle body at each alignment. Can every possible finite sequence continue with at least two different next labels?",
     "globalStatus": "The five-event rule in [2] assumes equal masses and no collision through the fifth alignment. Under those hypotheses, 1232 forces 1 next.",
     "ourStatus": "Computer-assisted result on infinite sequences",
-    "finding": "A whole rectangle of starts shares one infinite sequence. One body escapes and two remain together. Even after fixing the average alignment rate within our interval, a continuum of distinct motions remains.",
+    "finding": "At energy −1, every start in a rectangle has the same infinite word 12321(12)∞. Body 3 escapes while 1 and 2 stay together. Each mean syzygy rate from 1.474 to 1.479 occurs for a continuum of inequivalent orbits. This holds for unit masses and for every fixed mass triple sufficiently close to them.",
     "gap": "The five-event rule is prior work. Our result combines interval bounds for thirteen alignments with an analytic argument for the infinite tail.",
     "source": "https://arxiv.org/html/2612.31057v1#Thmquestion6",
     "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/38-first-in-first-out/coq/Fin38.v#L2082-L2089",
@@ -75,10 +75,10 @@
     "id": "q7",
     "title": "At a triple collision",
     "question": "If a triple collision ends the motion before the requested alignment, can we assign zero size to the missing event and keep the map continuous?",
-    "globalStatus": "The equal-mass continuity statement in [2] assumes positive pairwise distances before total collapse. The limiting orbit here has two earlier binary collisions.",
+    "globalStatus": "The equal-mass theorem in [2] assumes no binary collision before collapse on the limiting trajectory. Our example has two. Counting each binary twice changes the event index [3].",
     "ourStatus": "Analytic counterexample with single counting",
-    "finding": "Count a two-body collision once and continue the motion through it. Two paths towards the same release give different limits for the fourth alignment. One shrinks to a point. The other retains a positive size.",
-    "gap": "For every index from four onwards we give a counterexample with two equal masses. A double count changes the index. Our limiting orbit has earlier binary collisions.",
+    "finding": "Count a binary collision once and continue the motion through it. For masses (1, 1, μ) with μ > 0, we construct a release with two binary collisions followed by total collapse. Nearby fourth syzygies have exactly two possible limits, the collapse and the second binary collision.",
+    "gap": "For each j ≥ 4 there is such an obstruction. Nearby motions free of collisions through event j already rule out a zero extension. Allowing earlier regularized binary collisions on nearby motions rules out every continuous extension.",
     "source": "https://arxiv.org/html/2612.31057v1#Thmquestion7",
     "prior": "https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/16-next-to-a-triple-collision/coq/Question7.v#L7-L11",
     "citation": "Dubiel · Result XVI"

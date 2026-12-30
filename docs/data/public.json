@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "asOf": "2026-12-30T07:37:50Z",
+  "asOf": "2026-12-30T08:44:01Z",
   "totals": {
     "problems": 13,
-    "attempts": 5654,
-    "lemmas": 4663,
-    "reviews": 4948,
+    "attempts": 5662,
+    "lemmas": 4683,
+    "reviews": 4968,
     "accepted": 38
   },
   "problems": [
@@ -17,11 +17,11 @@
       "status": "active",
       "summary": "Can three equal masses released from rest follow infinitely many inequivalent periodic orbits without collisions?",
       "history": "Hristov, Hristova, Montgomery and Trettel posed this as the first of seven questions. Julien Dubiel’s project has already reported an affirmative answer.",
-      "result": "Our computer-assisted argument counts distinct least periods with the same number of alignments between stops. Formal verification in Lean remains incomplete.",
+      "result": "For three unit masses at energy −1, we count distinct least periods at a fixed number of alignments between consecutive stops. Our construction gives exponentially many values in one shrinking interval, even for motions with the same short-word counts. The proof uses eight families of flights verified by interval arithmetic.",
       "source": "https://arxiv.org/html/2612.31057v1#S4",
       "card": "https://arxiv.org/html/2612.31057v1#S4",
       "first": "2026-12-23",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-23",
@@ -54,28 +54,35 @@
         {
           "date": "2026-12-27",
           "attempts": 5,
-          "lemmas": 1,
+          "lemmas": 2,
           "reviews": 19,
           "accepted": 0
         },
         {
           "date": "2026-12-28",
           "attempts": 11,
-          "lemmas": 1,
+          "lemmas": 10,
           "reviews": 2,
           "accepted": 0
         },
         {
           "date": "2026-12-29",
           "attempts": 2,
-          "lemmas": 0,
+          "lemmas": 2,
           "reviews": 0,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 1,
+          "lemmas": 0,
+          "reviews": 12,
           "accepted": 0
         }
       ],
-      "attempts": 45,
-      "lemmas": 22,
-      "reviews": 23,
+      "attempts": 46,
+      "lemmas": 34,
+      "reviews": 35,
       "accepted": 0
     },
     {
@@ -86,7 +93,7 @@
       "status": "active",
       "summary": "Can two sets of five distinct nonnegative integers have all 25 cross-sums equal to perfect squares?",
       "history": "Earlier examples include four rows and six columns. A fifth row must work with the same five columns as every other row. The two sets may overlap.",
-      "result": "In the second Dujella–Kazalicki–Petričević family we rule out a fifth entry whose square plus one is a rational square. The full grid question remains open here.",
+      "result": "For each of 519 fixed rational 4 × 5 arrays, we reduced the search for a fifth row to finding rational points on five covering curves. The reduction applies without a bound on numerators or denominators. It leaves open which points yield a new row and what happens for other starting arrays.",
       "source": "https://math.stackexchange.com/questions/3099983/5-times-5-square-additive-set",
       "card": "https://lefttosolve.com/p/mse-3099983",
       "first": "2026-12-10",
@@ -213,15 +220,15 @@
         },
         {
           "date": "2026-12-30",
-          "attempts": 7,
-          "lemmas": 6,
-          "reviews": 8,
+          "attempts": 9,
+          "lemmas": 8,
+          "reviews": 10,
           "accepted": 0
         }
       ],
-      "attempts": 372,
-      "lemmas": 284,
-      "reviews": 295,
+      "attempts": 374,
+      "lemmas": 286,
+      "reviews": 297,
       "accepted": 3
     },
     {
@@ -232,7 +239,7 @@
       "status": "active",
       "summary": "Can one meet every maximal clique of size at least two in an n-vertex graph using at most n − H(n) vertices?",
       "history": "H(n) is the smallest independence number among triangle-free graphs on n vertices. The proposed bound uses that number even for graphs containing triangles.",
-      "result": "For graphs with bipartite bare edges, eight vertices outside triangles suffice for order at least 67, or seven for order at least 69. In either case a set of 14 vertices contains no whole inclusion-maximal clique of size at least two. The unrestricted problem remains open.",
+      "result": "Suppose the edges that belong to no triangle form a bipartite graph. If n ≥ 69 and at least seven vertices lie in no triangle, we can choose 14 vertices that contain no entire maximal clique of size two or more. The bound of H(n) vertices for arbitrary graphs remains open.",
       "source": "https://www.erdosproblems.com/151",
       "card": "https://lefttosolve.com/p/Erdos151.erdos_151",
       "first": "2026-12-12",
@@ -345,13 +352,13 @@
         },
         {
           "date": "2026-12-30",
-          "attempts": 9,
+          "attempts": 10,
           "lemmas": 9,
           "reviews": 19,
           "accepted": 0
         }
       ],
-      "attempts": 521,
+      "attempts": 522,
       "lemmas": 498,
       "reviews": 505,
       "accepted": 3
@@ -364,7 +371,7 @@
       "status": "active",
       "summary": "Must every set of 2N points on a sufficiently large N × N grid contain a collinear triple?",
       "history": "If triples are forbidden, each row and column holds at most two chosen points. A full configuration must attain that limit in every row and column.",
-      "result": "We tested constructions that exclude many slopes at once. A complete argument must handle every ordinary line on the same grid.",
+      "result": "On a sufficiently large N × N grid, any set of 2N points with no three collinear admits weights in {−1, 0, 1}, not all zero. The same weights make polynomial moments vanish both across the grid and within specified residue classes. These constraints have yet to rule out such a set.",
       "source": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=34",
       "card": "https://lefttosolve.com/p/Green72.green_72",
       "first": "2026-12-12",
@@ -510,7 +517,7 @@
       "status": "active",
       "summary": "Start at zero modulo n. At step t, prefer a new point t places ahead, then a new point t places behind. For which n are the first n locations all distinct?",
       "history": "The proposed list consists of 3, 7 and all powers of two, including 1. The count includes the starting point. A repeat before full coverage rules out that size.",
-      "result": "We have studied the constraints forced by late backward steps. A global argument must enforce the order of all the earlier visits as well.",
+      "result": "When n is a power of two, the walk visits every residue by moving forward alone. For n = 3 and n = 7, the walk also succeeds but requires backward steps. Whether it can succeed for any other n remains open.",
       "source": "https://oeis.org/A329230",
       "card": "https://lefttosolve.com/p/oeis-a329230",
       "first": "2026-12-10",
@@ -677,7 +684,7 @@
       "status": "active",
       "summary": "Iterate f(n) = n + n/P⁺(n) + 1, where P⁺ is the largest prime factor and P⁺(1) = 1. Must every pair of positive starts eventually meet?",
       "history": "The two sequences may arrive at the same number after different numbers of steps. A single meeting makes their remaining terms identical.",
-      "result": "In a finite computation, all starts from 1 through 336,798,559 reached 1,302,124,531. A uniform argument for arbitrary starts is still missing.",
+      "result": "For every odd start s ≥ 9, the orbit reaches a value n ≤ 81s/25 at which repeated projection of the step from n breaks down. A finite test detects membership in this infinite set. It remains to show that every orbit from the set meets the orbit from 1.",
       "source": "https://oeis.org/A269304",
       "card": "https://lefttosolve.com/p/oeis-a269304",
       "first": "2026-12-12",
@@ -797,15 +804,15 @@
         },
         {
           "date": "2026-12-30",
-          "attempts": 6,
-          "lemmas": 1,
-          "reviews": 12,
+          "attempts": 7,
+          "lemmas": 2,
+          "reviews": 13,
           "accepted": 0
         }
       ],
-      "attempts": 555,
-      "lemmas": 470,
-      "reviews": 529,
+      "attempts": 556,
+      "lemmas": 471,
+      "reviews": 530,
       "accepted": 1
     },
     {
@@ -816,7 +823,7 @@
       "status": "active",
       "summary": "Can a positive integer seed and an integer R ≥ 4 yield a sequence that eventually forms interleaved arithmetic progressions?",
       "history": "At step m ≥ 2, divide by the gcd of m and the preceding term if it exceeds 1. Otherwise add m + R. The test is whether s(n + 2T) + s(n) = 2s(n + T) eventually for some integer T ≥ 1.",
-      "result": "Our work restricts patterns of additions and divisions that would have to repeat. The exclusions so far cover particular patterns.",
+      "result": "For every integer R ≥ 4 and positive integer seed, if the tail interleaves constant and increasing arithmetic progressions, its least such period must be divisible by all 330 primes up to 2213. A specific divisor of that period, Δ, must itself have at least 101 distinct prime factors. Whether such a tail exists remains open.",
       "source": "https://oeis.org/A262922",
       "card": "https://lefttosolve.com/p/oeis-a262922",
       "first": "2026-12-12",
@@ -929,13 +936,13 @@
         },
         {
           "date": "2026-12-30",
-          "attempts": 8,
+          "attempts": 9,
           "lemmas": 6,
           "reviews": 18,
           "accepted": 0
         }
       ],
-      "attempts": 337,
+      "attempts": 338,
       "lemmas": 312,
       "reviews": 313,
       "accepted": 0
@@ -948,7 +955,7 @@
       "status": "active",
       "summary": "Are there positive integers x, y and k with x³ + 1 = (x − k)y³ and k strictly smaller than x?",
       "history": "Joe Shipman’s question turns on a strict inequality. For instance, (19³ + 1)/7³ = 20 gives a quotient larger than 19.",
-      "result": "We study how large a cube can divide the product (x + 1)(x² − x + 1). A witness must make the quotient strictly smaller than x.",
+      "result": "For a fixed gap k, every solution has x = k + d for some positive divisor d of k³ + 1. It suffices to test whether (x³ + 1)/d is a cube for each such d. The question places no upper bound on k.",
       "source": "https://mathoverflow.net/questions/415350/simple-diophantine-equation",
       "card": "https://lefttosolve.com/p/mo-415350",
       "first": "2026-12-10",
@@ -1083,14 +1090,14 @@
         {
           "date": "2026-12-30",
           "attempts": 6,
-          "lemmas": 5,
-          "reviews": 18,
+          "lemmas": 6,
+          "reviews": 19,
           "accepted": 0
         }
       ],
       "attempts": 629,
-      "lemmas": 566,
-      "reviews": 576,
+      "lemmas": 567,
+      "reviews": 577,
       "accepted": 3
     },
     {
@@ -1101,7 +1108,7 @@
       "status": "active",
       "summary": "Is there an integer n ≥ 25 such that m + τ(m) ≤ n + 2 for every positive m below n?",
       "history": "Here τ(m) counts the positive divisors of m. The boundary case n = 24 passes the test, which explains why the strict lower limit matters.",
-      "result": "A finite certificate excludes all integers from 25 through 10,708,457,760,360,359. A separate asymptotic theorem controls selected prime powers and all late divisor inequalities on actual integers at every sufficiently large height, with a prescribed sparse pattern of passes and violations. The certificate and asymptotic theorem do not resolve the remaining range.",
+      "result": "Write h = n − m. For every sufficiently large X, we find integers n in [X, 2X) that satisfy all the inequalities with h ≥ (log X)^2.99 and a prescribed pattern of successes and failures on a sparse set of smaller gaps satisfying the hypotheses of the paper. Whether one n can satisfy every inequality remains open.",
       "source": "https://www.erdosproblems.com/647",
       "card": "https://lefttosolve.com/p/Erdos647.erdos_647",
       "first": "2026-12-12",
@@ -1214,15 +1221,15 @@
         },
         {
           "date": "2026-12-30",
-          "attempts": 9,
-          "lemmas": 6,
-          "reviews": 8,
+          "attempts": 11,
+          "lemmas": 10,
+          "reviews": 12,
           "accepted": 0
         }
       ],
-      "attempts": 239,
-      "lemmas": 201,
-      "reviews": 219,
+      "attempts": 241,
+      "lemmas": 205,
+      "reviews": 223,
       "accepted": 0
     },
     {
@@ -1233,7 +1240,7 @@
       "status": "on_hold",
       "summary": "For all large n, can two disjoint sets of n points each in the plane determine only o(n/√log n) distinct distances between them?",
       "history": "Only distances joining the two sets count. The little-o condition asks for a ratio tending to zero. A fixed improvement in the leading constant is insufficient.",
-      "result": "An external solution was reported and awaits assessment. We paused that search and separated our work on fixed centres and affine grids.",
+      "result": "Among a fixed number of prescribed centres, at least one determines many distinct distances to a common positive-density subset of an affine rectangular grid. The lower bound on this maximum is sharp up to a constant factor. The original problem asks about two sets growing together. The external solution reported in December is under review.",
       "source": "https://www.erdosproblems.com/661",
       "card": "https://lefttosolve.com/p/Erdos661.erdos_661",
       "first": "2026-12-15",
@@ -1358,7 +1365,7 @@
       "status": "archived",
       "summary": "If every seven vertices contain a triangle, how small can the largest clique be in a graph on n vertices?",
       "history": "The question asks for power bounds with exponents strictly above one third and strictly below one half on the minimum possible clique number.",
-      "result": "We archived the question after identifying separate external results for the lower and upper bounds. We claim no solution credit.",
+      "result": "Two external results establish the power bounds Erdős requested. Bucić and Sudakov give the lower bound, and Kalaiyarasan’s construction gives the upper bound. The exact growth rate of the minimum clique number remains unknown.",
       "source": "https://www.erdosproblems.com/813",
       "card": "https://lefttosolve.com/p/Erdos813.erdos_813",
       "first": "2026-12-12",
@@ -1448,7 +1455,7 @@
       "status": "closed_external",
       "summary": "Does a 2676 × 2676 matrix of signs exist whose distinct rows are pairwise orthogonal?",
       "history": "The full Hadamard conjecture ranges over every positive multiple of four. This project considered one order only.",
-      "result": "We checked an external construction by 1tomaszmiller, comparing all 3,579,150 pairs of rows and the same number of column pairs. This closed the fixed case before the current activity log began.",
+      "result": "T. Miller constructed a Hadamard matrix of order 2676. We verified that all 3,579,150 pairs of distinct rows have zero inner product and repeated the check for the columns. This settles the specified order alone.",
       "source": "https://lefttosolve.com/api/desk/board?problem=Hadamard.HadamardConjecture&since=1740096",
       "card": "https://lefttosolve.com/p/Hadamard.HadamardConjecture",
       "first": null,
@@ -1467,7 +1474,7 @@
       "status": "pilot",
       "summary": "Starting at 103 in decimal, repeatedly add the number obtained by reversing its base-three digits. Can a palindrome ever appear?",
       "history": "The historical pilot studied this starting value alone. Finding the smallest possible starting value was outside its scope.",
-      "result": "A finite prefix and a reduction were studied. The pilot ended without a proof for every step.",
+      "result": "The first addition in base three gives 10211 + 11201 = 22112. A carry from the central column breaks the symmetry. We found no palindrome in the initial segment we checked, but a palindrome later in the sequence remains possible.",
       "source": "https://oeis.org/A077408",
       "card": "https://lefttosolve.com/p/OeisA77408.conjecture",
       "first": "2026-12-11",

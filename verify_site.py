@@ -103,11 +103,39 @@ def main():
     check(set(archives) <= set(editions) and len(set(archives.values())) == len(archives),
           'orphan or duplicate archive link')
     research = ROOT.parent / 'research'
+    subjects = json.loads((ROOT / 'data/subjects.json').read_bytes())
+    reading = json.loads((ROOT / 'data/reading.json').read_bytes())
+    public = json.loads((ROOT / 'data/public.json').read_bytes())
+    ids = {problem['id'] for problem in public['problems']}
+    check(sorted(key for group in subjects for key in group['papers']) == sorted(editions), 'subject index')
+    check(set(reading) == ids, 'incomplete problem bibliography')
+    for slug, keys in reading.items():
+        check(set(keys) <= editions.keys() and len(keys) == len(set(keys)), (slug, 'invalid paper'))
+    for key, edition in editions.items():
+        for field in ('sha256', 'firstSha256'):
+            check(re.fullmatch('[a-f0-9]{64}', edition[field]), (key, field))
+        check(('alphaXiv' in edition) == (key in archives), (key, 'preprint mismatch'))
+        if key in archives:
+            record = edition['alphaXiv']
+            check(record['url'] == archives[key] and record['status'] == 'public'
+                  and record['sha256'] == edition['sha256'] and record['track'] == 'alphaXiv AI Track'
+                  and re.fullmatch(r'https://www[.]alphaxiv[.]org/abs/[A-Za-z0-9._-]+', record['url']),
+                  (key, 'wrong or superseded external version'))
+        if research.is_dir():
+            check(hashlib.sha256((research/(key+'.pdf')).read_bytes()).hexdigest()
+                  == edition['sha256'], (key, 'changed PDF, review publication record'))
     if research.is_dir():
         actual = {f.relative_to(research).with_suffix('').as_posix() for f in research.rglob('*.pdf')}
         check(actual == set(editions), ('unlisted or missing papers', actual ^ set(editions)))
     for lang in ('', 'en/', 'ru/', 'zh-hans/'):
         catalogue = pages[lang+'papers/index.html'].links
+        for problem in public['problems']:
+            slug, status = problem['id'], problem['status']
+            path = lang+'problems/'+slug+'/index.html'
+            check(f'class="badge {status}"' in (ROOT/path).read_text(), (path, 'status drift'))
+            for key in reading[slug]:
+                check(any(u.endswith('/research/'+key+'.pdf') for u in pages[path].links),
+                      (slug, key, 'missing related paper'))
         for key in editions:
             suffix = '/research/'+key+'.pdf'
             check(any(u.startswith('https://raw.githubusercontent.com/xenonmsk/plato-machine/')
