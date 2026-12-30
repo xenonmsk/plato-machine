@@ -64,3 +64,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Triangle-free subgraphs meeting maximal cliques under small vertex triangle covers](research/triangle-transversals/Transversals.pdf) proves three unrestricted-order sufficient classes for Erdős #151, distinct from the earlier bare-edge hypothesis. [Proof and controls](research/triangle-transversals/).
 
 * [Square-pencil compactification and denominator bounds](research/square-pencils/Pencils.pdf): four projective rays, denominator bounds and exact Lagrange-family exclusions for a sufficient square-polynomial construction. The unrestricted original remains open. [Proof and controls](research/square-pencils/).
+
+* [Rare low-violation events and a weight-concentration obstruction](research/rare-weights/Rarity.pdf) strengthens the moment criterion with actual arithmetic lower-tail estimates at the critical selected-prime scale. [Proof and controls](research/rare-weights/). The original problem remains open.

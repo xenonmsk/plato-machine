@@ -106,5 +106,10 @@
     "date": "2026-12-30",
     "commit": "0e8faa1be2465a80fb8687144819d86a6feb0dad",
     "revision": "0e8faa1be2465a80fb8687144819d86a6feb0dad"
+  },
+  "rare-weights/Rarity": {
+    "date": "2026-12-30",
+    "commit": "18efb1253e5ddd1b246402459393518d14519b18",
+    "revision": "0bbf04c6224606f0da9dc1f3801b6743197d2528"
   }
 }
