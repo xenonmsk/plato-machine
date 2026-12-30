@@ -188,5 +188,13 @@
   "Erdős #151 · Structural criteria": "埃尔德什第 151 题 · 结构判据",
   "Reducible triangle-cover cores and independent-transversal obstructions": "可约三角形覆盖核心与独立横截集障碍",
   "New sufficient classes of arbitrary finite order arise from an iterative core-deletion rule, line graphs of triangle-free subcubic sources with a directed selection, and actual maximal-triangle holder conflicts. In cubic sources the strong-palette criterion is equivalent to existence of a two-factor. No strong palette does not imply no clique-hitting subgraph. The unrestricted problem remains open.": "迭代核心顶点删除规则、无三角形次立方图的线图有向选择，以及实际极大三角形持有者冲突，给出任意有限阶的新充分条件。三正则源图的强着色条件等价于存在二因子。不存在强着色并不意味着不存在与所有极大团相交的子图。一般问题仍未解决。",
-  "Structural core theorem": "结构核心定理"
+  "Structural core theorem": "结构核心定理",
+  "Erdős #647 · Uniform arithmetic progressions": "埃尔德什第 647 题 · 一致算术级数",
+  "Uniform arithmetic-progression supply and a signed sieve obstruction": "算术级数中的一致供给与带符号筛权障碍",
+  "One fixed almost-prime population survives every safe high-prime progression up to any fixed exponent below one half. Very low true violation counts remain exponentially rare in every such progression. An absolute upper bound up to any fixed exponent below one limits signed sieve weights. The unrestricted problem remains open.": "固定的实际殆素数集合在每个安全的大素因子算术级数中均有下界，模数可达 X 的任意固定小于 1/2 的幂。真实违例极少的事件在每个级数中仍呈指数稀有。对任意固定小于 1 的模数指数，绝对上界限制一类带符号筛权。原问题仍未解决。",
+  "Uniform progression theorem": "一致算术级数定理",
+  "Uniform arithmetic-progression supply and exceptional violations": "算术级数的一致供给与例外违例",
+  "The earlier critical-prime population remains nonempty in every safe high-prime arithmetic progression of bounded squarefree modulus. The true residual violation count remains exponentially unlikely to be very small in every such atom. A stronger absolute bound controls signed high-prime sieve weights.": "此前构造的临界素数集合在每个安全的、大素因子平方自由模数算术级数中仍非空。每个此类级数中，实际剩余违例数极少的事件仍具有指数小的概率。更强的绝对上界约束一类带符号高素数筛权。",
+  "The 73-factor cohort is retained through X^0.016; an 81-factor cohort with the same late cutoff is retained through X^0.235. With adjusted parameters the supply holds for every fixed modulus exponent below one half. The absolute rarity bound holds for every fixed exponent below one, not a conditional lower bound.": "至多 73 个素因子的集合可保留到模数 X^0.016；具有同一尾部截断且至多 81 个素因子的集合可达 X^0.235。调整参数后，一致供给对任何固定小于 1/2 的模数指数成立。绝对稀有性上界对任意固定小于 1 的指数成立，并非条件下界。",
+  "Neither simultaneous primeness of the fourteen heads nor an integer with zero true residual violations is proved. The original problem is open.": "尚未证明十四个头项同时为素数，也未证明存在没有真实剩余违例的整数。原问题仍未解决。"
 }

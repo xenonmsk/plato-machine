@@ -91,12 +91,12 @@
     "id": "divisors-interval-witness",
     "problem": "erdos-647",
     "date": "2026-12-30",
-    "title": "Joint divisor inequalities on the same integer",
+    "title": "Uniform arithmetic-progression supply and exceptional violations",
     "kind": "Analytic preprint",
-    "explanation": "We obtain a nonempty family at each sufficiently large height on which the selected prime-power inequalities hold and all late divisor inequalities are satisfied. Before choosing the integer, a guarded sparse pattern of full passes and strict violations may also be prescribed.",
-    "scope": "For B = log X, the selected prime horizon is exp(c√B), with fixed sufficiently small c, and every legal offset h ≥ B^2.99 passes. The fourteen normalized heads are squarefree, pairwise coprime and rough, with total prime multiplicity at most 73.",
-    "gap": "The fourteen heads are not proved simultaneously prime, and the full unselected early and middle inequalities remain uncontrolled. The original problem is open.",
-    "url": "https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf"
+    "explanation": "The earlier critical-prime population remains nonempty in every safe high-prime arithmetic progression of bounded squarefree modulus. The true residual violation count remains exponentially unlikely to be very small in every such atom. A stronger absolute bound controls signed high-prime sieve weights.",
+    "scope": "The 73-factor cohort is retained through X^0.016; an 81-factor cohort with the same late cutoff is retained through X^0.235. With adjusted parameters the supply holds for every fixed modulus exponent below one half. The absolute rarity bound holds for every fixed exponent below one, not a conditional lower bound.",
+    "gap": "Neither simultaneous primeness of the fourteen heads nor an integer with zero true residual violations is proved. The original problem is open.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/93e66bf486eba367ef9edf2dac95a0f70c9a29ec/research/safe-progressions/Progressions.pdf"
   },
   {
     "id": "exceptional-pins-overlap",

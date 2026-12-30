@@ -205,6 +205,10 @@
       [
         "Rare arithmetic events",
         "https://github.com/xenonmsk/plato-machine/blob/0bbf04c6224606f0da9dc1f3801b6743197d2528/research/rare-weights/Rarity.pdf"
+      ],
+      [
+        "Uniform progression theorem",
+        "https://github.com/xenonmsk/plato-machine/blob/93e66bf486eba367ef9edf2dac95a0f70c9a29ec/research/safe-progressions/Progressions.pdf"
       ]
     ],
     "statement": {

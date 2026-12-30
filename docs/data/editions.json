@@ -116,5 +116,10 @@
     "date": "2026-12-30",
     "commit": "599af231a4f51fc232436cabebae67c4d2e1cdae",
     "revision": "599af231a4f51fc232436cabebae67c4d2e1cdae"
+  },
+  "safe-progressions/Progressions": {
+    "date": "2026-12-30",
+    "commit": "93e66bf486eba367ef9edf2dac95a0f70c9a29ec",
+    "revision": "93e66bf486eba367ef9edf2dac95a0f70c9a29ec"
   }
 }
