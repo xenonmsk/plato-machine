@@ -269,5 +269,22 @@
   "Odd and purely dyadic retained periods excluded": "排除奇数及纯二进制保留周期",
   "The true interior divisor guards and exit labels define a retained period. Prime-adic tables recover the exact least affine period, and every ordinary division is covered by retained prime bases. Jacobsthal bounds give log(T/Δ)=O(k² log³ k).": "真实内部除法约束与出口标签定义保留周期。素数赋值表精确重构最小仿射周期，每次普通除法均由保留素数覆盖。Jacobsthal 界给出 log(T/Δ)=O(k² log³ k)。",
   "Every genuine hypothetical mixed eventual-affine calendar of the specified recurrence, including arbitrary magnitudes and exponents at fixed retained rank k.": "适用于指定递推的任何真实假想混合最终仿射周期，包括固定保留素数个数 k 时任意素数大小及指数。",
-  "An arbitrary mixed retained skeleton with unbounded rank is not excluded; the original problem remains open.": "尚未排除保留素数个数无界的一般混合骨架；原问题仍开放。"
+  "An arbitrary mixed retained skeleton with unbounded rank is not excluded; the original problem remains open.": "尚未排除保留素数个数无界的一般混合骨架；原问题仍开放。",
+  "Graph theory · Structural obstructions": "图论 · 结构障碍",
+  "Unbounded high-vertex sets in minimal clique-payer obstructions": "极小团边覆盖障碍中高顶点数无界",
+  "Actual K4-free minimal structural obstructions can have arbitrarily many high vertices in every optimal triangle cover. A new exact conditional 2-SAT construction and numerical bank inequalities identify the remaining problem; no numerical counterexample is claimed.": "真实的无K4极小结构障碍可在每个最优三角覆盖中具有任意多的高顶点。新的精确条件2-SAT构造和数值不等式刻画剩余问题；不声称数值反例。",
+  "Unbounded high-vertex theorem": "高顶点数无界定理",
+  "No absolute high-vertex cap for structural obstructions": "结构障碍不存在绝对高顶点数上界",
+  "A corrected Folkman random-host argument and an exact common-neighbor incidence moment give h=Ω(N^(1/8)/√log N) at every optimal cover of an actual minimal obstruction inside an N-vertex host.": "修正的 Folkman 随机宿主论证和精确共同邻点计数给出 N 顶点宿主中的真实极小障碍每个最优覆盖的 h=Ω(N^(1/8)/√log N)。",
+  "Arbitrary graph order, K4-free induced minimal failures of a triangle-free edge payer. Separate conditional 2-SAT and bank inequalities allow arbitrary clique rank.": "任意图阶，无K4的三角形自由边覆盖极小诱导障碍。独立的条件2-SAT及数值不等式适用于任意团秩。",
+  "This is not a counterexample to the numerical Erdős 151; a favorable palette or sufficient bank must still be forced on an actual first numerical failure.": "这不是 Erdős 151 数值命题的反例；仍须在真实首个数值失败上强制适当配色或足够大的顶点集。",
+  "Integer recurrences · Rank exclusion": "整数递推 · 秩排除",
+  "At least 101 distinct retained primes in a mixed affine calendar for OEIS A262922": "OEIS A262922 混合仿射周期的保留骨架至少有101个不同素因子",
+  "All genuine mixed eventual-affine calendars whose retained skeleton has at most 100 distinct prime divisors are impossible, regardless of period or initial value. An explicit arbitrary-prime covering bound and exact common-prefix certificates prove the result. Unrestricted rank remains open.": "保留骨架至多100个不同素因子的所有真实混合最终仿射周期均被排除，与周期大小及初值无关。证明使用任意素数覆盖的显式界及精确共同前缀证书。无界秩仍开放。",
+  "Rank 100 exclusion": "排除秩至100",
+  "Every mixed retained period must have at least 101 distinct prime factors": "每个混合保留周期必须具有至少101个不同素因子",
+  "A rigorous common-inner-prefix bound and an arbitrary-prime interval cover reduce retained rank at most 100 to 36,220 possible parameters. Three exact implementations agree on all 3,815,210,871 recurrence steps and witness at least 101 distinct retained primes in every case.": "严格共同内部前缀界及任意素数区间覆盖将秩至100归约至36,220个参数值。三种精确实现的3,815,210,871步递推完全一致，每种情形均见证至少101个不同保留素数。",
+  "All genuine mixed eventual-affine calendars under the original recurrence, with arbitrary positive starting value and no bound on the stride or prime magnitudes/exponents.": "原递推的所有真实混合最终仿射周期，任意正初值，不限制周期或素数大小与指数。",
+  "The unrestricted rank ≥101 class is not excluded. No original closure or existence of a surviving calendar is established.": "未排除秩至少101的无界类；未解决原问题，也未证明剩余周期存在。",
+  "Computer-assisted preprint": "计算机辅助证明预印本"
 }

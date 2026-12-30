@@ -88,3 +88,7 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Narrow composite factors and power-class rigidity in Erdős problem 647](research/narrow-factor-rigidity/Rigidity.pdf) excludes a whole narrow-factor structural class across 415 relaxed profiles. [Proof and controls](research/narrow-factor-rigidity/). The original problem remains open.
 
 * [Retained prime skeletons and exact least affine periods in OEIS A262922](research/least-calendar/Skeleton.pdf). [Proof and controls](research/least-calendar/). The original problem remains open.
+
+* [Unbounded high-vertex sets in minimal clique-payer obstructions](research/unbounded-high-cover/Cover.pdf). [Proof and controls](research/unbounded-high-cover/). The original numerical problem remains open.
+
+* [At least 101 distinct retained primes in a mixed affine calendar for OEIS A262922](research/least-calendar-rank/Rank.pdf). [Proof and controls](research/least-calendar-rank/). The original problem remains open.

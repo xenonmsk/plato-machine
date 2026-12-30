@@ -240,5 +240,27 @@
     "scope": "Every genuine hypothetical mixed eventual-affine calendar of the specified recurrence, including arbitrary magnitudes and exponents at fixed retained rank k.",
     "gap": "An arbitrary mixed retained skeleton with unbounded rank is not excluded; the original problem remains open.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/Skeleton.pdf"
+  },
+  {
+    "id": "erdos-151-unbounded-high-cover",
+    "problem": "erdos-151",
+    "title": "No absolute high-vertex cap for structural obstructions",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "A corrected Folkman random-host argument and an exact common-neighbor incidence moment give h=Ω(N^(1/8)/√log N) at every optimal cover of an actual minimal obstruction inside an N-vertex host.",
+    "scope": "Arbitrary graph order, K4-free induced minimal failures of a triangle-free edge payer. Separate conditional 2-SAT and bank inequalities allow arbitrary clique rank.",
+    "gap": "This is not a counterexample to the numerical Erdős 151; a favorable palette or sufficient bank must still be forced on an actual first numerical failure.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/b42e171022f490f1d5055e7b3787c9fc4823c3e6/research/unbounded-high-cover/Cover.pdf"
+  },
+  {
+    "id": "a262922-rank100-excluded",
+    "problem": "a262922",
+    "title": "Every mixed retained period must have at least 101 distinct prime factors",
+    "kind": "Computer-assisted preprint",
+    "date": "2026-12-30",
+    "explanation": "A rigorous common-inner-prefix bound and an arbitrary-prime interval cover reduce retained rank at most 100 to 36,220 possible parameters. Three exact implementations agree on all 3,815,210,871 recurrence steps and witness at least 101 distinct retained primes in every case.",
+    "scope": "All genuine mixed eventual-affine calendars under the original recurrence, with arbitrary positive starting value and no bound on the stride or prime magnitudes/exponents.",
+    "gap": "The unrestricted rank ≥101 class is not excluded. No original closure or existence of a surviving calendar is established.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/Rank.pdf"
   }
 ]

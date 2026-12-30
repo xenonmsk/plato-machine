@@ -166,5 +166,15 @@
     "date": "2026-12-30",
     "commit": "a00ef27e9992404de126ff3b3934340413064248",
     "revision": "a00ef27e9992404de126ff3b3934340413064248"
+  },
+  "unbounded-high-cover/Cover": {
+    "date": "2026-12-30",
+    "commit": "b42e171022f490f1d5055e7b3787c9fc4823c3e6",
+    "revision": "b42e171022f490f1d5055e7b3787c9fc4823c3e6"
+  },
+  "least-calendar-rank/Rank": {
+    "date": "2026-12-30",
+    "commit": "495dbaf4d213c5dff520028f2f0b322792d09b13",
+    "revision": "495dbaf4d213c5dff520028f2f0b322792d09b13"
   }
 }

@@ -104,6 +104,10 @@
       [
         "Eight-high-vertex obstruction",
         "https://github.com/xenonmsk/plato-machine/blob/5c07e1705a3e633a7968d83890b68ac739ba86a1/research/eight-high-vertices/High.pdf"
+      ],
+      [
+        "Unbounded high-vertex theorem",
+        "https://github.com/xenonmsk/plato-machine/blob/b42e171022f490f1d5055e7b3787c9fc4823c3e6/research/unbounded-high-cover/Cover.pdf"
       ]
     ],
     "statement": {
@@ -193,6 +197,10 @@
       [
         "Retained prime skeletons",
         "https://github.com/xenonmsk/plato-machine/blob/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/Skeleton.pdf"
+      ],
+      [
+        "Rank 100 exclusion",
+        "https://github.com/xenonmsk/plato-machine/blob/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/Rank.pdf"
       ]
     ]
   },
