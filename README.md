@@ -86,3 +86,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Rank certificates and intersections of translated Abel curves for square-additive arrays](research/grid-rank/Rank.pdf) gives global rank certificates for 519 exact strict arrays, with 40 ambient rank-four cases. [Proof, exact corpus and controls](research/grid-rank/). The original problem remains open.
 
 * [Narrow composite factors and power-class rigidity in Erdős problem 647](research/narrow-factor-rigidity/Rigidity.pdf) excludes a whole narrow-factor structural class across 415 relaxed profiles. [Proof and controls](research/narrow-factor-rigidity/). The original problem remains open.
+
+* [Retained prime skeletons and exact least affine periods in OEIS A262922](research/least-calendar/Skeleton.pdf). [Proof and controls](research/least-calendar/). The original problem remains open.

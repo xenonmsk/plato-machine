@@ -261,5 +261,13 @@
   "Same-power-class pairs excluded under verified narrow factor assumptions": "在已验证的窄因子假设下排除同幂类对",
   "A large-base polynomial identity and exact parity constraints exclude all same-class narrow squarefree pairs with r≥3, across the 415 coherent multiplier profiles. Simultaneous approximation bounds their number per fixed r.": "大整数基底多项式恒等式与精确奇偶性条件排除全部415个相干乘子配置中r≥3的同类窄无平方分解对。同步逼近限制每个固定r的数量。",
   "All sufficiently large n in the explicit relaxed family under the stated factor clustering assumptions. A separate theorem excludes such narrow factors on fixed power rays except the square/twin boundary.": "对明确放宽族中的全部充分大的n，在所述因子聚集假设下成立。另一定理排除固定幂射线上的窄因子，平方孪生素数边界除外。",
-  "Neither narrow factors nor a power ray are forced for an arbitrary endpoint; no actual residual-zero sample or full nonexistence proof is known.": "未证明任意候选具有窄因子或落在幂射线上；没有真实零违例候选或完整不存在性证明。"
+  "Neither narrow factors nor a power ray are forced for an arbitrary endpoint; no actual residual-zero sample or full nonexistence proof is known.": "未证明任意候选具有窄因子或落在幂射线上；没有真实零违例候选或完整不存在性证明。",
+  "Integer recurrences · Least periods": "整数递推 · 最小周期",
+  "Retained prime skeletons and exact least affine periods in OEIS A262922": "OEIS A262922 的保留素数骨架与最小仿射周期",
+  "A hypothetical mixed eventual-affine calendar must have a retained skeleton divisible by both 2 and an odd prime. The least period is reconstructed from finite prime-adic tables, and its residual multiplier is bounded in terms of the number of retained prime bases. The unrestricted problem remains open.": "假想的混合最终仿射周期的保留骨架必须同时含有2和一个奇素数。最小周期可由有限素数赋值表精确重构，剩余乘数由保留素数的个数控制。原问题仍未解决。",
+  "Retained prime skeletons": "保留素数骨架",
+  "Odd and purely dyadic retained periods excluded": "排除奇数及纯二进制保留周期",
+  "The true interior divisor guards and exit labels define a retained period. Prime-adic tables recover the exact least affine period, and every ordinary division is covered by retained prime bases. Jacobsthal bounds give log(T/Δ)=O(k² log³ k).": "真实内部除法约束与出口标签定义保留周期。素数赋值表精确重构最小仿射周期，每次普通除法均由保留素数覆盖。Jacobsthal 界给出 log(T/Δ)=O(k² log³ k)。",
+  "Every genuine hypothetical mixed eventual-affine calendar of the specified recurrence, including arbitrary magnitudes and exponents at fixed retained rank k.": "适用于指定递推的任何真实假想混合最终仿射周期，包括固定保留素数个数 k 时任意素数大小及指数。",
+  "An arbitrary mixed retained skeleton with unbounded rank is not excluded; the original problem remains open.": "尚未排除保留素数个数无界的一般混合骨架；原问题仍开放。"
 }

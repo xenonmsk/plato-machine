@@ -229,5 +229,16 @@
     "scope": "All sufficiently large n in the explicit relaxed family under the stated factor clustering assumptions. A separate theorem excludes such narrow factors on fixed power rays except the square/twin boundary.",
     "gap": "Neither narrow factors nor a power ray are forced for an arbitrary endpoint; no actual residual-zero sample or full nonexistence proof is known.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/5b8c81d76ce6176318de5bc7d9abbbb1464f75d1/research/narrow-factor-rigidity/Rigidity.pdf"
+  },
+  {
+    "id": "a262922-least-prime-skeleton",
+    "problem": "a262922",
+    "title": "Odd and purely dyadic retained periods excluded",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "The true interior divisor guards and exit labels define a retained period. Prime-adic tables recover the exact least affine period, and every ordinary division is covered by retained prime bases. Jacobsthal bounds give log(T/Δ)=O(k² log³ k).",
+    "scope": "Every genuine hypothetical mixed eventual-affine calendar of the specified recurrence, including arbitrary magnitudes and exponents at fixed retained rank k.",
+    "gap": "An arbitrary mixed retained skeleton with unbounded rank is not excluded; the original problem remains open.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/Skeleton.pdf"
   }
 ]

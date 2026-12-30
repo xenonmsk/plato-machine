@@ -161,5 +161,10 @@
     "date": "2026-12-30",
     "commit": "5b8c81d76ce6176318de5bc7d9abbbb1464f75d1",
     "revision": "5b8c81d76ce6176318de5bc7d9abbbb1464f75d1"
+  },
+  "least-calendar/Skeleton": {
+    "date": "2026-12-30",
+    "commit": "a00ef27e9992404de126ff3b3934340413064248",
+    "revision": "a00ef27e9992404de126ff3b3934340413064248"
   }
 }
