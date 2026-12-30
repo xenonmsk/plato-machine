@@ -91,5 +91,10 @@
     "date": "2026-12-30",
     "commit": "99340b865123f5011d430443404ffe6314b35779",
     "revision": "99340b865123f5011d430443404ffe6314b35779"
+  },
+  "void-moments/Moments": {
+    "date": "2026-12-30",
+    "commit": "3fdea6ebfb43086db41589ac7c91d773bdb525f5",
+    "revision": "3fdea6ebfb43086db41589ac7c91d773bdb525f5"
   }
 }

@@ -168,5 +168,9 @@
   "We obtain a nonempty family at each sufficiently large height on which the selected prime-power inequalities hold and all late divisor inequalities are satisfied. Before choosing the integer, a guarded sparse pattern of full passes and strict violations may also be prescribed.": "对于每个充分大的尺度，存在一族整数满足选定素数幂不等式以及全部后期不等式。在选定整数之前，还可以在给定条件下预设稀疏的完整通过与严格违反模式。",
   "For B = log X, the selected prime horizon is exp(c√B), with fixed sufficiently small c, and every legal offset h ≥ B^2.99 passes. The fourteen normalized heads are squarefree, pairwise coprime and rough, with total prime multiplicity at most 73.": "令 B = log X，选定的素数上限为 exp(c√B)，其中 c 为充分小的固定常数；所有合法偏移量 h ≥ B^2.99 都通过完整不等式。十四个归一化数无平方因子、两两互素且没有小素因子，素因子总重数不超过 73。",
   "The fourteen heads are not proved simultaneously prime, and the full unselected early and middle inequalities remain uncontrolled. The original problem is open.": "尚未证明十四个数同时为素数，未选早期与中期的完整不等式仍未得到控制。原问题仍未解决。",
-  "Critical prime theorem": "临界素数定理"
+  "Critical prime theorem": "临界素数定理",
+  "Erdős #647 · Moment methods": "埃尔德什第 647 题 · 矩方法",
+  "Moment information and the zero event in sparse Boolean laws": "稀疏布尔分布中的矩信息与零事件",
+  "A polynomial minorant captures at least half the independent-reference zero probability. In the sparse binomial model, even exact joint patterns through almost twice the mean count need not force a zero. Two actual weighted comparisons would suffice for the original problem; neither is proved.": "一个多项式下界至少达到独立参照模型零事件概率的一半。在稀疏二项模型中，即使知道阶数接近平均计数两倍的精确联合模式，也未必能保证零事件。实际整数族上的两个加权估计足以解决原问题，但尚未证明。",
+  "Moment obstruction theorem": "矩方法障碍定理"
 }

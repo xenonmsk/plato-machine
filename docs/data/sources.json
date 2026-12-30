@@ -185,6 +185,10 @@
       [
         "Critical prime theorem",
         "https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf"
+      ],
+      [
+        "Moment obstruction theorem",
+        "https://github.com/xenonmsk/plato-machine/blob/3fdea6ebfb43086db41589ac7c91d773bdb525f5/research/void-moments/Moments.pdf"
       ]
     ],
     "statement": {
