@@ -1,0 +1,53 @@
+universal square, Wronskian, two-pencil symbolic identities OK
+synthetic two-pencil positive Delta -7/2 scale 69999930/5333333 scale square False
+synthetic two-pencil positive Delta -11 scale 219999780/5333333 scale square False
+synthetic two-pencil negative Delta, all real finite candidates excluded
+Lagrange weighted resultant degree 96, affine94, infinity mult2; factors:
+-582973919149507768503355922941634150400000000
+1 1 z - 1
+1 1 3*z + 1
+1 1 6*z + 11
+1 1 8*z + 27
+1 1 9*z + 11
+1 1 10*z + 17
+1 1 11*z + 26
+1 1 14*z + 19
+1 2 z + 2
+2 1 2*z**2 - 6*z - 17
+2 1 2*z**2 + 8*z + 11
+2 1 3*z**2 + 7*z - 1
+2 1 3*z**2 + 9*z + 7
+2 1 4*z**2 - 6*z - 19
+2 1 4*z**2 + 10*z + 7
+2 1 4*z**2 + 22*z + 23
+2 1 5*z**2 + 17*z + 13
+2 1 6*z**2 + 10*z - 3
+2 1 6*z**2 + 16*z + 15
+2 1 6*z**2 + 18*z + 7
+2 1 6*z**2 + 24*z + 25
+2 1 6*z**2 + 30*z + 29
+2 1 6*z**2 + 46*z + 63
+2 1 9*z**2 + 25*z + 11
+2 1 9*z**2 + 25*z + 15
+2 1 10*z**2 + 18*z - 7
+2 1 10*z**2 + 46*z + 49
+2 1 11*z**2 + 45*z + 49
+2 1 12*z**2 + 50*z + 63
+2 1 12*z**2 + 58*z + 65
+2 1 12*z**2 + 70*z + 83
+2 1 13*z**2 + 33*z + 10
+2 1 14*z**2 + 48*z + 43
+2 1 14*z**2 + 50*z + 41
+2 1 16*z**2 + 102*z + 127
+4 8 164*z**4 + 1224*z**3 + 3640*z**2 + 5076*z + 2801
+Lagrange exceptional -27/8 ['6526054656/6662640625', '23032826838/16325', [29]]
+Lagrange exceptional -26/11 ['136585969/6662640625', '-1638921323088/16325', [29]]
+degenerate -2
+degenerate -11/6
+Lagrange exceptional -17/10 ['5685160000/14180284561', '101875654062/119081', [7]]
+Lagrange exceptional -19/14 ['3136/4225', '11664990', [23]]
+Lagrange exceptional -11/9 ['1089/4225', '-12576240', [23]]
+Lagrange exceptional -1/3 ['8495124561/14180284561', '-188473500720/119081', [7]]
+degenerate 1
+degenerate None
+extra finite-sieve survivor exact strict core [5547119973610906089, 1556270431612307856, 28353857170154672016, 840377047153939344] [0, -804206244311581520, 7269157712400922800, 570670757220170880] no projected Q root; modular no-root prime 193

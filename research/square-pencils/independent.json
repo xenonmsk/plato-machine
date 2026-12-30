@@ -1,0 +1,33 @@
+{
+  "assertions": 286,
+  "conjugate": {
+    "lam": "2",
+    "rational_square_root_coeffs": [
+      "-3",
+      "-5",
+      "-15/8"
+    ]
+  },
+  "counts": {
+    "96_degree_resultant_certificate": 97,
+    "conjugate_lam_wrong_test": 1,
+    "conjugate_scale_true": 1,
+    "degenerate_exact": 3,
+    "degenerate_infinity": 1,
+    "direct_Cramer_quartic_root": 6,
+    "fixed_degree": 104,
+    "isolated_nonzero_C": 1,
+    "isolated_projective_no_root": 1,
+    "isolated_survivor_strict": 1,
+    "no_extra_rational_factor": 27,
+    "pencil_scale_squares": 6,
+    "pencil_zero": 6,
+    "primitive_box_exact": 1,
+    "residual_cubic_exact": 6,
+    "residual_projective_no_root": 6,
+    "single_ray": 6,
+    "singular_Cramer_inconsistent": 6,
+    "strict_lagrange": 6
+  },
+  "primitive": 486361583
+}
