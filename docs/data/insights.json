@@ -207,5 +207,16 @@
     "scope": "Two exact whole-problem conditional equivalences and a bound on genuine short composite carries. They have a narrower anchoring premise but different comparison debts than the earlier reductions.",
     "gap": "Neither the new anchoring premise nor the remaining directed implications has been proved; finite absence of an unrooted anchor is not an infinite proof.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/6739b708617df97c68bbcc2246f34681ab69995e/research/sparse-portal-gates/Gates.pdf"
+  },
+  {
+    "id": "square-grid-global-rank",
+    "problem": "mse-3099983",
+    "title": "Global rank certificates rule out the standard low-rank Chabauty criterion on 519 frames",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "Exact global two-descent verifies rational torsion and rank at least four for every one of the 519 strict four-by-five frames. Rank exactly four is certified for 40 of them; all 600 elliptic character quotients on those frames have certified rank bounds.",
+    "scope": "All 20,760 signed-mask differences on the fixed set are computed exactly; distinct-mask rational intersections give only repeated rows. The genus-17 covers on the 40 certified frames have rank at least 58. The standard sufficient rank criterion fails, not all Chabauty methods.",
+    "gap": "A fresh rational row may still lie on one translated Abel curve, and the 519 frames do not exhaust all possible arrays. No original 25-square solution or universal exclusion follows.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3/research/grid-rank/Rank.pdf"
   }
 ]

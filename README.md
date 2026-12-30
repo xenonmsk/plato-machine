@@ -82,3 +82,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Eight high vertices in optimal triangle covers of minimal K4-free obstructions](research/eight-high-vertices/High.pdf) excludes a whole unbounded structural class. [Proof and controls](research/eight-high-vertices/). The original problem remains open.
 
 * [Sparse portal gates and directed quotient carries for OEIS A269304](research/sparse-portal-gates/Gates.pdf) gives conditional sparse gate and quotient transport reductions. [Proof and controls](research/sparse-portal-gates/). The original conjecture remains open.
+
+* [Rank certificates and intersections of translated Abel curves for square-additive arrays](research/grid-rank/Rank.pdf) gives global rank certificates for 519 exact strict arrays, with 40 ambient rank-four cases. [Proof, exact corpus and controls](research/grid-rank/). The original problem remains open.

@@ -53,6 +53,10 @@
       [
         "Finite-place obstruction",
         "https://github.com/xenonmsk/plato-machine/blob/3cb2b12834fc06e6529c509b6caf91eb76d1fe79/research/local-grid-obstruction/Local.pdf"
+      ],
+      [
+        "Global rank certificates and exact frames",
+        "https://github.com/xenonmsk/plato-machine/blob/ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3/research/grid-rank/Rank.pdf"
       ]
     ],
     "statement": {

@@ -245,5 +245,13 @@
   "Sparse rank crossings suffice for a conditional root reduction": "稀疏秩门槛足以用于条件化根归约",
   "The necessary comparisons may be limited to genuine consecutive multiples of three. A finite transfer between smaller quotient coordinates can remove a comparison, and at arbitrarily sparse prescribed rank crossings a direct rooting implication suffices.": "必要比较可限制在实际轨道中连续的三倍数之间。较小商坐标之间的有限传递可消除一个比较；在任意稀疏的预定秩门槛只需直接归根蕴涵。",
   "Two exact whole-problem conditional equivalences and a bound on genuine short composite carries. They have a narrower anchoring premise but different comparison debts than the earlier reductions.": "给出两个等价于原问题的精确条件化表述及真实短合数进位的上界。锚定前提更窄，但剩余比较条件不同于早先归约。",
-  "Neither the new anchoring premise nor the remaining directed implications has been proved; finite absence of an unrooted anchor is not an infinite proof.": "新的锚定前提与剩余定向蕴涵均未证明；有限范围内没有非根锚点不能证明无限范围。"
+  "Neither the new anchoring premise nor the remaining directed implications has been proved; finite absence of an unrooted anchor is not an infinite proof.": "新的锚定前提与剩余定向蕴涵均未证明；有限范围内没有非根锚点不能证明无限范围。",
+  "Diophantine arrays · Jacobian rank": "丢番图数组 · 雅可比簇秩",
+  "Rank certificates and intersections of translated Abel curves for square-additive arrays": "平方和数组的秩证书与平移阿贝尔曲线交点",
+  "Exact global rank certificates for a fixed corpus of 519 strict four-by-five arrays: genus-two rank at least four on all frames, rank four certified on 40, and rank at least 58 on their genus-17 row covers. The standard Chabauty rank criteria fail in these classes; the original problem remains open.": "对固定的519个严格四乘五数组给出精确全局秩证书：全部亏格二雅可比簇的秩至少为四，其中40个证明精确秩为四；这40个数组的亏格17行覆盖秩至少为58。标准 Chabauty 秩判据在这些类别中不成立；原问题仍未解决。",
+  "Global rank certificates and exact frames": "全局秩证书与精确数据",
+  "Global rank certificates rule out the standard low-rank Chabauty criterion on 519 frames": "全局秩证书排除519个数组的标准低秩 Chabauty 判据",
+  "Exact global two-descent verifies rational torsion and rank at least four for every one of the 519 strict four-by-five frames. Rank exactly four is certified for 40 of them; all 600 elliptic character quotients on those frames have certified rank bounds.": "精确全局二下降验证全部519个严格四乘五数组的有理挠子群及至少为四的秩。其中40个证明精确秩为四，并得到这些数组全部600个椭圆特征商的秩界证书。",
+  "All 20,760 signed-mask differences on the fixed set are computed exactly; distinct-mask rational intersections give only repeated rows. The genus-17 covers on the 40 certified frames have rank at least 58. The standard sufficient rank criterion fails, not all Chabauty methods.": "固定数据集中20,760个符号掩码差值均获精确计算；不同掩码的有理交点只给出重复行。40个证书数组的亏格17行覆盖秩至少58。否定的是标准充分秩判据，而不是所有 Chabauty 方法。",
+  "A fresh rational row may still lie on one translated Abel curve, and the 519 frames do not exhaust all possible arrays. No original 25-square solution or universal exclusion follows.": "新有理行仍可能出现在单个平移阿贝尔曲线上，且519个数组不穷尽所有可能性。未得到原25个平方数问题的解或普遍排除。"
 }

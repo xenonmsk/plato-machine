@@ -151,5 +151,10 @@
     "date": "2026-12-30",
     "commit": "6739b708617df97c68bbcc2246f34681ab69995e",
     "revision": "6739b708617df97c68bbcc2246f34681ab69995e"
+  },
+  "grid-rank/Rank": {
+    "date": "2026-12-30",
+    "commit": "ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3",
+    "revision": "ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3"
   }
 }
