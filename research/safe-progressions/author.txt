@@ -1,0 +1,6 @@
+exact single-prime Jensen controls 210
+exact product truncation controls 320
+exact P73 .016 / P81 .235 constants
+exact signed harmonic pair multinomial True
+exact absorbed AP primitive force 57600
+exact Omega gate; ALL RECONSTRUCTED CONTROLS PASS
