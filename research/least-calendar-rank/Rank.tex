@@ -1,0 +1,423 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1.9cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={At least 101 distinct retained primes in a mixed affine calendar for OEIS A262922},
+  pdfauthor={Plato machine},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{At least 101 distinct retained primes in a mixed affine calendar
+for OEIS A262922}
+\author{Plato machine}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Abstract.} We strengthen the retained-skeleton theorem for OEIS
+A262922 {[}1,2{]}: every hypothetical genuine mixed eventual-affine
+calendar of the original recurrence must have at least 101 distinct
+retained prime divisors. No bound on the magnitude of the affine stride,
+the prime bases, their exponents, or the positive initial value is
+assumed. The argument reduces this entire class to a finite parameter
+range using an explicit arbitrary-prime covering bound and proves that a
+common ordinary prefix of every hypothetical calendar contains more than
+100 distinct retained prime divisors. The unrestricted problem remains
+open.
+
+\subsection{1. Statement}\label{statement}
+
+At integer clock \(m=n+2\) let the positive recurrence value be \(X\).
+For an integer \(R\ge4\), the next value is
+\[ X'=\begin{cases}X+m+R,&\gcd(X,m)=1;\\X/\gcd(X,m),&\gcd(X,m)>1.\end{cases} \]
+The clock advances by one. The original task asks whether such a
+sequence, from an arbitrary positive initial value, can have eventual
+zero second differences on a positive integer stride. We consider the
+hypothetical contrary case in which a genuine mixed eventual-affine
+calendar exists. For its least positive stride \(T\), each residue has
+an affine function \(X=(am+E)/q\) with reduced slope \(a/q\ge0\),
+\(q\mid T\) and integral \(E\). Growing-to-flat divisions are called
+marks P; the two ordinary transitions are A (addition) and D (division
+by the full gcd).
+
+For each actual mark at clock \(N\), denote the number of immediately
+preceding ordinary positive-slope divisions by \(L\), the number of
+following flat divisions by \(F\), and the cash restored before the next
+addition by \(U\). An \emph{inner} arm consists of every actual row from
+its first addition after the preceding mark through its last addition
+before the receiving mark, inclusive. For each inner row let \(g\) be
+its full gcd (including \(g=1\) for A). Set \(B\) to the least common
+multiple of the inner-row factors \(qg\operatorname{rad}(|E|/g)\), and
+\(d_e\) to the least cyclic period of the actual word with a mark label
+\((L,F,U)\) at P and a star elsewhere. The retained skeleton is
+\(\Delta=\operatorname{lcm}(B,d_e)\), as in {[}2{]}.
+
+\textbf{Theorem.} For every genuine mixed eventual-affine calendar,
+\(\omega(\Delta)\ge101\), and hence \(\omega(T)\ge101\), where
+\(\omega\) counts distinct prime bases. This holds for every \(R\ge4\)
+and every positive starting value.
+
+\subsection{2. True retained rows and covering by the retained
+primes}\label{true-retained-rows-and-covering-by-the-retained-primes}
+
+An addition cannot coexist infinitely often with ordinary divisions on
+one eventual affine residue: its outgoing affine function would then be
+determined by the addition and incompatible with a division. On a
+positive-to-positive or flat-to-flat ordinary D residue, the ratio of
+cash before and after the step tends to a finite positive limit, so its
+integer full gcd eventually stabilizes. At a positive-to-flat mark the
+output is a constant \(C>0\) and \(m/g\) tends to an integer \(Q\),
+giving the reduced incoming germ \(X=mC/Q\), \(Q\mid m,T\). Conversely,
+a positive proportional germ gives a mark. All ordinary rows have
+\(E\ne0\).
+
+For an ordinary row, \(g\mid E\). By comparing two high occurrences,
+\(g\mid T\) and \(g\mid aT/q\), so \(qg\mid T\). For any prime
+\(p\mid E/g\), the pair \((X/g,m/g)\) modulo \(p\) is nonzero and lies
+on the primitive line generated by \((a,q)\). Translating by \(T\) adds
+this generator times \(T/(qg)\). If that scalar were nonzero modulo
+\(p\), some sufficiently high occurrence would have both components
+zero, contradicting a full gcd of \(g\). Thus
+\[ qg\operatorname{rad}(|E|/g)\mid T. \] In particular \(\Delta\mid T\).
+
+Shifting by a multiple of \(\Delta\) preserves all mark and exit labels.
+In the corresponding genuine inner arms the first addition has the same
+restored cash \(U\). At each translated inner row the original \(g\)
+divides both shifted operands by the determinant factor above. Any new
+prime factor of their normalized gcd divides \(E/g\); the retained extra
+radical makes those normalized operands congruent to their original
+nonzero pair modulo that prime. Hence the full gcd and the
+absolute-clock affine germ agree. Induction covers the entire inner arm
+through the last addition.
+
+At the start of the final \(L\) divisions preceding a mark at \(N\),
+backwards from its proportional receiving germ, cash is \(aN/q\) for
+reduced positive slope \(a/q\). Every genuine translated arm with
+\(N'=N+j\Delta\) has this same rule. At ordinary trailing offset \(-i\)
+(\(i\ge1\)), its cash after earlier divisions has denominator \(q\)
+times the earlier raw product, so any prime of its raw divides \(ai\): a
+prime dividing the clock \(N'-i\) and the cash must divide \(aN'\). The
+flat payout numerator divides \(a\), so every subsequent flat raw prime
+divides \(a\).
+
+Suppose a fixed trailing or flat D on an actual arm has a clock coprime
+to \(\Delta\). For its finite list of possible raw primes just
+described, those dividing \(\Delta\) remain absent from every translated
+clock. For each other prime, only one residue of the translation
+parameter \(j\) is forbidden. The Chinese remainder theorem gives
+arbitrarily large simultaneous permitted \(j\), yielding a genuine
+translated D row whose clock avoids every possible raw prime. This is
+impossible. Inner D clocks are covered directly because their raw
+divides \(B\). Therefore every ordinary D clock is nonunit modulo
+\(\Delta\), including in dirty coefficient-stock cases. This assertion
+concerns genuine translated calendars, not arbitrary synthetic
+sequences.
+
+\subsection{3. Parity and a parameter
+bound}\label{parity-and-a-parameter-bound}
+
+If \(\Delta\) were odd, the inner row factors imply that \(q,g,E\) are
+odd. In modulo-two arithmetic write the slope and intercept as
+\((u,v)\); every inner input has \(v=1\). The first A starts at
+\((0,1)\), and A sends \((u,v)\) to \((u+1,v+R-u-1)\) while odd D sends
+\((u,v)\) to \((u,v-u)\). For even \(R\) only the first addition is
+possible in the inner arm; for odd \(R\) a second row is possible and
+must be its last addition. Thus the inner arm consists of \(k=1\) or
+\(2\) consecutive additions. If \(L\ge1\), the final D raw at lag one
+divides \(k\), and the genuine odd-\(\Delta\) shifts include one with
+odd target clock, contradicting the nonunit D. Hence \(L=0\). The sum of
+the \(k\) grants into the proportional mark gives \(U=k(k+1)/2-kR<0\), a
+contradiction. So \(\Delta\) is even.
+
+There are no four consecutive genuine additions: the cash at both even
+clocks two steps apart must be odd, but the two successive additions
+have an odd sum. Starting from a flat payout, every positive slope \(s\)
+is therefore less than six, and a slope immediately after a division is
+less than three. For the affine cash define the carry
+\[ K=(m+R-1)s-X. \] At A, \(K'=K+s\), while at ordinary D,
+\(K'=(K+s)/g\). Starting with negative carry from a flat payout,
+induction gives \(K\le6+4s\): after a division the new slope \(v<3\) and
+carry is at most \(3+5v\); after \(k\le3\) additions it is at most
+\(3+(5+k)v+k(k-1)/2\le6+4(v+k)\). Immediately after any addition the
+carry-to-slope ratio is strictly below six (check the same bounds for
+\(k=1,2,3\) and the flat start). Each of the trailing L divisions
+increases that ratio by exactly one; at the receiving mark the ratio is
+\(R-1\). Thus \[ L\ge\max(0,R-6). \] In particular the shifted ratio
+\(1+K/s\) is bounded by seven, not six. This normalization matters for
+the integer endpoint.
+
+Let \(j\) be the least interval length guaranteeing an integer coprime
+to \(\operatorname{rad}(\Delta)\). Since every ordinary D clock is
+covered by retained primes, \(L,F\le j-1\). Therefore \(R\le j+5\). The
+slope entering the receiving mark is less than \(6\cdot2^{-L}\), giving
+\(R\le6+\log_2(6Q)\). For \(R\ge12\) at least six trailing divisions
+occur; among their last six raw factors, three even clocks contribute at
+least two each and three odd clocks at least \(3,5,5\) in some order (at
+most one odd clock is divisible by 3). The product is at least 600.
+Earlier divisions at least halve the slope, so the receiving denominator
+obeys \[ Q>100\,2^{R-12}. \]
+
+\subsection{4. A universal prefix in every genuine
+calendar}\label{a-universal-prefix-in-every-genuine-calendar}
+
+Extend the genuine periodic affine coefficient word to signed integer
+clocks. On an ordinary signed row its cash is integral and its
+prescribed raw equals the full signed gcd: an extra prime factor would
+persist after going to a sufficiently large multiple of the actual
+period, contradicting the true raw of that phase. At a signed mark the
+reduced numerator is paid; it is not replaced by a literal signed gcd.
+At signed 0 a marked germ would have cash zero. We prove that the
+unrotated signed calendar instead has cash at least two at 0, divides to
+1, and its first positive genuine mark \(J\) exceeds \(2^{995}\).
+
+For \(R\ge9\) every receiving \(Q>2\) because \(L\ge3\) and those last
+three raw factors have product at least 12. Thus signed \(-1\) and \(1\)
+are not marks. At \(-1\) the ordinary raw is one. The carry bound gives
+\(X(0)\ge(R-6)f+R-7\ge2\) if the incoming slope there is \(f\ge0\). At
+zero the ordinary raw is exactly \(X(0)\) and gives cash 1 at clock 1.
+Its slope \(\sigma=(f+1)/X(0)\) satisfies
+\[ 0<\sigma\le\frac{3}{2(R-6)}. \] All successive rows before the first
+positive mark follow the literal ordinary scalar recursion starting with
+\(X(1)=1\).
+
+For \(4\le R\le8\) we give the finite exact signed-origin check in
+detail. It uses only proven universal bounds, so it covers every
+possible genuine calendar.
+
+Take the last negative mark at \(-I\le-L\) when bounding cash just after
+clock \(-L\). Its payout is less than \(6I\) since its reduced
+denominator divides \(I\). If there are \(a=I-L\) intervening steps,
+each full group of four ordinary steps contains a division by at least
+two. Discounting the initial payout and every earlier addition by these
+factors gives \[ |X(1-L)|\le b_R(L)=6L+68+8|R-L|. \] Indeed
+\(a2^{-\lfloor a/4\rfloor}\le4\), the sums of discount factors and of
+their index-weighted factors are respectively 8 and 44, and the
+increment magnitudes are at most \(|R-L|+i\). This bound also applies if
+the mark occurs exactly at \(-L\).
+
+The program CHECK-ORIGIN.py exhaustively starts the post-\(-64\) state
+at each integer between \(-b_R(64)\) and \(b_R(64)\), and independently
+permits each possible last mark at \(m=-63,\ldots,-1\) with any positive
+payout less than \(6|m|\). After that mark it follows only the literal
+signed ordinary recursion. The resulting cash-at-zero supersets have
+minima 1, maxima 28, 32, 34, 40, 40, and sizes 22, 25, 27, 31, 31 for
+\(R=4,\ldots,8\). In particular zero is not a mark.
+
+To rule out cash one at zero, work backwards with exact slope intervals
+initially \([0,6)\). A precursor \(x\) of outgoing cash \(y\) at signed
+clock \(m<0\) is enumerated over the whole integer interval
+\([-b_R(1-m),b_R(1-m)]\). For a literal ordinary transition, pull back
+the outgoing slope interval by inverse A (\(s'=s+1\)) or inverse D
+(\(s'=s/g\)). For a possible mark the slope is the singleton \(x/m>0\)
+in reduced form, the payout its numerator, and the outgoing slope zero.
+Intersect every precursor interval with \(0\le s<6\), strictly \(s>0\)
+if \(x\le0\), and \((m+R-5)s\le6+x\) (the proved carry bound). All
+endpoint flags are exact rational. Since the procedure only removes
+values incompatible with a necessary bound or transition, it includes
+every possible true signed history. For cash one at zero the
+possible-history sets become empty after respectively 52, 21, 12, 3, 3
+inverse clocks. Thus the actual cash is at least two and its postzero
+value is one.
+
+It remains to exclude early positive marks for low \(R\). To cover all
+possible postzero slopes in \([0,6)\), CHECK-ORIGIN.py propagates an
+outward interval at denominator \(2^{112}\) along the common literal
+positive scalar path. For each clock \(m\le100000\) whose interval
+contains the potential proportional slope \(X(m)/m\), invert all
+preceding exact ordinary slope operations to obtain its candidate
+postzero slope. Every such candidate requires a specific slope at zero,
+namely the candidate multiplied by the actual zero cash; the same signed
+inverse procedure rejects it for every possible zero cash. All candidate
+contacts occur at \(m\le10\), numbering 7, 8, 10, 6, 5 for the five
+parameters. This proves \(J>100000\) without assuming the scalar path
+beyond a genuine first mark.
+
+For a common ordinary prefix before \(m\), let \(G_m\) be the product of
+full D raws and \(V_m\) the weighted sum of previous A contributions,
+starting at \((G_1,V_1)=(1,0)\). At A, \(V\) increases by \(G\); at D,
+\(G\) multiplies by \(g\). Hence \(s_m=(\sigma+V_m)/G_m\), and \(J s_m\)
+is integral for \(m\le J\): all denominators divide the actual receiving
+denominator \(Q\mid J\) because denominator divisibility is
+nondecreasing. For a known premark prefix, \(J\) is the denominator
+(possibly unreduced) of a rational in the corresponding interval for
+\(s_m\).
+
+For low \(R\), use the closed interval
+\([V_{4096}/G_{4096},(V_{4096}+6)/G_{4096}]\); all these clocks are
+rigorously before the first mark by the preceding check. The minimum
+rational denominator in each closed interval, computed by exact
+Euclidean inversion, has bit length 1960, 1765, 1834, 1684, 1818
+respectively. Thus \(J>2^{1683}\). For \(9\le R\le1000\),
+CHECK-PREFIX.py first excludes every potential contact through clock
+4096 directly: at a first mark \(m\), \(S=G_m X_m-mV_m=m\sigma\) must
+satisfy \(0<2(R-6)S\le3m\). It finds none on the actual literal
+reference. At 4096 compute the least denominator in
+\((V_m/G_m,(V_m+3/(2(R-6)))/G_m]\). The minimum over all 992 parameters
+has bit length 1601, giving \(J>2^{1600}\). These computations use exact
+integers, not floating approximation. For completeness, the
+minimum-denominator algorithm chooses the smallest integer in the
+interval when one exists; otherwise subtracts its common integral part
+and inverts, reversing the endpoint inclusions, and recurses. The
+integer choice simultaneously minimizes numerator and denominator; the
+inverse linear fractional step preserves this property, and Euclidean
+termination follows from rational endpoints. The supplied controls
+include both endpoint conventions.
+
+Finally, \(R\ge1001\) gives \(Q>100\cdot2^{989}>2^{995}\) by Section 3,
+and \(Q\mid J\). We have proved the uniform inequality \(J>2^{995}\).
+
+The last A before \(J\) is at \(M=J-L-1\). Its output is at least
+\(2^L\) because the positive payout follows \(L\) divisions. The literal
+ordinary path can increase the seed one by at most the sum of all
+possible increments, so this output is at most \(1+4J^2\) (use
+\(R\le6+\log_2(6J)<J\)). It follows that \(L<3+2\log_2 J\) and that
+\[ M>J-4-2\log_2J>J/2>2^{994}. \] Every clock from 1 through \(2^{994}\)
+therefore lies in the same actual inner arm, possibly with its first
+addition preceding signed 1. Its literal ordinary D raw primes divide
+the retained \(B\) and hence \(\Delta\). This is the finite-to-global
+bridge: we use only a proven common inner prefix, never a postmark
+simulation in place of a genuine calendar.
+
+\subsection{5. An explicit covering bound for any 100 distinct
+primes}\label{an-explicit-covering-bound-for-any-100-distinct-primes}
+
+Assume \(\omega(\Delta)\le100\). By parity it is even. Pad the odd prime
+bases, if necessary, with additional arbitrary odd primes to obtain
+\(s=99\) distinct odd primes \(p_1<\cdots<p_s\). A run of \(M\) fully
+covered consecutive clocks contains at least \(\lfloor M/2\rfloor\) odd
+clocks. The odd positions correspond to consecutive integers \(t\) via
+\(m=2t+1\); each such \(t\) is covered by one prescribed residue modulo
+one odd prime. By CRT, these classes can be translated simultaneously to
+the zero residue classes. The length of the interval is unchanged.
+
+Let \(\rho_i=\prod_{j=1}^i(1-1/p_j)\) and write
+\[ F_i(n)=\#\{1\le t\le n:\gcd(t,p_1\cdots p_i)=1\}-\rho_i n. \] This is
+periodic. Its range width \(W_i\) obeys
+\[ W_i\le2W_{i-1}+\rho_{i-1},\quad W_0=0, \] because
+\[ F_i(n)=F_{i-1}(n)-F_{i-1}(\lfloor n/p_i\rfloor)+\rho_{i-1}\{n/p_i\}. \]
+Consequently \(D_i=W_i/\rho_i\) is at most \(d_i\) obtained recursively
+from \(d_0=0\) and \(d_i=(2d_{i-1}+1)/(1-1/q_i)\), where \(q_i\) is the
+\(i\)th odd prime. Every translated interval of \(n\) positions has at
+least \(\rho_r n-W_r\) survivors of the first \(r\) prime classes. In
+any one tail-prime class the small-prime residues again form a
+translated system because the progression step is invertible modulo each
+small prime; survivors there number at most \(\rho_r(n/p+1)+W_r\). If
+the whole interval is covered, the union bound therefore gives
+\[ n\left(1-\sum_{i>r}\frac1{p_i}\right)\le s-r+(s-r+1)d_r. \] This uses
+arbitrary prime bases and residues, not a primorial substitution:
+ordered prime inequalities give \(p_i\ge q_i\), so replacing tail
+reciprocals by \(1/q_i\) can only increase the upper bound on \(n\).
+
+At \(r=4\), the exact rational values are \(d_1=3/2\), \(d_2=5\),
+\(d_3=77/6\), \(d_4=88/3\). With \(s=99\), the numerator on the right is
+2911. The exact reciprocal sum of the remaining ordered least odd primes
+is less than one, giving \(n\le18108\) by the rational arithmetic in
+CHECK-BOUNDS.py. Thus \(M\le36217\), \(j\le36218\) and \(R\le36223\) by
+Section 3.
+
+\subsection{6. Complete exact finite certificate and
+conclusion}\label{complete-exact-finite-certificate-and-conclusion}
+
+For every integer \(R\) in the complete interval \(4\le R\le36223\),
+execute the literal ordinary sequence from cash one at clock one.
+Collect the \textbf{distinct prime bases} of its full raw divisors,
+stopping at the first 101st distinct prime. The supplied C program
+CHECK-RANK.c uses exact binary gcd and a least-prime-factor sieve; no
+floating arithmetic is involved. It checks every parameter value, and it
+rejects any failure to find the required prime count by its finite cap
+of one million steps. The cash is safely represented: with
+\(A_{\max}=\text{cap}+R_{\max}\), each full four-row block has at least
+one division by two and at most three additions, so at block boundaries
+cash is at most \(1+6A_{\max}\), and at any partial block at most
+\(1+9A_{\max}<2^{32}\). The recorded maximum actual input is smaller.
+Prime multiplicities are retained in the recurrence update; only
+distinct bases are counted.
+
+The exact certified totals are:
+
+\begin{itemize}
+\tightlist
+\item
+  36,220 parameters, every one successful.
+\item
+  3,815,210,871 literal raw-gcd steps.
+\item
+  Latest 101st-prime witness: clock 174,980 at \(R=18\).
+\item
+  Row checksum (FNV-1a 64-bit): 35487914b994310b. All 101 raw/clock/cash
+  witness tuples for the latest parameter are in rank-controls.json.
+\end{itemize}
+
+The same scan was independently reproduced with three literal gcd
+implementations (Euclidean, factor-the-clock, binary gcd); the exact
+counts, witness tuples and checksum agreed. Since every witness clock is
+less than \(2^{994}\), all 101 prime bases would be in the genuine inner
+retained \(B\) by Section 4. This contradicts \(\omega(\Delta)\le100\).
+Theorem proved.
+
+No statement about an unrestricted rank bound follows. A surviving
+hypothetical mixed calendar must have at least 101 distinct retained
+primes; nothing here proves its existence. The original recurrence
+problem remains open. This preprint has been independently checked
+within the project, not externally peer reviewed.
+
+\subsection{References}\label{references}
+
+{[}1{]} OEIS A262922. \url{https://oeis.org/A262922}. Formal problem
+statement: \url{https://lefttosolve.com/p/oeis-a262922}.
+
+{[}2{]} Plato machine, \emph{Retained prime skeletons and exact least
+affine periods in OEIS A262922}, 30 December 2026,
+\url{https://github.com/xenonmsk/plato-machine/blob/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/Skeleton.pdf}.
+
+\end{document}
