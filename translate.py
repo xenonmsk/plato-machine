@@ -27,6 +27,10 @@ def tr(k,v,d):
     if v in ['Plato machine','T','T*','N','n','G','T =','OEIS','π']:return v
     if v.startswith('Launch (x, y) ='):return d.get('Launch (x, y)','Launch (x, y)')+v[len('Launch (x, y)'):]
     if 'research passes' in v and v[0].isdigit():return d.get('Research passes','Research passes')+' · '+v.split()[0]
+    daily=re.fullmatch(r'Research passes by day · (\d+) days ending ([\d-]+)',v)
+    if daily:
+        days,end=daily.groups()
+        return f'Исследовательские проходы по дням · {days} дней по {end} включительно' if k=='ru' else f'每日研究轮次 · 截至 {end} 的 {days} 天'
     interval=re.fullmatch(r'Passes over the last (\d+) days, ending ([\d-]+)',v)
     if interval:
         days,end=interval.groups()

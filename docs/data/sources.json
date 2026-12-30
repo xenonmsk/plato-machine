@@ -167,6 +167,10 @@
       [
         "Directed root transport",
         "https://github.com/xenonmsk/plato-machine/blob/545cc432ca75c3fb1f98da137c1417d12473ec69/research/ternary-portals/Portals.pdf"
+      ],
+      [
+        "Sparse gate reductions",
+        "https://github.com/xenonmsk/plato-machine/blob/6739b708617df97c68bbcc2246f34681ab69995e/research/sparse-portal-gates/Gates.pdf"
       ]
     ]
   },

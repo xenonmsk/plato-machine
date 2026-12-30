@@ -196,5 +196,16 @@
     "scope": "Arbitrary graph order and maximum degree. Applies to a K₄-free vertex-minimal induced obstruction to the sufficient maximal-clique-hitting criterion.",
     "gap": "An upper bound on the number of high vertices in a hypothetical numerical counterexample is still missing, as is the K₄-containing case. The original problem is open.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/5c07e1705a3e633a7968d83890b68ac739ba86a1/research/eight-high-vertices/High.pdf"
+  },
+  {
+    "id": "a269304-sparse-portal-gates",
+    "problem": "a269304",
+    "title": "Sparse rank crossings suffice for a conditional root reduction",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "The necessary comparisons may be limited to genuine consecutive multiples of three. A finite transfer between smaller quotient coordinates can remove a comparison, and at arbitrarily sparse prescribed rank crossings a direct rooting implication suffices.",
+    "scope": "Two exact whole-problem conditional equivalences and a bound on genuine short composite carries. They have a narrower anchoring premise but different comparison debts than the earlier reductions.",
+    "gap": "Neither the new anchoring premise nor the remaining directed implications has been proved; finite absence of an unrooted anchor is not an infinite proof.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/6739b708617df97c68bbcc2246f34681ab69995e/research/sparse-portal-gates/Gates.pdf"
   }
 ]

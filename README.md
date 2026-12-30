@@ -80,3 +80,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Directed binary carries and restricted ternary descent for OEIS A269304](research/ternary-portals/Portals.pdf) gives two exact conditional reductions of the original coalescence question. [Proof and controls](research/ternary-portals/). The conjecture remains open.
 
 * [Eight high vertices in optimal triangle covers of minimal K4-free obstructions](research/eight-high-vertices/High.pdf) excludes a whole unbounded structural class. [Proof and controls](research/eight-high-vertices/). The original problem remains open.
+
+* [Sparse portal gates and directed quotient carries for OEIS A269304](research/sparse-portal-gates/Gates.pdf) gives conditional sparse gate and quotient transport reductions. [Proof and controls](research/sparse-portal-gates/). The original conjecture remains open.

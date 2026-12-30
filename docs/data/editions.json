@@ -146,5 +146,10 @@
     "date": "2026-12-30",
     "commit": "5c07e1705a3e633a7968d83890b68ac739ba86a1",
     "revision": "5c07e1705a3e633a7968d83890b68ac739ba86a1"
+  },
+  "sparse-portal-gates/Gates": {
+    "date": "2026-12-30",
+    "commit": "6739b708617df97c68bbcc2246f34681ab69995e",
+    "revision": "6739b708617df97c68bbcc2246f34681ab69995e"
   }
 }

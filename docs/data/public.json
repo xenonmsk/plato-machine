@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "asOf": "2026-12-29T19:13:10Z",
+  "asOf": "2026-12-30T04:23:48Z",
   "totals": {
     "problems": 13,
-    "attempts": 5558,
-    "lemmas": 4549,
-    "reviews": 4827,
+    "attempts": 5630,
+    "lemmas": 4598,
+    "reviews": 4879,
     "accepted": 38
   },
   "problems": [
@@ -90,7 +90,7 @@
       "source": "https://math.stackexchange.com/questions/3099983/5-times-5-square-additive-set",
       "card": "https://lefttosolve.com/p/mse-3099983",
       "first": "2026-12-10",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-10",
@@ -206,15 +206,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 22,
-          "lemmas": 20,
-          "reviews": 27,
+          "attempts": 27,
+          "lemmas": 25,
+          "reviews": 31,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 4,
+          "lemmas": 3,
+          "reviews": 4,
           "accepted": 0
         }
       ],
-      "attempts": 360,
-      "lemmas": 272,
-      "reviews": 283,
+      "attempts": 369,
+      "lemmas": 280,
+      "reviews": 291,
       "accepted": 3
     },
     {
@@ -229,7 +236,7 @@
       "source": "https://www.erdosproblems.com/151",
       "card": "https://lefttosolve.com/p/Erdos151.erdos_151",
       "first": "2026-12-12",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-12",
@@ -331,15 +338,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 23,
-          "lemmas": 13,
-          "reviews": 15,
+          "attempts": 30,
+          "lemmas": 21,
+          "reviews": 22,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 6,
+          "lemmas": 3,
+          "reviews": 4,
           "accepted": 0
         }
       ],
-      "attempts": 505,
-      "lemmas": 472,
-      "reviews": 479,
+      "attempts": 518,
+      "lemmas": 483,
+      "reviews": 490,
       "accepted": 3
     },
     {
@@ -354,7 +368,7 @@
       "source": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=34",
       "card": "https://lefttosolve.com/p/Green72.green_72",
       "first": "2026-12-12",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-12",
@@ -470,15 +484,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 19,
-          "lemmas": 17,
-          "reviews": 27,
+          "attempts": 23,
+          "lemmas": 22,
+          "reviews": 31,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 3,
+          "lemmas": 2,
+          "reviews": 3,
           "accepted": 0
         }
       ],
-      "attempts": 729,
-      "lemmas": 620,
-      "reviews": 698,
+      "attempts": 736,
+      "lemmas": 627,
+      "reviews": 705,
       "accepted": 4
     },
     {
@@ -493,7 +514,7 @@
       "source": "https://oeis.org/A329230",
       "card": "https://lefttosolve.com/p/oeis-a329230",
       "first": "2026-12-10",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-10",
@@ -630,15 +651,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 17,
-          "lemmas": 16,
-          "reviews": 24,
+          "attempts": 22,
+          "lemmas": 20,
+          "reviews": 28,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 3,
+          "lemmas": 2,
+          "reviews": 2,
           "accepted": 0
         }
       ],
-      "attempts": 1254,
-      "lemmas": 888,
-      "reviews": 914,
+      "attempts": 1262,
+      "lemmas": 894,
+      "reviews": 920,
       "accepted": 17
     },
     {
@@ -653,7 +681,7 @@
       "source": "https://oeis.org/A269304",
       "card": "https://lefttosolve.com/p/oeis-a269304",
       "first": "2026-12-12",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-12",
@@ -762,15 +790,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 21,
-          "lemmas": 17,
-          "reviews": 22,
+          "attempts": 26,
+          "lemmas": 19,
+          "reviews": 24,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 3,
+          "lemmas": 1,
+          "reviews": 4,
           "accepted": 0
         }
       ],
-      "attempts": 544,
-      "lemmas": 462,
-      "reviews": 515,
+      "attempts": 552,
+      "lemmas": 465,
+      "reviews": 521,
       "accepted": 1
     },
     {
@@ -785,7 +820,7 @@
       "source": "https://oeis.org/A262922",
       "card": "https://lefttosolve.com/p/oeis-a262922",
       "first": "2026-12-12",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-12",
@@ -887,15 +922,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 22,
-          "lemmas": 14,
-          "reviews": 21,
+          "attempts": 28,
+          "lemmas": 17,
+          "reviews": 23,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 3,
+          "lemmas": 2,
+          "reviews": 3,
           "accepted": 0
         }
       ],
-      "attempts": 323,
-      "lemmas": 292,
-      "reviews": 293,
+      "attempts": 332,
+      "lemmas": 297,
+      "reviews": 298,
       "accepted": 0
     },
     {
@@ -910,7 +952,7 @@
       "source": "https://mathoverflow.net/questions/415350/simple-diophantine-equation",
       "card": "https://lefttosolve.com/p/mo-415350",
       "first": "2026-12-10",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-10",
@@ -1033,15 +1075,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 20,
-          "lemmas": 10,
-          "reviews": 14,
+          "attempts": 24,
+          "lemmas": 11,
+          "reviews": 15,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 4,
+          "lemmas": 3,
+          "reviews": 3,
           "accepted": 0
         }
       ],
-      "attempts": 619,
-      "lemmas": 547,
-      "reviews": 557,
+      "attempts": 627,
+      "lemmas": 551,
+      "reviews": 561,
       "accepted": 3
     },
     {
@@ -1056,7 +1105,7 @@
       "source": "https://www.erdosproblems.com/647",
       "card": "https://lefttosolve.com/p/Erdos647.erdos_647",
       "first": "2026-12-12",
-      "last": "2026-12-29",
+      "last": "2026-12-30",
       "daily": [
         {
           "date": "2026-12-12",
@@ -1158,15 +1207,22 @@
         },
         {
           "date": "2026-12-29",
-          "attempts": 8,
-          "lemmas": 6,
-          "reviews": 9,
+          "attempts": 12,
+          "lemmas": 8,
+          "reviews": 11,
+          "accepted": 0
+        },
+        {
+          "date": "2026-12-30",
+          "attempts": 6,
+          "lemmas": 3,
+          "reviews": 3,
           "accepted": 0
         }
       ],
-      "attempts": 226,
-      "lemmas": 191,
-      "reviews": 209,
+      "attempts": 236,
+      "lemmas": 196,
+      "reviews": 214,
       "accepted": 0
     },
     {

@@ -237,5 +237,13 @@
   "Eight higher sites in every optimal cover of a K₄-free minimal obstruction": "无 K₄ 极小障碍的每个最优覆盖至少含八个高顶点",
   "The remaining seven-high-vertex class is excluded by a physical label conflict graph, uniform independent transversal after contracting binary paths, and an exact lift to a spanning triangle-free graph that hits every maximal clique.": "借助实际标签冲突图、二元路径收缩后的统一独立横截，以及将着色严格提升为击中每个极大团的无三角形生成子图，排除了最后一个含七个高顶点的类别。",
   "Arbitrary graph order and maximum degree. Applies to a K₄-free vertex-minimal induced obstruction to the sufficient maximal-clique-hitting criterion.": "图的阶数与最大度不受限制。适用于充分极大团击中判据的无 K₄ 顶点极小导出障碍。",
-  "An upper bound on the number of high vertices in a hypothetical numerical counterexample is still missing, as is the K₄-containing case. The original problem is open.": "尚未证明假想数值反例中高顶点数的上界，也未排除含 K₄ 的图。原问题仍未解决。"
+  "An upper bound on the number of high vertices in a hypothetical numerical counterexample is still missing, as is the K₄-containing case. The original problem is open.": "尚未证明假想数值反例中高顶点数的上界，也未排除含 K₄ 的图。原问题仍未解决。",
+  "Integer recurrences · Sparse comparisons": "整数递推 · 稀疏比较",
+  "Sparse portal gates and directed quotient carries for OEIS A269304": "OEIS A269304 的稀疏门槛与定向商进位",
+  "Two conditional reductions replace unrestricted tripling by directed comparisons across actual successive multiples of three, with a narrower anchoring premise and arbitrarily sparse rank crossings. A genuine composite carry has an explicit size bound for a fixed number of steps. The conjecture remains open.": "两个条件化归约将无条件三倍化替换为实际轨道上连续三倍数之间的定向比较，采用更窄的锚定前提和任意稀疏的秩门槛。固定步数的合数进位具有明确的大小界。原猜想仍未解决。",
+  "Sparse gate reductions": "稀疏门槛归约",
+  "Sparse rank crossings suffice for a conditional root reduction": "稀疏秩门槛足以用于条件化根归约",
+  "The necessary comparisons may be limited to genuine consecutive multiples of three. A finite transfer between smaller quotient coordinates can remove a comparison, and at arbitrarily sparse prescribed rank crossings a direct rooting implication suffices.": "必要比较可限制在实际轨道中连续的三倍数之间。较小商坐标之间的有限传递可消除一个比较；在任意稀疏的预定秩门槛只需直接归根蕴涵。",
+  "Two exact whole-problem conditional equivalences and a bound on genuine short composite carries. They have a narrower anchoring premise but different comparison debts than the earlier reductions.": "给出两个等价于原问题的精确条件化表述及真实短合数进位的上界。锚定前提更窄，但剩余比较条件不同于早先归约。",
+  "Neither the new anchoring premise nor the remaining directed implications has been proved; finite absence of an unrooted anchor is not an infinite proof.": "新的锚定前提与剩余定向蕴涵均未证明；有限范围内没有非根锚点不能证明无限范围。"
 }
