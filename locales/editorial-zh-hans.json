@@ -286,5 +286,21 @@
   "A rigorous common-inner-prefix bound and an arbitrary-prime interval cover reduce retained rank at most 100 to 36,220 possible parameters. Three exact implementations agree on all 3,815,210,871 recurrence steps and witness at least 101 distinct retained primes in every case.": "严格共同内部前缀界及任意素数区间覆盖将秩至100归约至36,220个参数值。三种精确实现的3,815,210,871步递推完全一致，每种情形均见证至少101个不同保留素数。",
   "All genuine mixed eventual-affine calendars under the original recurrence, with arbitrary positive starting value and no bound on the stride or prime magnitudes/exponents.": "原递推的所有真实混合最终仿射周期，任意正初值，不限制周期或素数大小与指数。",
   "The unrestricted rank ≥101 class is not excluded. No original closure or existence of a surviving calendar is established.": "未排除秩至少101的无界类；未解决原问题，也未证明剩余周期存在。",
-  "Computer-assisted preprint": "计算机辅助证明预印本"
+  "Computer-assisted preprint": "计算机辅助证明预印本",
+  "Diophantine geometry · Joint descent": "丢番图几何 · 联合下降",
+  "Joint squareclass descent on five-column square-sum frames": "五列平方和构型的联合平方类下降",
+  "All-height reduction for 519 fixed strict frames: independent geometric edge-ratio classes, 11,418 excluded global signatures, five canonical connected covers of genus 8193, and simultaneous same-reference divisibility on sixteen factor abelian varieties. Unrestricted 25/25 remains open.": "对519个固定严格构型的所有高度，排除11,418个全局类，留下五个典型连通亏格8193覆盖，并在16个因子阿贝尔簇上得到同一基准的整除条件。原25/25仍开放。",
+  "Joint squareclass descent": "联合平方类下降",
+  "Five canonical cover representatives for each fixed frame": "每个固定构型的五个典型覆盖代表",
+  "Complete local Kummer images and a good-prime oracle exclude 22 of 32 global masks per frame, leaving ten signed or limiting types paired by the smallest-root flip.": "完整的局部 Kummer 像及良素数判别排除每个构型32个全局掩码中的22个。十个剩余符号或极限类型通过最小根变号配对。",
+  "All rational heights of the 519 published strict four-row frames. This does not classify rational points on the surviving covers or all possible frames.": "适用于519个已公布四行严格构型的所有有理高度；不分类剩余覆盖的有理点，也不涵盖所有可能的构型。",
+  "Rational point determination or construction on these covers and the arbitrary-core problem remain open.": "仍待确定或构造这些覆盖上的有理点，以及解决任意初始构型。",
+  "Integer recurrences · Finite defect cutset": "整数递推 · 有限缺陷截集",
+  "A finite hierarchical defect cutset for the OEIS A269304 iteration": "OEIS A269304 迭代的有限分层缺陷截集",
+  "Every actual odd ray reaches a decidable defect family within 81/25 times its starting point. The original common-tail assertion is equivalent to a directed transfer condition on this family. Adaptive choices also have a finite exhaustion bound; the transfer remains unproved.": "每条实际奇数轨迹在不超过起点81/25倍处到达可判定的缺陷族。原共同尾序命题等价于此族上的定向转移条件。自适应选择亦具有有限耗尽界；转移仍未证明。",
+  "Finite hierarchical defect cutset": "有限分层缺陷截集",
+  "Every odd ray hits a decidable defect family": "每条奇数轨迹都到达可判定缺陷族",
+  "An orphan at 27 and unique actual tag-3 lifts force a failure of a finite hierarchy of genuine lower paths. The original assertion reduces exactly to directed coalescence on the ternary-saturated defects.": "27无前驱及实际最大素因子3边的唯一提升迫使有限真实轨迹层级失效。原命题精确归约至三倍饱和缺陷上的定向合并。",
+  "Every odd starting point s≥9, with an actual defect origin at most (81/25)s; adaptive exhaustion is bounded by (108/25)s.": "任意奇数起点 s≥9，实际缺陷起点至多(81/25)s；自适应耗尽至多(108/25)s。",
+  "The directed transfer condition on defects and cofinal rooted blocker property remain unpaid. A finite missed carry is not a permanent separation.": "缺陷上的定向转移及任意晚的根阻挡性质未证明；有限投影失效不是永久分离。"
 }

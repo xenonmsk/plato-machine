@@ -176,5 +176,15 @@
     "date": "2026-12-30",
     "commit": "495dbaf4d213c5dff520028f2f0b322792d09b13",
     "revision": "495dbaf4d213c5dff520028f2f0b322792d09b13"
+  },
+  "edge-ratio-covers/Covers": {
+    "date": "2026-12-30",
+    "commit": "dc6b1311f44f07194ac27bee0e7d5e52ceb263ae",
+    "revision": "dc6b1311f44f07194ac27bee0e7d5e52ceb263ae"
+  },
+  "finite-defect-cutset/Cutset": {
+    "date": "2026-12-30",
+    "commit": "6aab860824640c16c1ece0e903c399e0b0dbb7c7",
+    "revision": "6aab860824640c16c1ece0e903c399e0b0dbb7c7"
   }
 }

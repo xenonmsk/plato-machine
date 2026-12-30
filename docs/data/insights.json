@@ -262,5 +262,27 @@
     "scope": "All genuine mixed eventual-affine calendars under the original recurrence, with arbitrary positive starting value and no bound on the stride or prime magnitudes/exponents.",
     "gap": "The unrestricted rank ≥101 class is not excluded. No original closure or existence of a surviving calendar is established.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/Rank.pdf"
+  },
+  {
+    "id": "mse-3099983-five-covers",
+    "title": "Five canonical cover representatives for each fixed frame",
+    "explanation": "Complete local Kummer images and a good-prime oracle exclude 22 of 32 global masks per frame, leaving ten signed or limiting types paired by the smallest-root flip.",
+    "scope": "All rational heights of the 519 published strict four-row frames. This does not classify rational points on the surviving covers or all possible frames.",
+    "gap": "Rational point determination or construction on these covers and the arbitrary-core problem remain open.",
+    "problem": "mse-3099983",
+    "kind": "Computer-assisted preprint",
+    "date": "2026-12-30",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/dc6b1311f44f07194ac27bee0e7d5e52ceb263ae/research/edge-ratio-covers/Covers.pdf"
+  },
+  {
+    "id": "a269304-finite-cutset",
+    "title": "Every odd ray hits a decidable defect family",
+    "explanation": "An orphan at 27 and unique actual tag-3 lifts force a failure of a finite hierarchy of genuine lower paths. The original assertion reduces exactly to directed coalescence on the ternary-saturated defects.",
+    "scope": "Every odd starting point s≥9, with an actual defect origin at most (81/25)s; adaptive exhaustion is bounded by (108/25)s.",
+    "gap": "The directed transfer condition on defects and cofinal rooted blocker property remain unpaid. A finite missed carry is not a permanent separation.",
+    "problem": "a269304",
+    "kind": "Computer-assisted preprint",
+    "date": "2026-12-30",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/6aab860824640c16c1ece0e903c399e0b0dbb7c7/research/finite-defect-cutset/Cutset.pdf"
   }
 ]

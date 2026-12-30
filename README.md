@@ -92,3 +92,7 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Unbounded high-vertex sets in minimal clique-payer obstructions](research/unbounded-high-cover/Cover.pdf). [Proof and controls](research/unbounded-high-cover/). The original numerical problem remains open.
 
 * [At least 101 distinct retained primes in a mixed affine calendar for OEIS A262922](research/least-calendar-rank/Rank.pdf). [Proof and controls](research/least-calendar-rank/). The original problem remains open.
+
+* [Joint squareclass descent on five-column square-sum frames](research/edge-ratio-covers/Covers.pdf). [Proof and controls](research/edge-ratio-covers/). The original problem remains open.
+
+* [A finite hierarchical defect cutset for the OEIS A269304 iteration](research/finite-defect-cutset/Cutset.pdf). [Proof and controls](research/finite-defect-cutset/). The original problem remains open.
