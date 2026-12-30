@@ -228,5 +228,14 @@
   "Root membership reduces to directed carry conditions": "根轨道归属归约为定向进位条件",
   "A bounded binary rescue requires four levels of directed membership comparisons. An alternative ternary descent reduces a least nonroot to an exact two-clock return fibre.": "有界二进制救援需要四层定向归属比较。另一种三进制下降将最小非根元素归约为精确的双步返回纤维。",
   "Both reductions retain an explicit rooting premise and open directional comparisons. The finite controls check exact identities, not the conjecture.": "两个归约均保留明确的根轨道归属前提及未证明的定向比较。有限检验验证精确恒等式，而非猜想。",
-  "Prove the remaining rooting premise and directed comparisons, or find a genuine noncoalescing orbit.": "证明剩余的归属前提与定向比较，或找到真正不合并的轨道。"
+  "Prove the remaining rooting premise and directed comparisons, or find a genuine noncoalescing orbit.": "证明剩余的归属前提与定向比较，或找到真正不合并的轨道。",
+  "Graph theory · Structural obstruction": "图论 · 结构性障碍",
+  "Eight high vertices in optimal triangle covers of minimal K4-free obstructions": "极小无 K₄ 障碍的最优三角形顶点覆盖至少含八个高顶点",
+  "Every optimal minimum triangle cover in a K4-free minimal induced nonpayer has at least eight vertices with at least three neighbours outside the cover. The theorem is unrestricted in graph order and maximum degree; Erdős problem 151 remains open.": "在无法以无三角形生成子图击中所有极大团的极小无 K₄ 导出子图中，每个最优极小三角形覆盖至少包含八个在覆盖外有三个或更多邻点的顶点。不限制图的阶数或最大度；Erdős 第151题仍未解决。",
+  "Eight-high-vertex obstruction": "八个高顶点的障碍",
+  "External finite exclusion report, 20 December 2026": "外部有限区间排除报告，2026年12月20日",
+  "Eight higher sites in every optimal cover of a K₄-free minimal obstruction": "无 K₄ 极小障碍的每个最优覆盖至少含八个高顶点",
+  "The remaining seven-high-vertex class is excluded by a physical label conflict graph, uniform independent transversal after contracting binary paths, and an exact lift to a spanning triangle-free graph that hits every maximal clique.": "借助实际标签冲突图、二元路径收缩后的统一独立横截，以及将着色严格提升为击中每个极大团的无三角形生成子图，排除了最后一个含七个高顶点的类别。",
+  "Arbitrary graph order and maximum degree. Applies to a K₄-free vertex-minimal induced obstruction to the sufficient maximal-clique-hitting criterion.": "图的阶数与最大度不受限制。适用于充分极大团击中判据的无 K₄ 顶点极小导出障碍。",
+  "An upper bound on the number of high vertices in a hypothetical numerical counterexample is still missing, as is the K₄-containing case. The original problem is open.": "尚未证明假想数值反例中高顶点数的上界，也未排除含 K₄ 的图。原问题仍未解决。"
 }

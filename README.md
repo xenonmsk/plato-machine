@@ -78,3 +78,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Infinitely many locally square completions with irrational additional rows](research/local-grid-obstruction/Local.pdf) strengthens the cubic norm chart by showing infinite genuine residual parameters and a finite-place local-global obstruction. [Proof and controls](research/local-grid-obstruction/). The original problem remains open.
 
 * [Directed binary carries and restricted ternary descent for OEIS A269304](research/ternary-portals/Portals.pdf) gives two exact conditional reductions of the original coalescence question. [Proof and controls](research/ternary-portals/). The conjecture remains open.
+
+* [Eight high vertices in optimal triangle covers of minimal K4-free obstructions](research/eight-high-vertices/High.pdf) excludes a whole unbounded structural class. [Proof and controls](research/eight-high-vertices/). The original problem remains open.

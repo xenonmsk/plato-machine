@@ -96,6 +96,10 @@
       [
         "Structural core theorem",
         "https://github.com/xenonmsk/plato-machine/blob/599af231a4f51fc232436cabebae67c4d2e1cdae/research/strong-palettes/Palettes.pdf"
+      ],
+      [
+        "Eight-high-vertex obstruction",
+        "https://github.com/xenonmsk/plato-machine/blob/5c07e1705a3e633a7968d83890b68ac739ba86a1/research/eight-high-vertices/High.pdf"
       ]
     ],
     "statement": {
@@ -225,6 +229,10 @@
       [
         "Uniform progression theorem",
         "https://github.com/xenonmsk/plato-machine/blob/93e66bf486eba367ef9edf2dac95a0f70c9a29ec/research/safe-progressions/Progressions.pdf"
+      ],
+      [
+        "External finite exclusion report, 20 December 2026",
+        "https://erdosproblemaday.com/submission/euzxdc"
       ]
     ],
     "statement": {

@@ -185,5 +185,16 @@
     "scope": "Both reductions retain an explicit rooting premise and open directional comparisons. The finite controls check exact identities, not the conjecture.",
     "gap": "Prove the remaining rooting premise and directed comparisons, or find a genuine noncoalescing orbit.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/545cc432ca75c3fb1f98da137c1417d12473ec69/research/ternary-portals/Portals.pdf"
+  },
+  {
+    "id": "triangle-cover-eight-high",
+    "problem": "erdos-151",
+    "title": "Eight higher sites in every optimal cover of a K₄-free minimal obstruction",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "The remaining seven-high-vertex class is excluded by a physical label conflict graph, uniform independent transversal after contracting binary paths, and an exact lift to a spanning triangle-free graph that hits every maximal clique.",
+    "scope": "Arbitrary graph order and maximum degree. Applies to a K₄-free vertex-minimal induced obstruction to the sufficient maximal-clique-hitting criterion.",
+    "gap": "An upper bound on the number of high vertices in a hypothetical numerical counterexample is still missing, as is the K₄-containing case. The original problem is open.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/5c07e1705a3e633a7968d83890b68ac739ba86a1/research/eight-high-vertices/High.pdf"
   }
 ]

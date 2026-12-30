@@ -141,5 +141,10 @@
     "date": "2026-12-30",
     "commit": "545cc432ca75c3fb1f98da137c1417d12473ec69",
     "revision": "545cc432ca75c3fb1f98da137c1417d12473ec69"
+  },
+  "eight-high-vertices/High": {
+    "date": "2026-12-30",
+    "commit": "5c07e1705a3e633a7968d83890b68ac739ba86a1",
+    "revision": "5c07e1705a3e633a7968d83890b68ac739ba86a1"
   }
 }
