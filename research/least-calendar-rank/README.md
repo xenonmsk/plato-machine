@@ -16,3 +16,7 @@ cc -O3 -std=c17 -Wall -Wextra CHECK-RANK.c -o rank-check
 ```
 
 The C program takes several minutes; it prints two JSON records corresponding to the rank 80 and rank 100 scans. Compare the parsed records with the array in `rank-controls.json`. The output contains 3,815,210,871 exact ordinary steps for the rank 100 check, not an unrestricted-period enumeration. Other outputs match the accompanying control files. These computations use exact integers and rational arithmetic.
+
+## Research process
+
+A human project lead set the research goals and coordinated AI agents. The agents developed the arguments, prepared the text and code, and performed the internal checks. The manuscript has not undergone external peer review.

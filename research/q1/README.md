@@ -12,7 +12,15 @@ If the three bodies start at rest and return to rest, time reversal closes the o
 | [Part II. Exponential growth of the least-period spectrum](second/BrakeII.pdf) | An exponential lower bound for distinct period values and families of close periods at common symbolic statistics | [Guide](second/README.md) · [Source](second/BrakeII.tex) |
 | [Supplement. A two-range criterion for distinct least periods](second/Ranges.pdf) | A weaker estimate that dispenses with the signed comparison between flight families | [Source](second/Ranges.tex) |
 
-## How to read the result
+## What the period estimate counts
+
+Fix three unit masses, the gravitational constant one and total energy $-1$. In [Part II](second/BrakeII.pdf), the count $D(T)$ of distinct least periods up to $T$ allows an infinite value. A lower bound on that count alone leaves open how the periods are distributed among different syzygy counts.
+
+An earlier [manuscript circulated on 13 December by @jzlegion](https://drive.google.com/file/d/1ASooOQal4u8jbBgnPzKFIYr7E83Sd_JU/view) addresses a different regime. Theorem 1 of *Infinitely many collision-free brake orbits below one period bound* gives, under the finite conditions H in §3, least labelled periods approaching $5\pi$ from below, with a limiting ratio of successive deficits strictly between zero and one. This would already imply $D(5\pi)=+\infty$. We make no priority claim for infinitely many distinct periods. The [dated announcement](https://x.com/jzlegion/status/2132188392905695656) and its manuscript are external work. Our argument does not use those conditions or certify the external proof.
+
+The quantitative statement to compare is the fixed-count part of our theorem. For **each sufficiently large integer $d$**, the eight-flight construction gives at least $2^{d/4-o(d)}$ distinct least periods inside a single interval of width $O(d^{-15.23})$ contained in $(18.8344d,18.835d)$. Each orbit has exactly $7d$ transverse syzygies between successive stops. Even the cyclic counts of every string of middle-body labels of length up to $14\lfloor\log_2 d\rfloor$ agree. Pairwise separation is at least $135000^{3-\lceil d/2\rceil}$. A sequence with varying syzygy counts and bounded periods does not give this conclusion. The interval computations remain essential inputs.
+
+## The unrestricted count
 
 Take unit masses, gravitational constant one and energy $-1$. Count collinear instants, called syzygies, between consecutive instants of simultaneous rest. Let $D(T)$ count **different real numbers** up to $T$ that occur as least periods of labelled, collision-free brake motions, measured in an inertial frame. Part II obtains
 
@@ -21,7 +29,7 @@ $$
 \geq \frac{\log 2}{4\cdot18.83468268}>0.00920040.
 $$
 
-One finite example has 10,906 syzygies between consecutive stops. It yields more than $1.6\times 10^{82}$ different least periods in a common interval of width less than $3.4\times 10^{-41}$. The selected motions have identical counts of middle-body strings through length 98. These estimates come from comparison inequalities for the action and a counting argument. We did not calculate each of these periods numerically. The proof selects a common count table and makes no assertion for arbitrary prescribed tables.
+One finite example has 10,906 syzygies between consecutive stops. It yields at least $1.6\times 10^{82}$ different least periods in a common interval of width less than $3.4\times 10^{-41}$. The selected motions have identical counts of middle-body strings through length 98. These estimates come from comparison inequalities for the action and a counting argument. We did not calculate each of these periods numerically. The proof selects a common count table and makes no assertion for arbitrary prescribed tables.
 
 [Part I](first/BrakeI.pdf) counts physical classes up to fixed relabelling, plane similarities, time shift, Newtonian scaling and reversal. In the constructed family each class gives two inequivalent starting triangles. At 35 syzygies the six classes all lie beyond the period cutoff of [Remark 8.1 of the survey](https://arxiv.org/html/2612.31057v1#S8). These are lower bounds within the full problem. They do not identify previously uncatalogued orbits.
 

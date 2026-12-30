@@ -4,6 +4,12 @@
 
 This collection includes preprints, preliminary notes and supplements. The same theorem can occur in a preliminary note and in a later synthesis. The number of files does not count independent discoveries. The dates in the repository record public versions, not priority or independent peer review.
 
+## Editorial update · 30 December
+
+The [comparison of period counts](q1/README.md#what-the-period-estimate-counts) discusses a manuscript circulated on 13 December. The quantitative estimate in Part II fixes the exact syzygy count and short-word frequencies. The unrestricted count can be infinite at finite time. The published Part I and Part II PDFs are unchanged.
+
+[Critical](critical-primes/) and [Rank](least-calendar-rank/) now describe the roles of the human project lead and the AI agents explicitly. Their mathematics has not changed. The [archived edition](https://archive.org/details/plato-machine-mathematics-2026-12-30) and its [GitHub release](https://github.com/xenonmsk/plato-machine/releases/tag/research-2026-12-30-02) retain the earlier files.
+
 ## Results and corrections
 
 * **A262922.** [Prime divisors of eventual affine periods](affine-periods/) gives a unified proof and a second computational implementation for three preliminary notes. The product of all 330 primes through 2213 divides the least period of a mixed affine tail. The lower bound of 101 prime divisors concerns a different integer, Δ. Neither assertion rules out all mixed tails. The first-hit tables are the longest runs within each parameter range.

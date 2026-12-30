@@ -104,7 +104,7 @@ The exact certified totals are:
 
 Three implementations of the gcd calculation agreed internally on the counts, witness tuples and checksum. This release includes the binary gcd implementation and both output records in rank-controls.json. Since every witness clock is less than $2^{994}$, all 101 prime bases would be in the genuine inner retained $B$ by Section 4. This contradicts $\omega(\Delta)\le100$. Theorem proved.
 
-No statement about an unrestricted rank bound follows. A surviving hypothetical mixed calendar must have at least 101 distinct retained primes; nothing here proves its existence. The original recurrence problem remains open. This preprint has been independently checked within the project, not externally peer reviewed.
+No statement about an unrestricted rank bound follows. A surviving hypothetical mixed calendar must have at least 101 distinct retained primes; nothing here proves its existence. The original recurrence problem remains open. A human lead set the goals. AI agents developed the argument, code and text. This preprint has been independently checked within the project, not externally peer reviewed.
 
 ## References
 

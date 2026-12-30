@@ -18,3 +18,7 @@ python3 -B check_independent.py
 ```
 
 The tests check identities, inequalities, and illustrative CRT states. Neither the finite checks nor the asymptotic theorem are a full solution of problem 647. The separate prime/almost-prime assertion and conditional exceptional-zero variant are not included in this edition.
+
+## Research process
+
+A human project lead set the research goals and coordinated AI agents. The agents developed the arguments, prepared the text and code, and performed the internal checks. The manuscript has not undergone external peer review.

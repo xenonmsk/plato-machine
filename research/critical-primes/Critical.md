@@ -239,6 +239,10 @@ For large Y use Rankin s=1+1/log Y and Euler product ∑(τ(h)/h)\^s ≤ C ζ(s)
 
 The accompanying code supplies exact controls for the bracket, arithmetic and moment inequalities, including genuine marked progressions. They do not prove asymptotic statements by simulation.
 
+## Research process
+
+A human project lead set the research goals and coordinated AI agents. The agents developed the arguments, prepared the text and code, and performed the internal checks. The manuscript has not undergone external peer review.
+
 ## References
 
 * [Erdős Problems, problem 647](https://www.erdosproblems.com/647), original mathematical question.

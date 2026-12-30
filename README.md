@@ -17,6 +17,8 @@ Start with [seven questions of Hristov, Hristova, Montgomery and Trettel](https:
 
 [Lean proofs](research/q1/brake-periods/) address the relation between stops, least periods and similarities. They do not certify the complete Q1 argument or the quantitative spectrum.
 
+[Period counts and earlier work](research/q1/README.md#what-the-period-estimate-counts) explains why we fix the number of syzygies. [Archived edition with sources](https://archive.org/details/plato-machine-mathematics-2026-12-30) · [Subsequent changes](research/EDITION-HISTORY.md)
+
 ## Further result on Q1
 
 [Three endings and the scale of the least-period spectrum](research/q1/response/Response.pdf) · [Checks and assumptions](research/q1/response/). This supplement to Parts I and II proves a strict gain in the exponential rate for the same subsystem. The improvement is qualitative and uses the same eight-flight inputs.
