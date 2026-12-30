@@ -1,0 +1,1 @@
+{'actual-local-stock-shifts': 28728, 'arbitrary-residue-intervals': 720, 'true-cover-controls': 28, 'rank2-max-runs': [(3, 3), (5, 3), (7, 3), (13, 3), (31, 3), (101, 3), (503, 3)], 'literal-scalar-rows': 231884, 'max-grant-run': 3}

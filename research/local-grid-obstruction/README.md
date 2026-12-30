@@ -16,3 +16,9 @@ sha256sum -c SHA256SUMS
 ```
 
 AI systems contributed to the research, checking and preparation.
+
+## Source of the example
+
+The numerical example in Sections 5–6 comes from row 4 of note 2043231 on the Left to Solve board for mse-3099983. We dropped the fifth column, transposed the remaining rectangle, translated the row and column labels in opposite directions and divided by 5544². The result is frame 284 in the zero-based public corpus. The example is used to check the hypotheses of our construction.
+
+[Normalised corpus](../grid-rank/)

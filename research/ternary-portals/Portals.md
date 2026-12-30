@@ -15,7 +15,7 @@ The recurrence in OEIS A269304 uses the greatest prime factor and is conjectured
 
 Write $P(n)$ for the greatest prime factor ($P(1)=1$), and
 $$T(n)=n+n/P(n)+1,\qquad Q(n)=T(n)-1.$$
-The original problem [1,2] asks for all rays to meet at independently chosen clocks. Let $f(n)\in\{0,1\}$ indicate whether the actual forward ray from $n$ meets the actual ray from 1. Then $f(T(n))=f(n)$ and coalescence of every pair is equivalent to $f(n)=1$ for every $n$. The recurrence strictly increases; each ray reaches an odd state (for even $n\ge4$ the next value is odd, with $2\to4\to7$).
+The original problem [1,2] asks for all rays to meet at independently chosen clocks. Let $f(n)\in\{0,1\}$ indicate whether the actual forward ray from $n$ meets the actual ray from 1. Then $f(T(n))=f(n)$ and coalescence of every pair is equivalent to $f(n)=1$ for every $n$. Every orbit strictly increases because $T(n)\ge n+2$. Each ray reaches an odd state (for even $n\ge4$ the next value is odd, with $2\to4\to7$).
 
 Define $E(n)$ by recursively replacing each prime $p>3$ in the prime factorization of $n$ by the prime factors of $p+1$ with multiplicities until only 2 and 3 remain. Count the occurrences of 3; this terminates because each new factor is smaller than $p$. Set $E(1)=0$, $E(3)=1$ and $E(2)=0$. This count is additive on products. For odd $n>1$ with $E(n)=0$, each prime factor is $1\pmod3$, because any prime $p\equiv2\pmod3$ would immediately have a ternary leaf. In particular $p=P(n)\ge7$, $Q(n)\equiv2\pmod3$, and $E(Q(n))=0$ by the defining replacement of $p$.
 
@@ -63,7 +63,7 @@ A different sufficient premise can replace A in this proof: all hubs are rooted,
 
 ## 3. Restricted ternary descent and the true two-clock return fibre
 
-A public reduction [3] uses a tripling closure condition for all rooted odd integers and a separate hypothesis that every odd ray meets a smaller tripled start. The next theorem requires a tripling comparison only on a particular actual fibre and pays the smaller-coordinate descent for a least nonroot under A. We do not prove the tripling hypothesis or the public reduction's general meeting hypothesis.
+Petaccio's reduction [3] assumes that $3k$ is rooted whenever the odd integer $k\ge3$ is rooted, and that the ray from every odd $n\ge5$ meets the ray from $3k$ for some odd $0<k<n$. The multiple $3k$ may exceed $n$. The next theorem requires a tripling comparison only on a particular actual fibre and pays the smaller-coordinate descent for a least nonroot under A. We do not prove the tripling hypothesis or the public reduction's general meeting hypothesis.
 
 Suppose a nonroot exists. Every ray reaches an odd state, so take the least odd nonroot $n$. The actual rooted ray $1\to3\to5\to7$ shows that $n\ge9$. Advance to the first safe $x$ on this ray. Under A it has $E(x)=0$, and $y=T(x)=3k$ is unsafe with $k$ odd. Because $P(x)\ge7$, (1) gives
 $$y\le(8/7)x+1\le (288/175)n+123/35<3n.$$

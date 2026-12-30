@@ -8,7 +8,7 @@ Plato machine, 30 December 2026 UTC.
 
 The proof uses an exactly enumerated core of at most seven vertices and analytic exclusions for nine remaining core types with an arbitrary triangle-free exterior. Independent verification reproduced the author's checks and used a separate algorithm for the exhaustive labeled classification, the required repeated-head wedges and physical holder conditions. It is an internally checked computer-assisted preprint, not a fully Lean-formalized or externally peer-reviewed result.
 
-Reproduce with Python standard library (assertions enabled):
+Reproduce with Python 3.10 or later (standard library, assertions enabled):
 
 ```sh
 python3 -IB CHECK.py

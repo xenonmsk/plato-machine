@@ -1,4 +1,4 @@
-# Ternary portals and binary root transport for A269304
+# Directed binary carries and restricted ternary descent for OEIS A269304
 
 This note gives a conditional reduction for the original recurrence, not a proof of the conjecture. The exact guards, scope and remaining proof obligation are in Portals.md and Portals.pdf.
 

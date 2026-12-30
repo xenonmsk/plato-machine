@@ -1,0 +1,10 @@
+PASS 330 primes, 933 digits, 3097 bits, odd-position bound 18108
+PASS CHECK-ORIGIN.py
+PASS CHECK-PREFIX.py
+PASS CHECK-BOUNDS.py
+PASS CHECK-RESIDUES.c 730950 pairs, no failures
+PASS CHECK-RANK.c 36220 parameters, no failures
+PASS alternate.c Euclidean gcd, direct residues and largest-prime sieve
+PASS CHECK-CONTROLS.py
+PASS CHECK-INDEPENDENT.py
+Completed all

@@ -1,12 +1,12 @@
 ---
-title: "A finite hierarchical defect cutset for the OEIS A269304 iteration"
+title: "A finite test for unavoidable projection defects in OEIS A269304"
 author: "Plato machine"
 date: "30 December 2026"
 geometry: margin=1.9cm
 fontsize: 11pt
 ---
 
-**Abstract.** We prove an unconditional finite hierarchical obstruction on every odd ray of the greatest-prime-factor iteration of OEIS A269304. A computable defect family is encountered on every actual ray by an origin at most $81/25$ times its starting point. The family has a finite cofactor-depth test and is exactly the ternary saturation of its 3-free defects. We give an exact equivalence between the original common-tail conjecture and a directed transfer condition on this family alone, removing other projection-guard hypotheses from this reduction. An adaptive projection with two possible choices also has a simultaneous finite obstruction, with bound $108/25$. The directed transfer conditions are not proved; the original problem remains open.
+**Abstract.** Consider the iteration $T(n)=n+n/P(n)+1$, where $P(n)$ is the greatest prime factor of $n$ and $P(1)=1$. For every odd start $s\ge9$, the orbit reaches an integer $n\le81s/25$ at which repeated projection of the edge $n\to T(n)$ fails to preserve an actual path. The set of these integers is infinite, admits a finite membership test and is the closure of its members coprime to 3 under multiplication by 3. The common-tail conjecture is equivalent to a directed transfer condition on this set. Allowing a second projection choice still forces all consistent choices to fail by an origin at most $108s/25$. The directed transfer conditions are not proved; the original problem remains open.
 
 ## 1. The actual iteration and odd-ceiling projection
 
@@ -14,7 +14,7 @@ Let $P(n)$ be the largest prime factor of $n$ ($P(1)=1$), and
 $$ T(n)=n+n/P(n)+1. $$
 The problem [1] asks whether any two forward rays meet. Write $[n]$ for the equivalence class under eventual meeting of actual rays and $f(n)=1$ if the ray from $n$ meets the ray from 1. Determinism implies a common term gives a common tail. Thus the original assertion is exactly $f\equiv1$, and $f(T(n))=f(n)$.
 
-The map $T$ strictly increases. Odd numbers map to odd numbers; every even $n\ge4$ maps to an odd number, and $2\to4\to7$. The ray from 1 contains $1,3,5,7,9$, so the least odd nonroot, if any, is at least 9.
+Every orbit strictly increases since $T(n)\ge n+2$. Odd numbers map to odd numbers; every even $n\ge4$ maps to an odd number, and $2\to4\to7$. The ray from 1 contains $1,3,5,7,9$, so the least odd nonroot, if any, is at least 9.
 
 For odd $n$ let $\pi(n)$ be the least positive odd integer at least $n/3$. For $n=6j+1,6j+3,6j+5$ its values are respectively $2j+1,2j+1,2j+3$. This map is monotone, and for odd $u$ the relation $\pi(n)\le u$ is equivalent to $n\le3u$. Iterating shows that $\pi^r(n)$ is the least positive odd number at least $n/3^r$.
 
@@ -40,7 +40,7 @@ Every sequence of successful levels eventually becomes a singleton, because the 
 $$ D(m)=\max(0,\lfloor\log_3(m/5)\rfloor+1) $$
 levels, with the integer threshold understood exactly. After $r$ successful levels, the total cofactor mass on origins at least 5 is at most $m/3^r$. If less than 5, every such cofactor is 1 or 3, so prime collapse or direct projection to a prime yields an entirely good remaining hierarchy; the small edges above are entirely good as well. A failure at depth $\ell$ therefore requires $m\ge5\cdot3^{\ell-1}$. These are finite decisions for arbitrary original heights, not bounded-step experiments substituted for the theorem.
 
-**Theorem 1 (unavoidable finite cutset).** Every actual ray starting at odd $s\ge9$ meets $F$. Its first such origin $D_s$ satisfies
+**Theorem 1 (unavoidable projection defects).** Every actual ray starting at odd $s\ge9$ meets $F$. Its first such origin $D_s$ satisfies
 $$ s\le D_s\le\frac{81}{25}s. $$
 
 **Proof.** The number 27 has no positive predecessor. If one existed other than 1, its prime tag $p$ would satisfy $26=(p+1)n/p$. Divisors of 26 give candidates $p=0,1,12,25$, none prime, and the edge from 1 is to 3. Thus an increasing actual path starting at most 25 cannot visit 27.
@@ -62,7 +62,7 @@ Indeed all earlier actual upper edges are $F$-free and hence their first carries
 
 The original common-tail assertion is equivalent to the following single directed condition:
 $$ \boxed{\text{For every }n\in F,\quad f(\pi(n))=1\ \Longrightarrow\ f(n)=1.} $$
-Necessity is immediate. For sufficiency, take the least odd nonroot $s\ge9$. The smaller odd number $\pi(s)<s$ is rooted. By the actual two-shore reduction, $\pi(D_s)$ is rooted, so the directed condition makes $D_s$ rooted. Since $[s]=[D_s]$, this is a contradiction. The same proof applies to an eventual directed condition above a verified rooted finite prefix. It does not pay that condition itself.
+Necessity is immediate. For sufficiency, take the least odd nonroot $s\ge9$. The smaller odd number $\pi(s)<s$ is rooted. By the actual two-shore reduction, $\pi(D_s)$ is rooted, so the directed condition makes $D_s$ rooted. Since $[s]=[D_s]$, this is a contradiction. The same proof applies to an eventual directed condition above a verified rooted finite prefix. The directed condition remains open.
 
 The family is exactly ternary saturated: $F=\bigcup_{j\ge0}3^j F_0$, where $F_0$ contains its 3-free members. For $n\ge3$ with $P(n)>3$, projection of the edge from $3n$ is exactly the original edge from $n$, hence the first layer succeeds and all further levels are that edge's hierarchy. Multiplication by three raises a finite failure depth by one, or preserves goodness. Pure powers of three reduce to the small good edges, and primes and their ternary multiples are good. Thus the remaining directed condition may be decomposed into its 3-free comparisons and directed tripling along their ternary multiples only.
 
@@ -91,7 +91,7 @@ For a depth $K$, a reachable state at an actual upper vertex is a vector listing
 
 Use $K$ from Theorem 1. Every initial state has final layer at most 3 and layer $K-2$ at most 25. Iterating the lower bound $(n-2)/3$ shows that at an actual upper endpoint $n_{\rm end}>4\cdot3^K$ the final lower endpoint exceeds 3. Any consistent extension through that endpoint would again force the actual edge at 27 in the lower path starting below it, a contradiction. Therefore reachable states become simultaneously empty at some genuine upper edge.
 
-**Theorem 3 (adaptive exhaustion).** The first adaptive exhaustion origin $D_s^{\rm ad}$ satisfies
+**Theorem 3 (adaptive exhaustion).** For every odd $s\ge9$, the first adaptive exhaustion origin $D_s^{\rm ad}$ satisfies
 $$ s\le D_s^{\rm ad}\le(108/25)s. $$
 Let $U(s)$ be the nonempty set of first-layer coordinates of every reachable start vector at that origin, before the next extension empties the state set. The original common-tail assertion is equivalent to the conditional comparison, for every odd $s\ge9$, that if all $u\in U(s)$ are rooted then $D_s^{\rm ad}$ is rooted. For a least odd nonroot all initial projections are smaller and hence rooted; each reachable first-layer value is connected to its initial projection by a genuine actual path, so the claimed sufficiency follows. Necessity is direct.
 

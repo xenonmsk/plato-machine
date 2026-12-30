@@ -4,7 +4,7 @@
 
 [Manuscript](Covers.pdf) ([Markdown](Covers.md), [LaTeX](Covers.tex)) and exact public normalized frames. All-height joint squareclass reduction on these 519 fixed frames; five surviving cover representatives, not a census of rational points and not an unrestricted solution.
 
-Reproduce with Python 3 and SymPy:
+Reproduce with Python 3.10 or later and SymPy:
 
 ```sh
 python3 -B CHECK-GEOMETRY.py

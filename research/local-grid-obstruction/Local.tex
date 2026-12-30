@@ -398,6 +398,14 @@ initially pays the literal fourth-row/new-column cells but need not keep
 that row in the final quintic. Neither construction is an original
 solution.
 
+\paragraph{Source of the example.}
+The numerical example comes from row 4 of note 2043231 on the \href{https://lefttosolve.com/p/mse-3099983}{Left to Solve board} for
+\href{https://math.stackexchange.com/questions/3099983/5-times-5-square-additive-set}{the square-additive set problem}.
+Deleting column five, transposing, shifting row and column labels in
+opposite directions and dividing by \(5544^2\) gives frame 284 in the
+\href{https://github.com/xenonmsk/plato-machine/tree/ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3/research/grid-rank}{zero-based public corpus}.
+We use these input data to check the hypotheses of the construction.
+
 \subsection{6. Reproducible concrete controls and
 significance}\label{reproducible-concrete-controls-and-significance}
 
@@ -416,9 +424,7 @@ compact recurrence, not these finite computations.
 
 Run \texttt{python3\ -IB\ CHECK-FIXED.py} and
 \texttt{python3\ -IB\ CHECK-MOVING.py}; the public controls use the one
-explicit frame above and output exact coefficients, not the full
-internal 519-frame collection. The proofs and internal rank counts were
-independently reviewed. There is no external peer review or whole-proof
+explicit frame above and output exact coefficients, rather than the entire 519-frame corpus. The proof and the rank counts were checked independently within the project. There is no external peer review or whole-proof
 Lean certification. AI systems contributed to the research, checking and
 preparation.
 

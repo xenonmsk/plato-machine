@@ -213,195 +213,167 @@ independently selected subpopulation.
 \subsection{2. A relative reference
 bound}\label{a-relative-reference-bound}
 
-Work in reference independent prime columns through y. Condition on
-actual J0 nohit for selected p≤q. Its probability P\_J; conditional
-allowed residues uniform p−j\_p with j\_p actual DISTINCT J0 residues
-(j\_p≤\textbar J0\textbar). For HIGH p\textgreater P, all literal h≤H
-labels distinct, including J0 and targets. Condition further on any
-fixed LOW configuration. Target clipped LOW counts \(\ell_h\)≤m0=o(L);
-their own selected HIGH caps in original S are Y\_h≤c\_h−\(\ell_h\),
-positive threshold for large X. Other row caps likewise fixed
-nonnegative if LOW configuration admitted; if some other threshold
-negative, both S and numerator zero, ignore.
+Work in reference independent prime columns through y. Condition on actual \(J_{0}\) nohit for selected
+\(p\le q\). Its probability \(P_{J}\); conditional allowed residues uniform \(p-j_{p}\) with \(j_{p}\)
+actual DISTINCT \(J_{0}\) residues (\(j_{p}\le |J_{0}|\)). For HIGH \(p>P\), all literal \(h\le H\)
+labels distinct, including \(J_{0}\) and targets. Condition further on any fixed LOW configuration.
+Target clipped LOW counts \(\ell_h\le m_{0}=o(L)\); their own selected HIGH caps in original S are
+\(Y_{h}\le c_{h}-\ell_h\), positive threshold for large X. Other row caps likewise fixed nonnegative
+if LOW configuration admitted; if some other threshold negative, both S and numerator zero, ignore.
 
-Let W\_0 be probability all other selected HIGH caps in baseline law
-where no target root hit in every HIGH column. At non-target-hit p,
-other labels rates 1/(p−j\_p−r), onehot with empty slot.
-W\_0\textgreater0 since all other hits zero possible (p\(\gg\)H). Given
-a particular target high selected pattern (at most one target hit per
-column), all other rows have zero at its tagged columns; other columns
-have exactly baseline conditional law. The other-cap probability
-W(pattern) obeys W\_0 ≤ W(pattern) ≤ W\_0 prod\_tag
-(1−H/(p−j\_p−r))\^{}(−1). Lower by deleting columns, upper by restoring
-each deleted column with NO other hit, which ensures any old pass
-survives. This is an exact categorical argument; not independent other
-rows. On either target-own caps or combined caps, \#selected tags≤∑
-c\_h=O(rL), so ratio≤exp(O(H r L/P))=1+o(1), uniform all LOW
-configurations and hit patterns in event.
+Let \(W_{0}\) be probability all other selected HIGH caps in baseline law where no target root hit
+in every HIGH column. At non-target-hit p, other labels rates \(1/(p-j_{p}-r)\), onehot with empty
+slot. \(W_{0}>0\) since all other hits zero possible (p \(\gg\) H). Given a particular target high
+selected pattern (at most one target hit per column), all other rows have zero at its tagged columns;
+other columns have exactly baseline conditional law. The other-cap probability W(pattern) obeys
+\[
+W_0\le W(\text{pattern})\le W_0\prod_{\rm tag}\left(1-\frac{H}{p-j_p-r}\right)^{-1}.
+\]
+ Lower by deleting columns, upper by restoring each deleted column with NO other hit, which ensures
+any old pass survives. This is an exact categorical argument; not independent other rows. On either
+target-own caps or combined caps, \#selected tags \(\le \sum  c_{h}=O(rL)\), so ratio \(\le \exp (O(H r L/P))=1+o(1)\),
+uniform all LOW configurations and hit patterns in event.
 
-The selected target law is an independent Bernoulli reference law with
-per-bit probability \(u_p=1/(p-j_p-r+1)\), conditioned on no collisions.
-The unselected law has \(u'_p=1/(p-r+1)\) with the analogous
-conditioning. This follows by comparing singleton odds. The two bands
-are independent in the reference. Each collision-free probability is
-\(1-O(r^2/P)=1-o(1)\). After independently conditioning each selected
-target row on its own decreasing cap, every bit marginal weakly
-decreases, and the rows remain independent before collision
-conditioning. The same collision bound therefore holds after the caps.
+The selected target law is an independent Bernoulli reference law with per-bit probability \(u_p=1/(p-j_p-r+1)\),
+conditioned on no collisions. The unselected law has \(u'_p=1/(p-r+1)\) with the analogous conditioning.
+This follows by comparing singleton odds. The two bands are independent in the reference. Each collision-free
+probability is \(1-O(r^2/P)=1-o(1)\). After independently conditioning each selected target row on
+its own decreasing cap, every bit marginal weakly decreases, and the rows remain independent before
+collision conditioning. The same collision bound therefore holds after the caps.
 
-Given any fixed LOW configuration and the selected no-hit event, the
-denominator satisfies \[
-\Pr_{\rm ref}(S\mid\mathrm{LOW},J_0)\ge
-(1-o(1))W_0\prod_{h\in T}\Pr_{\rm ind}(Y_h\le c_h-\ell_h).
-\] The numerator with other caps and combined selected and unselected
-target caps satisfies \[
-\Pr_{\rm ref}(U\mid\mathrm{LOW},J_0)
-\le(1+o(1))W_0\prod_{h\in T}\Pr_{\rm ind}(Y_h+V_h\le c_h).
-\] The two collision-free denominators and the preceding restoration
-bound justify these estimates. The independent variables here are
-exclusively auxiliary reference rows, never actual integers. These are
-ratios relative to each fixed LOW configuration, not unrelated rare
-populations.
+Given any fixed LOW configuration and the selected no-hit event, the denominator satisfies
+\[
+ \Pr_{\rm ref}(S\mid\mathrm{LOW},J_0)\ge (1-o(1))W_0\prod_{h\in T}\Pr_{\rm ind}(Y_h\le c_h-\ell_h).
+\]
+ The numerator with other caps and combined selected and unselected target caps satisfies
+\[
+ \Pr_{\rm ref}(U\mid\mathrm{LOW},J_0) \le(1+o(1))W_0\prod_{h\in T}\Pr_{\rm ind}(Y_h+V_h\le c_h).
+\]
+ The two collision-free denominators and the preceding restoration bound justify these estimates.
+The independent variables here are exclusively auxiliary reference rows, never actual integers. These
+are ratios relative to each fixed LOW configuration, not unrelated rare populations.
 
-Let k=b/ln2 and define I\_λ(k)=k ln(k/λ)−k+λ for k\textgreater λ, 0
-otherwise. Elementary Mertens yields selected sum of means (.5+o(1))L
-and combined (ρ+o(1))L uniformly (Σ r/p²=o(1), loglog P=log L+O(1)).
-Directed one-row upper/lower: p\_sel,h=Pr\_iid(Y\_h\textgreater c\_h−m0)
-≤ B\^{}(−I\_.5(k)+o(1)), p\_full,h=Pr\_iid(Y\_h+V\_h\textgreater c\_h) ≥
-B\^{}(−I\_ρ(k)+o(1)). Upper by exponential Markov with parameter
-ln(k/.5)\textgreater0 (b≥.5). For lower, for independent probabilities
-α\_j let a\_j=α\_j/(1−α\_j), A0=∑a\_j=(ρ+o(1))L, max a\_j \(\ll\)
-\(1/P\). Count probability exactly s is prod(1−α\_j) e\_s(a). For s=O(L)
-the symmetric sum ≥A0\^{}s/s!·(1−binom(s,2) max a\_j/A0), by union bound
-on collisions in iid weighted choices with replacement. Choose
-s=max(c\_h+1,floor A0) so s/L→max(k,ρ). Stirling with O(log L) error
-gives the asserted lower, including I\_ρ=0. No local approximation to
-actual n; this lower is only needed in the reference ratio. Since
-k≥.5/ln2\textgreater.5 and ρ\textgreater.5, I\_.5(k)\textgreater I\_ρ(k)
-strictly. Thus p\_sel=o(p\_full) uniform. Use any fixed sufficiently
-small ε\textgreater0 with 3ε\textless{} I\_.5(k)−I\_ρ(k). Ratio upper
-bounded independent of LOW: (1+o(1)) prod (1−p\_full,h)/(1−p\_sel,h) ≤
-(1+o(1)) exp(−(1/2)r B\^{}(−I\_ρ(k)−ε)). (C) (Use log ratio
-≤−p\_full+2p\_sel eventually.) Integrating the relative inequality over
-LOW states and restoring same P\_J recovers the selected denominator
-P\_S. No invariance under arbitrary cap condition assumed. For
-γ\textgreater I\_ρ(k)+ε this bound is exponentially small. We transfer
-this relative reference inequality to the actual arithmetic event.
+Let \(k=b/\ln 2\) and define \(I_{\lambda }(k)=k \ln (k/\lambda )-k+\lambda\) for \(k>\lambda\),
+0 otherwise. Elementary Mertens yields selected sum of means \((.5+o(1))L\) and combined \((\rho +o(1))L\)
+uniformly (\(\sum  r/p^{2}=o(1)\), \(\log \log  P=\log  L+O(1)\)). Directed one-row upper/lower:
+\[
+\begin{aligned}
+p_{\mathrm{sel},h}&=\Pr_{\rm iid}(Y_h>c_h-m_0)\le B^{-I_{0.5}(k)+o(1)},\\
+p_{\mathrm{full},h}&=\Pr_{\rm iid}(Y_h+V_h>c_h)\ge B^{-I_{\rho}(k)+o(1)}.
+\end{aligned}
+\]
+ Upper by exponential Markov with parameter \(\ln (k/.5)>0\) (\(b\ge .5\)). For lower, for independent
+probabilities \(\alpha _{j}\) let \(a_{j}=\alpha _{j}/(1-\alpha _{j})\), \(A_{0}=\sum a_{j}=(\rho +o(1))L\),
+\(\max  a_{j}\) \(\ll 1/P\). Count probability exactly s is \(\prod (1-\alpha _{j}) e_{s}(a)\). For
+\(s=O(L)\) the symmetric sum \(\ge (A_0^s/s!)\cdot(1-\binom{s}{2}\max a_j/A_0)\), by union bound
+on collisions in iid weighted choices with replacement. Choose \(s=\max(c_h+1,\lfloor A_0\rfloor)\)
+so \(s/L\to \max (k,\rho )\). Stirling with \(O(\log  L)\) error gives the asserted lower, including
+\(I_{\rho }=0\). No local approximation to actual n; this lower is only needed in the reference ratio.
+Since \(k\ge .5/\ln 2>.5\) and \(\rho >.5\), \(I_{0.5}(k)>I_{\rho }(k)\) strictly. Thus \(p_{\mathrm{sel}}=o(p_{\mathrm{full}})\)
+uniform. Use any fixed sufficiently small \(\epsilon >0\) with \(3\epsilon < I_{0.5}(k)-I_{\rho }(k)\).
+Ratio upper bounded independent of LOW:
+\[
+(1+o(1))\prod_{h\in T}\frac{1-p_{\mathrm{full},h}}{1-p_{\mathrm{sel},h}}\le (1+o(1))\exp\!\left(-\tfrac12r B^{-I_\rho(k)-\epsilon}\right).\tag{C}
+\]
+ (Use log ratio \(\le -p_{\mathrm{full}}+2p_{\mathrm{sel}}\) eventually.) Integrating the relative
+inequality over LOW states and restoring same \(P_{J}\) recovers the selected denominator \(P_{S}\).
+No invariance under arbitrary cap condition assumed. For \(\gamma >I_{\rho }(k)+\epsilon\) this bound
+is exponentially small. We transfer this relative reference inequality to the actual arithmetic event.
 
 \subsection{3. Arithmetic transfer by exact hit
 tags}\label{arithmetic-transfer-by-exact-hit-tags}
 
-A mere formal multiplication of count cap upper with U\_S can amplify
-rare reference errors and is not used. Instead decompose literal (B) by
-all actual target high hits through y. For each h∈T specify its set of
-primes p∈(P,y{]} hitting it, of size≤c\_h. Different rows' sets disjoint
-(p\textgreater H); all their elements prime to Q. A total tag tuple D
-contains O(r L) distinct primes. For a given tuple require the actual
-root n≡h modp on each tagged p and no target hit on any other prime in
-(P,y{]}. These events are disjoint, union exactly the combined-count cap
-event. At selected tag columns P\textless p≤q every other row has zero
-hit and J0 not hit; thus \textbf{delete the column} from other-row cap
-predicate. On untagged selected HIGH columns prohibit J0 AND T roots. On
-LOW columns retain original J0 only (target caps all omitted). This
+A mere formal multiplication of count cap upper with \(U_{S}\) can amplify rare reference errors
+and is not used. Instead decompose literal (B) by all actual target high hits through y. For each
+\(h\in T\) specify its set of primes \(p\in (P,y]\) hitting it, of size \(\le c_{h}\). Different
+rows' sets disjoint (\(p>H\)); all their elements prime to Q. A total tag tuple D contains \(O(r L)\)
+distinct primes. For a given tuple require the actual root \(n\equiv h \pmod{p}\) on each tagged
+p and no target hit on any other prime in (P,y]. These events are disjoint, union exactly the combined-count
+cap event. At selected tag columns \(P<p\le q\) every other row has zero hit and \(J_{0}\) not hit;
+thus \textbf{delete the column} from other-row cap predicate. On untagged selected HIGH columns prohibit
+\(J_{0}\) AND T roots. On LOW columns retain original \(J_{0}\) only (target caps all omitted). This
 exact stencil realizes S' conditional on the tag.
 
-We require a nonnegative critical upper for this modified selected
-stencil. It follows by rederiving the changed inputs to the cost-layer
-construction of {[}1, §2 and Appendix A{]}, not using an unproved bound
-for same S with arbitrary conditioning: 1. At all remaining selected
-columns p root-forbidden union size j'\_p≤\textbar J0\textbar+r=o(√B),
-with target roots prohibited HIGH only. Original LOW J0 roots intact and
-exterior LOW collisions retained. Selected rows T have been removed from
-the cap list. All other central labels remain distinct at
-p\textgreater w (h\textless w), none newly blocked except possibly
-arbitrary suppressed labels, safe since {[}1{]} proof allows blocked
-slots = probability0. At HIGH actual H distinct as usual. Removed tag
-columns have no hits of retained rows, so deletion exactly matches. For
-the central dominating Bernoulli use 1/(p−J'\_max−\textbar C\textbar+1)
-including absent columns only to upper bound. Σ excess over
-1/p≤O((J'\_max+\textbar C\textbar)/w)=o(1), so central target k\_h tail
-p\_h=o(1), μ0≤C0 log q as in {[}1, Appendix A.6{]}. Removing rows
-decreases summed upper. Price-tail bound depends only on u\_p odds and
-clipped tag increasing superset ({[}1, Appendix A.1{]}), unchanged. 2.
-Categorical layer lemma: for at most O(√B) selected central rows, at
-each column j'\_p forbidden slots and distinct allowed target roots,
-actual marginal singleton 1/(p−j'\_p). Other cap conditional likelihood
-between baseline no-target and exp(O(\textbar C\textbar/w)·tag count) by
-literal deletion, as in {[}1{]}. Collision union exponent
-O(r\_tag²/w)=o(r\_tag) and conditioning rowwise decreasing caps only
-reduces bit marginal. Missing roots and deleted columns reduce upper;
-target-specific actual rates ≤full dominating u\_p.~Thus {[}1, Appendix
-A.2{]} joint bucket factorial bounds, next-bucket ratio and central
-relative lower all carry unchanged. Same deterministic m\_j=O(c√B
-e\^{}(−j)+B\^{}.48 L) and ∑m\_j,∑j m\_j=O(√B). No additional target rows
-enter the costly price layers. 3. Exterior HIGH p\textgreater P still
-all retained roots distinct, reference adjusted by j'\_p=o(√B); max cap
-threshold (b0/log2−o(1))L because clipped LOW count≤m0=o(L). Removing
-rows never increases exterior aggregate upper (B\^{}\{.465+o(1)\})
-({[}1, Appendix A{]}). Conditional collision denominator 1−o(1),
-exterior Bonferroni degree B\^{}.48. No assumption absent LOW hits.
-Relative Boolean error and per-tag high caps valid under arbitrary
-deleted columns. Additional HIGH nohit price ≥exp(−O(r L))=exp(−o(√B));
-remaining central/exterior cap lower ≥exp(−C√B) from same layer
-argument. No hidden exponentially smaller tag-conditioned reference
-factor is divided out. 4. Literal inner first-hit tags for central
-buckets and exterior signed expansion still have their exact relative
-weights. For each prime outside all forced tags, total NOHIT union at
-most R+\textbar J0\textbar+r=O(√B) distinct roots (R=number central
-terms). At HIGH stencil j'\_p may vary with p; per-band product
-∏(1−s\_p/p) and factorial gap depend on bound s\_p, not constant root
-list or uniform offset. Same low collision handling. No-hit Bonferroni
-degree C\_N√B, band endpoint sum ≤2lnq+O(L), exponent relative
-exp(−A√B), uniformly arbitrary deleted or additionally forced CRT
-columns, as in {[}1, Appendix A.3{]}. Exterior active degree C\_E√B and
-signed absolute model envelope exp(o√B) unchanged. All new excluded
-roots in HIGH obey identical literal per-prime nohit rule. Combined
-cost-layer upper/lower is therefore pointwise with relative model gap
-≤exp(−B\^{}d) for some fixed d\textgreater0, support log O(cB) and
-absolute congruence coefficient l1≤X\^{}δ0 for arbitrarily small fixed
-δ0 by choice of small absolute c.~New r=o√B terms are lower order;
-choose c in the sufficiently small range once for both numerator and
-denominator. No coefficient bound is extrapolated from unweighted count.
-All pre-existing target caps removed, not silently imposing different
-caps to force success.
+We require a nonnegative critical upper for this modified selected stencil. It follows by rederiving
+the changed inputs to the cost-layer construction of [1, §2 and Appendix A], not using an unproved
+bound for same S with arbitrary conditioning:
 
-Call this nonnegative upper U\_crit,D, relative to exact modified
-selected reference with forced tag columns gone. It is defined on
-unforced selected primes only. Unselected band (q,y{]} at tagged columns
-already forced; at untagged forbid all r target roots, all distinct. Use
-{[}1, §3{]} product nohit Bonferroni: split log endpoint bands by
-halving from log y down to log q, O(L) bands; each band target-root
-expectation O(r), exact none≥exp(−O(r)). Even order T\_N' near
-B\^{}(γ+η) for fixed η\textgreater0 with γ+ρ+η\textless1, adjacent
-factorial gap relative exp(−B\^{}(γ+η/2)) by factorial bound. Product
-nonnegative upper U\_extra,D, reference relative 1+o(1) uniformly after
-actual tag column deletions. Sum log endpoints O(log y+log q); log
-support O(T\_N' log y)=o(B), absolute coefficient l1=X\^{}o (number root
-assignments ≤r per prime and term size bound). No selected or unselected
-tag prime used in either factor.
+1. At all remaining selected columns p root-forbidden union size \(j'_{p}\le |J_{0}|+r=o(\sqrt{B})\),
+with target roots prohibited HIGH only. Original LOW \(J_{0}\) roots intact and exterior LOW collisions
+retained. Selected rows T have been removed from the cap list. All other central labels remain distinct
+at \(p>w\) (\(h<w\)), none newly blocked except possibly arbitrary suppressed labels, safe since
+[1] proof allows blocked slots = probability 0. At HIGH actual H distinct as usual. Removed tag columns
+have no hits of retained rows, so deletion exactly matches. For the central dominating Bernoulli
+use \(1/(p-J'_{\max }-|C|+1)\) including absent columns only to upper bound. Σ excess over \(1/p\le O((J'_{\max }+|C|)/w)=o(1)\),
+so central target \(k_{h}\) tail \(p_{h}=o(1)\), \(\mu _{0}\le C_{0} \log  q\) as in [1, Appendix
+A.6]. Removing rows decreases summed upper. Price-tail bound depends only on \(u_{p}\) odds and clipped
+tag increasing superset ([1, Appendix A.1]), unchanged.
 
-For each tag tuple D multiply its literal root indicator by U\_crit,D
-U\_extra,D before expansion. This pointwise dominates its actual event;
-U factors nonnegative, disjoint primary supports. On n=Qt, literal
-congruences select one t residue mod product, or incompatible zero.
-Count N\_R/l+O(1), error ≤total absolute coefficients, independent of
-prime identities or size of each forced tag. Reference main is exact
-probability of each forced tag (∏1/p) times its conditional upper means,
-≤(1+o(1)) exact reference tag event probability, uniformly. Sum over
-tags disjoint exact events. Number of possible tags ≤exp(O(r L·(log
-y+log r)))=X\^{}o since γ+ρ\textless1. Total absolute arithmetic
-l1≤X\^{}(δ0+o(1)). Thus \textbar U\_T\textbar{} ≤ (1+o(1))N\_R
-Pr\_ref(S' and all combined pass)+O(X\^{}(δ0+o(1))). This error is
-power-small compared with N\_R P\_S times exp(−B\^{}γ), since
-N\_R=X\^{}(1−o), P\_S≥e\^{}(−C√B), γ\textless.5. Applying (C) and (A),
-for γ\textgreater I\_ρ(k)+ε gives uniform on the same actual A:
-Pr\_A(all r targeted true full passes) ≤ C B\^{}7 exp(−c1
-B\^{}(γ−I\_ρ(k)−ε)). (D) Here we used n∈A⇒S\_R, (B); no inference that
-true count equals detector count. The entire argument is an
-unconditional arithmetic upper on the actual event in (D). It does not
-estimate a named prime family, no head primality needed (also holds with
-indicator J(T) multiplying event since ≤1). No uniform in arbitrary c
-beyond the sufficiently small fixed critical range.
+2. Categorical layer lemma: for at most \(O(\sqrt{B})\) selected central rows, at each column \(j'_{p}\)
+forbidden slots and distinct allowed target roots, actual marginal singleton \(1/(p-j'_{p})\). Other
+cap conditional likelihood between baseline no-target and exp(O(|C|/w)·tag count) by literal deletion,
+as in [1]. Collision union exponent \(O(r_{\mathrm{tag}}^{2}/w)=o(r_{\mathrm{tag}})\) and conditioning
+rowwise decreasing caps only reduces bit marginal. Missing roots and deleted columns reduce upper;
+target-specific actual rates ≤ full dominating \(u_{p}\). Thus [1, Appendix A.2] joint bucket factorial
+bounds, next-bucket ratio and central relative lower all carry unchanged. Same deterministic \(m_{j}=O(c\sqrt{B} e^{-j}+B^{.48} L)\)
+and \(\sum m_{j},\sum j m_{j}=O(\sqrt{B})\). No additional target rows enter the costly price layers.
+
+3. Exterior HIGH \(p>P\) still all retained roots distinct, reference adjusted by \(j'_{p}=o(\sqrt{B})\);
+max cap threshold \((b_{0}/\ln 2-o(1))L\) because clipped LOW count \(\le m_{0}=o(L)\). Removing
+rows never increases exterior aggregate upper (\(B^{.465+o(1)}\)) ([1, Appendix A]). Conditional
+collision denominator 1−o(1), exterior Bonferroni degree \(B^{.48}\). No assumption absent LOW hits.
+Relative Boolean error and per-tag high caps valid under arbitrary deleted columns. Additional HIGH
+nohit price \(\ge \exp (-O(r L))=\exp (-o(\sqrt{B}))\); remaining central/exterior cap lower \(\ge \exp (-C\sqrt{B})\)
+from same layer argument. No hidden exponentially smaller tag-conditioned reference factor is divided
+out.
+
+4. Literal inner first-hit tags for central buckets and exterior signed expansion still have their
+exact relative weights. For each prime outside all forced tags, total NOHIT union at most \(R+|J_{0}|+r=O(\sqrt{B})\)
+distinct roots (R=number central terms). At HIGH stencil \(j'_{p}\) may vary with p; per-band product
+\(\prod (1-s_{p}/p)\) and factorial gap depend on bound \(s_{p}\), not constant root list or uniform
+offset. Same low collision handling. No-hit Bonferroni degree \(C_{N}\sqrt{B}\), band endpoint sum
+\(\le 2\ln q+O(L)\), exponent relative \(\exp (-A\sqrt{B})\), uniformly arbitrary deleted or additionally
+forced CRT columns, as in [1, Appendix A.3]. Exterior active degree \(C_{E}\sqrt{B}\) and signed
+absolute model envelope \(\exp(o(\sqrt B))\) unchanged. All new excluded roots in HIGH obey identical
+literal per-prime nohit rule. Combined cost-layer upper/lower is therefore pointwise with relative
+model gap \(\le \exp (-B^{d})\) for some fixed \(d>0\), support log \(O(cB)\) and absolute congruence
+coefficient \(\ell_{1}\le X^{\delta_{0}}\) for arbitrarily small fixed \(\delta_{0}\) by choice of
+small absolute c. New \(r=o(\sqrt B)\) terms are lower order; choose c in the sufficiently small
+range once for both numerator and denominator. No coefficient bound is extrapolated from unweighted
+count. All pre-existing target caps removed, not silently imposing different caps to force success.
+
+Call this nonnegative upper \(U_{\mathrm{crit},D}\), relative to exact modified selected reference
+with forced tag columns gone. It is defined on unforced selected primes only. Unselected band \((q,y]\)
+at tagged columns already forced; at untagged forbid all r target roots, all distinct. Use [1, §3]
+product nohit Bonferroni: split log endpoint bands by halving from log y down to log q, O(L) bands;
+each band target-root expectation O(r), exact none \(\ge\exp(-O(r))\). Even order \(T_{N}'\) near
+\(B^{\gamma +\eta }\) for fixed \(\eta >0\) with \(\gamma +\rho +\eta <1\), adjacent factorial gap
+relative \(\exp (-B^{\gamma +\eta /2})\) by factorial bound. Product nonnegative upper \(U_{\mathrm{extra},D}\),
+reference relative 1+o(1) uniformly after actual tag column deletions. Sum log endpoints \(O(\log  y+\log  q)\);
+log support \(O(T_{N}' \log  y)=o(B)\), absolute coefficient \(\ell_{1}=X^{o(1)}\) (number root assignments
+≤r per prime and term size bound). No selected or unselected tag prime used in either factor.
+
+For each tag tuple D multiply its literal root indicator by \(U_{\mathrm{crit},D} U_{\mathrm{extra},D}\)
+before expansion. This pointwise dominates its actual event; U factors nonnegative, disjoint primary
+supports. On \(n=Qt\), literal congruences select one t residue mod product, or incompatible zero.
+Count \(N_{R}/l+O(1)\), error ≤ total absolute coefficients, independent of prime identities or size
+of each forced tag. Reference main is exact probability of each forced tag (\(\prod 1/p\)) times
+its conditional upper means, \(\le (1+o(1))\) exact reference tag event probability, uniformly. Sum
+over tags disjoint exact events. Number of possible tags \(\le \exp (O(r L\cdot (\log  y+\log  r)))=X^{o(1)}\)
+since \(\gamma +\rho <1\). Total absolute arithmetic \(\ell_{1}\le X^{\delta_{0}+o(1)}\). Thus
+\[
+|U_T|\le (1+o(1))N_R\Pr_{\rm ref}(S'\text{ and all combined pass})+O(X^{\delta_0+o(1)}).
+\]
+ This error is power-small compared with \(N_{R} P_{S}\) times \(\exp (-B^{\gamma })\), since \(N_{R}=X^{1-o(1)}\),
+\(P_{S}\ge e^{-C\sqrt{B}}\), \(\gamma <.5\). Applying (C) and (A), for \(\gamma >I_{\rho }(k)+\epsilon\)
+gives uniform on the same actual A:
+\[
+\Pr_A(\text{all }r\text{ targeted true full passes})\le C B^7\exp\!\left(-c_1 B^{\gamma-I_\rho(k)-\epsilon}\right).\tag{D}
+\]
+ Here we used \(n\in A\Rightarrow S_{R}\), (B); no inference that true count equals detector count.
+The entire argument is an unconditional arithmetic upper on the actual event in (D). It does not
+estimate a named prime family, no head primality needed (also holds with indicator J(T) multiplying
+event since ≤1). No uniform in arbitrary c beyond the sufficiently small fixed critical range.
 
 \subsection{4. Lower tails of the true violation
 count}\label{lower-tails-of-the-true-violation-count}

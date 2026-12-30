@@ -66,36 +66,28 @@ problem 647}
 
 \section{Abstract}\label{abstract}
 
-Erdős problem 647 seeks an integer n\textgreater24 for which every legal
-offset passes a divisor-count inequality. We study a necessary relaxed
-family of fourteen offsets. Across the 415 coherent multiplier profiles
-we exclude any two tightly clustered squarefree r-prime residual factors
-in the same rth-power class, for each fixed r≥3. A simultaneous
-approximation argument then gives at most two such heads for fixed r
-under a stricter exponent. Separately, a polynomial identity in a large
-integer base excludes tightly clustered odd factors on fixed power rays
-of exponent at least three, and on square rays except the twin-prime
-boundary. These are all-height conditional exclusions of structural
-classes, not an exclusion of all endpoints. The original problem remains
-open.
+Erdős problem 647 seeks an integer \(n>24\) for which every legal offset passes a divisor-count inequality.
+We study a specified relaxed family of fourteen offsets. Across the 415 coherent multiplier profiles
+we exclude any two tightly clustered squarefree r-prime residual factors in the same rth-power class,
+for each fixed \(r\ge 3\). A simultaneous approximation argument then gives at most two such heads
+for fixed r under a stricter exponent. Separately, a polynomial identity in a large integer base
+excludes tightly clustered odd factors on fixed power rays of exponent at least three, and on square
+rays except the twin-prime boundary. These are all-height conditional exclusions of structural classes,
+not an exclusion of all endpoints. The original problem remains open.
 
 \section{1. Original problem and relaxed profile
 family}\label{original-problem-and-relaxed-profile-family}
 
-The original question {[}1{]} is whether an integer n\textgreater24
-satisfies τ(n−h)≤h+2 for every integer 1≤h\textless n, where τ counts
-positive divisors. We work on the following relaxed arithmetic family,
-without assuming such an n exists. Put W=360360, take W\textbar n, and
-select thirteen fixed offsets 1,2,3,4,5,6,8,9,10,12,18,20,24 plus the
-actual branch offset 16 if 16\textbar n, 56 if n≡56 mod128 otherwise
-120. For an offset h let d\_h be the largest W-supported divisor of n−h,
-and put v\_h=(n−h)/d\_h, so gcd(v\_h,W)=1. The table defines the relaxed
-profile menu. It is the necessary local arithmetic menu considered here:
-the divisor budget τ(d\_h)≤(h+2)/2 follows if v\_h\textgreater1 and the
-original passes h; prime-power divisibility n≡0 mod W and the offset
-branch give the table restrictions. The computations concern the
-explicit relaxed family below; no proof of original sufficiency of this
-family is claimed.
+The original question [1] is whether an integer \(n>24\) satisfies \(\tau (n-h)\le h+2\) for every
+integer \(1\le h<n\), where τ counts positive divisors. We work on the following relaxed arithmetic
+family, without assuming such an n exists. Put \(W=360360\), take \(W\mid n\), and select thirteen
+fixed offsets 1,2,3,4,5,6,8,9,10,12,18,20,24 plus the actual branch offset 16 if \(16\mid n\), 56
+if \(n\equiv 56 \pmod{128}\) otherwise 120. For an offset h let \(d_{h}\) be the largest W-supported
+divisor of \(n-h\), and put \(v_{h}=(n-h)/d_{h}\), so \(\gcd (v_{h},W)=1\). The table defines the
+relaxed profile menu. It is the necessary local arithmetic menu considered here: the divisor budget
+\(\tau (d_{h})\le (h+2)/2\) follows if \(v_{h}>1\) and the original passes h; prime-power divisibility
+\(n\equiv 0 \bmod  W\) and the offset branch give the table restrictions. The computations concern
+the explicit relaxed family below; no proof of original sufficiency of this family is claimed.
 
 \begin{itemize}
 \tightlist
@@ -125,186 +117,149 @@ family is claimed.
   61440, 122880, 245760.
 \end{itemize}
 
-To check the coherent profiles, let p range over 2,3,5,7,11,13.
-Enumerate residues modulo p to the power one greater than all candidate
-valuations of d\_h (also at least 7 for p=2), restricted to the
-W-divisibility and branch condition. For each offset require its
-valuation equal the selected d\_h valuation. Intersect the actual local
-valuation vectors by the Chinese remainder theorem and filter against
-the permitted menu. The accompanying code compares this enumeration to a
-direct menu-product enumeration using the largest valuation pivot. Both
-enumerate exact residue sets, not just totals: 100,180,135 distinct
-profiles. These are coherent relaxed multiplier vectors, not verified
-passing endpoints.
+To check the coherent profiles, let p range over 2,3,5,7,11,13. Enumerate residues modulo p to the
+power one greater than all candidate valuations of \(d_{h}\) (also at least 7 for \(p=2\)), restricted
+to the W-divisibility and branch condition. For each offset require its valuation equal the selected
+\(d_{h}\) valuation. Intersect the actual local valuation vectors by the Chinese remainder theorem
+and filter against the permitted menu. The accompanying code compares this enumeration to a direct
+menu-product enumeration using the largest valuation pivot. Both enumerate exact residue sets, not
+just totals: 100, 180 and 135 distinct profiles in the three branches. These are coherent relaxed
+multiplier vectors, not verified passing endpoints.
 
 \subsection{2. Higher-factor pair exclusion on 415 relaxed
 profiles}\label{higher-factor-pair-exclusion-on-415-relaxed-profiles}
 
-Relaxed actual profile requirement: W=360360\textbar n, exact smooth
-multipliers d\_h for each 14 literal role (13 fixed
-1,2,3,4,5,6,8,9,10,12,18,20,24 and branch 16 if 16\textbar n, 56 if n≡56
-mod128 otherwise120). Each allowed d\_h≥h, from the explicit menu in
-Section 1 and CHECK.py; v\_h=(n−h)/d\_h\textgreater315 coprime W. No
-assumption all rows pass, no assumed rough≥X\^{}η in this algebraic
-section. Two actual distinct h,j each have fixed r≥3 prime factors all
-distinct, spread max−min≤n\^{}α, for fixed α\textless1/r². Write
-d\_h=c\_h u\_h\^{}r with c\_h rth-power free. If c\_j=c\_h=c, prove
-impossible for all sufficiently large n.
+Relaxed actual profile requirement: \(W=360360\mid n\), exact smooth multipliers \(d_{h}\) for each
+14 literal role (13 fixed 1,2,3,4,5,6,8,9,10,12,18,20,24 and branch 16 if \(16\mid n\), 56 if \(n\equiv 56 \pmod{128}\)
+otherwise 120). Each allowed \(d_{h}\ge h\), from the explicit menu in Section 1 and CHECK.py; \(v_{h}=(n-h)/d_{h}>315\)
+coprime W. No assumption all rows pass, no assumed rough \(\ge X^{\eta}\) in this algebraic section.
+Two actual distinct h,j each have fixed \(r\ge 3\) prime factors all distinct, spread \(\max -\min \le n^{\alpha }\),
+for fixed \(\alpha <1/r^{2}\). Write \(d_{h}=c_{h} u_{h}^{r}\) with \(c_{h}\) rth-power free. If
+\(c_{j}=c_{h}=c\), prove impossible for all sufficiently large n.
 
-Set X\_\{h,i\}=u\_h p\_\{h,i\}\textgreater0 so ∏X\_h=(n−h)/c.~Let
-A\_h=∑X\_\{h,i\} integer and D\_\{h,i\}=r X\_\{h,i\}−A\_h integer, sum
-D=0 and \textbar D\textbar≪n\^{}α, A\_h≈r(n/c)\^{}(1/r) since
-spread=o(n\^{}(1/r)). Then
-∏(A\_h+D\_i)=r\textsuperscript{r(n−h)/c=A\_h}r+Σ\_\{k=2\}\^{}r
-e\_k(D\_h) A\_h\^{}(r−k). Uniform error O(n\^{}((r−2)/r+2α)) (terms k≥2
-decrease because α\textless1/r). Compare h,j and factor difference of
-rth powers. \textbar A\_h−A\_j\textbar≪n\^{}(2α−1/r)=o(1)
-(α\textless1/r²≤1/(2r)); hence A\_h=A\_j=A. Both integer polynomials
-G\_h(T)=∏(T+D\_\{h,i\}) and G\_j satisfy
-G\_h(A)−G\_j(A)=r\^{}r(j−h)/c=:K'. c divides j−h because both normalized
-products integers. Every coefficient of G\_h−G\_j−K' is
-O(n\^{}(rα)+1)=o(A) since α\textless1/r². Evaluate at A: zero. Reduction
-modulo integer A forces constant term zero; divide by A and repeat until
-every coefficient zero. Thus polynomial identity G\_h−G\_j=K', effective
-threshold from strict power estimates, finite multipliers. Substituting
-T=A+r t and dividing r\^{}r gives {[} \prod\emph{i(t+u\_h
-p}\{h,i\})-\prod\emph{i(t+u\_j p}\{j,i\})=(j-h)/c . (4){]} In particular
-equality of ALL nonconstant elementary symmetric coefficients and Newton
-sums degrees1\ldots r−1. Normalize g=gcd(u\_h,u\_j), U=u\_h/g,V=u\_j/g,
-substitute t=gT and divide g\^{}r; constant K=(j−h)/(c g\^{}r) nonzero
-integer (necessarily integral from polynomial at0). At every t=−U
-p\_\{h,i\}, product of ALL r cross differences V p\_\{j,l\}−U p\_\{h,i\}
-equals −K and each is nonzero integer dividing K. This also proves
-uniform bounded cross-factor gaps in same class generally. If U=V then
-d\_h=d\_j and c g\^{}r=d\_h≥max(h,j)\textgreater\textbar j−h\textbar,
-impossible. Need no hidden prime coincidence: r distinct factors in each
-role, and cross differences cannot vanish by nonzero constant.
+Set \(X_{h,i}=u_{h} p_{h,i}>0\) so \(\prod_i X_{h,i}=(n-h)/c\). Let \(A_{h}=\sum X_{h,i}\) integer
+and \(D_{h,i}=r X_{h,i}-A_{h}\) integer, sum \(D=0\) and \(|D|\ll n^{\alpha }\), \(A_{h}\approx r(n/c)^{1/r}\)
+since spread=\(o(n^{1/r})\). Then
+\[
+\prod_i (A_h+D_{h,i})=r^r(n-h)/c=A_h^r+\sum_{k=2}^r e_k(D_h)A_h^{r-k}.
+\]
+ The error is \(O(n^{(r-2)/r+2\alpha})\) (terms \(k\ge2\) decrease because \(\alpha <1/r\)). Compare
+h,j and factor difference of rth powers. \(|A_{h}-A_{j}|\ll n^{2\alpha -1/r}=o(1)\) (\(\alpha <1/r^{2}\le 1/(2r)\));
+hence \(A_{h}=A_{j}=A\). Both integer polynomials \(G_{h}(T)=\prod (T+D_{h,i})\) and \(G_{j}\) satisfy
+\(G_{h}(A)-G_{j}(A)=r^{r}(j-h)/c=:K'\). c divides j−h because both normalized products integers.
+Every coefficient of \(G_{h}-G_{j}-K'\) is \(O(n^{r\alpha }+1)=o(A)\) since \(\alpha <1/r^{2}\).
+Evaluate at A: zero. Reduction modulo integer A forces constant term zero; divide by A and repeat
+until every coefficient zero. Thus polynomial identity \(G_{h}-G_{j}=K'\), effective threshold from
+strict power estimates, finite multipliers. Substituting \(T=A+rt\) and dividing by \(r^r\) gives
+\[
+\prod_i (t+u_hp_{h,i})-\prod_i(t+u_jp_{j,i})=(j-h)/c.\tag{4}
+\]
+ In particular equality of ALL nonconstant elementary symmetric coefficients and Newton sums degrees
+\(1,\ldots,r-1\). Normalize \(g=\gcd (u_{h},u_{j})\), \(U=u_{h}/g,V=u_{j}/g\), substitute \(t=gT\)
+and divide \(g^{r}\); constant \(K=(j-h)/(c g^{r})\) nonzero integer (necessarily integral from polynomial
+at 0). At every \(t=-U p_{h,i}\), product of ALL r cross differences \(V p_{j,l}-U p_{h,i}\) equals
+\(-K\) and each is nonzero integer dividing K. This also proves uniform bounded cross-factor gaps
+in same class generally. If \(U=V\) then \(d_{h}=d_{j}\) and \(c g^{r}=d_{h}\ge \max (h,j)>|j-h|\),
+impossible. Need no hidden prime coincidence: r distinct factors in each role, and cross differences
+cannot vanish by nonzero constant.
 
 \subsubsection{Exact parity and cross-difference
 exclusion}\label{exact-parity-and-cross-difference-exclusion}
 
-For r≥3, U and V coprime, genuine primes \textgreater315 odd. If U,V of
-unequal parity, mod2 polynomial equality except constant implies
-(T+1)\textsuperscript{r−T}r constant, hence r power of2 (binomial mod2
-or binary factorization). For r=4, equal Newton sums degree2 impossible
-mod8: sum of four odd squares≡4, sum of four squares of equal fixed
-even-multiplier times odd primes≡0 (if v2(mult)=1 each4, else0). For
-r=2\^{}a≥8, Newton degree j=r/2≤r−1, j≥a+1; for any odd x, x\^{}j≡1
-mod2\^{}(a+1) by squaring (x²≡1 mod8), even y has y\^{}j≡0. Thus sums r
-and0 mod2\^{}(a+1), distinct. Unequal parity impossible. Only both U,V
-odd remains (both even impossible by gcd), every cross difference even →
-2\^{}r\textbar K.
+For \(r\ge 3\), U and V coprime, every prime factor is odd since \(2\mid W\) and \(\gcd(v_h,W)=1\).
+If U,V of unequal parity, modulo 2 the polynomial equality except constant implies \((T+1)^r-T^r\)
+constant, hence r power of 2 (binomial modulo 2 or binary factorization). For \(r=4\), equal Newton
+sums degree 2 impossible modulo 8: sum of four odd squares \(\equiv4\), sum of four squares of equal
+fixed even-multiplier times odd primes \(\equiv0\) (if \(v_2(\mathrm{mult})=1\) each 4, else 0).
+For \(r=2^{a}\ge 8\), Newton degree \(j=r/2\le r-1\), \(j\ge a+1\); for any odd x, \(x^{j}\equiv 1 \pmod{2^{a+1}}\)
+by squaring (\(x^{2}\equiv 1 \pmod{8}\)), even y has \(y^{j}\equiv 0\). Thus sums r and 0 \(\pmod{2^{a+1}}\),
+distinct. Unequal parity impossible. Only both U,V odd remains (both even impossible by gcd), every
+cross difference even → \(2^{r}\mid K\).
 
-Generate exact 415 profile multiplier vectors from the necessary table
-with two independent enumeration orders (local valuation-vector residues
-then product; direct finite menu product with largest valuation pivot
-per p). Reconcile full local residues, not just counts: 100 extra16,180
-extra56,135 extra120. For r≥18, each max d≤245760\textless2\^{}18 so
-u=1, same class means identical d, already impossible. Thus inspect
-r=3\ldots17, not finite heights. See CHECK.py and controls.txt: exactly
-2883 same-r-class profile/role pair occurrences, even before
-divisibility and U≠V (all here meet initial tests), none r≥9, by r:
-1397,971,395,60,40,20 (r3\ldots8). After above parity and
-2\^{}r\textbar K exact remaining 166 occurrences (40,72,54 by branch),
-ALL r=3 and only h1/d1 vs h9/d27 (c=1,U=1,V=3), or h2/d2 vs h18/d54
-(c=2,U=1,V=3), K=8, any branch. Each of three even nonzero cross
-differences must have abs2 since product abs8. For a fixed U p, every
-one of three distinct V q must therefore be U p±2, impossible three
-distinct values in two slots. This closes ALL same-class narrow r≥3
-pairs under actual squarefree guard, all heights beyond effective
-threshold. No variable-r uncontrolled constants: within bounded Ω cohort
-finite r; for general theorem each fixed r,α. No analogous general r=2
-same-class conclusion is asserted here.
+Generate exact 415 profile multiplier vectors from the necessary table with two independent enumeration
+orders (local valuation-vector residues then product; direct finite menu product with largest valuation
+pivot per p). Reconcile full local residues, not just counts: 100 extra 16, 180 extra 56, 135 extra
+120. For \(r\ge 18\), each max \(d\le 245760<2^{18}\) so \(u=1\), same class means identical d, already
+impossible. Thus inspect \(r=3\ldots 17\), not finite heights. See CHECK.py and controls.txt: exactly
+2883 same-r-class profile/role pair occurrences, even before divisibility and \(U\ne V\) (all here
+meet initial tests), none \(r\ge 9\), by r: 1397, 971, 395, 60, 40, 20 (\(r=3,\ldots,8\)). After
+above parity and \(2^{r}\mid K\) exact remaining 166 occurrences (40, 72, 54 by branch), ALL \(r=3\)
+and only \((h,d_h)=(1,1)\) vs \((9,27)\) (\(c=1,U=1,V=3\)), or \((h,d_h)=(2,2)\) vs \((18,54)\) (\(c=2,U=1,V=3\)),
+\(K=8\), any branch. Each of three even nonzero cross differences must have absolute value 2 since
+product has absolute value 8. For a fixed U p, every one of three distinct V q must therefore be
+\(U p\pm 2\), impossible three distinct values in two slots. This closes ALL same-class narrow \(r\ge 3\)
+pairs under actual squarefree guard, all heights beyond effective threshold. No variable-r uncontrolled
+constants: within bounded Ω cohort finite r; for general theorem each fixed r,α. No analogous general
+\(r=2\) same-class conclusion is asserted here.
 
 \subsubsection{Distinct radical classes}\label{distinct-radical-classes}
 
-For distinct classes c\_j, means A\_j from above satisfy {[}
-\textbar(c\_0/c\_j)\textsuperscript{\{1/r\}A\_0-A\_j\textbar{}\ll A\_0}\{2rα-1\}.{]}
-Each radical ratio corresponds to a distinct nontrivial vector of prime
-exponents mod r. 1 and two distinct ratios Q-linearly independent by
-Besicovitch's radical monomial theorem, as stated and independently
-proved in Mordell \emph{On the linear independence of algebraic
-numbers}, PJM3(1953),625--630, pp625--626: positive real roots
-x\_i\^{}r=p\_i distinct primes, products with exponent\textless r
-separately linearly independent (use a\_i=p\_i in theorem). Exact
-primary PDF https://msp.org/pjm/1953/3-3/pjm-v3-n3-p10-p.pdf. Negative
-exponents reduce mod r times nonzero rational, distinct rth-power-free
-classes yield distinct monomials. Apply W.M. Schmidt \emph{On
-simultaneous approximations of two algebraic numbers by rationals} Acta
-Math119(1967),27--50 DOI10.1007/BF02392078 Theorem1 for two reals with 1
-linearly independent over Q (product nearest-integer bound: only
-finitely many q with q\^{}(1+ε)\textbar\textbar q
-a\textbar\textbar\textbar\textbar q b\textbar\textbar\textless1).
-Equivalent special case of Schmidt 1970 \emph{Simultaneous approximation
-to algebraic numbers by rationals}, Acta125,189--201, Theorem1 corollary
-(primary theorem as inspected; DOI10.1007/BF02392334). If
-α\textless1/(4r), pick ε\textgreater0 with 4rα−1+ε\textless0; product of
-errors after multiplying by A\_0\^{}(1+ε) tends to0. Contradiction for
-unbounded A\_0, since A\_0 positive integer. Finite role/class choices,
-hence eventually at most2 occupied distinct rth-power classes whenever
-α\textless min(1/r²,1/(4r)). Combined with no repetitions above, at most
-TWO actual narrowly clustered r-prime composite heads for each fixed r≥3
-in ANY actual relaxed profile. This distinct-class threshold is
-INEFFECTIVE (Schmidt), not part of effective same-class conclusion; no
-new computational height bound.
+For distinct classes \(c_j\), the means \(A_j\) from above satisfy
+\[
+\big|(c_0/c_j)^{1/r} A_0-A_j\big|\ll A_0^{2r\alpha-1}.
+\]
+ Each radical ratio corresponds to a distinct nontrivial vector of prime exponents mod r. 1 and two
+distinct ratios Q-linearly independent by Besicovitch's radical monomial theorem, as stated and independently
+proved in Mordell \emph{On the linear independence of algebraic numbers}, PJM 3 (1953), 625--630,
+pp. 625--626: positive real roots \(x_{i}^{r}=p_{i}\) distinct primes, products with exponent \(<r\)
+separately linearly independent (use \(a_{i}=p_{i}\) in theorem). Exact primary PDF \url{https://msp.org/pjm/1953/3-3/pjm-v3-n3-p10-p.pdf}.
+Negative exponents reduce mod r times nonzero rational, distinct rth-power-free classes yield distinct
+monomials. Apply W.M. Schmidt \emph{On simultaneous approximations of two algebraic numbers by rationals}
+Acta Math. 119 (1967), 27--50, DOI 10.1007/BF02392078 Theorem 1 for two reals with 1 linearly independent
+over Q (product nearest-integer bound: only finitely many q with \(q^{1+\varepsilon}\lVert qa\rVert\,\lVert qb\rVert<1\)).
+Equivalent special case of Schmidt 1970 \emph{Simultaneous approximation to algebraic numbers by rationals},
+Acta 125, 189--201, Theorem 1 corollary (primary theorem as inspected; DOI 10.1007/BF02392334). If
+\(\alpha <1/(4r)\), pick \(\varepsilon >0\) with \(4r\alpha -1+\varepsilon <0\); product of errors
+after multiplying by \(A_{0}^{1+\varepsilon }\) tends to 0. Contradiction for unbounded \(A_{0}\),
+since \(A_{0}\) positive integer. Finite role/class choices, hence eventually at most 2 occupied
+distinct rth-power classes whenever \(\alpha <\min (1/r^{2},1/(4r))\). Combined with no repetitions
+above, at most two actual narrowly clustered r-prime composite heads for each fixed \(r\ge 3\) in
+ANY actual relaxed profile. This distinct-class threshold is INEFFECTIVE (Schmidt), not part of effective
+same-class conclusion; no new computational height bound.
 
-Moreover for r fixed, number in {[}X,2X) of any such actual head at
-spread≤n\^{}α is at most O(X\^{}(1/r+(r−1)α)) by choosing least prime
-p\_1=O(X\^{}(1/r)) and r−1 positive shifts O(X\^{}α), finite
-multipliers/heads. Thus including r=2 by the elementary count and r≤60
-in any cohort with 14 heads and total factor count at most 73, for α
-fixed sufficiently small (\textless1/60² suffices), absolute
-near-balanced composite counts are O(X\^{}ν) for fixed ν\textless1. On
-any attained cohort A of size X\^{}(1−o), almost every endpoint has no
-such near-balanced composite anywhere (unless no composites, which is
-not established). This also holds in ANY actual subcohort of count
-X\^{}(1−o), never automatically in arbitrarily thin residual-zero
-subset. If one attains full residual-clean mass X\^{}(1−o) and forces
-all composites into these narrow shapes, count-thinness forces allprime;
-no such lower/guard established.
+Moreover for r fixed, number in \([X,2X)\) of any such actual head at spread \(\le n^{\alpha }\)
+is at most \(O(X^{1/r+(r-1)\alpha })\) by choosing least prime \(p_{1}=O(X^{1/r})\) and \(r-1\) positive
+shifts \(O(X^{\alpha })\), finite multipliers/heads. Thus including \(r=2\) by the elementary count
+and \(r\le 60\) in any cohort with 14 heads and total factor count at most 73, for α fixed sufficiently
+small (\(<1/60^{2}\) suffices), absolute near-balanced composite counts are \(O(X^{\nu })\) for fixed
+\(\nu <1\). On any attained cohort A of size \(X^{1-o(1)}\), almost every endpoint has no such near-balanced
+composite anywhere (unless no composites, which is not established). This also holds in ANY actual
+subcohort of count \(X^{1-o(1)}\), never automatically in arbitrarily thin residual-zero subset.
+If one attains full residual-clean mass \(X^{1-o(1)}\) and forces all composites into these narrow
+shapes, count-thinness forces allprime; no such lower/guard established.
 
 \subsection{3. Fixed power-ray obstruction using cyclotomic factor
 blocks}\label{fixed-power-ray-obstruction-using-cyclotomic-factor-blocks}
 
-Independently of Section 2, let fixed m≥2, k≥2, fixed positive integers
-c,u and h=c u\^{}m. Suppose actual n=c A\^{}m with h\textbar n and n→∞
-so a=A/u∈Z positive unbounded; exact v\_h=n/h−1=a\^{}m−1. Assume
-squarefree v\_h product of exactly k odd primes and spread
-max−min≤n\^{}α with fixed α\textless1/k². Every prime
-p\_i≈v\_h\textsuperscript{(1/k)≈n}\{1/k\}, since spread=o(n\^{}(1/k)).
-Actual cyclotomic decomposition a\^{}m−1=∏\_\{d\textbar m\}Φ\_d(a);
-factors positive for a large and pairwise coprime by squarefreeness of
-v\_h (no assertion arbitrary cyclotomic values coprime absent guard).
-Factor a−1 is product of s actual primes, compare asymptotic sizes
-a−1≈n\^{}(1/m), product ≈n\^{}(s/k) → s=k/m integer, for large n.~Thus
-m\textbar k and each Φ\_d(a) has exactly sφ(d) of actual primes by
-degree and positive leading coefficient. This argument uses fixed m,k as
-n grows, NOT varying exponent with bounded base.
+Independently of Section 2, let fixed \(m\ge 2\), \(k\ge 2\), fixed positive integers c,u and \(h=c u^{m}\).
+Suppose actual \(n=c A^{m}\) with \(h\mid n\) and \(n\to \infty\) so \(a=A/u\in\mathbb{Z}\) positive
+unbounded; exact \(v_{h}=n/h-1=a^{m}-1\). Assume squarefree \(v_{h}\) product of exactly k odd primes
+and spread \(\max -\min \le n^{\alpha }\) with fixed \(\alpha <1/k^{2}\). Every prime \(p_i\asymp v_h^{1/k}\asymp n^{1/k}\),
+since the spread is \(o(n^{1/k})\). Actual cyclotomic decomposition \(a^{m}-1=\prod _{d\mid m}\Phi _{d}(a)\);
+factors positive for a large and pairwise coprime by squarefreeness of \(v_{h}\) (no assertion arbitrary
+cyclotomic values coprime absent guard). Factor a−1 is product of s actual primes, compare asymptotic
+sizes \(a-1\approx n^{1/m}\), product \(\approx n^{s/k}\) → \(s=k/m\) integer, for large n. Thus
+\(m\mid k\) and each \(\Phi _{d}(a)\) has exactly \(s\varphi (d)\) of actual primes by degree and
+positive leading coefficient. This argument uses fixed m,k as n grows, NOT varying exponent with
+bounded base.
 
-Choose any actual prime p0, δ\_i=p\_i−p0 integer,
-\textbar δ\_i\textbar≤n\^{}α. Define monic
-P(T)=∏\emph{\{p\_i\textbar a−1\}(T+δ\_i), degree s, so a=P(p0)+1. For
-each d\textgreater1\textbar m, define
-Q\_d(T)=∏}\{p\_i\textbar Φ\_d(a)\}(T+δ\_i), degree sφ(d). Then
-Q\_d(p0)=Φ\_d(P(p0)+1) exactly. Both integer polynomials degree sφ(d)≤k;
-their coefficients have absolute values
-O((1+n\textsuperscript{α)}k)=o(p0), because each is fixed integer
-polynomial of total degree≤k in the δ's; here m,k fixed, αk\textless1/k.
-Difference polynomial evaluated at p0 zero implies all coefficients zero
-by reduction mod p0 then divide, exactly as Section 2. Hence
-Q\_d(T)=Φ\_d(P(T)+1) as integer polynomials. If m≥3 choose
-d=m\textgreater2. RHS has NO real root because Φ\_m has no real
-primitive mth root (±1 only for m1,2), P(T)+1 real for real T, whereas
-LHS has real roots (indeed all integer), contradiction for all
-sufficiently large n.~If m=2, d=2 yields Q\_2=P+2. At T=−δ root of P,
-Q\_2=2, but all δ\_i even (all primes odd) so product of s even integer
-differences divisible 2\^{}s. For s≥2 impossible; s=1 is k=2, actual
-twin primes factors a−1,a+1. Thus on matching fixed power class, any
-tight higher-prime shape excluded (m≥3 all k≥2, m=2 all k≥3). This does
-not forbid arbitrary wide factors or force n onto a power ray. The
-accompanying controls include an actual cube with wide composite
-factors, and a square with the permitted twin-prime boundary. No use of
-old literal-prime cyclotomic exclusion for this new result.
+Choose any actual prime \(p_0\). Put \(\delta_i=p_i-p_0\in\mathbb Z\), so \(|\delta_i|\le n^\alpha\).
+Define monic \(P(T)=\prod_{p_i\mid a-1}(T+\delta_i)\) of degree \(s\), so \(a=P(p_0)+1\). For each
+\(d>1\) dividing \(m\), define \(Q_d(T)=\prod_{p_i\mid \Phi_d(a)}(T+\delta_i)\) of degree \(s\varphi(d)\).
+Then \(Q_{d}(p_{0})=\Phi _{d}(P(p_{0})+1)\) exactly. Both integer polynomials degree \(s\varphi (d)\le k\);
+their coefficients have absolute values \(O((1+n^\alpha)^k)=o(p_0)\), because each is fixed integer
+polynomial of total degree \(\le k\) in the \(\delta_i\); here m,k fixed, \(\alpha k<1/k\). Difference
+polynomial evaluated at \(p_{0}\) zero implies all coefficients zero by reduction mod \(p_{0}\) then
+divide, exactly as Section 2. Hence \(Q_{d}(T)=\Phi _{d}(P(T)+1)\) as integer polynomials. If \(m\ge 3\)
+choose \(d=m>2\). RHS has no real root because \(\Phi _{m}\) has no real primitive mth root (±1 only
+for \(m=1,2\)), \(P(T)+1\) real for real T, whereas LHS has real roots (indeed all integer), contradiction
+for all sufficiently large n. If \(m=2\), \(d=2\) yields \(Q_{2}=P+2\). At \(T=-\delta\) root of
+P, \(Q_{2}=2\), but all \(\delta_{i}\) even (all primes odd) so product of s even integer differences
+divisible \(2^{s}\). For \(s\ge 2\) impossible; \(s=1\) is \(k=2\), actual twin primes factors \(a-1,a+1\).
+Thus on matching fixed power class, any tight higher-prime shape excluded (\(m\ge 3\) all \(k\ge 2\),
+\(m=2\) all \(k\ge 3\)). This does not forbid arbitrary wide factors or force n onto a power ray.
+The accompanying controls include an actual cube with wide composite factors, and a square with the
+permitted twin-prime boundary. No use of old literal-prime cyclotomic exclusion for this new result.
 
 \section{4. Scope and reproducible
 checks}\label{scope-and-reproducible-checks}

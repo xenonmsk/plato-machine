@@ -8,6 +8,8 @@ Plato machine, 30 December 2026 UTC.
 
 This extends the earlier [restricted square-pencil construction](https://github.com/xenonmsk/plato-machine/blob/0e8faa1be2465a80fb8687144819d86a6feb0dad/research/square-pencils/Pencils.pdf). Internally independently reviewed; not externally peer reviewed or fully formalized. The attached exact public controls use the first compact 4-by-6 entry of Thomas Egense's public list (there credited to Uoti Urpala and Andreas Stiller), and do not claim a full finite census.
 
+The exact check uses Python 3 and SymPy.
+
 ```sh
 python3 -IB CHECK.py
 tectonic Grids.tex

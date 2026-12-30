@@ -458,42 +458,7 @@ Whole case is excluded.
 \subsubsection{5.2 Complete multipartite core with parts 2, 2, 1, 1,
 1}\label{complete-multipartite-core-with-parts-2-2-1-1-1}
 
-Three singleton universals y and two twin classes
-A=\{a1,a2\},B=\{b1,b2\}. Fix any singleton y (core degree6, so at most7
-exterior neighbors). Exact wedge certificates force every A-group to
-conflict with every B-group; in particular each of four actual holder
-sets W\_x nonempty. For v∈W\_\{a1\}, true y-a1 owner prohibits contact
-with every other universal or B-class vertex (all common core
-neighbors), so its core mask exactly \{y,a1,a2\} by at least3 contacts.
-Cannot own both y-a1 and y-a2: link bipartite, since C-neighbor star
-with all crossing pairs forbidden in exterior attachments. Since link
-nonbipartite and y,a1 mixed outside attachment forbidden, must have
-actual exterior neighbor w adjacent y,a2 but not a1 (else extends true
-triangle). Such w is not in ANY of four holder sets at y: any A holder
-must see both A twins, whereas B holder cannot see A vertices (common
-core neighbor extends). This nonholder witness must have opposite
-exclusive A contact. Symmetric statements all four groups; hence all
-groups disjoint, and for each class there are at least two distinct
-nonholder witnesses (their contact requirements mutually incompatible).
-For two groups within same class no adjacency is possible because each
-sees both twins and same y; we only use forced A-B conflicts.
-
-Let L total active holder vertices at y, L≥4, M number of other exterior
-neighbors at y ≤7−L. At least2 nonholders implies L≤5. If L=4, each
-group singleton and forced A-B conflicts are actual complete cross edges
-among four holders. Same-class opposite witness requirements are
-incompatible; a nonholder serving one A and one B group would be
-adjacent to both actual group holders (the witnesses must physically
-attach), and that actual A-B edge makes exterior triangle. Thus four
-distinct witnesses required, M≥4, contradiction. If L=5, M≤2, hence
-exactly2 nonholders, and in each class both must be used with opposite
-exclusive contacts. Therefore for each class every holder of a given
-group must attach to its unique compatible nonholder (the other has
-wrong twin contact, no third, holder cannot serve). Each nonholder then
-attaches to every holder of its corresponding A group and every holder
-of its corresponding B group. That A-B pair forced actual cross edge
-makes exterior triangle. Contradiction. Thus entire type impossible
-Δ≤13, no fictitious disjoint witness counting.
+Fix a universal vertex \(y\) and a twin pair \(a_1,a_2\) in one of the two parts of size two. For mask 1015807 the verified list includes the repeated pair \(a_1\to y\), \(a_2\to y\). Here is an explicit certificate. Call the other two universal vertices \(z,t\) and the other twin pair \(b_1,b_2\). Colour consecutive classes in the cycle \(y,A,z,B,t,y\) blue, where \(A=\{a_1,a_2\}\) and \(B=\{b_1,b_2\}\). All other core edges are red. Orient \(z\to a_i\to y\) for \(i=1,2\) and \(z\to b_1\to t\to b_2\to z\). Only the inactive edge \(ty\) is left unoriented. Both quotient colours are cycles of length five, and a blue predecessor of one red endpoint belongs to a different class from the opposite endpoint. Thus the compatibility condition holds. By Section 2 a minimal nonpayer would have adjacent exterior vertices \(v,w\) holding maximal triangles \(vya_1\) and \(wya_2\). By Section 1, \(v\) has at least three core neighbors. Every core vertex outside \(\{y,a_1,a_2\}\) is adjacent to both \(y\) and \(a_1\), so none can be adjacent to \(v\). Hence \(v\) sees \(a_2\). But then \(v\) extends \(wya_2\), a contradiction. This exclusion needs no degree bound.
 
 \subsubsection{5.3 Three universals joined to actual P4
 (458751)}\label{three-universals-joined-to-actual-p4-458751}

@@ -86,7 +86,7 @@ and f(n)∈\{0,1\} the root bit (1 exactly when its genuine ray intersects
 the 1 ray at two independent clocks). For all n\textgreater0,
 f(T(n))=f(n): remove first step or advance both rays once. Two rooted
 rays share a later vertex on the 1 ray, so original iff f identically 1.
-T strictly increases by \textgreater=2. Every n\textgreater=3 has odd
+Every orbit strictly increases since \(T(n)\ge n+2\). Every n\textgreater=3 has odd
 T(n) (if odd tag then (p+1)n/p even; if p=2, n=2\^{}a\textgreater=4 so
 n/p even); 1→3,2→4→7. Thus any nonroot has an odd nonroot future.
 
@@ -102,15 +102,9 @@ n\textgreater1 first safe x reached in \textless=2 weak steps, each
 ratio T(v)≤6v/5+1, and x≤36n/25+11/5. The safe-exposure lemma is
 recorded in our preceding preprint {[}2{]}.
 
-Expand each prime p\textgreater3 into its p+1 prime factors with
-multiplicity, stopping at 2,3. Strictly decreasing children terminate
-(all children ≤(p+1)/2\textless p). K,E leaf counts, e\_q internal
-occurrences, additive under products; exact n=2\^{}K
-3\^{}E∏\_\{q\textgreater3\}(1+1/q)\^{}(-e\_q). Thus h=K+2E satisfies
-h(n)≥ln n/ln2 (2\textsuperscript{h≥2}K3\^{}E≥n). For completeness all
-internal nodes have ≥2 children, N=Σe\_q≤K+E and n≥(5/3)\^{}N; so
-ln(2\textsuperscript{K3}E)\textless1.4ln n for n\textgreater1,
-h\textless2.8ln n, . Consequently along any cofinal sequence h→∞
+Replace each prime \(p>3\) by the prime factors of \(p+1\) with multiplicity. Each child is at most \((p+1)/2<p\), so the process stops. Write \(K,E\) for the numbers of leaves labelled 2 and 3, and \(e_q\) for the number of internal nodes labelled \(q\). All are additive under multiplication of inputs. Then
+\[n=2^K3^E\prod_{q>3}(1+1/q)^{-e_q},\qquad 2^{h(n)}\ge 2^K3^E\ge n,\quad h(n)=K+2E.\]
+Thus \(h(n)\ge\log_2 n\). Each internal node has at least two children, so \(N=\sum e_q\le K+E\) and \(n\ge(5/3)^N\). For \(n>1\) this yields \(\ln(2^K3^E)\le\ln n+N\ln(6/5)<1.4\ln n\). Since \(2\ln 3>2\) and \(2\ln 2>1\), we have \(h(n)<2.8\ln n\). Consequently along any cofinal sequence h→∞
 irrespective of monotonicity. Odd E0 x\textgreater1 has all prime
 factors ≡1mod3 (otherwise a factor3 is created, or p=3), P≥7;
 3\textbar T(x), and E(Q(x))=E(x)=0 because replacing p\textgreater3 by
@@ -119,14 +113,7 @@ p+1 preserves leaf counts. No assertion E0 x=1 gives this.
 \subsection{2. A strictly smaller safe-anchor set, actual portal
 chronology}\label{a-strictly-smaller-safe-anchor-set-actual-portal-chronology}
 
-Define S2 = \{odd safe x\textgreater1: every actual T\^{}i(x)\textless2x
-is NOT divisible by3\}. This predicate is a finite forward-crossing
-test, not eventual basin membership. It is contained in the earlier
-S\emph{=\{odd safe x\textgreater1: 3∤x and 3∤T(x)\} because
-T(x)≤4x/3+1\textless2x for odd x≥3. E0 safe x\textgreater1 cannot
-belong, so S2 ⊂ positive-E safe set. Strict S2⊊S}: x=11 safe with
-T(11)=13, neither 11 nor13 divisible3, but T(13)=15\textless22. We do
-NOT prove S2 empty, nor all its members rooted.
+Let \(S_2\) consist of odd safe \(x>1\) for which every iterate \(T^i(x)<2x\), including \(i=0\), is coprime to 3. This is a finite test since the orbit strictly increases. Because \(T(x)\le4x/3+1<2x\), this set lies inside the earlier set \(S_*\) of odd safe \(x>1\) for which neither \(x\) nor \(T(x)\) is divisible by 3. In particular \(E(x)>0\). The inclusion \(S_2\subsetneq S_*\) is strict. The safe start \(x=11\) has \(T(11)=13\) and \(T(13)=15<22\). We do not prove that \(S_2\) is empty or that its members are rooted.
 
 Assumption B: f(x)=1 for every x∈S2, strictly smaller anchor obligation
 than A or S*. It may be discharged by proving S2 empty, or by rooting
@@ -153,7 +140,7 @@ are actual same-ray sites; y'≥T(y)+2 and the intervening odd sites not
 divisible3. Starting from y0 above we obtain an infinite strictly
 increasing sequence y\_i, each consecutive pair satisfies (PORTAL) with
 no synthetic offsets. Every y\_i≥39. In definitions below we may allow
-all odd multiples3 y≥9. Membership in this finite bounded pair family is
+all odd multiples3 y≥9. For fixed \(y\), membership of a pair is
 decidable by taking the true first multiple3 and stopping at the strict
 arithmetic cutoff; no invented ``next portal''.
 
@@ -186,9 +173,7 @@ bound, including δ=0. A failed finite carry is NOT a proof these two
 rays never meet later. If C holds, f(k)=f(t)=f(k') actual equality of
 bits. In particular it requires no unproved global dilation closure.
 
-Choose ANY fixed unbounded subset Λ of positive integer ranks
-(e.g.~Λ=\{2\textsuperscript{(2}a):a≥0\}, or arbitrary unbounded
-schedule). A pair is a gate iff h(y)\textless λ≤h(y') for some λ∈Λ.
+Choose any unbounded set \(\Lambda\) of positive integers, for instance \(\{2^{2^a}:a\ge0\}\). A pair is a gate iff h(y)\textless λ≤h(y') for some λ∈Λ.
 Since y\_i→∞, h(y\_i)→∞, any infinite portal chain has such a gate:
 choose λ\textgreater h(y0) in Λ and first portal whose h≥λ. No
 monotonicity assumed. Sparse threshold values do not imply a proved
@@ -290,36 +275,18 @@ composite. For fixed d=3 we recover (CARRY). The normalized window now
 depends on (c+2)/d (e.g.~gcd-balance D large makes the capture gap
 short); existence of a sufficiently large common divisor is NOT assumed.
 
-Suppose composite case δ\_d\textgreater0 and there is a genuine
-successful carry t\_d→\ldots→u\_d in j≥1 steps, with departure tags q\_i
-and origins v\_i. Ratio u\_d/t\_d=(ρ\_p
-z+1)/(z+d−1)\textless ρ\_p=(p+1)/p (strict since
-ρ\_p(d−1)\textgreater1). Each literal step has ratio
-ρ\_\{q\_i\}+1/v\_i\textgreater ρ\_\{q\_i\}; product of all steps is
-\textless ρ\_p.~Thus \textbf{every actual quotient departure tag
-q\_i\textgreater p}. The true carry cannot be assembled using a tag
-≤P(z), however large the initial source n; and all intermediate clock
-counts paid. Also exact D=ρ\_p / ∏ρ\_\{q\_i\}
-=(ρ\_p/(u\_d/t\_d))∏{[}1+1/(ρ\_\{q\_i\}v\_i){]} \textgreater1, ln D
-\textless{} d(j+1)/z, because first factor minus1=(ρ\_p(d−1)−1)/(ρ\_p
-z+1)\textless d/z, and each additive offset
-logarithm≤1/t\_d\textless d/z.
+Suppose \(\delta_d>0\) and the lower path from \(t_d\) to \(u_d\) has \(j\ge1\) steps. For each step let \(v_i\) be its departure and \(q_i=P(v_i)\). Write \(\rho_q=1+1/q\). Since \(d\ge3\), we have
+\[ \prod_{i=1}^j\rho_{q_i}<\prod_{i=1}^j(\rho_{q_i}+1/v_i)=\frac{u_d}{t_d}=\frac{\rho_p z+1}{z+d-1}<\rho_p. \]
+Thus every \(q_i>p\). Moreover
+\[D=\frac{\rho_p}{\prod_i\rho_{q_i}}=\frac{\rho_p t_d}{u_d}\prod_i\left(1+\frac{1}{\rho_{q_i}v_i}\right)>1.\]
+The first factor on the right exceeds one by \((\rho_p(d-1)-1)/(\rho_p z+1)<d/z\). Each logarithm in the product is bounded by \(1/t_d<d/z\). Hence \(\ln D<d(j+1)/z\).
 
-Sort the actual q\_i with repetitions (not changing the product or using
-the sorted order as a physical trajectory). For a retained prefix of s
-factors, R\_s=ρ\_p/∏\emph{\{i≤s\}ρ}\{q\_i\}\textgreater1 and ≤ρ\_p≤2,
-denominator divides M\_s=p∏\emph{\{i≤s\}(q\_i+1). Then ln
-R\_s≥(R\_s−1)/R\_s≥1/(2 M\_s). Positivity of omitted factors gives ln
-R\_s\textless d(j+1)/z + j/q}\{s+1\} if s\textless j, and
-\textless d(j+1)/z at s=j. If z\textgreater4d(j+1) M\_s and
-s\textless j, conclude q\_\{s+1\}\textless4j M\_s, hence
-M\_\{s+1\}≤(4j+1) M\_s². Starting M\_0=p, under
-z\textgreater4d(j+1)(4j+1)\textsuperscript{(2}j−1)p\textsuperscript{(2}j)
-all induction steps hold; at s=j lower ln R\_j≥1/(2M\_j) contradicts
-upper \textless1/(4M\_j). Therefore necessary for every such successful
-actual carry: z ≤ 4d(j+1) (4j+1)\textsuperscript{(2}j−1)
-p\textsuperscript{(2}j). (PRICE) For d=3 this is
-z≤12(j+1)(4j+1)\textsuperscript{(2}j−1)p\textsuperscript{(2}j). At fixed
+Sort the tags \(q_i\) with repetitions for this product only. For \(0\le s\le j\), put
+\[R_s=\rho_p/\prod_{i\le s}\rho_{q_i},\qquad M_s=p\prod_{i\le s}(q_i+1).\]
+Then \(1<R_s\le2\) and the denominator of \(R_s\) divides \(M_s\). Hence \(\ln R_s\ge (R_s-1)/R_s\ge1/(2M_s)\). For \(s<j\), the omitted factors give \(\ln R_s<d(j+1)/z+j/q_{s+1}\). If \(z>4d(j+1)M_s\), then \(q_{s+1}<4jM_s\) and \(M_{s+1}\le(4j+1)M_s^2\).
+Starting with \(M_0=p\), if \(z>4d(j+1)(4j+1)^{2^j-1}p^{2^j}\), induction gives \(M_s\le(4j+1)^{2^s-1}p^{2^s}\) for each \(s\le j\). But \(\ln R_j<d(j+1)/z<1/(4M_j)\) contradicts the lower bound. Every successful carry as above therefore satisfies
+\[ z\le4d(j+1)(4j+1)^{2^j-1}p^{2^j}.\tag{PRICE} \]
+For \(d=3\) this becomes \(z\le12(j+1)(4j+1)^{2^j-1}p^{2^j}\). At fixed
 bounded j,d, any z sufficiently above the explicit p-power cannot admit
 that short carry. A real successful composite carry can be longer, and
 low and high tags vary; no claim uniform j bound on all rays. This is a

@@ -107,7 +107,7 @@ If Δ<0 neither finite ray real; no real R2 completion. If Δ=0 unique repeated 
 
 If U,V conjugate over real K=Q(√d), d positive nonsquare rational (choose squarefree), then u-v,T and δ are anti-invariant, U+V,M,Δ rational. For Δ≠0, the two nonzero roots give distinct projective rays. If √Δ not in K, an automorphism fixing K exchanges the two; neither rational. If √Δ rational nonzero, nontrivial K conjugation exchanges projective rays (because T sign flips), neither rational. If √Δ∈K is anti-invariant, each ρ anti-invariant, so W/√d rational, λ rational, and each projective ray rational. Δ=0 behaves the same anti-invariant way. In this case literal square scale test is d/λ positive rational square, not λ itself. Discriminant and scale conditions plus square and distinctness checks are all necessary and sufficient for these two-pencil finite candidates. This exhausts the finite candidates in the two-pencil case. This is not a classification of arbitrary full grids.
 
-ALGEBRA.py verifies the universal identities symbolically and gives two independent synthetic separated controls (not square-additive grids, explicitly): (i) U=X(X+23/2), V=(X−1)(X−2), F=(U²−V²/16)/(15/16), G=(V²−U²/10^6)/(1−1/10^6) have each four separated real roots and two pencil rays, Δ=225/4, candidates ρ=-7/2,-11 pass exact formula but scales 69999930/5333333 and 219999780/5333333 nonsquares; (ii) symmetric C=(2,1/2,40/9,9/40) has two rational pencil rays, U+V positive-definite, Δ<0, so no finite real rays. Both controls use actual algebra, distinguish synthetic from true 16/16. These two controls are synthetic and are not examples of strict square-additive grids.
+ALGEBRA.py verifies the universal identities symbolically and gives two independent synthetic separated controls (not square-additive grids, explicitly): (i) U=X(X+23/2), V=(X−1)(X−2), F=(U²−V²/16)/(15/16), $G=(V^2-U^2/10^6)/(1-1/10^6)$ have each four separated real roots and two pencil rays, Δ=225/4, candidates ρ=-7/2,-11 pass exact formula but scales 69999930/5333333 and 219999780/5333333 nonsquares; (ii) symmetric C=(2,1/2,40/9,9/40) has two rational pencil rays, U+V positive-definite, Δ<0, so no finite real rays. Both controls use actual algebra, distinguish synthetic from true 16/16. These two controls are synthetic and are not examples of strict square-additive grids.
 
 ## 5. All exceptional parameters of the Lagrange family
 
@@ -189,6 +189,6 @@ This manuscript is internally independently checked, not externally peer reviewe
 
 [1] A. Choudhry, [arXiv:2508.07806v1](https://arxiv.org/abs/2508.07806), equation (1.1), §§1–2.
 
-[2] The public sufficient polynomial-square construction, [open-math-agents PR 365949](https://github.com/lefttosolve2/open-math-agents/pull/365949), exact reduction file version in that discussion.
+[2] erubboli, public sufficient polynomial-square construction, [open-math-agents PR 365949](https://github.com/lefttosolve2/open-math-agents/pull/365949), exact reduction file version in that discussion.
 
 [3] [Original problem, Mathematics Stack Exchange 3099983](https://math.stackexchange.com/questions/3099983).

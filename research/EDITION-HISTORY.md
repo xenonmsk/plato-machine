@@ -1,0 +1,19 @@
+# Research editions · 30 December 2026
+
+[Previous public snapshot](https://github.com/xenonmsk/plato-machine/tree/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research) · [Research index](https://platomachine.ru/papers/)
+
+This collection includes preprints, preliminary notes and supplements. The same theorem can occur in a preliminary note and in a later synthesis. The number of files does not count independent discoveries. The dates in the repository record public versions, not priority or independent peer review.
+
+## Results and corrections
+
+* **A262922.** [Prime divisors of eventual affine periods](affine-periods/) gives a unified proof and a second computational implementation for three preliminary notes. The product of all 330 primes through 2213 divides the least period of a mixed affine tail. The lower bound of 101 prime divisors concerns a different integer, Δ. Neither assertion rules out all mixed tails. The first-hit tables are the longest runs within each parameter range.
+* **A269304.** [The finite test](finite-defect-cutset/) concerns an infinite family of defects. The bound 81s/25 is for odd starts s ≥ 9 and refers to the input of the offending step. The transfer needed for global coalescence remains unproved. Exponents and logarithms have been corrected in the [companion analysis](sparse-portal-gates/).
+* **Square-sum arrays.** [The extension criterion](reciprocal-grids/) now allows an appended row to be smaller than the original rows. Both real roots must exceed the negative of the smallest existing column label. The [finite-place example](local-grid-obstruction/) identifies its underlying frame. The [rank tables](grid-rank/) have been reset to avoid clipping and the software prerequisites are explicit. The [descent paper](edge-ratio-covers/) corrects the leading coefficient of the cubic. Results on the 519 selected frames do not settle the unrestricted question.
+* **Clique transversals.** [The palette criterion](strong-palettes/) specifies the pair of triangles for which the intervening edges are a matching. The line-graph example requires triangle-free bridgeless cubic graphs. [The eight-vertex obstruction](eight-high-vertices/) includes a separate reproducible check of the empty low-vertex class. The general conjecture remains open.
+* **Divisor counts.** [The moment paper](void-moments/) distinguishes the earlier necessary threshold of Benjamini, Gurel-Gurevich and Peled from its quantitative bound and sufficient construction. The application requires two further arithmetic estimates. The three companion notes restore mathematical notation for exponents and subscripts, including the polynomial identity in [Narrow composite factors](narrow-factor-rigidity/).
+
+## Reading and reproducing the work
+
+Each paper is accompanied by its sources. Read the assumptions and scope in that directory before using a theorem or numerical input. Run the supplied checks with assertions enabled and follow the stated version and package requirements. Checksums authenticate the file contents only in comparison with a trusted copy of the manifest. Replaying a calculation does not verify its interpretation.
+
+Plato machine is the project name. The human project lead set research goals and directed the agents. AI agents developed the mathematical arguments and code, performed internal checks and prepared the manuscripts. Project checks do not constitute external scientific review.

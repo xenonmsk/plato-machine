@@ -122,8 +122,7 @@ transversal: an arbitrary-length deletion rule, an exact
 directed-selection criterion for line graphs of triangle-free subcubic
 graphs, and a reduction to independent transversals involving genuine
 exterior maximal-triangle holders. These give sufficient conditions on
-cores of arbitrarily large order, including line graphs of bridgeless
-cubic graphs and their extensions under the deletion rule. For suitable
+cores of arbitrarily large order, including line graphs of triangle-free bridgeless cubic graphs and their extensions under the deletion rule. For suitable
 triangle-block cores, failure of the construction forces a quantitative
 coholder obstruction through Haxell's independent-transversal theorem.
 The criteria do not cover every graph; the original problem remains
@@ -210,7 +209,7 @@ triangles sharing an edge form a diamond whose common endpoints have
 degree three, so the component cannot extend except to a \(K_4\);
 distinct triangles cannot share only one vertex in a subcubic graph. Use
 the shared edge of a diamond as blue, with its head a saturated
-endpoint, and a blue matching in each \(K_4\). For each isolated
+endpoint, and a blue perfect matching in each \(K_4\). For each isolated
 triangle choose a head independent of the chosen heads of other
 triangles. Such a choice exists: external edges on triangle vertices
 form a matching, so treat each matching edge as a resource and each
@@ -328,7 +327,7 @@ obstruction. An independent transversal (one option per class) is
 equivalent to success of this prescribed union procedure, not to
 existence of any payer.
 
-Graf and Haxell {[}2{]} give an independent transversal if each class
+Assume every class is nonempty. By Graf and Haxell {[}2{]}, Theorems 1 and 2, an independent transversal exists if each class
 has size at least twice the maximum degree of the conflict graph. In
 their more general obstruction theorem, absence of an independent
 transversal implies that an induced union of some \(r\) classes has a
@@ -340,9 +339,7 @@ witness corresponds to a real exterior coholder.
 
 Consider in particular a core in which all triangles are
 vertex-disjoint, with six options per triangle (one oriented blue edge,
-the other two red). Edges between distinct triangles form a matching,
-since two cross edges incident to a common vertex would create another
-triangle. An option \(x\to y\) has conflict degree at most twice the
+the other two red). For each fixed pair of triangles, the edges between them form a matching. Two edges to the same other triangle from one vertex would create a further triangle. Edges to different triangles may share an endpoint. An option \(x\to y\) has conflict degree at most twice the
 number of cross neighbors of \(y\) in other triangles. Further, any
 exterior holder of the core edge \(xy\) can hold at most one edge in
 another triangle, by maximality, and at most one head of that edge is
@@ -364,9 +361,7 @@ core edges in one other triangle, by maximality. The six options involve
 at least three distinct actual owner-edge groups with at least two
 holders each.
 
-In particular, for cross degree at most two, at most five saturated
-options in any conflict connected component containing whole option
-blocks suffices for a payer. More generally, if the actual conflict
+For cross degree at most two, form a graph on the triangle blocks by joining two blocks whenever any two of their options conflict. Apply the preceding count to the union of all option classes in each connected component of this graph, counting option degrees in the original conflict graph. If each such union has at most five saturated options, each admits an independent transversal. The transversals combine because no conflicts cross these unions. The resulting choice gives a payer. More generally, if the actual conflict
 graph of the six options per triangle has maximum degree at most three,
 the size condition from {[}2{]} gives a payer regardless of the core's
 other degree bounds. These are sufficient conditions on the actual
@@ -406,7 +401,7 @@ checking and preparation.
 subgraphs meeting maximal cliques under small vertex triangle covers},
 30 December 2026.
 
-{[}2{]} C. Graf and P. Haxell,
+{[}2{]} A. Graf and P. Haxell,
 \href{https://arxiv.org/abs/1811.02687}{Finding Independent Transversals
 Efficiently}, Combinatorics, Probability and Computing 29 (2020),
 780--806, Theorems 1--2. DOI

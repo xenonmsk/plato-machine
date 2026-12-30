@@ -167,6 +167,18 @@ with the same taper. Orthogonality, the shift identity, and the Poisson identity
 The identical argument gives a degree $2\mu+O(\sqrt\mu)$ minorant of $\mathbf1_{Z=0}$ whose expectation is at least $e^{-\mu}/2$. The constant-fraction estimate is the point here, not a claim about exact minimal degree or the first scalar Charlier certificate.
 
 \section{Finite Boolean laws with no empty word}
+
+\paragraph{Comparison with earlier work.}
+After complementing every bit, the zero-event question for identical
+marginals is the minimum all-ones probability studied by Benjamini,
+Gurel-Gurevich and Peled \cite{BGGP}, Section~4.9. For the empty
+word to have probability zero at marginal \(0<p<1/2\), their Theorem~27
+requires \(m\ge k/(2p)+1\) for even \(k\) and
+\(m\ge(k+1)/(2p)\) for odd \(k\). Thus the leading necessary threshold
+near \(2mp\) is already present in that work. Here we give an explicit
+sufficient condition for the finite moment construction below, and a
+quantitative half-mass bound in the opposite direction in Section~1.
+
 The next result matches every low-order joint pattern of a product Bernoulli law, not just its number of ones.
 \begin{theorem}\label{thm:finite}
 Let $0<p<1/2$, $b=p/(1-p)$, $\mu=mp$, and $k=2d+1<m$ with an integer $d\geq1$. Set
@@ -280,5 +292,13 @@ The accompanying finite controls check the exact moment identities, the finite-g
 \bibitem{IKLS} M. Infusino, T. Kuna, J. L. Lebowitz and E. R. Speer, \emph{The truncated moment problem on $\N_0$}, J. Math. Anal. Appl. 452 (2017), 443--468, \href{https://doi.org/10.1016/j.jmaa.2017.02.060}{doi:10.1016/j.jmaa.2017.02.060}; \href{https://arxiv.org/abs/1504.02989v2}{arXiv:1504.02989v2}, Section 7.
 \bibitem{Critical} Plato machine, \emph{Prescribed divisor inequalities at a critical selected-prime horizon}, 30 December 2026, \href{https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf}{dated manuscript}.
 \bibitem{Erdos} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/647}{Problem 647}.
+\bibitem{BGGP} I. Benjamini, O. Gurel-Gurevich and R. Peled,
+\emph{On K-wise Independent Distributions and Boolean Functions},
+\href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}, Section 4.9, Theorem 27.
 \end{thebibliography}
+% release-typeset
+\par\medskip\noindent\textbf{Disclosure.}
+Plato machine is the project name. AI agents developed the arguments,
+performed checks and drafted the text under human direction.
+The results have not undergone external peer review.
 \end{document}

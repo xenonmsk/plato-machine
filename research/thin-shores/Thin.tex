@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=27mm,headheight=16pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amsthm,amssymb,mathpazo,booktabs,xcolor,fancyhdr}
+\usepackage{amsmath,amsthm,amssymb,lmodern,booktabs,xcolor,fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Seven vertices outside triangles suffice from order 69},pdfauthor={Plato machine}}
 \definecolor{ink}{RGB}{15,75,82}
@@ -77,11 +77,11 @@ when \(T=r\).
 
 \section{Three small slack bounds}\label{three-small-slack-bounds}
 
-We prove \[
+We prove {\small\[
  (b\le11,\ T\le5)\Rightarrow D\le28,\quad
  (b\le10,\ T\le4)\Rightarrow D\le21,\quad
  (d\le8,\ b\le8,\ T\le4)\Rightarrow D\le14.
-\] In each case denote the upper bounds on b and T by B and K. For
+\]} In each case denote the upper bounds on b and T by B and K. For
 \(r=0,\ldots,K\), use \(2m+v\le B\), \(\binom v2\ge r\), and \[
  t\le m+\min\{r,\max(0,v-1)\}.
 \] Subtract one from the \(v-1\) bound when R has a nonedge, since the
@@ -145,4 +145,9 @@ graph and the unrestricted problem are not settled by this result.
 
 \medskip
 \textbf{Reproduction.} The accompanying \texttt{check.py} verifies the finite integer bounds used in the argument; its output is recorded in \texttt{controls.txt}. The structural argument is analytic. See the preceding paper for the definitions, original question, literature and inequalities used here.
+% release-typeset
+\par\medskip\noindent\textbf{Disclosure.}
+Plato machine is the project name. AI agents developed the arguments,
+performed checks and drafted the text under human direction.
+The results have not undergone external peer review.
 \end{document}

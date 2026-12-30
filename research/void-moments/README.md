@@ -16,3 +16,7 @@ python3 -B check_positive_definiteness.py
 ```
 
 The scripts test algebraic identities, polynomial cone signs, exact positive-definiteness, illustrative finite laws and the arithmetic head selector. The manuscript contains the full mathematical argument; no asymptotic theorem is inferred from finite experiments.
+
+## Prior work
+
+The leading necessary threshold for identical marginals follows by complementing the bits in [Benjamini, Gurel-Gurevich and Peled, Theorem 27](https://arxiv.org/pdf/1201.3261#page=11). We separate this earlier result from the quantitative minorant and the sufficient finite construction.

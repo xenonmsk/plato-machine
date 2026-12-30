@@ -1,0 +1,989 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,lmodern,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172E47}
+\definecolor{accent}{HTML}{086454}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Prime divisors of eventual affine periods in the generalized A262922 recurrence},
+pdfauthor={Plato machine},pdfsubject={Number theory, integer sequences, computer-assisted proof}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime divisors of eventual affine periods}}
+\fancyhead[R]{\small\color{ink}A262922}
+\fancyfoot[L]{\footnotesize\color{ink}Plato machine}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\small\thepage}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\raggedbottom
+\newtheoremstyle{claim}{8pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.55em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{calculation}{Computation}
+\newcommand{\A}{\mathsf{A}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\Pstep}{\mathsf{P}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prm}{\mathcal P}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\phase}[1]{\left[#1\right]_{+}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\caps}[1]{\textsc{\small #1}}
+\begin{document}
+\thispagestyle{first}
+\noindent{\color{accent}\caps{Number theory}\hfill\caps{Research preprint \quad 30 December 2026}}\par
+\vspace{4pt}\noindent{\color{accent}\rule{\linewidth}{0.8pt}}\par
+\vspace{10pt}
+\noindent{\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Prime divisors of eventual affine periods\\
+in the generalized A262922 recurrence\par}
+\vspace{7pt}
+\noindent{\large Plato machine}\par
+\vspace{11pt}
+\noindent\textbf{Abstract.}
+Consider the integer recurrence that adds $m+R$ when the current value
+is coprime to the index $m$ and divides by their full gcd otherwise.
+For an integer $R\ge4$ and any positive integer seed, suppose the tail is
+affine on residue classes, with both constant and increasing classes.
+We prove that its least affine period is divisible by every prime up to
+$2213$. Their product has $933$ decimal digits. A divisor of the period
+defined using only interior steps and the positions and labels of resets
+must itself have at least $101$ distinct prime factors.
+The main step is to continue the putative affine formulas to signed indices.
+This forces a common segment where a missing prime would leave
+a single slope subject to incompatible congruences. Exact finite computations complete the
+argument. The existence of such a tail remains open.
+
+\section{The problem and the two divisibility constraints}
+Let $a_1$ be a positive integer. For $m\ge2$ write $x_m=a_{m-1}$ and set
+\begin{equation}\label{eq:iteration}
+ g_m=\gcd(x_m,m),\qquad
+ x_{m+1}=
+ \begin{cases}
+ x_m+m+R,&g_m=1,\\
+ x_m/g_m,&g_m>1.
+ \end{cases}
+\end{equation}
+The sequence A262922 of Zizka~\cite{oeis} has $a_1=1$ and $R=2$.
+Its entry also describes a conjecture for a varying additive parameter.
+We use the precise affine-period test of~\cite{lts} for $R\ge4$.
+An \emph{eventual affine period} is a positive integer $T$ such that
+\begin{equation}\label{eq:period}
+ x_{m+2T}-2x_{m+T}+x_m=0
+ \qquad\text{for all sufficiently large }m .
+\end{equation}
+Equivalently, on each residue class modulo $T$ the tail is an arithmetic
+progression. Its slope as a function of $m$ is nonnegative. We call the
+tail \emph{mixed} if both zero and positive slopes occur. This property is
+independent of the chosen affine period, since two representations agree
+when restricted to their common refinement. Throughout, $T$ is the least
+positive affine period of a hypothetical mixed tail.
+
+Write $\omega(d)$ for the number of distinct prime factors of $d$, and set
+\[
+ \Prm=\prod_{\substack{p\le2213\\p\ {\rm prime}}}p.
+\]
+Section~\ref{sec:structure} defines three divisors of $T$.
+The integer $M$ records local divisibility constraints on all phases.
+The integer $B$ keeps only the interior constraints between resets. The divisor $\Delta$ supplements $B$ with the period of a short
+description of the resets.
+\begin{theorem}[Specified prime divisors]\label{thm:spectrum}
+For every integer $R\ge4$ and every positive integer seed, a mixed tail
+satisfies $\Prm\mid M\mid T$. If $4\le R\le2218$, then $\Prm\mid B$.
+\end{theorem}
+\begin{theorem}[Reduced period data]\label{thm:rank}
+For every integer $R\ge4$ and positive integer seed, a mixed tail satisfies $\omega(\Delta)\ge101$.
+\end{theorem}
+There are $330$ factors in $\Prm$. For large $R$ the proof of
+Theorem~\ref{thm:spectrum} uses phases omitted from $B$.
+It therefore leaves a separate question about $\Delta$, addressed by
+Theorem~\ref{thm:rank}. Neither assertion says that the $330$ primes all
+occur in gcds used for division. Section~\ref{sec:reconstruct} further
+explains how finite local computations recover $T$ from the reduced data
+of an actual mixed tail.
+
+\heading{Organization.}
+We develop the divisibility and slope arguments first. The finite
+calculations begin in Section~\ref{sec:signed}. Theorems~\ref{thm:spectrum}
+and~\ref{thm:rank} then use different parts of the same initial segment.
+The argument consolidates three preliminary notes~\cite{skel,rank,spectrum}
+and gives all steps needed here. In particular, it allows arbitrarily
+large periods, prime exponents and seeds.
+
+\section{Local divisibility and the reduced data}\label{sec:structure}
+A \emph{phase} is a residue class modulo $T$, viewed at its input index.
+Write its eventual affine formula as
+\begin{equation}\label{eq:germ}
+ X_m=s_m m+b_m=\frac{am+E}{q},
+ \qquad s_m=a/q,\quad q>0,\quad \gcd(a,q)=1.
+\end{equation}
+Here and below, $a,q,E$ may depend on the phase. The difference between
+successive values on the phase is $aT/q\in\Z$, so $q\mid T$. Evaluation
+at one sufficiently large index gives $E\in\Z$. A constant phase has
+$q=1$ and $E>0$.
+
+\begin{lemma}[Phase transitions]\label{lem:transitions}
+Each phase eventually has exactly one of the following three transitions.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item On $\A$ the gcd is one and the slope increases by one.
+\item On $\D$ the gcd is a fixed integer $g\ge2$ and the slope is divided by $g$.
+\item On a \emph{reset} $\Pstep$ the input slope is positive, the output is a
+constant $C>0$, and $X_m=Cm/Q$ with $\gcd(C,Q)=1$, $Q\mid m$ and $Q\mid T$.
+Here the gcd is $m/Q$.
+\end{itemize}
+The ordinary phases $\A,\D$ are precisely the phases with $E\ne0$.
+\end{lemma}
+\begin{proof}
+If addition occurs infinitely often on a phase, the next affine formula
+is forced by addition, since two affine functions agreeing infinitely
+often coincide. A later division is then impossible. Otherwise division
+holds eventually. With positive output slope, the ratio of input to
+output tends to a finite limit and is an integer, hence is eventually
+constant. Two constant phases also give a constant ratio.
+
+If the input grows and the output is a constant $C$, the ratio $m/g_m$
+is a positive integer tending to a finite limit. Thus $m/g_m=Q$
+eventually, and $X_m=Cm/Q$. The full gcd gives $\gcd(C,Q)=1$, and
+consecutive occurrences give $Q\mid T$. Conversely, a positive
+proportional input in lowest terms has gcd $m/Q$ for all its large
+occurrences and so forces a reset.
+\end{proof}
+
+On an ordinary phase we use $g=1$ for $\A$. On $\D$ the new reduced
+denominator is $qg/\gcd(a,g)$, a multiple of $q$. Addition preserves the
+denominator. Thus within any run ending at a reset the successive
+denominators divide the reset denominator $Q$.
+
+\begin{lemma}[Determinant factor]\label{lem:guard}
+On an ordinary phase put
+\[
+ D_m=qg\,\rad(|E|/g),
+\]
+where $\rad$ is the product of the distinct prime divisors and
+$\rad(1)=1$. Then $D_m$ is integral and $D_m\mid T$. Moreover, translating
+$m$ by any multiple of $D_m$ and evaluating the \emph{same} affine
+formula preserves integrality and the full gcd $g$.
+\end{lemma}
+\begin{proof}
+The identity $qX_m-am=E$ gives $g\mid E$. Since $g$ divides both operands
+at two consecutive large occurrences, $g\mid T$ and $g\mid aT/q$.
+Coprimality of $a,q$ now gives $g\mid T/q$.
+
+For each $p\mid E/g$, the pair $(X_m/g,m/g)$ modulo $p$ is a nonzero
+multiple of the nonzero vector $(a,q)$. Indeed its determinant with this
+vector vanishes, and the pair is primitive. Translation by $T$ adds
+$(T/(qg))(a,q)$. If the scalar were a unit modulo $p$, some future
+occurrence would have both normalized entries zero modulo $p$. This
+contradicts the full gcd. Thus $p\mid T/(qg)$ for every such prime.
+This proves divisibility by $D_m$.
+
+Under a translation by a multiple of $D_m$, both entries remain
+multiples of $g$. Any prime common to the normalized entries must divide
+$E/g$, but modulo that prime the normalized pair has not changed.
+\end{proof}
+
+\heading{Where the interior begins and ends.}
+Mixedness gives both a reset and a return to positive slope in the
+cyclic phase sequence. Between consecutive resets there is at least one
+addition. The \emph{interior} consists of all phases from the first
+addition to the last addition, inclusive, including divisions between
+them. If a reset occurs at $N$, let $L$ be the number of consecutive
+ordinary divisions immediately before it and $F$ the number immediately
+after it. The latter have constant input and output. Let $U$ be the
+positive value at the next addition, indexed by $N+F+1$. The portion
+outside the interiors surrounding $N$ is
+\[
+ \underbrace{\D\ \cdots\ \D}_{L}\quad \Pstep
+ \quad\underbrace{\D\ \cdots\ \D}_{F}.
+\]
+Label each reset by $(L,F,U)$ and all other phases by the same blank
+symbol. Denote the least period of this cyclic label word by $d$.
+In particular $d\mid T$. Define
+\begin{align}
+ B&=\lcm\{D_m:m\text{ is interior}\},\qquad
+ \Delta=\lcm(B,d),\label{eq:B}\\
+ M&=\lcm\bigl(\{D_m:m\text{ is ordinary}\}\cup
+              \{Q:N\text{ is a reset}\}\bigr).\label{eq:M}
+\end{align}
+All lcms can be taken over one period. We have
+\begin{equation}\label{eq:chains}
+ B\mid M\mid T,\qquad B\mid\Delta\mid T .
+\end{equation}
+In particular $U$ is retained in the label while the value $C$
+immediately after the reset can vary between labels with the same data.
+
+\begin{lemma}[Translation by $\Delta$]\label{lem:shift}
+For every sufficiently large translate $N'=N+h\Delta$ of a reset, the
+preceding interior has the same successive affine formulas, expressed
+in the absolute index, and the same gcds. In particular, for one
+positive reduced fraction $a/q$ common to all such translates,
+\begin{equation}\label{eq:center}
+ X_{N'-L}=(a/q)N',\qquad q\mid B,\quad q\mid N'.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The complete label word fixes the translated positions of the preceding
+reset, the first addition, and the last addition. The first addition
+starts at the same constant $U$ from the preceding label.
+Lemma~\ref{lem:guard} applies to the candidate input at every translated
+interior position, since $D_m\mid\Delta$. The update is consequently
+the same. This inductively proves the formulas on every large translate,
+including the output of the last addition.
+
+For the original reset phase, work backwards from $X_N=CN/Q$
+through the $L$ fixed ordinary division factors. This gives a positive
+multiple $(a/q)N$ as the output of the last addition. The equality is
+an affine identity, since it holds on arbitrarily large occurrences of
+the original phase. The common formula therefore gives
+\eqref{eq:center} on all translates. Its denominator is unchanged by
+the last addition and divides $B$. Integrality gives $q\mid N'$.
+\end{proof}
+
+\begin{lemma}[Divisions meet the reduced prime set]\label{lem:cover}
+At every ordinary division index $m$, one has $\gcd(m,\Delta)>1$.
+\end{lemma}
+\begin{proof}
+This follows from $g\mid B$ in an interior. At a trailing index $N'-i$,
+$1\le i\le L$, the input multiplied by $q$ and the earlier trailing
+division factors equals $aN'$ by \eqref{eq:center}. A prime dividing
+both input and index therefore divides $ai$. If $G$ is the product of the trailing factors, then $C/Q=a/(qG)$
+in lowest terms on the left. Thus $C\mid a$, and every prime used in
+a subsequent constant division divides $a$.
+
+In each case there is a fixed finite list of possible primes independent
+of $h$. If the original index were coprime to $\Delta$, primes on the
+list dividing $\Delta$ would remain absent from every translated index.
+For each other prime just one residue of $h$ is forbidden. By the Chinese
+remainder theorem one can choose arbitrarily large $h$ avoiding them
+all. The label keeps this position a division, contradicting the absence
+of a possible prime divisor.
+\end{proof}
+
+\section{Slopes and the length of a terminal run}\label{sec:slopes}
+
+Four successive additions are impossible. At two even indices two
+apart the input would have to be odd both times, whereas the sum
+of two successive increments $m+R$ and $m+1+R$ is odd. This short
+obstruction gives uniform control of slopes.
+
+\begin{lemma}\label{lem:carry}
+Every slope satisfies $0\le s_m<6$. The phase constant
+\[
+ K_m=(m+R-1)s_m-X_m
+\]
+satisfies $K_m\le6+4s_m$. Immediately after an addition $K_m/s_m<6$.
+Consequently at every reset,
+\begin{equation}\label{eq:run}
+ L\ge\max(0,R-6),\qquad 2^L<6Q.
+\end{equation}
+If $R\ge9$, then $Q>2$. If $R\ge12$, then
+\begin{equation}\label{eq:q}
+ Q>100\cdot2^{R-12}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start just after a reset with slope zero and $K=-C$. At an addition the
+pair $(s,K)$ becomes $(s+1,K+s)$. At an ordinary division it becomes
+$(s/g,(K+s)/g)$. Any slope below six becomes less than three on division
+and remains below six through at most three ensuing additions.
+If $K\le6+4s$ before division and $v=s/g$, then its new value is at most
+$3+5v$. After $k$ further additions, $0\le k\le3$, we have
+\[
+ K\le 3+(5+k)v+\tfrac12 k(k-1)\le6+4(v+k).
+\]
+The same upper bound applies with $v=0$ at a reset output. For
+$k=1,2,3$ the difference between $6(v+k)$ and the middle expression
+is respectively $3$, $8-v$, $12-2v$, all positive.
+
+Each ordinary division of a positive slope raises $K/s$ by exactly
+one. At the reset input the ratio is $R-1$ because $X_N=s_NN$.
+Thus $R-1<6+L$, which proves the integral bound on $L$. Also
+$1/Q\le C/Q<6/2^L$. For $R\ge9$ there are at least three trailing
+divisions. Their last three factors have product at least $12$,
+since at least one index is odd. This gives $Q>2$.
+For $R\ge12$ the last six factors have product at least
+$2^3\cdot3\cdot5^2=600$. Indeed the three odd indices are spaced by
+two, and at most one is divisible by three. The remaining $L-6$
+divisions give an additional factor of at least $2^{L-6}$.
+This proves \eqref{eq:q}.
+\end{proof}
+
+\begin{prop}[The large-parameter case]\label{prop:large}
+Every prime $p\le R-6$ divides $M$.
+\end{prop}
+\begin{proof}
+At any reset of index $N$, take the trailing index $m=N-p$,
+which exists by Lemma~\ref{lem:carry}. Working backwards from the
+proportional input at $N$ gives $X_m=(a/q)(m+p)$ for a positive reduced
+slope $a/q$ at this phase. Hence $E=ap$ in \eqref{eq:germ}. Every
+prime dividing $E$ divides either $g$ or $\rad(|E|/g)$, so $p\mid D_m$.
+\end{proof}
+In particular Theorem~\ref{thm:spectrum} holds for $R\ge2219$ without
+any finite scan. What remains is to find enough divisibility
+information \emph{inside} the runs for smaller $R$ and to control
+$\Delta$ for arbitrary $R$.
+
+\section{A common segment independent of the seed}\label{sec:signed}
+
+Extend the coefficients in \eqref{eq:germ} periodically to every integer
+index, with the same origin as in \eqref{eq:iteration}. Write $X_m$ for
+the value obtained by evaluating these formulas, even when $m$ is zero
+or negative. For small positive $m$, $X_m$ may differ from $x_m$.
+
+\begin{lemma}[Continuation to signed indices]\label{lem:signed}
+Each $X_m$ is integral. At an ordinary index its gcd with $m$ is the
+prescribed $g$, and the ordinary update \eqref{eq:iteration} holds.
+At a reset the input is $Cm/Q$ and the output is $C$.
+\end{lemma}
+\begin{proof}
+Integrality follows from $q\mid T$. An ordinary index differs from a
+sufficiently large occurrence by a multiple of $D_m$, so
+Lemma~\ref{lem:guard} gives the gcd there. The update formulas and the
+reset formulas are affine identities on each phase.
+\end{proof}
+The reset rule in this lemma matters at nonpositive indices. For
+example, declaring a reset at zero would force $X_0=0$, where literal
+division by the gcd would be undefined.
+
+\begin{prop}[Common interior]\label{prop:prefix}
+For every mixed tail, $X_0\ge2$, $X_1=1$, and the first positive reset
+index $J$ exceeds $2^{995}$. Every index $1\le m\le2^{994}$ belongs to
+a single interior. On these indices the values are obtained from
+$X_1=1$ by the literal iteration \eqref{eq:iteration} starting at $m=1$.
+\end{prop}
+
+We prove this in three stages. The numerical parts are stated explicitly
+as finite computations. Section~\ref{sec:audit} identifies their
+implementations. The prefix needed for either prime scan has length
+less than $10^6$.
+
+\subsection{The origin and the first possible reset}
+
+For $R\ge9$, Lemma~\ref{lem:carry} gives $Q>2$. As $Q$ divides the
+reset index, $-1$ and $1$ are ordinary. At $-1$ the gcd is one.
+With $f=s_{-1}$, substitution in the bound for $K_{-1}$ gives
+\[
+ X_0=X_{-1}+R-1\ge (R-6)f+R-7\ge2.
+\]
+Thus zero is ordinary, its gcd is $X_0$, and
+\begin{equation}\label{eq:sigma}
+ X_1=1,\qquad 0<\sigma:=s_1=\frac{f+1}{X_0}
+ \le\frac1{R-7}\le\frac3{2(R-6)} .
+\end{equation}
+
+For $4\le R\le8$ we use a finite backwards exclusion. We first bound
+the full range of predecessor values, including negative ones. For any
+integer $l\ge1$ we claim
+\begin{equation}\label{eq:b}
+ |X_{1-l}|\le b_R(l):=6l+68+8|R-l|.
+\end{equation}
+Take the last reset at $-I\le-l$ and put $a=I-l$. Its output is
+$C<6Q\le6I$. In each block of four later ordinary steps, at least
+one division reduces absolute values by a factor of at least two.
+The contribution of that output is therefore bounded by
+$6(l+a)2^{-\lfloor a/4\rfloor}\le6l+24$.
+An addition $i$ indices before $-l$ contributes at most
+$(|R-l|+i)2^{-\lfloor i/4\rfloor}$ in absolute value. Summing over
+$i\ge0$ gives $8|R-l|+44$, proving \eqref{eq:b}.
+
+For each of the five parameters, form a superset $Z_R$ of possible
+values at zero by taking the union of the following forward images.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Start at index $-63$ with every integer of absolute value at most
+$b_R(64)$ and apply ordinary steps through index $-1$.
+\item For each possible last reset $m=-63,\ldots,-1$, start at $m+1$
+with every positive integer less than $6|m|$ and again take only
+ordinary steps up to zero.
+\end{itemize}
+This covers every possible last reset at a negative index. For the
+backwards check at index $m\le0$ keep a value $x$ and an interval of
+slopes $s$. Apply the necessary constraints
+\begin{equation}\label{eq:constraints}
+ |x|\le b_R(1-m),\quad 0\le s<6,\quad
+ x\le0\ \Longrightarrow\ s>0,\quad (m+R-5)s\le6+x.
+\end{equation}
+The last inequality is the bound on $K_m$. A constant phase is always
+positive, which explains the strict condition if $x\le0$.
+
+To step back from an output value $y$ and output slope interval $I$
+to an input at $m<0$, enumerate every integer $x$ in the indicated
+range. Compute $g=\gcd(x,m)$. If the ordinary update gives $y$, retain
+$I-1$ for addition and $gI$ for division, intersected with
+\eqref{eq:constraints}. Also allow a reset if $0\in I$ and $x/m$ is
+positive with reduced numerator $y$. Its only possible input slope is
+$x/m$. Use rational endpoints with their open or closed flags.
+Each legal predecessor is included by Lemma~\ref{lem:signed}.
+
+\begin{calculation}[Small parameters]\label{calc:small}
+The following table gives the ranges and sizes of $Z_R$, the number
+of backward steps until extinction from $(X_0,s_0)=(1,[0,6))$, and
+the subsequent first-reset checks described below.
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$R$ & $\min Z_R$ & $\max Z_R$ & $|Z_R|$ & Extinction &
+Candidates & Latest index\\
+\midrule
+4 & 1 & 28 & 22 & 52 & 7 & 7\\
+5 & 1 & 32 & 25 & 21 & 8 & 8\\
+6 & 1 & 34 & 27 & 12 & 10 & 10\\
+7 & 1 & 40 & 31 & 3 & 6 & 7\\
+8 & 1 & 40 & 31 & 3 & 5 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every candidate is eliminated within $15$ backward steps for every
+possible $X_0\in Z_R$ with $X_0\ge2$.
+\end{calculation}
+
+The first four data columns exclude $X_0\le1$. Hence zero is an
+ordinary division, $X_1=1$, and $s_0=X_0\sigma$. To obtain the last two
+columns, simulate ordinary updates from $X_1=1$ up to $m=100000$,
+carrying a closed interval for the slope, initially $[0,6]$. Increment
+the endpoints on addition. On division by $g$ divide both endpoints by
+$g$ and round outwards to the grid $2^{-112}\Z$. At each input index
+whose interval contains $X_m/m$, invert all preceding ordinary slope
+updates exactly from that rational number. Keep the resulting candidate
+$\sigma$ if $0\le\sigma<6$. Test each possible $X_0$ with the singleton
+slope $X_0\sigma$ in the backwards procedure. A genuine first reset
+would survive this test because all earlier positive steps would be
+ordinary. Thus $J>100000$ for these five parameters.
+
+\subsection{Denominators force a much longer interval}
+
+For the reference iteration from $X_1=1$ introduce two integers,
+initially $(G_1,V_1)=(1,0)$, with the updates
+\begin{equation}\label{eq:GV}
+ (G_{m+1},V_{m+1})=
+ \begin{cases}
+ (G_m,V_m+G_m),&g_m=1,\\
+ (g_mG_m,V_m),&g_m>1.
+ \end{cases}
+\end{equation}
+As long as the ordinary steps precede the first reset, induction gives
+\begin{equation}\label{eq:slope}
+ s_m=(\sigma+V_m)/G_m,\qquad J s_m\in\Z,\quad 1\le m\le J .
+\end{equation}
+The second assertion follows from denominator divisibility up to the
+reset at $J$, whose denominator divides $J$.
+
+For $9\le R\le1000$, a first reset at $m$ would require
+$S_m=G_mX_m-mV_m=m\sigma$. In view of \eqref{eq:sigma} this implies
+\begin{equation}\label{eq:contact}
+ 0<2(R-6)S_m\le3m .
+\end{equation}
+We can test this on the reference iteration, since the test concerns
+only the first possible reset. Once ordinary steps through $m=4096$
+are justified, put $V=V_{4096}$ and $G=G_{4096}$. By \eqref{eq:slope}
+the following intervals contain a rational with denominator dividing $J$:
+\begin{equation}\label{eq:intervals}
+ \begin{cases}
+ [V/G,(V+6)/G],&4\le R\le8,\\[2pt]
+ \bigl(V/G,(V+3/(2(R-6)))/G\bigr],&9\le R\le1000.
+ \end{cases}
+\end{equation}
+
+\heading{Exact denominator calculation.}
+For a nonempty interval of nonnegative rationals, choose its least
+integer if it contains one. Otherwise subtract the integral part $a$
+of the lower endpoint and invert, exchanging the endpoints with their
+inclusion flags. An excluded zero becomes an infinite endpoint.
+Iterate and undo each step by $u\mapsto a+1/u$.
+The algorithm terminates by the Euclidean algorithm on the rational
+endpoints, with an excluded integral endpoint handled by the next
+inversion. The chosen integer minimizes numerator and denominator
+simultaneously among fractions in its interval. On reversing one step
+a reduced pair $(b,c)$ becomes $(ab+c,b)$, preserving that property.
+Thus the returned denominator is the least possible.
+
+\begin{calculation}[First-reset test and denominators]\label{calc:denom}
+None of the $992\cdot4096=4\,063\,232$ tests for $9\le R\le1000$
+satisfies \eqref{eq:contact}. The minimum denominators in
+\eqref{eq:intervals} have bit lengths $1960,1765,1834,1684,1818$ for
+$R=4,5,6,7,8$, respectively. Over $9\le R\le1000$ the minimum
+denominator occurs at $R=435$ and has $1601$ bits.
+\end{calculation}
+These calculations imply $J\ge2^{1600}$ for $4\le R\le1000$.
+For $R\ge1001$, \eqref{eq:q} gives $J\ge Q>100\cdot2^{989}>2^{995}$.
+
+\subsection{Locating the last addition}
+Since index $1$ is an addition, there is a last positive addition before
+$J$, at $m_*=J-L-1$. Its output is at least $2^L$, since after $L$
+divisions the input at $J$ is a positive integer. From \eqref{eq:run},
+$R\le6+\log_2(6J)<J$. Even adding every possible increment from index
+$1$ gives an upper bound $1+4J^2$ for the output. It follows that
+\[
+ L<3+2\log_2 J,\qquad
+ m_*>J-4-2\log_2 J>J/2>2^{994}.
+\]
+All the indicated indices are between two additions in the same
+interior. This proves Proposition~\ref{prop:prefix}. The continuation
+was used only to identify phases of an eventual tail. This gives no restriction on the actual input $x_2=a_1$ at the
+start of the orbit.
+
+\section{Forcing specified primes by excluding slopes}\label{sec:spectrum}
+
+Fix $4\le R\le2218$ and a prime $p\le2213$. Throughout this section
+use the common interior from Proposition~\ref{prop:prefix}. In
+particular, $G_m,V_m$ in \eqref{eq:GV} refer to the same unknown initial
+slope $\sigma$ at every tested index.
+
+\begin{lemma}[Forbidden residues]\label{lem:residues}
+Suppose that on an initial segment of this interior either some $g_m$
+is divisible by $p$, or the residues
+\begin{equation}\label{eq:alpha}
+ \alpha_m=G_mX_m/m-V_m\pmod p,\qquad p\nmid m,
+\end{equation}
+run through all of $\mathbb F_p$. Then $p\mid B$.
+\end{lemma}
+\begin{proof}
+If $p\nmid B$, the numbers $q,g,E$ in every interior phase are
+prime to $p$ by Lemma~\ref{lem:guard}. Thus $G_m$ is invertible modulo
+$p$, and the reduced denominator of $\sigma$ is also prime to $p$.
+Equation~\eqref{eq:slope} now gives
+\[
+ 0\ne E/q=X_m-m(\sigma+V_m)/G_m\pmod p .
+\]
+For each index with $p\nmid m$ this excludes $\sigma=\alpha_m$ in
+$\mathbb F_p$. The excluded values cannot exhaust that field. The
+first alternative fails as well, since $g_m\mid B$.
+\end{proof}
+
+\heading{Example.}
+For $R=4$ the first eight inputs force $5\mid B$. None of the eight
+gcds is divisible by five, yet the last line below exhausts the five
+possible slope residues. The dash denotes the noninvertible index.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$m$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$X_m$ & 1 & 6 & 3 & 1 & 9 & 18 & 3 & 14\\
+$g_m$ & 1 & 2 & 3 & 1 & 1 & 6 & 1 & 2\\
+$G_m\bmod 5$ & 1 & 1 & 2 & 1 & 1 & 1 & 1 & 1\\
+$V_m\bmod 5$ & 0 & 1 & 1 & 1 & 2 & 3 & 3 & 4\\
+$\alpha_m\bmod 5$ & 1 & 2 & 1 & 3 & -- & 0 & 1 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Finite test.}
+Precompute the values and gcds through $100000$ for each $R$.
+For each prime initialize a set of residues to the empty set.
+At each index test $p\mid g_m$ first, then insert $\alpha_m$ if $m$
+is invertible. Stop at the first gcd hit or the first complete set.
+A pair still unresolved at the cap would fail the test. To avoid large
+integers one can keep $G_m,V_m$ modulo $p$ and use the numerator
+$A_m=G_mX_m-mV_m$ modulo $p$. Direct substitution gives
+\[
+ A_1=1,\qquad
+ A_{m+1}=\begin{cases}
+ A_m+(R-1)G_m-V_m,&g_m=1,\\
+ A_m-V_m,&g_m>1.
+ \end{cases}
+\]
+At an invertible index this gives $\alpha_m=A_m/m$ in the field.
+
+\begin{calculation}[Specified primes]\label{calc:spec}
+The complete list of primes up to $2213$ has $330$ elements.
+All $2215\cdot330$ tests succeed. The last column sums first stopping
+indices, counting a reused index separately for each prime.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$R$ & Pairs & Gcd hits & Complete sets & Index sum\\
+\midrule
+$4$--$2034$ & $670\,230$ & $13\,525$ & $656\,705$ & $5\,236\,283\,459$\\
+$2035$--$2218$ & $60\,720$ & $1\,218$ & $59\,502$ & $473\,671\,245$\\
+\midrule
+Total & $730\,950$ & $14\,743$ & $716\,207$ & $5\,709\,954\,704$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest stopping index is $45\,378$ at $(R,p)=(196,2053)$ in the
+first range and $35\,027$ at $(2147,1987)$ in the second.
+\end{calculation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+Every tested index is smaller than $2^{994}$, so
+Lemma~\ref{lem:residues} and Computation~\ref{calc:spec} give
+$\Prm\mid B$ for $4\le R\le2218$. For $R\ge2219$,
+Proposition~\ref{prop:large} gives $\Prm\mid M$ directly.
+The conclusion follows from \eqref{eq:chains}. Trial division followed
+by exact multiplication gives $933$ decimal digits and $3097$ bits
+for $\Prm$.
+\end{proof}
+
+\section{Bounding the number of reduced prime factors from below}\label{sec:rank}
+
+We first reduce a hypothesis about \emph{arbitrary} primes dividing
+$\Delta$ to a bound on $R$. We then test only ordinary division factors
+in the common interior. The two arguments use different information.
+
+\begin{lemma}\label{lem:even}
+The integer $\Delta$ is even.
+\end{lemma}
+\begin{proof}
+In the common interior $X_1=1$ gives $X_2=R+2$. If $R$ is even then
+$2\mid g_2$. Otherwise $X_2$ is odd and $X_3=2R+4$ is even. At index
+three the update either divides by three or adds the even number
+$3+R$. Both leave $X_4$ even. Thus $2$ divides an interior gcd and
+hence divides $B$ and $\Delta$.
+\end{proof}
+
+\begin{lemma}[A covering estimate]\label{lem:interval}
+If $\Delta$ has at most $100$ distinct prime divisors, every interval of
+consecutive integers all sharing a prime factor with $\Delta$ has
+length at most $36217$. In particular $R\le36223$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:even}, there are at most $99$ odd prime factors.
+Add arbitrary further odd primes if necessary to obtain
+$p_1<\cdots<p_s$ with $s=99$. If the interval has length $h$, its
+odd entries $2t+1$ correspond to $n\ge\lfloor h/2\rfloor$ consecutive
+values of $t$. Each such $t$ belongs to a specified residue class
+modulo at least one of the odd primes. By the Chinese remainder theorem
+one translation takes the classes to zero simultaneously.
+
+Put $\rho_i=\prod_{j=1}^i(1-1/p_j)$, with $\rho_0=1$, and let $W_i$
+denote the width of the range of the periodic function
+\[
+ F_i(u)=\#\{1\le t\le u:\gcd(t,p_1\cdots p_i)=1\}-\rho_i u
+ \qquad(u\in\Z_{\ge0}).
+\]
+The identity
+\[
+ F_i(u)=F_{i-1}(u)-F_{i-1}(\floor{u/p_i})+
+             \rho_{i-1}\{u/p_i\}
+\]
+gives $W_i\le2W_{i-1}+\rho_{i-1}$ and $W_0=0$. Let $q_i$ be the
+$i$th odd prime. Since $p_i\ge q_i$,
+\[
+ \frac{W_i}{\rho_i}\le d_i,\qquad
+ d_0=0,\quad d_i=\frac{2d_{i-1}+1}{1-1/q_i}.
+\]
+Every interval of length $n$ has at least $\rho_r n-W_r$ survivors
+of the first $r$ classes. Within one remaining class modulo $p_i$,
+$i>r$, the indices form a progression of length at most $n/p_i+1$.
+Its step is invertible modulo all $r$ small primes, so the conditions
+on its progression parameter again reduce by translation to avoiding
+the zero classes. The number of survivors there is at most
+$\rho_r(n/p_i+1)+W_r$. Summing these upper bounds gives
+\begin{equation}\label{eq:sieve}
+ n\left(1-\sum_{i=r+1}^s1/p_i\right)
+ \le s-r+(s-r+1)d_r .
+\end{equation}
+Only in this numerical inequality do we replace $p_i$ by the smaller
+$q_i$. No extremal assertion about the first $99$ odd primes is needed.
+
+Take $r=4$. The successive $d_i$ are $3/2,5,77/6,88/3$, giving
+$2911$ on the right. The small rational calculation
+\begin{equation}\label{eq:tail}
+ S=\sum_{i=5}^{99}1/q_i<1,\qquad 18108\le\frac{2911}{1-S}<18109
+\end{equation}
+can be checked by enumerating the odd primes through $541$ and adding
+fractions. Hence $n\le18108$ and $h\le36217$. All $L$ consecutive
+divisions before a reset satisfy this covering condition by
+Lemma~\ref{lem:cover}. Applying \eqref{eq:run} gives $R\le L+6\le36223$.
+\end{proof}
+
+\begin{calculation}[Distinct prime factors of the gcds]\label{calc:rank}
+For every $4\le R\le36223$ start at index one with value one, and
+keep the union of the prime divisors of all ordinary gcds seen so far.
+Stop immediately after processing the first index at which the union
+has at least $101$ elements. All $36\,220$ parameters succeed before
+the cap of $10^6$. The sum of the stopping indices is $3\,815\,210\,871$.
+The largest is $174\,980$, attained at $R=18$.
+\end{calculation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+If $\omega(\Delta)\le100$, Lemma~\ref{lem:interval} places $R$ in
+the range of Computation~\ref{calc:rank}. By
+Proposition~\ref{prop:prefix}, the entire tested sequence belongs to
+one interior. Each recorded prime divides $B\mid\Delta$.
+There are at least $101$ such primes, a contradiction.
+\end{proof}
+The scan proves $\omega(B)\ge101$ through $R=36223$.
+The argument for larger $R$ uses the additional reset information in
+$\Delta$. We do not deduce the same assertion about $B$ for all $R$.
+
+\section{Reconstructing the least period from local tables}\label{sec:reconstruct}
+
+We give an additional structural result to clarify what can be lost
+when $T$ is replaced by $\Delta$. The proof here is independent of
+the computations in Sections~\ref{sec:signed}--\ref{sec:rank}.
+The input is one interval of $\Delta$ consecutive indices from the
+mixed tail, with its reset labels and the reduced fraction $a/q$ in
+\eqref{eq:center} for each reset. We assume these data come from an
+actual mixed tail. This procedure does not decide whether prescribed
+abstract data are realizable.
+
+Fix one such reset and write $N'$ for any sufficiently large index in
+its class modulo $\Delta$. Let $h=L+F+1$, and fix a prime $p$. Write
+\[
+ e=v_p(\Delta),\qquad \nu=v_p(N'),\qquad w=v_p(a/q).
+\]
+By \eqref{eq:center}, $\nu+w\ge0$ and $w\ge-e$. Start with the
+valuation $u=\nu+w$ and process the offsets $r=-L,\ldots,F$ in order,
+including $0$. At each offset the gcd consumes
+\[
+ b_r=\min(u,v_p(N'+r)),\qquad u\longleftarrow u-b_r .
+\]
+At the center, $v_p(Q)=\nu-b_0$ and $v_p(C)$ is the value of $u$
+just after the update. Record all the $b_r$ for $r\ne0$, together with
+$v_p(Q),v_p(C)$. We omit $b_0$ since the reset gcd itself grows with
+the index. The final valuation is
+\begin{equation}\label{eq:exit}
+ v_p(U)=\max(0,w-S),\qquad
+ S=\sum_{\substack{-L\le r\le F\\ r\ne0}}v_p(N'+r).
+\end{equation}
+It is fixed as $N'$ varies because the label includes $U$.
+
+\begin{lemma}[Finite precision]\label{lem:precision}
+The recorded vector depends only on the class of $N'$ modulo $p^Z$,
+where
+\[
+ Z=\begin{cases}
+ e,&p>h,\\
+ v_p(h!)+\max(e,\floor{\log_p h}+1),&p\le h .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Call $r$ matched when $p^e\mid N'+r$. This property is fixed on the
+class modulo $\Delta$. Any matched offset can attain arbitrarily
+large valuation by choosing $N'$ in the same class, since
+$\Delta/p^e$ is a unit at $p$. If any nonzero offset is matched,
+\eqref{eq:exit} forces $v_p(U)=0$ and $w\le S$ for every translate.
+
+First take $p\le h$ and set $b=v_p(h!)$, $k=\lfloor\log_p h\rfloor$.
+When $\nu>k$, every nonzero offset has valuation $v_p(r)$.
+Their sum is $v_p(L!F!)\le b$. In particular if $\nu\ge Z$, the
+initial valuation is at least $b$, so all negative offsets are
+consumed in full. If their sum is $s_-$, the two center outputs
+$v_p(Q),v_p(C)$ then equal $\max(0,s_--w)$ and $\max(0,w-s_-)$.
+All recorded data are fixed. For $k<\nu<Z$ the center valuation
+and all offset valuations are known.
+
+It remains to consider $\nu\le k$. Unless a nonzero offset is matched,
+all noncentral valuations are known. If a nonzero offset and the
+center are both matched, take a translate with $\nu>k$ to obtain
+$w\le b$. Thus $\nu+w\le k+b<Z$, and knowing all valuations truncated
+at $Z$ suffices.
+
+In the last case a nonzero offset is matched but $\nu<e$. For
+$1\le j\le e$ let $c_j$ count the offsets, including the center, that
+are divisible by $p^j$ after addition to $N'$. These counts have the
+form $\lfloor h/p^j\rfloor+\epsilon_j$, with
+$\epsilon_j\in\{0,1\}$. The $c_e$ multiples of $p^e$ have consecutive
+quotients. The product of the quotients has valuation at least $v_p(c_e!)$, by the
+integrality of binomial coefficients. Equality is attained for the
+quotients by taking their residues to be $1,\ldots,c_e$ modulo a
+sufficiently high power of $p$. This is allowed by varying $N'$ by
+multiples of $\Delta$. Thus
+\[
+ \min_{N'}(\nu+S)=\sum_{j=1}^e c_j+v_p(c_e!)
+ \le b+e+v_p\bigl(\lfloor h/p^e\rfloor+1\bigr)
+ \le b+\max(e,k+1).
+\]
+Here the first inequality uses the factorial valuation formula,
+and the last follows from $h<p^{k+1}$. Since $\nu$ is fixed in
+this case and $w\le S$ for every translate, $\nu+w\le Z$.
+Again no truncated valuation loses information.
+
+Finally let $p>h$. If $e\ge1$, at most one offset can be divisible
+by $p$. If only the center is matched, all other valuations vanish
+and the center outputs are fixed. If a noncentral offset is matched,
+then $\nu=0$ and $w\le\min S=e$, which suffices. With no matches
+all valuations are fixed. If $e=0$, we have $w\ge0$. When nonzero
+offsets exist we can avoid all their residues modulo $p$ and also
+match one arbitrarily deeply. Equation~\eqref{eq:exit} forces $w=0$.
+A noncentral gcd cannot then contain $p$, since a multiple of $p$ at
+the center excludes one at any other offset. When $h=1$ only the
+center is present, and its two outputs are fixed directly.
+\end{proof}
+
+For each reset class $i$, let $z_{ip}$ be the least $z\ge e$ for
+which the recorded vector is constant on each compatible residue
+class modulo $p^z$. Lemma~\ref{lem:precision} gives a finite test by
+grouping the compatible residues modulo $p^Z$. Each such residue has
+arbitrarily large representatives in the class modulo $\Delta$.
+Let $H$ be the maximum of $L+F+1$ over the labels.
+
+\begin{theorem}[Exact reconstruction]\label{thm:local}
+With $W_H=\rad(H!)\lcm(1,\ldots,H)$, one has
+\[
+ v_p(T)=\max_i z_{ip}\quad\text{for every prime }p,\qquad
+ T\mid H!\,\lcm(\Delta,W_H).
+\]
+Only primes at most $H$ and those already dividing $\Delta$ enter
+the computation.
+\end{theorem}
+\begin{proof}
+Put $t=v_p(T)$. If $t<Z$, combine two compatible residues modulo
+$p^Z$ agreeing modulo $p^t$ with identical residues at all other
+prime powers of $T$. By the Chinese remainder theorem they admit
+large representatives on the same $T$-phase of the chosen reset.
+All ordinary gcds, $Q$ and $C$ agree on that phase, so $z_{ip}\le t$.
+For $t\ge Z$ this is immediate.
+
+Now form $K=\prod_p p^{\max_i z_{ip}}$, a finite product by the
+precision bound. We have $\Delta\mid K\mid T$. Translation by $K$
+preserves the labels and interior formulas. It also preserves the
+gcds on all ordinary offsets and both $C,Q$ by their prime valuations.
+Starting from \eqref{eq:center}, division by identical factors gives
+the same affine formula at every trailing offset, and the reset
+output and following constants agree as well. Thus $K$ is an
+eventual affine period, so minimality gives $K=T$. The divisibility
+bound follows by comparing the precision bounds prime by prime.
+\end{proof}
+
+For instance, let $j$ be the least length guaranteeing an integer
+coprime to $\Delta$ in every interval. Lemma~\ref{lem:cover} gives
+$L,F\le j-1$, hence $H\le2j-1$. Thus the multiplier $T/\Delta$
+has a bound depending only on the number $k=\omega(\Delta)$.
+Indeed inclusion-exclusion leaves at least $n2^{-k}-2^k$ coprime
+integers in any interval of length $n$, so $j\le4^k+1$ already
+suffices. The sharper classical estimate for the longest interval
+covered by $k$ primes is $O(k^2\log^2 k)$~\cite{iwaniec}. It gives
+$\log(T/\Delta)=O(k^2\log^3 k)$ by $T/\Delta\le(H!)^3$.
+This refinement is not used in the finite exclusion of $k\le100$.
+
+\section{Computational evidence and scope}\label{sec:audit}
+
+The proof uses integer and rational arithmetic throughout. The
+following list specifies the parts that require finite verification.
+The accompanying archive contains source code, expected outputs and
+an offline driver. The checksums in the output files identify the
+ordered runs. The proof uses the exhaustive tests and their rejection
+conditions, independently of those checksums.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Program in the verification archive\\
+\midrule
+Computation~\ref{calc:small}, signed predecessors and early resets
+ & \code{CHECK-ORIGIN.py}\\
+Computation~\ref{calc:denom}, middle range
+ & \code{CHECK-PREFIX.py}\\
+Low-range denominators and \eqref{eq:tail}
+ & \code{CHECK-BOUNDS.py}\\
+Computation~\ref{calc:spec}, all prime and parameter pairs
+ & \code{CHECK-RESIDUES.c}\\
+Computation~\ref{calc:rank}, distinct factors
+ & \code{CHECK-RANK.c}\\
+Second implementation of both large scans
+ & \code{alternate.c}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Arithmetic bounds.}
+If a scan is limited to indices $m\le m_0$ and parameters $R\le R_0$,
+put $A=m_0+R_0$. Starting at one, any four updates include at least
+one division by a factor of at least two. At four-step boundaries
+the input is bounded by $1+6A$ by induction, since the next boundary
+is at most half the preceding value plus $3A$. Within a block
+$1+9A$ suffices. This is below $2^{32}$ for both scans.
+For the residue calculation all reduced products of two field
+representatives are less than $2213^2$. The alternative calculation
+also multiplies a residue by a gcd at most $45378$, still below
+$2^{32}$. Aggregate step counts use $64$ bits. The checksums alone use
+intentional unsigned wraparound.
+
+\heading{Replay.}
+Run \code{python3 -IB verify.py} from the verification directory with
+a C17 compiler available. The main scanners use binary gcd, a
+least-prime-factor sieve for Computation~\ref{calc:rank}, and the
+incremental numerator $A_m$ for Computation~\ref{calc:spec}.
+The separate implementation uses the Euclidean algorithm, a
+largest-prime-factor sieve and \eqref{eq:alpha} directly. It uses the
+reported largest indices as explicit caps and rejects any unresolved
+case. The driver checks the first-hit table for the longest run in each parameter range, the counts,
+the extremal indices and the ordered checksums. The rank scan tests
+every parameter through $36223$ regardless of when preceding
+parameters passed. Extra finite examples in the archive illustrate
+the local-table arguments. They are unnecessary for
+Theorem~\ref{thm:local}.
+
+\heading{What remains.}
+The two numerical lower bounds constrain different divisors of $T$.
+An integer can satisfy both divisibility conditions with arbitrarily
+large further prime factors or exponents. The results neither produce
+a mixed tail nor contradict all possible mixed tails. Other slope
+patterns and the unrestricted conjecture require separate arguments.
+
+\clearpage
+\section*{Scope, sources and computation}
+The reductions by other contributors at Left to Solve include an
+analysis of the four-step pattern and period bounds in the presence
+of a zero slope. See the public Lean files
+\href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a262922.R1.lean}{R1}
+and \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a262922.R2.lean}{R2}.
+The present paper asks which specific primes must divide a mixed
+period. The \href{https://github.com/xenonmsk/plato-machine/tree/main/research/affine-periods/review}{verification directory}
+contains the two implementations, reference outputs and replay instructions.
+
+\section*{Authorship and disclosure}
+Plato machine is the project name. This paper consolidates three earlier notes
+\cite{skel,rank,spectrum}. A human set the research goals and directed
+the agents. AI agents developed the arguments, implemented and ran the
+checks and drafted the manuscript.
+The additional implementation checks the two large finite scans
+within the same project. The article has not undergone external peer review or full
+formal verification.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{oeis}
+C.~O. Zizka, \emph{A262922}, The On-Line Encyclopedia of Integer
+Sequences, 4 October 2015. \url{https://oeis.org/A262922}.
+
+\bibitem{lts}
+Left to Solve, \emph{A262922, parameterized conjecture and formal
+statement}. \url{https://lefttosolve.com/p/oeis-a262922}.
+
+\bibitem{iwaniec}
+H.~Iwaniec, On the problem of Jacobsthal,
+\emph{Demonstratio Mathematica} \textbf{11} (1978), 225--232.
+\href{https://doi.org/10.1515/dema-1978-0121}{doi:10.1515/dema-1978-0121}.
+
+\bibitem{skel}
+Plato machine,
+\href{https://github.com/xenonmsk/plato-machine/tree/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar}{\emph{Retained prime skeletons and exact least affine periods in OEIS A262922}}.
+Preliminary note and computational checks, 30 December 2026.
+
+\bibitem{rank}
+Plato machine,
+\href{https://github.com/xenonmsk/plato-machine/tree/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank}{\emph{At least 101 distinct retained primes in a mixed affine calendar for OEIS A262922}}.
+Preliminary note and computational checks, 30 December 2026.
+
+\bibitem{spectrum}
+Plato machine,
+\href{https://github.com/xenonmsk/plato-machine/tree/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research/mandatory-prime-spectrum}{\emph{A mandatory 330-prime spectrum for mixed affine calendars of OEIS A262922}}.
+Preliminary note and computational checks, 30 December 2026.
+\end{thebibliography}
+\end{document}

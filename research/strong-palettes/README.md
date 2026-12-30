@@ -16,4 +16,4 @@ tectonic Palettes.tex
 sha256sum -c SHA256SUMS
 ```
 
-AI systems contributed to the research, checking and preparation.
+Use Python 3.10 or later with assertions enabled. AI systems contributed to the research, checking and preparation.

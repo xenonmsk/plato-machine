@@ -93,8 +93,7 @@ Write \(P(n)\) for the greatest prime factor (\(P(1)=1\)), and
 asks for all rays to meet at independently chosen clocks. Let
 \(f(n)\in\{0,1\}\) indicate whether the actual forward ray from \(n\)
 meets the actual ray from 1. Then \(f(T(n))=f(n)\) and coalescence of
-every pair is equivalent to \(f(n)=1\) for every \(n\). The recurrence
-strictly increases; each ray reaches an odd state (for even \(n\ge4\)
+every pair is equivalent to \(f(n)=1\) for every \(n\). Every orbit strictly increases because \(T(n)\ge n+2\). Each ray reaches an odd state (for even \(n\ge4\)
 the next value is odd, with \(2\to4\to7\)).
 
 Define \(E(n)\) by recursively replacing each prime \(p>3\) in the prime
@@ -215,9 +214,7 @@ weakening of all premises.
 \subsection{3. Restricted ternary descent and the true two-clock return
 fibre}\label{restricted-ternary-descent-and-the-true-two-clock-return-fibre}
 
-A public reduction {[}3{]} uses a tripling closure condition for all
-rooted odd integers and a separate hypothesis that every odd ray meets a
-smaller tripled start. The next theorem requires a tripling comparison
+Petaccio's reduction [3] assumes that \(3k\) is rooted whenever the odd integer \(k\ge3\) is rooted, and that the ray from every odd \(n\ge5\) meets the ray from \(3k\) for some odd \(0<k<n\). The multiple \(3k\) may exceed \(n\). The next theorem requires a tripling comparison
 only on a particular actual fibre and pays the smaller-coordinate
 descent for a least nonroot under A. We do not prove the tripling
 hypothesis or the public reduction's general meeting hypothesis.

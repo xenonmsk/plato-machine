@@ -1,0 +1,142 @@
+[
+  {
+    "url": "https://doi.org/10.1515/dema-1978-0121",
+    "http": 202
+  },
+  {
+    "url": "https://github.com/xenonmsk/plato-machine/tree/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank",
+    "http": 200
+  },
+  {
+    "url": "https://github.com/xenonmsk/plato-machine/tree/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar",
+    "http": 200
+  },
+  {
+    "url": "https://github.com/xenonmsk/plato-machine/tree/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research/mandatory-prime-spectrum",
+    "http": 200
+  },
+  {
+    "url": "https://lefttosolve.com/p/oeis-a262922",
+    "http": 200
+  },
+  {
+    "url": "https://oeis.org/A262922",
+    "http": 200
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/CHECK-RANK.c",
+    "http": 200,
+    "bytes": 3236,
+    "sha256": "966ae1ec3634cc46c43c3f257870494b27c09f3524a5720665e877cab1bf8229",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/CHECK-BOUNDS.py",
+    "http": 200,
+    "bytes": 2165,
+    "sha256": "9f21106324dfdf8fa0b51b88c8e04ece5166973f9fa47d4f34c3cb9b65ed69d1",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/CHECK-CONTROLS.py",
+    "http": 200,
+    "bytes": 2588,
+    "sha256": "8a4c3563b78765f1080361a0f6fa0f88f10678b9bc0c576a9f70eb70433f29b7",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/CHECK-ORIGIN.py",
+    "http": 200,
+    "bytes": 3961,
+    "sha256": "dc32002209951b3ff750801ee7603a36bceb19cc9789419c8db6639186cf8420",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/CHECK-PREFIX.py",
+    "http": 200,
+    "bytes": 2923,
+    "sha256": "03aa1f73f16ca5ba3c5bcb548677da238e07ca11de39e19dffeedbf7b6282ba4",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/rank-controls.json",
+    "http": 200,
+    "bytes": 13382,
+    "sha256": "fbc941ed3389675a5f94521740826f42832a5e2dc067e7f6d4c9a983220b74e5",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/prefix-controls.txt",
+    "http": 200,
+    "bytes": 833,
+    "sha256": "09d905f0bc4467e78c9fc43d699adbad3cf0f2a47a1c13afa333e9fd056216b5",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/origin-controls.txt",
+    "http": 200,
+    "bytes": 190,
+    "sha256": "ee735073c43d25b50965f20266c860a044d8684c2ee16d70a059ad4f2ca60778",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/bound-controls.json",
+    "http": 200,
+    "bytes": 20251,
+    "sha256": "eff6a2e523f363cda716462b118991381f43b10e9822e87b0f7afeaf2d402a30",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/local-controls.txt",
+    "http": 200,
+    "bytes": 233,
+    "sha256": "8bcfb7069360c4734e8953ef5cb8c64575f30792b33be26d3537118ebdb24686",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/495dbaf4d213c5dff520028f2f0b322792d09b13/research/least-calendar-rank/Rank.pdf",
+    "http": 200,
+    "bytes": 79171,
+    "sha256": "07df31e001600d05f420f4da9e9078164c30a9cf746cf5d5f1f17d3c3bdfc6ef"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/CHECK-INDEPENDENT.py",
+    "http": 200,
+    "bytes": 9554,
+    "sha256": "778639c300a067b7c0e6a3e52269f8f060a0e11a0438142348a81c7db512d7a8",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/controls.txt",
+    "http": 200,
+    "bytes": 607,
+    "sha256": "d6645546ce4ef33b8a6f11d6909a68838bd385c5e5f6a34eb4860d13dbbd3aee",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/a00ef27e9992404de126ff3b3934340413064248/research/least-calendar/Skeleton.pdf",
+    "http": 200,
+    "bytes": 69577,
+    "sha256": "1ae231b4393c7f0acb25ac05b7fddf2d6797b1db901c34b7c0e46a5343e2ac8c"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research/mandatory-prime-spectrum/CHECK-RESIDUES.c",
+    "http": 200,
+    "bytes": 4631,
+    "sha256": "a535dde1fab2ba4aad05d96b9bdd8d22e2f67ad6f87f838df3b89fc5a2b64a7f",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research/mandatory-prime-spectrum/residue-controls.jsonl",
+    "http": 200,
+    "bytes": 18883,
+    "sha256": "dafa10ed0b001e8d4ce4295b2f6edd73894025932a3c469b44fa4ce55c186799",
+    "matches_archive": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/xenonmsk/plato-machine/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research/mandatory-prime-spectrum/Spectrum.pdf",
+    "http": 200,
+    "bytes": 59964,
+    "sha256": "fdc3a086089f9057a10485ab163f6874af88e4e8016dbc455999d4e60a3770cc"
+  }
+]

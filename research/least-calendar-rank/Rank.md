@@ -34,7 +34,7 @@ Suppose a fixed trailing or flat D on an actual arm has a clock coprime to $\Del
 
 ## 3. Parity and a parameter bound
 
-If $\Delta$ were odd, the inner row factors imply that $q,g,E$ are odd. In modulo-two arithmetic write the slope and intercept as $(u,v)$; every inner input has $v=1$. The first A starts at $(0,1)$, and A sends $(u,v)$ to $(u+1,v+R-u-1)$ while odd D sends $(u,v)$ to $(u,v-u)$. For even $R$ only the first addition is possible in the inner arm; for odd $R$ a second row is possible and must be its last addition. Thus the inner arm consists of $k=1$ or $2$ consecutive additions. If $L\ge1$, the final D raw at lag one divides $k$, and the genuine odd-$\Delta$ shifts include one with odd target clock, contradicting the nonunit D. Hence $L=0$. The sum of the $k$ grants into the proportional mark gives $U=k(k+1)/2-kR<0$, a contradiction. So $\Delta$ is even.
+If $\Delta$ were odd, the inner row factors imply that $q,g,E$ are odd. In modulo-two arithmetic write the slope and intercept as $(u,v)$; every inner input has $v=1$. The first A starts at $(0,1)$, and A sends $(u,v)$ to $(u+1,v+R-u-1)$ while odd D sends $(u,v)$ to $(u,v-u)$. For even $R$ only the first addition is possible in the inner arm; for odd $R$ a second row is possible and must be its last addition. Thus the inner arm consists of $k=1$ or $2$ consecutive additions. If $L\ge1$, the final D raw at lag one divides $k$, and $\Delta$ is odd. Choose a sufficiently large translate whose last division clock $N'-1$ is odd. Its gcd is an odd divisor of $k\le2$ and thus equals one, contradicting division. Hence $L=0$. The sum of the $k$ grants into the proportional mark gives $U=k(k+1)/2-kR<0$, a contradiction. So $\Delta$ is even.
 
 There are no four consecutive genuine additions: the cash at both even clocks two steps apart must be odd, but the two successive additions have an odd sum. Starting from a flat payout, every positive slope $s$ is therefore less than six, and a slope immediately after a division is less than three. For the affine cash define the carry
 $$ K=(m+R-1)s-X. $$
@@ -102,7 +102,7 @@ The exact certified totals are:
 * Latest 101st-prime witness: clock 174,980 at $R=18$.
 * Row checksum (FNV-1a 64-bit): 35487914b994310b. All 101 raw/clock/cash witness tuples for the latest parameter are in rank-controls.json.
 
-The same scan was independently reproduced with three literal gcd implementations (Euclidean, factor-the-clock, binary gcd); the exact counts, witness tuples and checksum agreed. Since every witness clock is less than $2^{994}$, all 101 prime bases would be in the genuine inner retained $B$ by Section 4. This contradicts $\omega(\Delta)\le100$. Theorem proved.
+Three implementations of the gcd calculation agreed internally on the counts, witness tuples and checksum. This release includes the binary gcd implementation and both output records in rank-controls.json. Since every witness clock is less than $2^{994}$, all 101 prime bases would be in the genuine inner retained $B$ by Section 4. This contradicts $\omega(\Delta)\le100$. Theorem proved.
 
 No statement about an unrestricted rank bound follows. A surviving hypothetical mixed calendar must have at least 101 distinct retained primes; nothing here proves its existence. The original recurrence problem remains open. This preprint has been independently checked within the project, not externally peer reviewed.
 

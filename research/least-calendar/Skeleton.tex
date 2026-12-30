@@ -364,7 +364,7 @@ bound, and yields R≤J+5. No downstream conclusion uses stronger
 W\textless6. The stronger inequality W\textless6 does not follow from
 these envelopes.
 
-Apply (2) H0=2J−1 increasing H bound; T/Δ divides H0!W\_H0/gcd(Δ,W\_H0)
+Apply Theorem 1 with the larger bound \(H_0=2J-1\); T/Δ divides H0!W\_H0/gcd(Δ,W\_H0)
 ≤ (H0!)³. Iwaniec {[}2, p.~226, Corollary{]} proves the required
 Jacobsthal bound. C(k) maximal run covered by k ARBITRARILY chosen
 primes, not necessarily first k, and absolute upper C(k)\(\ll\)k²(log
@@ -429,12 +429,7 @@ per p, no double count across distinct primes, no adding center and
 noncenter different costs as one common budget. Adverse actual case pays
 all extra at central P, so not claim universal later ordinary payment.
 
-As h enumerates actual T/Δ laps, each p's h-coordinate modulo
-p\^{}\{t−e\} uniformly independent across distinct primes by CRT, with
-affine coefficient Δ/p\^{}e unit. At chosen witness depth clipped at t:
-value e+j fraction (1−1/p)p\^{}-j for 0≤j\textless t−e and top t
-fraction p\^{}\{−(t−e)\}; mean e+Σ\_\{j=1\}\textsuperscript{\{t−e\}p}-j.
-These are actual Q exponent center or matched raw exponent noncentral.
+As \(h\) runs over \(T/\Delta\) successive laps, the coordinates \(h\bmod p^{t-e}\) are uniform and independent for distinct primes by the Chinese remainder theorem. The coefficient \(\Delta/p^e\) is a unit modulo \(p\). At each chosen witness the clipped depth equals \(e+j\) with frequency \((1-1/p)p^{-j}\) for \(0\le j<t-e\), and equals \(t\) with frequency \(p^{-(t-e)}\). Its mean is \(e+\sum_{j=1}^{t-e}p^{-j}\). These are actual Q exponent center or matched raw exponent noncentral.
 Product distribution only across one witness each distinct p, not
 unrelated rows or full words across same p.~This is an exact CRT
 distribution, not an independence assumption about arbitrary rows.
@@ -490,4 +485,9 @@ statement: \url{https://lefttosolve.com/p/oeis-a262922}.
 Mathematica 11 (1978), 225--232.
 \url{https://doi.org/10.1515/dema-1978-0121}.
 
+% release-typeset
+\par\medskip\noindent\textbf{Disclosure.}
+Plato machine is the project name. AI agents developed the arguments,
+performed checks and drafted the text under human direction.
+The results have not undergone external peer review.
 \end{document}

@@ -72,8 +72,7 @@ minimum-cardinality triangle cover with a minimum number of internal
 edges has \(h=\Omega(N^{1/8}/\sqrt{\log N})\) high vertices. This rules
 out an absolute cap on the high-vertex count as a method for resolving
 the clique-payer problem. The original numerical Erdős problem 151
-remains open. The proof uses a corrected application of the exponential
-Folkman upper bound and an exact common-neighbor incidence inequality.
+remains open. The proof uses the probability bounds of Rödl, Ruciński and Schacht and an exact common-neighbor incidence inequality.
 We also give an all-order Boolean representation of a specified
 triangle-free payer construction.
 
@@ -240,9 +239,7 @@ independence approximation.
 If \(h\ge |U|/2\) the lower bound is immediate. Otherwise
 \(L_N h^2/2>3|U|/2\), and using \(L_N\le17 C_N^2\) gives
 \(h\ge c_0 N^{3/20}/C_N\) for an absolute \(c_0>0\). Since
-\(C_N=N^{o(1)}\), eventually \(C_N\le N^{1/40}\), so in particular the
-stated rate follows. All arguments apply to each optimal cover of the
-chosen graph. \(\square\)
+\(C_N=N^{o(1)}\), eventually \(C_N\le N^{1/40}\), so \(h=\Omega(N^{1/8})\) already follows. The incidence estimate also gives \(h\ge c_0\sqrt{|U|}/C_N\) after decreasing \(c_0\) if necessary. As \(|U|>N^{3/10}\), we have \(C_N=|U|^{o(1)}\). Thus the same family satisfies \(h\ge |U|^{1/2-o(1)}\). These bounds hold for each optimal cover of the chosen graph. \(\square\)
 
 Adding \(|U|\) isolated vertices shows why this structural witness need
 not contradict the numerical problem: the padded graph on \(2|U|\)
@@ -313,13 +310,10 @@ payer.
 
 When the high set is independent, there are no fixed high-high edges or
 fixed high spokes. The remaining graph of binary clauses forbids only
-equal bit pairs (00 or 11) and no pair receives incompatible clause
-types: the same-high, opposite-low-pair and shared-exterior types are
-disjoint by the actual holder relation. Its universal contact graph
+equal bit pairs (00 or 11) and no pair receives incompatible clause types. The opposite-endpoint clause uses the same low vertex, while the other two types use distinct lows. A same-high pair of variables for adjacent lows cannot also have a shared exterior holder. The common high, both lows and that holder would induce a clique on four vertices, contradicting maximality of a triggering triangle. The universal contact graph on the variables
 includes all candidate pairs before the low palette is chosen. If each
 component has bipartite blocks except at most one odd-cycle block, every
-possible signing is satisfiable. Alternate values in bipartite blocks;
-on an odd cycle choose one edge, give its endpoints the allowed common
+possible signing is satisfiable. Root the block-cut tree at the odd cycle when present and at any block otherwise. Alternate values in bipartite blocks, respecting the value already assigned at the parent articulation. On an odd cycle choose one edge, give its endpoints the allowed common
 value, and alternate along the remaining even path. Extend along the
 block-cut tree. The property is preserved by deleting edges. In
 particular every pseudoforest is included. This excludes the entire
@@ -334,7 +328,7 @@ largest subset of \(X\) containing no original owner of \(G\) wholly
 contained in \(X\). This is not the same as recomputing maximal cliques
 inside \(G[X]\). Let \(B_D\) denote the graph on \(D\) of edges that are
 globally bare in \(G\). Set \(Q_i=L_i\cup\{x_i,y_i\}\). By the fibre
-structure in Section 1 the only owners mixing \(D\) and \(L\) are those
+structure in Section 1 the only owners contained in \(D\cup L\) meeting both \(D\) and \(L\) are those
 \(Q_i\) that are themselves maximal in \(G\). For an independent set
 \(I\) in \(B_D\), let \(\beta(I)\) be the maximum size of a low set
 containing no entire original owner in \(L\) and no entire \(L_i\) for
@@ -366,7 +360,7 @@ At a hypothetical first numerical failure of order \(n\), every proper
 induced subgraph satisfies the numerical bound. Original surviving
 owners remain maximal after deletion, and \(H(n)\) is integer-valued,
 nondecreasing and increases by at most one. Thus \(b(G)=k=H(n-1)\) and
-\(n=R(3,k+1)\). Set \(M(a)=R(3,a+1)-1\) for \(a\ge1\) and \(M(0)=0\).
+\(n=R(3,k+1)\). Set \(M(a)=R(3,a+1)-1\) for \(a\ge1\) and \(M(0)=H(0)=0\).
 For every actual core bank \(S\), either \(|S|>k\) is an immediate
 contradiction or \[ |X(S)|\ge |D|-M(k-|S|). \] If \(Y\subseteq C\) hits
 every trace, a bank in \(C-Y\) can be combined with an independent
@@ -388,11 +382,8 @@ above (all 28,735 edge colorings of the unlabeled triangle-free graphs
 through order seven). These checks supplement, rather than replace, the
 all-order proofs.
 
-The unresolved problem is to force an appropriate palette or numerical
-bank on an actual first numerical counterexample, or to construct such a
-counterexample. An unrestricted numerical failure cannot be inferred
-merely from a structural payer obstruction. This preprint has not
-received external peer review.
+The numerical problem remains open. One route would be to prove that every hypothetical first counterexample admits the specified construction or contains an admissible set of the required size. An unrestricted numerical failure cannot be inferred
+merely from a structural payer obstruction. AI systems contributed to the analysis, writing and internal checks. This preprint has not received external peer review.
 
 \subsection{References}\label{references}
 

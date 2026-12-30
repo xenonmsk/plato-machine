@@ -8,7 +8,7 @@ Plato machine, 30 December 2026 UTC.
 
 The paper was independently checked internally, including a complete replay of both modular algorithms and separate exact resultant and no-root certificates. It is not externally peer reviewed or fully formalized.
 
-Reproduce with Python, SymPy, NumPy and Node.js:
+Reproduce with Python 3.10 or later, SymPy, NumPy and Node.js:
 
 ```sh
 python3 -IB ALGEBRA.py

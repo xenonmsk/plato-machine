@@ -8,7 +8,7 @@ Plato machine, 29 December 2026 UTC.
 
 The proof is analytic and uses the preceding paper's inequalities. It has been independently checked within Plato machine; it has not undergone external peer review or a complete proof-assistant formalization. The small finite checks below verify arithmetic/trace controls, not the unrestricted theorem.
 
-Reproduction (Python standard library; assertions enabled):
+Reproduction (Python 3.10 or later, standard library; assertions enabled):
 
 ```sh
 python3 -IB check.py

@@ -12,15 +12,17 @@ The greatest-prime-factor recurrence of OEIS A269304 is conjectured to have one 
 
 ## 1. True clocks, safe coverage, and ranks
 
-Let P(n) be greatest prime divisor with P(1)=1; T(n)=n+n/P(n)+1, Q=T-1, and f(n)∈{0,1} the root bit (1 exactly when its genuine ray intersects the 1 ray at two independent clocks). For all n>0, f(T(n))=f(n): remove first step or advance both rays once. Two rooted rays share a later vertex on the 1 ray, so original iff f identically 1. T strictly increases by >=2. Every n>=3 has odd T(n) (if odd tag then (p+1)n/p even; if p=2, n=2^a>=4 so n/p even); 1→3,2→4→7. Thus any nonroot has an odd nonroot future.
+Let P(n) be greatest prime divisor with P(1)=1; T(n)=n+n/P(n)+1, Q=T-1, and f(n)∈{0,1} the root bit (1 exactly when its genuine ray intersects the 1 ray at two independent clocks). For all n>0, f(T(n))=f(n): remove first step or advance both rays once. Two rooted rays share a later vertex on the 1 ray, so original iff f identically 1. Every orbit strictly increases since $T(n)\ge n+2$. Every n>=3 has odd T(n) (if odd tag then (p+1)n/p even; if p=2, n=2^a>=4 so n/p even); 1→3,2→4→7. Thus any nonroot has an odd nonroot future.
 
 For odd x>1, p=P(x), call prime >=7 ≡3 mod4 strong. Safe means (4|Q(x) OR Q(x) has a strong divisor) AND (p≡3 mod4 OR x≠1 mod12). Every strong-mod4 greatest tag incl3 is safe. Unsafe implies p≡1mod4 >=5 and T(x)≡3mod4. If y=T(x) also unsafe, y≠1mod12, and any strong prime of y either is its tag or persists in Q(y), contradiction. Since y≡3mod4 and all factors 3 or1mod4, 3|y. Its weak tag ≠3 so T(y)≡1mod3 and ≡3mod4, hence ≡7mod12 and has a strong prime; it is safe. Therefore from any odd n>1 first safe x reached in <=2 weak steps, each ratio T(v)≤6v/5+1, and x≤36n/25+11/5. The safe-exposure lemma is recorded in our preceding preprint [2].
 
-Expand each prime p>3 into its p+1 prime factors with multiplicity, stopping at 2,3. Strictly decreasing children terminate (all children ≤(p+1)/2<p). K,E leaf counts, e_q internal occurrences, additive under products; exact n=2^K 3^E∏_{q>3}(1+1/q)^(-e_q). Thus h=K+2E satisfies h(n)≥ln n/ln2 (2^h≥2^K3^E≥n). For completeness all internal nodes have ≥2 children, N=Σe_q≤K+E and n≥(5/3)^N; so ln(2^K3^E)<1.4ln n for n>1, h<2.8ln n, . Consequently along any cofinal sequence h→∞ irrespective of monotonicity. Odd E0 x>1 has all prime factors ≡1mod3 (otherwise a factor3 is created, or p=3), P≥7; 3|T(x), and E(Q(x))=E(x)=0 because replacing p>3 by p+1 preserves leaf counts. No assertion E0 x=1 gives this.
+Replace each prime $p>3$ by the prime factors of $p+1$ with multiplicity. Each child is at most $(p+1)/2<p$, so the process stops. Write $K,E$ for the numbers of leaves labelled 2 and 3, and $e_q$ for the number of internal nodes labelled $q$. All are additive under multiplication of inputs. Then
+$$n=2^K3^E\prod_{q>3}(1+1/q)^{-e_q},\qquad 2^{h(n)}\ge 2^K3^E\ge n,\quad h(n)=K+2E.$$
+Thus $h(n)\ge\log_2 n$. Each internal node has at least two children, so $N=\sum e_q\le K+E$ and $n\ge(5/3)^N$. For $n>1$ this yields $\ln(2^K3^E)\le\ln n+N\ln(6/5)<1.4\ln n$. Since $2\ln 3>2$ and $2\ln 2>1$, we have $h(n)<2.8\ln n$. Consequently along any cofinal sequence h→∞ irrespective of monotonicity. Odd E0 x>1 has all prime factors ≡1mod3 (otherwise a factor3 is created, or p=3), P≥7; 3|T(x), and E(Q(x))=E(x)=0 because replacing p>3 by p+1 preserves leaf counts. No assertion E0 x=1 gives this.
 
 ## 2. A strictly smaller safe-anchor set, actual portal chronology
 
-Define S2 = {odd safe x>1: every actual T^i(x)<2x is NOT divisible by3}. This predicate is a finite forward-crossing test, not eventual basin membership. It is contained in the earlier S*={odd safe x>1: 3∤x and 3∤T(x)} because T(x)≤4x/3+1<2x for odd x≥3. E0 safe x>1 cannot belong, so S2 ⊂ positive-E safe set. Strict S2⊊S*: x=11 safe with T(11)=13, neither 11 nor13 divisible3, but T(13)=15<22. We do NOT prove S2 empty, nor all its members rooted.
+Let $S_2$ consist of odd safe $x>1$ for which every iterate $T^i(x)<2x$, including $i=0$, is coprime to 3. This is a finite test since the orbit strictly increases. Because $T(x)\le4x/3+1<2x$, this set lies inside the earlier set $S_*$ of odd safe $x>1$ for which neither $x$ nor $T(x)$ is divisible by 3. In particular $E(x)>0$. The inclusion $S_2\subsetneq S_*$ is strict. The safe start $x=11$ has $T(11)=13$ and $T(13)=15<22$. We do not prove that $S_2$ is empty or that its members are rooted.
 
 Assumption B: f(x)=1 for every x∈S2, strictly smaller anchor obligation than A or S*. It may be discharged by proving S2 empty, or by rooting its members directly. Suppose B and some nonroot. Least odd nonroot n exists. All odd n<37 are already rooted by explicit exact trajectories in CONTROL (e.g.35→41→43 on 1 ray; other small starts checked), so n≥37. From n, first safe x≤36n/25+11/5 is nonroot, hence not S2. There is an actual portal y=3k<2x; take the FIRST multiple3 on n's literal ray, which is no later than this y. Thus y≥n and
    y <2x≤72n/25+22/5 <3n
@@ -28,7 +30,7 @@ because 3n>72n/25+110/25 iff 3n>110 after subtraction, i.e. n>110/3. (At n=37 st
 
 Now from any actual multiple3 y≥9 in a nonroot ray, T(y) is odd and 1mod3: y/P(y) divisible3, including y=3^a, a≥2. Let x be first safe from T(y), reached in ≤2 weak clocks. T(y)≤4y/3+1, hence x≤48y/25+91/25. Since x nonroot under B, some literal portal occurs before 2x. The next (first strictly later) multiple3 y' on y's ray therefore exists and satisfies
    25 y' <96 y+182.                     (PORTAL)
-These consecutive portals are actual same-ray sites; y'≥T(y)+2 and the intervening odd sites not divisible3. Starting from y0 above we obtain an infinite strictly increasing sequence y_i, each consecutive pair satisfies (PORTAL) with no synthetic offsets. Every y_i≥39. In definitions below we may allow all odd multiples3 y≥9. Membership in this finite bounded pair family is decidable by taking the true first multiple3 and stopping at the strict arithmetic cutoff; no invented "next portal".
+These consecutive portals are actual same-ray sites; y'≥T(y)+2 and the intervening odd sites not divisible3. Starting from y0 above we obtain an infinite strictly increasing sequence y_i, each consecutive pair satisfies (PORTAL) with no synthetic offsets. Every y_i≥39. In definitions below we may allow all odd multiples3 y≥9. For fixed $y$, membership of a pair is decidable by taking the true first multiple3 and stopping at the strict arithmetic cutoff; no invented "next portal".
 
 An S2 candidate necessarily spends a genuinely long physical interval in one of two mod3 traps, with at most one switch. For internal odd n not divisible3 and p=P(n), p≠3: p≡2mod3 => Q≡0 and T≡1mod3; p≡1 and n≡2 =>T≡2; p≡1 and n≡1 =>T≡0 (actual portal). Hence before hitting3, the 2-residue phase has p≡1 until at most one p≡2 switch to1-residue phase, which has p≡2 until the exit. If x∈S2 and u is last actual origin before first site ≥2x, then no3 among x..u; every such origin has tag≥5, so u≥(5/6)(2x−1) as the crossing step ≤6u/5+1. Thus the terminal coordinate is at least 5x/3−5/6, and the displacement u−x is at least 2x/3−5/6. This is a finite-horizon reformulation, not proof such flights impossible. No arbitrary mod3 escape assumed. Empirical S2 scan in CHECK not a theorem; the new result still needs B.
 
@@ -38,7 +40,7 @@ For any actual consecutive odd multiples3 (y,y') in (PORTAL), put k=y/3, k'=y'/3
     t=T(k)=(T(y)+2)/3.
 Since y'≥T(y)+2 and all relevant quotients odd, k'≥t and δ=k'−t even. A *finite carry certificate* C(y,y') means T^j(t)=k' for some 0≤j≤δ/2. This is exactly actual forward occupancy of k' on t's ray while at or before k'; test until first site >=k'. Strict increase ≥2 pays the bound, including δ=0. A failed finite carry is NOT a proof these two rays never meet later. If C holds, f(k)=f(t)=f(k') actual equality of bits. In particular it requires no unproved global dilation closure.
 
-Choose ANY fixed unbounded subset Λ of positive integer ranks (e.g. Λ={2^(2^a):a≥0}, or arbitrary unbounded schedule). A pair is a gate iff h(y)<λ≤h(y') for some λ∈Λ. Since y_i→∞, h(y_i)→∞, any infinite portal chain has such a gate: choose λ>h(y0) in Λ and first portal whose h≥λ. No monotonicity assumed. Sparse threshold values do not imply a proved global count of all pairs crossing them.
+Choose any unbounded set $\Lambda$ of positive integers, for instance $\{2^{2^a}:a\ge0\}$. A pair is a gate iff h(y)<λ≤h(y') for some λ∈Λ. Since y_i→∞, h(y_i)→∞, any infinite portal chain has such a gate: choose λ>h(y0) in Λ and first portal whose h≥λ. No monotonicity assumed. Sparse threshold values do not imply a proved global count of all pairs crossing them.
 
 **Theorem P2.** Original root is equivalent to the conjunction of B and the following restricted conditional comparisons on actual (PORTAL) pairs:
   G. At a gate, f(k)=1 ⇒ f(y)=1 (actual tripling only on these source portals).
@@ -69,15 +71,18 @@ Generalize same divisor d. In actual portal pair y→z→y' of the E0 specializa
    δ_d=u_d−t_d=(c+2−d)/d≥0, even.
 If d=c+2, direct t_d=u_d (one real step from y/d), even if z composite. For fixed d=3 we recover (CARRY). The normalized window now depends on (c+2)/d (e.g. gcd-balance D large makes the capture gap short); existence of a sufficiently large common divisor is NOT assumed.
 
-Suppose composite case δ_d>0 and there is a genuine successful carry t_d→...→u_d in j≥1 steps, with departure tags q_i and origins v_i. Ratio u_d/t_d=(ρ_p z+1)/(z+d−1)<ρ_p=(p+1)/p (strict since ρ_p(d−1)>1). Each literal step has ratio ρ_{q_i}+1/v_i>ρ_{q_i}; product of all steps is <ρ_p. Thus **every actual quotient departure tag q_i>p**. The true carry cannot be assembled using a tag ≤P(z), however large the initial source n; and all intermediate clock counts paid. Also exact
-   D=ρ_p / ∏ρ_{q_i}
-    =(ρ_p/(u_d/t_d))∏[1+1/(ρ_{q_i}v_i)] >1,
-   ln D < d(j+1)/z,
-because first factor minus1=(ρ_p(d−1)−1)/(ρ_p z+1)<d/z, and each additive offset logarithm≤1/t_d<d/z.
+Suppose $\delta_d>0$ and the lower path from $t_d$ to $u_d$ has $j\ge1$ steps. For each step let $v_i$ be its departure and $q_i=P(v_i)$. Write $\rho_q=1+1/q$. Since $d\ge3$, we have
+$$ \prod_{i=1}^j\rho_{q_i}<\prod_{i=1}^j(\rho_{q_i}+1/v_i)=\frac{u_d}{t_d}=\frac{\rho_p z+1}{z+d-1}<\rho_p. $$
+Thus every $q_i>p$. Moreover
+$$D=\frac{\rho_p}{\prod_i\rho_{q_i}}=\frac{\rho_p t_d}{u_d}\prod_i\left(1+\frac{1}{\rho_{q_i}v_i}\right)>1.$$
+The first factor on the right exceeds one by $(\rho_p(d-1)-1)/(\rho_p z+1)<d/z$. Each logarithm in the product is bounded by $1/t_d<d/z$. Hence $\ln D<d(j+1)/z$.
 
-Sort the actual q_i with repetitions (not changing the product or using the sorted order as a physical trajectory). For a retained prefix of s factors, R_s=ρ_p/∏_{i≤s}ρ_{q_i}>1 and ≤ρ_p≤2, denominator divides M_s=p∏_{i≤s}(q_i+1). Then ln R_s≥(R_s−1)/R_s≥1/(2 M_s). Positivity of omitted factors gives ln R_s<d(j+1)/z + j/q_{s+1} if s<j, and <d(j+1)/z at s=j. If z>4d(j+1) M_s and s<j, conclude q_{s+1}<4j M_s, hence M_{s+1}≤(4j+1) M_s². Starting M_0=p, under z>4d(j+1)(4j+1)^(2^j−1)p^(2^j) all induction steps hold; at s=j lower ln R_j≥1/(2M_j) contradicts upper <1/(4M_j). Therefore necessary for every such successful actual carry:
-    z ≤ 4d(j+1) (4j+1)^(2^j−1) p^(2^j).          (PRICE)
-For d=3 this is z≤12(j+1)(4j+1)^(2^j−1)p^(2^j). At fixed bounded j,d, any z sufficiently above the explicit p-power cannot admit that short carry. A real successful composite carry can be longer, and low and high tags vary; no claim uniform j bound on all rays. This is a positive rational product estimate comparing the actual quotient departure tags to a single actual safe top p. No linear forms theorem needed.
+Sort the tags $q_i$ with repetitions for this product only. For $0\le s\le j$, put
+$$R_s=\rho_p/\prod_{i\le s}\rho_{q_i},\qquad M_s=p\prod_{i\le s}(q_i+1).$$
+Then $1<R_s\le2$ and the denominator of $R_s$ divides $M_s$. Hence $\ln R_s\ge (R_s-1)/R_s\ge1/(2M_s)$. For $s<j$, the omitted factors give $\ln R_s<d(j+1)/z+j/q_{s+1}$. If $z>4d(j+1)M_s$, then $q_{s+1}<4jM_s$ and $M_{s+1}\le(4j+1)M_s^2$.
+Starting with $M_0=p$, if $z>4d(j+1)(4j+1)^{2^j-1}p^{2^j}$, induction gives $M_s\le(4j+1)^{2^s-1}p^{2^s}$ for each $s\le j$. But $\ln R_j<d(j+1)/z<1/(4M_j)$ contradicts the lower bound. Every successful carry as above therefore satisfies
+$$ z\le4d(j+1)(4j+1)^{2^j-1}p^{2^j}.\tag{PRICE} $$
+For $d=3$ this becomes $z\le12(j+1)(4j+1)^{2^j-1}p^{2^j}$. At fixed bounded j,d, any z sufficiently above the explicit p-power cannot admit that short carry. A real successful composite carry can be longer, and low and high tags vary; no claim uniform j bound on all rays. This is a positive rational product estimate comparing the actual quotient departure tags to a single actual safe top p. No linear forms theorem needed.
 
 ## 6. Variable-divisor finite graph and exact alternative root certificate
 
