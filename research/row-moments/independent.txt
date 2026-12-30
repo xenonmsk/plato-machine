@@ -1,0 +1,32 @@
+N7 exact slot collision counts [(2, 1, 1, (1, 0, 0, 1), 2, 607), (2, 2, 1, (-1, 0, 0, -1), 8, 143), (2, 3, 2, (1, -2, 0, 1), 96, 4), (3, 1, 1, (1, 1, 0, 1), 49, 13), (3, 2, 1, (0, -1, 1, 0), 128, 0), (5, 1, 2, (1, -3, 0, 1), 128, 0)]
+NEW sparse fixture 128 physical rows 64 ell 5 p 10007 gap 103070 sx 2601821 sy 5000000007 two medium-unique pivots
+Prouhet-direct 5
+actual-fibre-polynomial 4977
+actual-local-exact 1000
+actual-medium-unit-tensors 540
+actual-sparse-distinct 1
+all-omitted-directions-adverse 2278
+backprojection-integer 208
+common-real-slot 28
+complete-primal-selector 2
+difference-hash-zero 767
+direct-homogeneous-multijet-unit-rank 84
+entropy-strict-directed 1
+full-N7 1
+full-N7-no3 1
+integer-arch-paid 5150
+literal-unimodular-pivot 1
+literal-weighted-jet-per-fibre 44613
+log12.5-upper 1
+log2-lower 1
+log50-upper 1
+medium-prime 1
+nontrivial-collisions 1
+one-p-loss-sharp 20
+physical-common-base 4
+row-balance 767
+same-medium-all-distinct 1
+same-weight-medium-primal-fails 2
+small-asymptotic 1
+two-actual-small-cells 1
+TOTAL 60458

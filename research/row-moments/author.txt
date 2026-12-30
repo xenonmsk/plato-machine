@@ -1,0 +1,35 @@
+actual N7 exact y-moment fibre 12 pivot (0, 1, 2) base (0, 0, 0, 0, 1, 1, 1)
+entropy exact interval 0.3768084850483194 0.3768084850483194 ln2−.301 0.3921471805599453
+absolute-cut 4
+actual-cap-margins 1
+actual-cap-no3 1
+actual-exact-shattered 8
+actual-ring-normal 168
+all-direction-weighted 72
+arch-radon-guard 20099
+directed-cut 4
+direction-unit 8
+exact-binary-zonotope 8
+exact-scaled-child 180
+higher-depth-adverse 1
+jet-crt-rank 1476
+literal-rank2-normal 63
+old-even-gap 1
+omitted-direction-actual 4
+omitted-direction-adverse 4
+packing-cover 273
+packing-distance 273
+pair-line-separation 44
+radon-integer 1044
+radon-sharp-cell 12
+radon-sharp-lines 12
+sauer-exhaustive 273
+sign-coherence 8
+small-invoice 1
+sparse-distinct 1
+sparse-hash 144
+sparse-no3 1
+sparse-unit-rank 1
+strict-entropy 1
+unit-pivot 3
+total exact checks 24193
