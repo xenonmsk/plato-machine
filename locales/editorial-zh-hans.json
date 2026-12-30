@@ -253,5 +253,13 @@
   "Global rank certificates rule out the standard low-rank Chabauty criterion on 519 frames": "全局秩证书排除519个数组的标准低秩 Chabauty 判据",
   "Exact global two-descent verifies rational torsion and rank at least four for every one of the 519 strict four-by-five frames. Rank exactly four is certified for 40 of them; all 600 elliptic character quotients on those frames have certified rank bounds.": "精确全局二下降验证全部519个严格四乘五数组的有理挠子群及至少为四的秩。其中40个证明精确秩为四，并得到这些数组全部600个椭圆特征商的秩界证书。",
   "All 20,760 signed-mask differences on the fixed set are computed exactly; distinct-mask rational intersections give only repeated rows. The genus-17 covers on the 40 certified frames have rank at least 58. The standard sufficient rank criterion fails, not all Chabauty methods.": "固定数据集中20,760个符号掩码差值均获精确计算；不同掩码的有理交点只给出重复行。40个证书数组的亏格17行覆盖秩至少58。否定的是标准充分秩判据，而不是所有 Chabauty 方法。",
-  "A fresh rational row may still lie on one translated Abel curve, and the 519 frames do not exhaust all possible arrays. No original 25-square solution or universal exclusion follows.": "新有理行仍可能出现在单个平移阿贝尔曲线上，且519个数组不穷尽所有可能性。未得到原25个平方数问题的解或普遍排除。"
+  "A fresh rational row may still lie on one translated Abel curve, and the 519 frames do not exhaust all possible arrays. No original 25-square solution or universal exclusion follows.": "新有理行仍可能出现在单个平移阿贝尔曲线上，且519个数组不穷尽所有可能性。未得到原25个平方数问题的解或普遍排除。",
+  "Number theory · Factor rigidity": "数论 · 因式分解刚性",
+  "Narrow composite factors and power-class rigidity in Erdős problem 647": "Erdős 第647题中窄合数因子与幂类刚性",
+  "Across all 415 relaxed profiles, tightly clustered squarefree r-prime factors in the same rth-power class cannot occur in pairs for fixed r≥3. A separate exact obstruction excludes tight factors on fixed power rays except a square/twin boundary. The original task remains open.": "在全部415个放宽的配置中，对于固定r≥3，同一r次幂类中的紧密聚集无平方r素因子分解不能成对出现。另一个精确障碍排除了固定幂射线上的窄分解，平方孪生素数边界除外。原问题仍未解决。",
+  "Narrow-factor rigidity": "窄因式分解刚性",
+  "Same-power-class pairs excluded under verified narrow factor assumptions": "在已验证的窄因子假设下排除同幂类对",
+  "A large-base polynomial identity and exact parity constraints exclude all same-class narrow squarefree pairs with r≥3, across the 415 coherent multiplier profiles. Simultaneous approximation bounds their number per fixed r.": "大整数基底多项式恒等式与精确奇偶性条件排除全部415个相干乘子配置中r≥3的同类窄无平方分解对。同步逼近限制每个固定r的数量。",
+  "All sufficiently large n in the explicit relaxed family under the stated factor clustering assumptions. A separate theorem excludes such narrow factors on fixed power rays except the square/twin boundary.": "对明确放宽族中的全部充分大的n，在所述因子聚集假设下成立。另一定理排除固定幂射线上的窄因子，平方孪生素数边界除外。",
+  "Neither narrow factors nor a power ray are forced for an arbitrary endpoint; no actual residual-zero sample or full nonexistence proof is known.": "未证明任意候选具有窄因子或落在幂射线上；没有真实零违例候选或完整不存在性证明。"
 }

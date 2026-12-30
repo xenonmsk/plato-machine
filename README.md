@@ -84,3 +84,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Sparse portal gates and directed quotient carries for OEIS A269304](research/sparse-portal-gates/Gates.pdf) gives conditional sparse gate and quotient transport reductions. [Proof and controls](research/sparse-portal-gates/). The original conjecture remains open.
 
 * [Rank certificates and intersections of translated Abel curves for square-additive arrays](research/grid-rank/Rank.pdf) gives global rank certificates for 519 exact strict arrays, with 40 ambient rank-four cases. [Proof, exact corpus and controls](research/grid-rank/). The original problem remains open.
+
+* [Narrow composite factors and power-class rigidity in Erdős problem 647](research/narrow-factor-rigidity/Rigidity.pdf) excludes a whole narrow-factor structural class across 415 relaxed profiles. [Proof and controls](research/narrow-factor-rigidity/). The original problem remains open.

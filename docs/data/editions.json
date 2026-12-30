@@ -156,5 +156,10 @@
     "date": "2026-12-30",
     "commit": "ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3",
     "revision": "ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3"
+  },
+  "narrow-factor-rigidity/Rigidity": {
+    "date": "2026-12-30",
+    "commit": "5b8c81d76ce6176318de5bc7d9abbbb1464f75d1",
+    "revision": "5b8c81d76ce6176318de5bc7d9abbbb1464f75d1"
   }
 }

@@ -218,5 +218,16 @@
     "scope": "All 20,760 signed-mask differences on the fixed set are computed exactly; distinct-mask rational intersections give only repeated rows. The genus-17 covers on the 40 certified frames have rank at least 58. The standard sufficient rank criterion fails, not all Chabauty methods.",
     "gap": "A fresh rational row may still lie on one translated Abel curve, and the 519 frames do not exhaust all possible arrays. No original 25-square solution or universal exclusion follows.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/ca7181616fed8780f6a61d3a1b5e9f3f72b47bb3/research/grid-rank/Rank.pdf"
+  },
+  {
+    "id": "erdos-647-narrow-powerclass",
+    "problem": "erdos-647",
+    "title": "Same-power-class pairs excluded under verified narrow factor assumptions",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "A large-base polynomial identity and exact parity constraints exclude all same-class narrow squarefree pairs with r≥3, across the 415 coherent multiplier profiles. Simultaneous approximation bounds their number per fixed r.",
+    "scope": "All sufficiently large n in the explicit relaxed family under the stated factor clustering assumptions. A separate theorem excludes such narrow factors on fixed power rays except the square/twin boundary.",
+    "gap": "Neither narrow factors nor a power ray are forced for an arbitrary endpoint; no actual residual-zero sample or full nonexistence proof is known.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/5b8c81d76ce6176318de5bc7d9abbbb1464f75d1/research/narrow-factor-rigidity/Rigidity.pdf"
   }
 ]
