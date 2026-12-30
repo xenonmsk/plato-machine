@@ -1,0 +1,16 @@
+progress 50
+progress 100
+progress 150
+progress 200
+progress 250
+progress 300
+progress 350
+progress 400
+progress 450
+progress 500
+frames 519 alternative exact sum-of-doubles controls 2904
+counts [["1", "double", 2076], ["1", "roots", 2076], ["1", "total", 2076], ["2", "negative_discriminant", 1741], ["2", "nonsquare_discriminant", 4487], ["2", "total", 6228], ["3", "negative_discriminant", 2315], ["3", "nonsquare_discriminant", 5989], ["3", "total", 8304], ["4", "negative_discriminant", 1295], ["4", "nonsquare_discriminant", 2857], ["4", "total", 4152]]
+all canonical records SHA256 0d7f9635aca310357bd486f4f1c8fc06b5521a778c413f806017b7a15c3e1173
+zero difference events []
+fresh split records []
+true fifth []

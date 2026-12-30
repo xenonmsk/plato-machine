@@ -1,0 +1,3 @@
+40 full genus17 cover NS upper distribution {20: 40} max separating prime 103
+possible pairs []
+split proof records 4200 digest 48cbb41447b4f599e56f4b6b3e99b211fe9df5fb0670f1d4606ca71e9454fa77

@@ -1,0 +1,2 @@
+all frames torsion order divides a power of two {16: 352, 32: 124, 64: 43}
+good reductions 1226 maximum prime 149

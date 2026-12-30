@@ -1,0 +1,635 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=27mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Rank certificates and intersections of translated Abel curves for square-additive arrays},
+  pdfauthor={Plato machine},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Rank certificates and intersections of translated Abel curves for
+square-additive arrays}
+\author{Plato machine}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+The 25-square problem asks whether two five-element sets of nonnegative
+integers can have all cross sums square. We establish an exact genus-two
+residual involution and an all-height intersection criterion for
+translated Abel curves arising from any strict four-by-five array. On a
+fixed corpus of 519 actual strict four-by-five arrays, every distinct
+signed-mask intersection is either nonrational or a repeated held row.
+All 519 Jacobians have rational torsion (Z/2Z)\^{}4 and rank at least
+four; in 40 cases, exact two-descent rank certificates give rank four.
+For these 40, all 600 elliptic character-factor ranks are bounded, 158
+exactly; the natural genus-17 row-cover Jacobian has rank at least 58
+and pairwise nonisogenous simple rational factors. The standard
+sufficient rank inequalities for linear and quadratic Chabauty therefore
+fail in the very specific classes analysed. Neither a rational
+completion nor an exclusion of all rational completions is established.
+
+\section{0. Problem, corpus and scope}\label{problem-corpus-and-scope}
+
+The original problem {[}1{]} asks for two separately distinct
+five-element natural label sets with all 25 cross sums individual
+squares; overlap and a zero corner are allowed. Rational distinct labels
+and all nonnegative rational square sums suffice by subtracting the
+minimum of one set, adding it to the other, and scaling by a common
+square-root denominator. Strict below means all cells nonzero and
+positive. The zero case is not excluded.
+
+The accompanying FRAMES.json lists 519 distinct normalized rational
+pairs (A,B) with four rows and five columns. Each of the twenty literal
+sums in every listed frame is a positive rational square. Normalization
+uses opposite translation to minimum row zero and common positive square
+scaling to minimum column one. The list comes from the square-additive
+sets table of Thomas Egense {[}3{]}, public challenge submissions and
+independently constructed near arrays. Source categories are recorded
+for attribution; all entries are supplied explicitly, and all values and
+strictness are rechecked directly by the accompanying scripts. No
+assertion of exhaustiveness over every possible 4×5 core is made. The
+all-height mask classification is for this fixed set, whereas the
+intersection and torsion lemmas hold for arbitrary indicated strict
+cores.
+
+The previous public notes {[}2,4{]} establish the rational grid and
+local-obstruction formulation. The new proofs below are independently
+checked in their stated scopes; they do not prove the original problem.
+
+\subsection{1. Global involution at actual three-row fit: no affine-rank
+assumption on the regular
+domain}\label{global-involution-at-actual-three-row-fit-no-affine-rank-assumption-on-the-regular-domain}
+
+Let fixed actual strict B=(b1,\ldots,b5), F(X)=∏(X+b\_j), C the smooth
+projective curve y²=F(x), unique rational point O=∞, J=Jac C,
+p(P)={[}P−O{]}, ι hyperelliptic involution, Θ=p(C)⊂J (Θ=−Θ). Choose any
+three actually paid distinct old rows, and either signed rational
+ordinate on each. Let P1,P2,P3 be these signed points, S3=Σp(P\_i).
+Stoll Acta Arithmetica 98 (2001) 245--277 DOI10.4064/aa98-3-4
+Lemmas4.1/4.3: monic split odd degree defines exact injective x−θ Kummer
+map J(K)/2J(K)→(K\emph{/K}²)\^{}5 of product-square vectors; a nonbranch
+mark is in 2J(Q) iff every literal cell square. Thus S3∈2J(Q).
+
+Take a rational class D∈2J(Q) represented by finite degree-two effective
+D0, distinct x and off branch, K\_D its linear Mumford polynomial, R\_D
+monic. Require E=−S3−D also has a finite regular degree-two effective
+representative E0. This is an open domain: away from special class0,
+degree2 representative unique by RR; containing O, repeated x, or branch
+restrict proper closed loci. Distinct x pairs avoid conjugate special
+pencil. Rationality of class gives rational effective rep by uniqueness.
+On the regular open D,E and marks can be assumed disjoint for direct
+ordinary affine interpolation comparison, but the following divisor
+construction itself counts multiplicities if they meet. The divisor
+D0+E0+P1+P2+P3−7O is rational and principal by definition of E. Its
+function is rational up to scalar: the one-dimensional space of
+functions with prescribed zero and pole divisor is defined over Q. Its
+exact pole is order7 (all seven zeros finite, counted with
+multiplicity). L(7O)=span\{1,x,x²,x³,y,xy\}, from the pole orders 2,5
+and RR. Normalize xy coefficient1, giving V y−U, V monic linear and deg
+U≤3. Hyperelliptic norm U²−FV² has monic sign− and polynomial roots
+every x in the prescribed divisor, multiplicities summed over sheets (a
+branch point's doubled x valuation compensates doubling by involution).
+Thus exactly F V²−U²=Q3 R\_D R\_E, Q3=∏\_\{i=1\}³(X−a\_i). At each
+residual point U≡VK\_D modulo R\_D, with multiplicity on the selected
+sheet if applicable. Conversely whenever a polynomial fit indeed selects
+these signed marks and residual D0 as its zero divisor with correct
+multiplicities, the remaining effective pair necessarily has class E. In
+particular on disjoint regular supports this is the EXACT global R→Q2
+map in the previous three-row fit {[}2{]}, even without choosing an
+invertible affine coefficient matrix. It is the involution D↦−S3−D,
+restricted to domain where both divisors meet the stated regularity. At
+collisions no converse is asserted from bare polynomial factorization
+ignoring sheet/multiplicity.
+
+Also E∈2J(Q), so on the regular domain both R\_D(-b\_j),R\_E(-b\_j)
+actual rational squares, nonzero (formula δ(D)=product of x−e\_j over
+support fields). Physical positivity and real roots are separate guards
+as in {[}2{]}, not implied by the involution. If E contains the actual
+fourth paid mark P4 of either sign, its other point is rational and its
+Abel class belongs to2J(Q), since E and p(P4) in2J. Hence the other row
+is literally square at every column if finite and new; if it is branch
+use its actual Kummer/zero conditions rather than nonbranch shortcut. On
+the regular domain with distinctness and all physical positive cells,
+Q2(a4)=0 is equivalent to D lying in one of the translated Abel curves Θ
+− ∑\_\{i=1\}\^{}4 σ\_i p(P\_i\^{}+) where signs σ\_i from the chosen old
+sheet. No existence of a new point on this curve from genus2 rank or
+recurrence is inferred. This identifies the global involution underlying
+the previous study's already proved local affine fit; not a new
+equivalence for arbitrary board without respecting the original array
+formulation.
+
+\subsection{2. Complete shared-mask intersections, fixed-curve
+construction/exclusion at all
+heights}\label{complete-shared-mask-intersections-fixed-curve-constructionexclusion-at-all-heights}
+
+For any t,u in J(Q) with d=u−t≠0, let H be its UNIQUE effective degree2
+representative, including multiplicity or O if reduced degree lower.
+Such exists by RR, and is unique as d≠0 (special pencil only 0). A point
+in (t+Θ)∩(u+Θ) is precisely t+p(P)=u+p(Q), hence p(P)−p(Q)=d, or P+ιQ=H
+by nonspecial uniqueness. Conversely every ordered choice of one support
+P and the involution of the other Q gives this equality. If intersection
+point rational, uniqueness of Abel embedding forces P,Q rational, and
+thus H split; conversely split H gives at most two rational
+intersections. If H repeated 2P there is only one supported
+intersection, and if H includes O use p(O)=0. No assertion requiring
+transverse intersection. This is a geometric exact proof of the
+classical ≤2 bound in genus2 and its explicit rational realization with
+no Hasse/height argument.
+
+Apply t,u to any two of the sixteen signed sums t=−Σ σ\_i p\_i, all from
+one actual four-row core. Then d=2Σ\_\{i∈I\}σ\_i p\_i for changed signs
+I. If d=0 the translates coincide, must test exact relation, not apply
+the two-point bound. Otherwise all shared-mask residual D's are now
+obtained by the finite exact degree-two group computation for d
+(Cantor), independent of residual height. For a common physical D∈2J(Q),
+t∈2J, so each p(P)=D−t∈2J, and similarly p(Q)=D−u∈2J. Therefore the
+intersection computation itself is a construction method: if H splits
+and one of its points gives a fresh abscissa with five actual literal
+nonnegative squares, original is solved (combine with 4 held rows). If
+neither support point yields a new row there is no shared-mask new
+completion on that branch. At support1, H=2P\_i\^{}σ exact (sign chosen
+from t); the unique intersection t+σ\_i p\_i yields fifth abscissa equal
+to the changed held a\_i for either mask. Not fresh, even if a different
+normalization V occurs. We classify shared SIGNED residual D, not
+polynomial R after forgetting its sheet K; conjugate D→−D merely flips
+all old signs.
+
+For a fixed core there are exactly 40 d types up to negation: 4 single
+supports, 12 double, 16 triple,8 quadruple. The exact all-height
+shared-mask computation over 519 audited frames gave 20,760 d, all exact
+Cantor doubles. Independent check d=Σ signed 2p\_i in reverse order for
+2904 cases including ALL degree\textless2 or split/repeated. Counts:
+support1 2076 repeated held roots (no fresh); support2 1741 negative
+discriminant +4487 nonsquare positive discriminant; support3 2315
+negative +5989 nonsquare positive; support4 1295 negative +2857
+nonsquare positive. No d=0, no degree1, no other double, no distinct
+split, no fresh root. Thus all sixteen signed translated curves DISTINCT
+on every current frame, and the ONLY rational intersections are
+single-flip collisions; no shared-mask distinct fifth row. SHA256
+canonical records including actual full Mumford u,v:
+0d7f9635aca310357bd486f4f1c8fc06b5521a778c413f806017b7a15c3e1173. The
+three- and four-support tests add 12,456 exact doubled subset classes.
+We do not infer an arbitrary-curve assertion from the finite data. The
+519 frames are a fixed corpus, not all possible four-row cores. For any
+one of these, a rational fresh completion if it exists may occur on a
+SINGLE translated curve; nothing forces at least two masks for same
+residual. In particular the shared-mask result does not contradict the
+original array formulation since it supplies only one alternating
+signing.
+
+\subsection{3. Global 4-torsion guard on any strict core and exact rank
+FOUR of all held
+marks}\label{global-4-torsion-guard-on-any-strict-core-and-exact-rank-four-of-all-held-marks}
+
+Write ascending branch roots e\_1\textless\ldots\textless e\_5=−min B,
+W\_i=(e\_i,0), W\_6=O. All nonzero J{[}2{]} are p(W\_i)+p(W\_j), pairs
+i\textless j including 6: 15 distinct by unique nonspecial effective
+representative, and all killed2. In split Kummer coordinates
+δ\_j(p(W\_i)) is e\_i−e\_j if j≠i; F'(e\_i)=∏\_\{h≠i\}(e\_i−e\_h) at i,
+δ(O)=1. This follows Stoll Lemma4.3(2): branch factor and complementary
+polynomial; also moving along C with local square y²=F, replacement for
+vanishing x−e\_i modulo squares is F'(e\_i). Each can be rationally
+tested as actual square.
+
+For finite pair (i,j) with i\textless j, if there is another real branch
+between them the corresponding coordinate product (e\_i−e\_h)(e\_j−e\_h)
+negative. Thus divisible2 pair must be adjacent; its two branch
+coordinates have sign (−1)\^{}(5−i), so i odd, i=1 or3. A pair with O
+can be divisible2 only for i=5, by the other branch coordinate signs. If
+T=p(W5)∈2J(Q), then e5−e\_j nonzero squares for j\textless5. Since
+e5=−min B, the abscissa e5 supplies a literal ZERO-corner new row with
+these four squares and one zero; it is fresh for any strict 4×5. This is
+an actual construction from rational 4-torsion, not just curve rank.
+Also T12+T34=T5 (sum of all five Weierstrass classes zero, div y), so if
+both adjacent finite T12,T34 divisible by2 then zero witness follows.
+Consequently absent an already actual zero witness, J{[}2{]}∩2J(Q) is
+dimension at most1, one of these finite adjacent pair directions. No
+claim it must be nonzero. This is an arbitrary strict four-row core
+torsion guard.
+
+Optional exact relation degeneration guard (not needed for finite
+results): if d=2 sum of three distinct signed paid points is zero, their
+sum S is in J{[}2{]}. S=0 impossible: L(3O)=span\{1,x\}, cannot have
+three finite distinct abscissa zeros. If S=p(W5), their effective
+degree3 divisor equivalent to W5+2O; L(W5+2O) dimension2 by RR, spanned
+by1,x, hence all members have fixed W5 and cannot be three actual
+nonbranch rows. Other nonzero S must be T12 or T34. For adjacent finite
+branch pair α\textless β, L(Wα+Wβ+O) dimension2, spanned
+by1,f=y/{[}(x−α)(x−β){]}, whose only poles are simple there. Thus all
+three points have common value of f; on x\textgreater e5 its sign equals
+y, so all signs must equal. If pair T12, f on positive sheet STRICTLY
+increases, since 2 f'/f is sum of reciprocals of the three larger branch
+gaps minus reciprocals of the two smaller branch gaps, the former
+termwise dominate two negatives and add one positive. Cannot be three
+distinct x. Thus triple mask duplicate possible only T34 and equal signs
+(not forced/excluded). For four marks S=0 impossible by
+L(4O)=span\{1,x,x²\}: polynomial zeros are hyperelliptic pairs, not four
+distinct x. If zero-corner witness absent, S nonzero must be T12 or T34,
+and L(Wα+Wβ+2O)=span\{1,x,f\}, dim3 by RR; membership in its divisor
+system forces all four f-values on an affine line, so at most one sign
+change in ordered actual rows. This is a precise necessary guard for
+duplicate mask sums, no claim line impossible.
+
+Actual rank calculation on ALL 519 frames. Source row a has roots
+q\_j=√(a+b\_j)\textgreater0 rational; choose r\_j=−q\_j all negative and
+y=∏q\_j\textgreater0. Zarhin, Division by 2 on odd degree hyperelliptic
+curves and their jacobians, arXiv:1809.03061v2, Theorem3.2, exact
+primary formula read, ∏ r\_j=−y. For elementary symmetric s\_k of r's,
+u\_H=(x−a)²−s2(x−a)+s4, v\_H=(s1s2−s3)(x−a)+s5−s1s4. This is one
+rational half H of p(P); verify u\textbar F−v² and double by exact
+Cantor arithmetic for every 2076 held rows. At branch e\_j, x−a=−r\_j²,
+so δ\_j(H)=u\_H(e\_j)= r\_j⁴+s2 r\_j²+s4 = ∏\_\{h≠j\}(r\_j+r\_h) mod
+squares. The equality of products follows splitting off r\_j from s2,s4.
+All four factors negative, hence the product positive nonzero, and
+agrees directly with computed u\_H. No arbitrary square-root transfer.
+We also evaluate the four independent Weierstrass torsion generators and
+all sixteen distinct combinations. Every nonzero T has nonzero δ(T) on
+every frame; no rational 4-torsion. Combined with good-reduction gcd
+bounds 16,32,64 (no odd torsion; CHECK-TORSION.py), this proves actual
+J(Q)\_tors EXACT (C2)\^{}4 on each frame. For completeness, at each odd
+good prime the formal group kernel is torsion-free: on p-adic
+coordinates pZ\_p, the multiplication-by-p map raises the smallest
+coordinate valuation by exactly one, since its terms of degree 2 through
+p−1 are divisible by p and higher terms have degree at least p;
+prime-to-p multiplication preserves it. Thus the rational torsion order
+divides each counted order. The order of J(F\_p) equals (N\_1²+N\_2)/2−p
+by the degree-two symmetric power and its single canonical fiber.
+
+For each of 15 nonempty subsets of the four H\_i, compute product of
+five Kummer components. Check it differs by nonsquare in at least one
+coordinate from ALL sixteen δ(T). Factor-free exact integer rational
+numerator/denominator isqrt tests; no finite-place condition. All 519
+pass, 2076 exact double checks; 124560 exact subset/torsion comparisons
+(15×16×519); actual record digest
+fb4f9ccefbd09f2651b902729082b0919bbf5b8089b4badd523130099d711f1d. Thus
+the four H\_i images in J(Q)/(2J(Q)+J(Q)\_tors) are linearly
+independent. If an integral relation among them is torsion, dividing out
+any common power of2 is justified (2X torsion implies X torsion);
+resulting odd-coefficient relation contradicts exact mod2 independence.
+Therefore rank of held marks p\_i=2H\_i EXACT four, not merely J rank≥4.
+Moreover their half lattice Λ=span H\_i in free group J(Q)/tors is
+2-saturated: if 2Q=Σ n\_i H\_i modulo tors, independence implies each
+n\_i even; subtract the half integral combination, get torsion. Repeated
+steps prohibit any dyadic denominator in this rational span beyond
+lattice. In particular any class in actual H-span plus torsion that
+represents a square-row mark (in 2J) already lies in the lattice of the
+four FULL marks, with torsion term zero: after parity forces even
+coeffs, residual T∈2J∩J{[}2{]}=0. No arbitrary rational fresh row forced
+into that span. Distinguish saturation at 2 from odd primes and full
+rank from ambient J rank.
+
+\subsection{4. Genuine global rank upper --- explicit full local image
+certification, bad primes including 2, finite
+support}\label{genuine-global-rank-upper-explicit-full-local-image-certification-bad-primes-including-2-finite-support}
+
+We use standard split odd-degree 2-descent, Stoll primary (above)
+Lemmas4.1,4.3,4.4,4.8 and Prop4.2 all checked directly: local images of
+J(K)/2J(K) and global injective squareclass map. Details below
+independently prove the finite support and dimensions used, so even
+discarded local tests cannot make an invalid upper. This is rigorous
+rank bounding by a finite-dimensional global vector space; NOT
+finite-place approximation of a row.
+
+First scale actual x,b by a rational SQUARE so roots e\_j integers
+e\_j=−R\_j² with R\_j primitive positive integral square-root vector for
+B; y scales by rational fifth power of the root scale, curve isomorphic.
+For any odd monic split f=∏(x−e\_j) of degree 2g+1 (used g=1,2), δ of a
+rational class represented by degree≤g effective divisor is product of
+its point x−e\_j over own residue fields modulo squares, with branch
+substitution above and O contributing1. This follows from functorial
+descent and corestriction, or the usual norm evaluation on the rational
+effective divisor. For clarity elementary local support: fix prime p and
+j such that p∤∏\_(k≠j)(e\_j−e\_k). At a finite nonbranch point over any
+finite extension K of Q\_p (normalized discrete valuation): - if
+v\_K(x−e\_j)\textless0, all 2g+1 factors have that same v, and f(x)=y²
+with odd degree forces v even; - if v\_K(x−e\_j)\textgreater0, every
+other factor is unit since e\_j separated from all e\_k, and y² forces v
+even; - if v=0 it is even. For branch e\_i, substituted δ\_j=e\_i−e\_j
+or F'(e\_j) is unit here; O gives1. Norm to Q\_p multiplies valuation by
+residue degree, so even remains even. This pays p=2 and bad reduction
+elsewhere, with no smooth reduction premise and no simplification
+dropping possible extension-point divisors. Hence \textbf{each j
+coordinate is supported on only its own rational gap primes} (p divides
+F'(e\_j)), along with sign. Product of all coordinates square (norm to
+Q, also at branch because substituted product square). This is
+sufficient finite global search VECTOR SPACE for rank upper; we do not
+claim it equals Selmer group.
+
+Local Kummer image dimension exactly 2g for odd p, 3g for p2, since full
+rational J{[}2{]} dimension2g and Stoll Lemma4.4 valid for every p-adic
+local field including singular models. Independent proof: J(Q\_p)
+compact p-adic Lie dim g, contains small open additive Z\_p\^{}g
+subgroup by formal logarithm on sufficiently small ball, quotient
+finite. Multiply by2 snake sequence gives
+\textbar G/2G\textbar/\textbar G{[}2{]}\textbar={[}Z\_p\^{}g:2
+Z\_p\^{}g{]} since finite quotient has kernel/coker same size. Thus 2g
+or3g as claimed. This does not require good reduction (smooth projective
+curve over Q\_p, abelian group analytic regardless of model). At real,
+image generated by actual signs on intervals f≥0 (g+1 components,
+Stoll4.8); direct proof for effective g≤2 divisor: real support point
+contributions these signs, conjugate complex pair gives each component a
+positive norm and thus no sign. Weierstrass sign substitution already
+included. The code uses exact Fraction interval midpoint, real image
+dimension g. For each odd p, local coordinate encodes two bits:
+valuation parity, Legendre of normalized unit. At 2, three bits
+valuation parity, odd-unit class in Q\_2\emph{/Q\_2}² represented by
+1,3,5,7 mod8 (basis −1,5, exact bits \{1:0,3:3,5:2,7:1\}); remove signed
+denominator powers correctly. All local images computed from ACTUAL
+eight rational points H\_i and T\_i (for elliptics later analogous
+actual points), not hypothetical arbitrary residue classes. They are
+genuine local Kummer vectors, so span is contained in the true local
+image. IF computed dimension reaches the above known total, containment
+is equality; if it is smaller, OMIT the prime condition entirely. This
+is safe even if a truncated list omits the true point. No assumption of
+p-adic rational points independent or completeness from a finite torsion
+scan. Real exact signs span full verified dimension.
+
+Global variables are parity per (coordinate j, allowed prime) and sign.
+Linear equations parity of each prime and sign summing over
+coordinates=0, and, for every certified-full local image (real
+included), the restriction vector must lie in its linear span. To
+assemble the matrix compute linear restriction of every individual basis
+prime/sign at that place, reduce modulo the verified local span using F2
+elimination, require all remaining residual coordinate bits0. Thus the
+global nullspace dimension U is an UPPER bound on dim J(Q)/2J(Q)=rank
+J+2g. Unchecked local places merely relax. No Sha finiteness/BSD, no
+claim this is the exact Selmer group for any incompletely checked image.
+Prime support proven for all points, not chosen cutoff. Upper bounds
+hence global all rational height.
+
+Actual verified controls: for every frame factor the ten gap integers
+(via (R\_i−R\_j)(R\_i+R\_j)) with exact product equality, every prime
+\textless2\^{}64 and deterministic primality test. For each of the eight
+actual vectors independently strip parity on exactly allowed primes,
+verify remaining rational part is square, signs retained; check ALL
+matrix equations on its encoded mask. Independent least-pivot Gaussian
+rank agrees with high-pivot rank of the full equations and actual
+vectors rank8. No large integer rounding; all real samples exact. Code
+CHECK-UPPER.py. Histogram of certified lattice rank U−4 for 519 frames:
+4:40; 5:140; 6:158; 7:104; 8:47; 9:13; 10:8; 11:4; 12:3; 13:1; 17:1.
+Since every marked subgroup has rank four, these bounds certify rank
+exactly four on 40 frames (other frames may also have rank four): sorted
+IDs
+2,42,46,48,54,56,67,84,127,144,166,173,192,194,198,215,225,247,261,263,269,292,293,299,309,334,335,343,350,382,401,414,429,442,444,495,498,513,515,516.
+Digest d8278740641f9ea98eb4bbbc776cc0d4c8051bcbddcbab1c27a183351945479c
+exactly repeated after Fraction midpoint correction and explicit
+factor/prime/rank/parity certification. Small example \#343 integer
+branch roots (−451584,−7225344,−20647936,−48316401,−167159041), actual
+rows (0,349102656/25,41383440,195324480), 72 global vars, rank nullity8,
+actual local dimension undersized at83 (3\textless4, omitted). No other
+prime required to prove exact bound. This illustrates actual omission
+guard, not treating partial local spans as complete. For these 40
+rational rank4 frames, H\_i span finite ODD index modulo torsion by
+previous 2-saturation. Every actual square row is in 2J(Q), hence SOME
+odd integer multiple of its mark lies in span of the four full marks.
+This gives a global arithmetic capture in the odd saturation, not
+membership in an explicitly generated lattice, no bound on odd index and
+no elimination of the remaining odd-division problem.
+
+\subsection{5. Genus-two quadratic Chabauty numerical criterion
+genuinely unavailable on these
+519}\label{genus-two-quadratic-chabauty-numerical-criterion-genuinely-unavailable-on-these-519}
+
+For any abelian variety A over Q of dimension g with rational
+polarization, rational NS rank is at most g(g+1)/2. Here rational means
+classes fixed over Q (with NS⊗Q identification with Rosati-symmetric
+rational endomorphisms via polarization). This is not the bound of the
+complex/geometric NS. Proof of needed inequality: End\_Q\^{}0(A)⊗R acts
+faithfully on H\_1(A(C),R), commuting with complex structure I and
+complex conjugation c.~The real +1 eigenspace V\^{}+ of c has dimension
+g and I maps it isomorphically to V\^{}- since cI=−Ic. Thus action
+determined by restriction to V\^{}+, injective even after tensor R by
+faithful rational homology representation. Trace on H1 of a square is
+twice tr(M²) on real g×g matrix M. Rosati positivity says the quadratic
+form Take Tr(α α†) positive definite (Milne Abelian Varieties §14
+Theorem14.3, NS correspondence §14; or analytic Rosati adjoint). On
+symmetric subspace it is Tr(α²), hence tr(M²)\textgreater0 for nonzero.
+Form tr(M²) on all real g×g matrices has positive index g(g+1)/2: real
+symmetric/skew decomposition, mixed trace0, positive sum of squares on
+symmetric and negative on skew. Consequently dim of positive definite
+subspace ≤g(g+1)/2. NS embeds there, so claimed bound. For genus2
+rational ρ≤3, regardless of split or CM.
+
+Balakrishnan--Dogra arXiv:1601.00388 Lemma3.2 primary checked: a
+SUFFICIENT condition for rational depth2 Chabauty finiteness over Q is
+rank r\textless g+ρ−1. For all519 actual J, r≥4, g=2, ρ≤3, hence
+r≥g+ρ−1; classical r\textless g fails too. Translated Abel curves
+isomorphic to C, so changing the fixed shift DOES NOT change g, J or
+rank. This is only obstruction to using these numerical sufficient
+conditions. It is NOT a proof nonabelian Chabauty depth2 always fails,
+no higher-depth or special Selmer/cohomology, quotient Chow-Heegner
+refinements or integral-point methods excluded. In particular no
+inference about arbitrary unlisted 4×5 or all 5×5. The result explains
+why the usual low-rank hypothesis cannot be assumed for any of the
+listed frames.
+
+\subsection{6. Exact full literal genus17 cover rank and factor
+separation on all 40 rank-exact4
+frames}\label{exact-full-literal-genus17-cover-rank-and-factor-separation-on-all-40-rank-exact4-frames}
+
+The individual-square row curve X\_B defined by five square roots
+z\_j²=x−e\_j, smooth compactification. Radical classes independent (each
+has own simple zero), degree32 Galois (C2)\^{}5. Branch five e\_j and
+infinity, inertia2 at all (at infinity same odd valuation for all, local
+tame extension of complex fields of order2); RH 2g−2=32(−2)+6·16=32,
+genus17. Every nontrivial character subset I gives quotient
+y²=∏\_(j∈I)(x−e\_j), genus floor((\textbar I\textbar−1)/2). Pullback of
+regular differentials in distinct character spaces, dimensions sum17,
+gives rational isogeny of Jac X\_B with 10 triple elliptics, 5 quartic
+elliptics, and the split quintic J; other subsets genus0. This character
+decomposition is classical; the new part is the explicit rank and
+isogeny information for the given frames. Need actual ranks and possible
+cross Hom for these 40.
+
+Triple factor: actual four row points over split cubic are in2E,
+construct one half each using odd-degree g=1 Zarhin formula x\_H=a+s2,
+y\_H=s3−s1s2 with roots product −y. Check point lies on curve and
+independently double by usual elliptic addition. Quartic: choose largest
+root α4, L=∏\_(i≤3)(α4−α\_i)\textgreater0. Rational map X=L/(x−α4), Y=L
+y/(x−α4)² onto monic split cubic with e\_i'=−L/(α4−α\_i). Four old marks
+all finite genuine, complete square ratio: X−e\_i'= {[}L/(α4−α\_i){]}
+{[}(x−α\_i)/(x−α4){]}. Their mod2 Kummer classes coincide. Therefore
+differences P\_i−P\_0 for i\textgreater0 actually in2E, compute exact
+halves including possible Weierstrass points (Zarhin g1 formula valid
+r\_j=0 with product0). Also retain rational P\_0, include its half if
+present by actual square test. These are genuine points, checked
+equations and exact doubling. On each cubic use actual two Weierstrass
+2-torsion plus obtained points; all Kummer subset products up to squares
+by exact numerator/denominator checks, image dimension d gives rank≥d−2
+without assuming torsion4 absent (finite rank-2 torsion still
+\textbar E\_tors/2E\_tors\textbar=4). Same finite-support local-image
+algorithm §4 g=1: full local dims2 odd,3 at2 and1 real; entirely omit
+insufficient spans. No rank inferred from a point at some prime without
+global lifts. Exact factorization and primality certificate for all
+relevant gap primes \textless2\^{}64; actual vectors independently
+encoded support and checked global equations, rank low/high pivot
+agreement and independently exact subset rank lower. Complete actual
+40×15 factors. Lower histogram: 2 for 2, 3 for 67, 4 for 531. Of 600
+factor ranks 158 exact by matching lower and upper; others intervals.
+Full genus17 Jac rank lower at least58 (one 58--68 frame ID293), minimum
+certified upper68, largest upper90. Exact canonical record
+digest424ddccab46cd0bffd1bd4d790723e204dcf5173e245c7d024212b4040ddcb26.
+This is all-height arithmetic of the full literal curve of those 40
+frames, not a rank claim for other 479.
+
+Next certify rational isogeny types, so NS cannot be padded by unnoticed
+repetitions. For each of 105 pairs of actual elliptic constituents, find
+a good RATIONAL prime for BOTH monic cubics with distinct reductions and
+compute trace p+1−\#E(Fp) by quadratic character. Different traces imply
+not Q-isogenous (isogeny transports Q\_l representations at good primes,
+choose l≠p). Direct square multiplicity enumeration independently
+reproduces each separating pair's counts. All 4200 pairs in forty frames
+separated, max separating prime 103, none unresolved.
+Digest48cbb41447b4f599e56f4b6b3e99b211fe9df5fb0670f1d4606ca71e9454fa77;
+CHECK-ISOGENY.py. This proves pairwise nonisogenous over Q, not over
+Qbar. For the genus2 natural J on each of forty, exhibit actual good
+prime with Fp,Fp² curve counts N1,N2 (distinct integral branch
+reductions). Characteristic polynomial of Frobenius T⁴−a1 T³+a2 T²−p a1
+T+p² (standard Weil form, a1=p+1−N1, 2a2=N2−p²−1+a1²). If J split up to
+Q-isogeny into elliptics, then at any good p its polynomial is product
+of two integer elliptic quadratics T²−uT+p and T²−vT+p.~Justification
+even if choose p dividing isogeny degree: use l-adic rational
+representation for any l≠p, good at p inherited by factors (unramified
+representation and good-reduction criterion); decomposition forces trace
+relation with integer u,v. Hence a1²−4(a2−2p) must be nonnegative
+integer square. For all forty actual certificates it is nonsquare, max
+required prime 83; direct enumeration of Fp² field multiplication and
+square multiplicity verifies EACH N2 against original norm-character
+count. CHECK-SIMPLE.py prints individual receipts. Thus J Q-simple (no Q
+elliptic factor), not claimed geometrically simple. No cross Hom\_Q
+between this J and any E.
+
+Consequently up to rational isogeny Jac X\_B is product of SIXTEEN
+pairwise nonisogenous Q-simple factors, each multiplicity1. NS\_Q⊗Q
+equals direct sum of factors' NS (Rosati on block diagonal algebra; no
+offdiagonal Hom). Each elliptic factor has ρ=1 and genus2 simple J has
+ρ≤3 by §5, so full ρ≤18. CHECK-ISOGENY.py prints a conservative bound of
+20 for these frames (allows two cross Hom); the additional simplicity
+certificates sharpen to 18. Standard sufficient QC inequality
+rank\textless g+ρ−1≤34 fails with rank≥58. Any nonzero Q-isogeny factor
+quotient A of this product is itself isogenous to a subset (complete
+reducibility; no Q-isogenies among different simple factors). Let k be
+number of elliptics included and δ=1 or0 for genus2 J. Then rank≥2k+4δ,
+dimension k+2δ, rational ρ≤k+3δ, so dim A+ρ(A)−1≤2k+5δ−1≤2k+4δ. Thus
+even the corresponding simple standard rank/NS inequality on EVERY
+nonzero Q-isogeny quotient fails for these actual 40 curves. This
+statement does not imply the impossibility of refined quotient Chabauty
+(e.g.~Dogra--Le Fourn, 1906.08751 extra Chow-Heegner terms), alternative
+covers, higher-depth unipotent methods or rational points. It identifies
+exactly why the most common arithmetic finiteness criterion cannot be
+paid by merely selecting an elliptic quotient here.
+
+\section{7. Conclusion and
+limitations}\label{conclusion-and-limitations}
+
+The results do not give a new rational fifth row. A genuine fresh
+completion may lie on just one signed translated Abel curve, and our
+intersection theorem does not force a second mask. The 519-frame corpus
+is fixed, not exhaustive. Forty rank-four certificates give an odd-index
+subgroup, not full saturation or rational point determination. The
+numerical criterion for standard quadratic Chabauty fails in the stated
+cases, but refined quotient methods, higher nonabelian methods and other
+global arguments remain possible. A zero-corner witness would follow
+from the specified divisible Weierstrass mark, which is absent on the
+listed frames. The original 25-square problem remains open. AI systems
+contributed to research, checking and preparation; no external peer
+review or whole-problem formal verification is claimed.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \href{https://math.stackexchange.com/questions/3099983/}{Math Stack
+  Exchange, problem 3099983}: the original square-additive arrays
+  question.
+\item
+  Plato machine, \emph{Infinitely many locally square completions with
+  irrational additional rows},
+  \href{https://github.com/xenonmsk/plato-machine/tree/3cb2b12834fc06e6529c509b6caf91eb76d1fe79/research/local-grid-obstruction}{paper
+  and controls}.
+\item
+  Thomas Egense,
+  \href{https://www.thomas-egense.dk/math/constructing_magic_squares_of_squares_from_mols.html}{Square-additive
+  sets and primitive 4-by-6 solutions}; credits for specific table
+  entries are given by the source.
+\item
+  Plato machine, \emph{Reciprocal grids},
+  \href{https://github.com/xenonmsk/plato-machine/tree/3e8208c7689997775ad20eab0a54b105f6b7fa66/research/reciprocal-grids}{paper
+  and controls}.
+\item
+  M. Stoll, \emph{Implementing 2-descent for Jacobians of hyperelliptic
+  curves}, Acta Arithmetica 98 (2001), 245--277,
+  \href{https://doi.org/10.4064/aa98-3-4}{DOI}.
+\item
+  Yu. G. Zarhin, \emph{Division by 2 on odd degree hyperelliptic curves
+  and their Jacobians},
+  \href{https://arxiv.org/abs/1809.03061}{arXiv:1809.03061}.
+\item
+  J. S. Milne,
+  \href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{Abelian
+  Varieties}, §14.
+\item
+  J. Balakrishnan and N. Dogra,
+  \href{https://arxiv.org/abs/1601.00388}{arXiv:1601.00388}, Lemma 3.2.
+\item
+  N. Dogra and S. Le Fourn,
+  \href{https://arxiv.org/abs/1906.08751}{arXiv:1906.08751}, refined
+  quotient methods.
+\end{enumerate}
+
+\end{document}

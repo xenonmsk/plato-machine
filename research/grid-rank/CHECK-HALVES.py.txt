@@ -1,0 +1,4 @@
+all halves independently doubled exact 2076 rank-lower distribution {4: 519}
+all Kummer records SHA256 fb4f9ccefbd09f2651b902729082b0919bbf5b8089b4badd523130099d711f1d
+rank<=2 lower cases []
+relation records []
