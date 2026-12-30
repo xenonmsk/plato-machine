@@ -12,7 +12,7 @@ fontsize: 11pt
 
 Let $G$ be a finite simple graph on $n$ vertices. An *owner* is a maximal (by inclusion) clique of size at least two. A *payer* is a triangle-free spanning subgraph containing an edge of every owner of $G$. Write $b(G)$ for the maximum size of a vertex set containing no entire owner, and $H(n)$ for the minimum independence number of a triangle-free graph on $n$ vertices. Erdős problem 151 asks whether $b(G)\ge H(n)$ for every graph $G$ [1]. A payer is sufficient: an independent set in the payer contains no whole owner. It is not assumed to be necessary for the numerical inequality.
 
-A triangle cover is a set $C\subseteq V(G)$ meeting every triangle. Let $D=V(G)- C$. The cover is called optimal if it has minimum cardinality and, subject to that, minimizes the number of edges of $G[C]$. Every vertex of a minimum-cardinality cover has two adjacent neighbors in $D$. A low vertex has exactly two neighbors in $D$; let $L$ be the set of these vertices, $\ell=|L|$. The remaining vertices form the high set $A=C- L$ with $h=|A|$. The theorem concerns these high vertices, not the independent number bound in the original problem.
+A triangle cover is a set $C\subseteq V(G)$ meeting every triangle. Let $D=V(G)- C$. The cover is called optimal if it has minimum cardinality and, subject to that, minimizes the number of edges of $G[C]$. Every vertex of a minimum-cardinality cover has two adjacent neighbors in $D$. A low vertex has exactly two neighbors in $D$; let $L$ be the set of these vertices, $\ell=|L|$. The remaining vertices form the high set $A=C- L$ with $h=|A|$. The theorem concerns these high vertices, not the independence number bound in the original problem.
 
 Two low vertices cannot have distinct exterior pairs that overlap in one vertex $x$: replacing both in $C$ by $x$ would give a smaller triangle cover, since each moved low vertex has only its distinct surviving exterior neighbor. Nor can two nonadjacent lows share the same exterior pair; the same replacement works. Hence lows are partitioned into clique fibres $L_i$, whose associated adjacent pairs $\{x_i,y_i\}$ are pairwise disjoint. In a $K_4$-free graph each fibre is a singleton. An exterior vertex has either precisely the low neighbors in one fibre or no low neighbor. An owner with one exterior vertex and only low vertices is impossible: the other endpoint of its fibre pair would extend the clique. These statements use actual incidences in the graph.
 
@@ -47,7 +47,7 @@ This is a structural obstruction, not a counterexample to the numerical Erdős p
 
 **Proof.** Choose an inclusion-minimal induced triangle-Ramsey $U$ inside $F_N$. As noted above, $U$ has no payer and every proper induced subgraph has one.
 
-By Bikov [4, Theorem 8.2], an edge-minimal triangle-Ramsey graph with clique number three has minimum degree at least eight. Such a minimal triangle-Ramsey subgraph of $U$ must span $U$, since otherwise a proper induced subgraph would already arrow. Thus $\delta(U)\ge8$. The same minimum-degree fact can be independently checked by enumerating the triangle-free neighborhoods of order at most seven and all their edge colorings: each coloring admits an extension at a new vertex. The supplied control gives this exhaustive finite local test, which applies at any order of the host.
+By Bikov [4, Theorem 8.2], an edge-minimal triangle-Ramsey graph with clique number three has minimum degree at least eight. Such a minimal triangle-Ramsey subgraph of $U$ must span $U$, since otherwise a proper induced subgraph would already be triangle-Ramsey. Thus $\delta(U)\ge8$. The same minimum-degree fact can be independently checked by enumerating the triangle-free neighborhoods of order at most seven and all their edge colorings: each coloring admits an extension at a new vertex. The supplied control gives this exhaustive finite local test, which applies at any order of the host.
 
 Since $e(U)\ge4|U|$, condition 1 gives $|U|>N^{3/10}$. Fix any optimal cover $C$ as in Section 1.
 
@@ -59,7 +59,7 @@ If $x,y$ are the exterior pair of low vertex $c$, replacing $c$ by $x$ keeps a t
 $$ d_A(x)=d_{C-\{c\}}(x)\ge d_C(c) = d(c)-2\ge6, $$
 and the same holds for $y$. Thus every paired exterior vertex has at least six high neighbors.
 
-Count pairs of high vertices and their common neighbors in $D$ in two ways. By the actual codegree bound in $F_N$, which also holds in $U$,
+Count pairs of high vertices and their common neighbors in $D$ in two ways. By the codegree bound in $F_N$, which also holds in $U$,
 $$
 L_N\binom h2\ \ge\ \sum_{\{a,b\}\subseteq A}|N_D(a)\cap N_D(b)|
 =\sum_{x\in D}\binom{d_A(x)}2.
@@ -74,9 +74,9 @@ Adding $|U|$ isolated vertices shows why this structural witness need not contra
 
 ## 4. A conditional all-order 2-SAT extension
 
-We return to arbitrary clique rank, not necessarily $K_4$-free. Prescribe red/blue palettes on the edges of $G[L]$ and $G[A]$, each with neither monochromatic triangle. Choose a head of each blue high-high edge. Let $P_0$ consist of the red high-high edges, all exterior edges and, for each maximal triangle with two high vertices and one exterior vertex whose high-high edge is blue, the spoke from that holder to the chosen head. Assume $P_0$ is triangle-free.
+We now allow arbitrary clique number. The graph need not be $K_4$-free. Prescribe red and blue colourings on the edges of $G[L]$ and $G[A]$, each without a monochromatic triangle. Choose a head of each blue high-high edge. Let $P_0$ consist of the red high-high edges, all exterior edges and, for each maximal triangle with two high vertices and one exterior vertex whose high-high edge is blue, the spoke from that holder to the chosen head. Assume $P_0$ is triangle-free.
 
-Assign a Boolean variable $z_e$ to every physical high-low edge $e$ (1 blue, 0 red). For low vertex $c$ and its exterior endpoint $x$, let $T(c,x)$ be the set of variables of high-low edges belonging to a maximal triangle with vertices $c$, $x$ and a high vertex. A variable has at most one exterior holder: if both endpoints were holders, the triangle would extend to a clique of size four.
+Assign a Boolean variable $z_e$ to every high-low edge $e$ (1 blue, 0 red). For low vertex $c$ and its exterior endpoint $x$, let $T(c,x)$ be the set of variables of high-low edges belonging to a maximal triangle with vertices $c$, $x$ and a high vertex. A variable has at most one exterior holder: if both endpoints were holders, the triangle would extend to a clique of size four.
 
 Construct $P$ by adding to $P_0$ the red low-low and mixed edges, each spoke $cx$ having at least one trigger variable equal to 1 in $T(c,x)$, and every globally bare edge. The following clauses are necessary and sufficient for this representation to give a triangle-free $P$ and a proper combined core palette:
  
@@ -91,25 +91,25 @@ When the formula is satisfiable, each owner is paid: an owner with at least two 
 
 When the high set is independent, there are no fixed high-high edges or fixed high spokes. The remaining graph of binary clauses forbids only equal bit pairs (00 or 11) and no pair receives incompatible clause types. The opposite-endpoint clause uses the same low vertex, while the other two types use distinct lows. A same-high pair of variables for adjacent lows cannot also have a shared exterior holder. The common high, both lows and that holder would induce a clique on four vertices, contradicting maximality of a triggering triangle. The universal contact graph on the variables includes all candidate pairs before the low palette is chosen. If each component has bipartite blocks except at most one odd-cycle block, every possible signing is satisfiable. Root the block-cut tree at the odd cycle when present and at any block otherwise. Alternate values in bipartite blocks, respecting the value already assigned at the parent articulation. On an odd cycle choose one edge, give its endpoints the allowed common value, and alternate along the remaining even path. Extend along the block-cut tree. The property is preserved by deleting edges. In particular every pseudoforest is included. This excludes the entire indicated independent-high class at arbitrary order, provided the required low palette exists.
 
-## 5. Exact numerical bank inequalities on the original graph
+## 5. Inequalities for admissible vertex sets in the original graph
 
-For a subset $X$ of vertices let $b_{\mathrm{amb}}(X)$ be the largest subset of $X$ containing no original owner of $G$ wholly contained in $X$. This is not the same as recomputing maximal cliques inside $G[X]$. Let $B_D$ denote the graph on $D$ of edges that are globally bare in $G$. Set $Q_i=L_i\cup\{x_i,y_i\}$. By the fibre structure in Section 1 the only owners contained in $D\cup L$ meeting both $D$ and $L$ are those $Q_i$ that are themselves maximal in $G$. For an independent set $I$ in $B_D$, let $\beta(I)$ be the maximum size of a low set containing no entire original owner in $L$ and no entire $L_i$ for which $Q_i$ is an original owner and $x_i,y_i\in I$. Then the exact identity is
+Call a vertex set admissible if it contains no entire maximal clique of the original graph of size at least two. For a subset $X$ of vertices let $b_{\mathrm{amb}}(X)$ be the maximum cardinality of an admissible subset of $X$. This is not the same as recomputing maximal cliques inside $G[X]$. Let $B_D$ denote the graph on $D$ of edges that are globally bare in $G$. Set $Q_i=L_i\cup\{x_i,y_i\}$. By the fibre structure in Section 1 the only owners contained in $D\cup L$ meeting both $D$ and $L$ are those $Q_i$ that are themselves maximal in $G$. For an independent set $I$ in $B_D$, let $\beta(I)$ be the maximum size of a low set containing no entire original owner in $L$ and no entire $L_i$ for which $Q_i$ is an original owner and $x_i,y_i\in I$. Then the exact identity is
 $$ b_{\mathrm{amb}}(D\cup L)=\max_{I\ \mathrm{independent\ in}\ B_D} (|I|+\beta(I)). $$
 Indeed these are all of the original owner restrictions in $D\cup L$; in particular a high-extendable $Q_i$ is not imposed as an owner.
 
-For any collection $T$ of fibres let $M_T$ be the matching of their exterior pair edges. Let $\beta_T$ be the maximum low bank with the additional restrictions that no selected $L_i$ with $Q_i$ an original owner is wholly included. An independent set of $D-M_T$ includes neither endpoint pair outside $T$, so
+For any collection $T$ of fibres let $M_T$ be the matching of their exterior pair edges. Let $\beta_T$ be the maximum cardinality of an admissible subset of the low vertices with the additional restriction that no selected $L_i$ with $Q_i$ an original owner is wholly included. Here $D-M_T$ denotes the graph induced on the exterior vertices with the edges of the matching removed. An independent set of $D-M_T$ contains at most one endpoint of each pair outside $T$, so
 $$ b(G)\ge\alpha(D-M_T)+\beta_T. $$
-If $b(G)=\alpha(D)+b_{\mathrm{amb}}(L)$, this gives the simultaneous bank-loss inequalities for every choice $T$:
+If $b(G)=\alpha(D)+b_{\mathrm{amb}}(L)$, this gives the simultaneous bounds on the loss of admissible vertices for every choice $T$:
 $$ \alpha(D-M_T)-\alpha(D)\le b_{\mathrm{amb}}(L)-\beta_T. $$
 
-Let $\mathcal A$ contain the trace $Q\cap C$ of each original owner with exactly one exterior vertex, including cross bare edges. Every trace meets the high set. For a core bank $S$, write $X(S)$ for the set of actual exterior holders of traces contained in $S$. An ordinary independent exterior set disjoint from $X(S)$ extends $S$ to an original bank, and conversely this disjointness is necessary among independent exterior extensions. Hence
+Let $\mathcal A$ contain the trace $Q\cap C$ of each original owner with exactly one exterior vertex, including cross bare edges. Every trace meets the high set. For an admissible subset of the core $S$, write $X(S)$ for the set of actual exterior holders of traces contained in $S$. An ordinary independent exterior set disjoint from $X(S)$ extends $S$ to an admissible set, and conversely this disjointness is necessary among independent exterior extensions. Hence
 $$ b(G)\ge |S|+\alpha(D-X(S)). $$
 
-At a hypothetical first numerical failure of order $n$, every proper induced subgraph satisfies the numerical bound. Original surviving owners remain maximal after deletion, and $H(n)$ is integer-valued, nondecreasing and increases by at most one. Thus $b(G)=k=H(n-1)$ and $n=R(3,k+1)$. Set $M(a)=R(3,a+1)-1$ for $a\ge1$ and $M(0)=H(0)=0$. For every actual core bank $S$, either $|S|>k$ is an immediate contradiction or
+At a hypothetical first numerical failure of order $n$, every proper induced subgraph satisfies the numerical bound. Original surviving owners remain maximal after deletion, and $H(n)$ is integer-valued, nondecreasing and increases by at most one. Thus $b(G)=k=H(n-1)$ and $n=R(3,k+1)$. Set $M(a)=R(3,a+1)-1$ for $a\ge1$ and $M(0)=H(0)=0$. For every admissible subset of the core $S$, either $|S|>k$ is an immediate contradiction or
 $$ |X(S)|\ge |D|-M(k-|S|). $$
-If $Y\subseteq C$ hits every trace, a bank in $C-Y$ can be combined with an independent exterior set. Consequently $H(|D|)+H(|C|-|Y|)\le k$ by the smaller-order hypothesis. This implies
+If $Y\subseteq C$ hits every trace, an admissible set in $C-Y$ can be combined with an independent exterior set. Consequently $H(|D|)+H(|C|-|Y|)\le k$ by the smaller-order hypothesis. This implies
 $$ h\ge\tau(\mathcal A)\ge |C|-M(k-H(|D|)), $$
-unless $H(|D|)>k$ already gives a contradiction. These inequalities concern the entire hypothetical first numerical failure, not the structural obstruction $U$ in Section 3. They are necessary conditions, not a proof that a sufficiently large bank always exists.
+unless $H(|D|)>k$ already gives a contradiction. These inequalities concern the entire hypothetical first numerical failure, not the structural obstruction $U$ in Section 3. They are necessary conditions, not a proof that a sufficiently large admissible set always exists.
 
 ## 6. Scope and reproducibility
 

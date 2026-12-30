@@ -78,13 +78,11 @@ sixteen lower-dimensional factor abelian varieties. The unrestricted
 \subsection{1. Scope and geometric
 descent}\label{scope-and-geometric-descent}
 
-The original problem {[}1{]} asks for five distinct natural row labels
-and five distinct natural column labels such that all 25 pairwise sums
+The original problem {[}1{]} asks for five distinct nonnegative integer row labels and five distinct nonnegative integer column labels such that all 25 pairwise sums
 are squares. Any rational solution with nonnegative sums and distinct
 labels on each side gives an integer one after translation and clearing
 square denominators. We study the strict rational \(4\times5\) frames
-described in {[}2{]}; the 519 normalized frames are included as exact
-rational data. The analysis does not assume that any unrestricted
+described in {[}2{]}; all twenty sums in each of the 519 supplied rational frames are positive squares. The analysis does not assume that any unrestricted
 solution must extend one of these frames.
 
 Fix five distinct rational columns \(b_0<\cdots<b_4\) and let \(X\) be
@@ -136,13 +134,11 @@ algebraically closed constants; even valuations give no geometric
 ramification. The genus is \(1+512(17-1)\). A rational finite signed row
 admits a rational lift precisely when the nine normalized ratios are
 rational squares, in which event all 512 sign choices of the lift are
-rational. This is a covering condition, not a proof of rational-point
-finiteness by explicit enumeration.
+rational. The lifting criterion does not enumerate the rational points on these covers.
 
 For a positive row the roots satisfy \(0<q_0<q_1<\cdots<q_4\). Flipping
 only the smallest root preserves positive pair sums and changes \(s_e\)
-on each edge incident to 0 by the factor \((b_j-b_0)/s_e^2\). Thus the
-nine signatures are shifted by a fixed vector \(\gamma\) depending only
+on each edge incident to 0 by the factor \((b_j-b_0)/s_e^2\). Thus the nine components of the signature are translated by a fixed vector \(\gamma\) depending only
 on the column differences. The ratio transformation yields an explicit
 rational isomorphism of the two corresponding twists (multiplying each
 \(z_e\) by the rational square-root factor exhibited by the
@@ -158,7 +154,7 @@ with integral primitive positive roots. Let \(S\) be 2 together with all
 prime divisors of the ten differences \(b_j-b_i\). For a prime \(p\),
 call an edge good if \(p\) does not divide its column difference.
 
-If the actual \(x\) is \(p\)-integral the roots are integral and both
+If \(x\) is \(p\)-integral the roots are integral and both
 sum and difference on a good edge are units. If \(v_p(x)<0\), each root
 has valuation \(-d\) for some positive integer \(d\). For odd \(p\), the
 normalized units have sum or difference a unit (their sum and difference
@@ -166,8 +162,7 @@ cannot both be divisible by an odd prime). Since the product of sum and
 difference is a unit on a good edge, their valuations have the same
 parity \(d\). At \(p=2\), normalized odd units have one of sum and
 difference of valuation exactly one, so the two valuations are \(1-d\)
-and \(d-1\), again the same parity. Impossible local branches impose no
-false class. Thus all good edges at each prime share a parity,
+and \(d-1\), again the same parity. Thus all good edges at each prime share a parity,
 regardless of denominator height.
 
 Choose one good edge as a gauge at each \(p\) when possible, and any
@@ -231,8 +226,7 @@ factors as multiplication by two followed by a rational isomorphism to
 \(C_4\). This precise factorization is needed for the divisibility
 consequence below.
 
-The ten triples, five quartets and one quintic give sixteen maps, all
-from one actual signed row. They do not constitute independent choices
+The ten triples, five quartets and one quintic give sixteen maps applied to the same signed row. They do not constitute independent choices
 of rational points on the individual curves.
 
 \subsection{4. Exact local kernel computation on the fixed 519
@@ -271,8 +265,7 @@ and the constant smallest-root flip vector form an independent basis of
 the 32-element kernel. No equality of ambient Jacobian rank with this
 five-dimensional signature-space dimension is asserted.
 
-\subsection{5. Whole-signature exclusions by good-prime
-oracles}\label{whole-signature-exclusions-by-good-prime-oracles}
+\subsection{5. Local tests at primes of good reduction}\label{whole-signature-exclusions-by-good-prime-oracles}
 
 At an odd prime outside \(S\) all five columns are distinct modulo
 \(p\). For integral \(a\) enumerate every \(a\bmod p\) and all
@@ -290,44 +283,35 @@ squares). Put \(a=t^2\) with \(v_p(t)<0\). Then
 \(s_{ij}/(2t)\) is \(\varepsilon_i\) for equal signs, and
 \(\varepsilon_i(b_i-b_j)\) for opposite signs, since \(4t^2\) and the
 principal unit correction are squares. All denominator depths are
-covered by these sign patterns. Thus the oracle is complete in the
-necessary local squareclass sense; it is not truncated at a fixed
-denominator depth.
+covered by these sign patterns. The local squareclass test therefore covers all denominator valuations.
 
 Convert each of the 32 global masks to the corresponding local ratio
 bits. If its local type is absent at any tested good prime, the global
-mask cannot be realized at any rational height. The complete independent
-replay excludes 22 masks per frame, i.e.~11,418 in total; the largest
-necessary excluding prime is 113. On every frame exactly ten types
+mask cannot be realized at any rational height. An independent computation excludes 22 signatures per frame, i.e.~11,418 in total; the largest first excluding prime in this computation is 113. On every frame exactly ten types
 remain: \[ \{0,\gamma,M_i,M_i+\gamma:1\le i\le4\}, \] where \(M_i\) is
-the corresponding held-row signature. These are signed or limiting
+the signature of the corresponding original row. These are signed or limiting
 types, not ten new finite positive rows. The smallest-root flip pairs
 them into five canonical cover representatives of Theorem 1. We do not
 claim that these five representatives are pairwise nonisomorphic under
 every possible rational automorphism.
 
-The canonical per-frame signature-and-first-excluding-prime certificate
-digest is
+The certificate lists each signature and its first excluding prime for each frame. Its digest is
 
 \begin{verbatim}
 3454833b2bcca614c79ed84125023b1b1ffdda22b31328f072aef96c04b01d0e
 \end{verbatim}
 
-as obtained from the independently reproduced complete exact kernel and
-oracle (not a bounded height search). The supplied arithmetic code
-regenerates the digest from the public 519 frames.
+The supplied code recomputes the kernel and the local tests from the 519 public frames and reproduces this digest.
 
-\subsection{6. Same-reference divisibility by
-four}\label{same-reference-divisibility-by-four}
+\subsection{6. Divisibility by four with a common reference point}\label{same-reference-divisibility-by-four}
 
 Choose a candidate signed tuple (optionally flipping its smallest root)
-with one of the five reference signatures, corresponding to one held row
-or the all-same-sign infinity. Equality of the nine global ratio classes
+with one of the five reference signatures, corresponding to one of the four original rows or the point at infinity with all signs equal. Equality of the nine global ratio classes
 entails equality for every even-edge product. The ten triple halves and
 the quintic half therefore have equal Kummer classes to the
 \textbf{same} reference. By injectivity of split Kummer modulo two,
 their halves differ from the reference halves by elements of \(2J\).
-Doubling proves that the eleven actual signed marks differ from their
+Doubling proves that the eleven signed points differ from their
 reference marks by elements of \(4J\). The five quartet \(E_4\) points
 likewise have equal Kummer classes, so their differences are in
 \(2E_4\). The exact map to the quartic factor from Section 3 is
@@ -369,13 +353,9 @@ annihilator matrix implementations. It computes the whole 32-mask
 certificate including zero branches and both sign/infinity regimes.
 CHECK-GEOMETRY.py independently checks thousands of exact half
 polynomial, signed quartet, sign commutator and collision identities.
-Equal signature does not imply equality of points; the actual corpus
-even contains six triple-signature collisions between distinct held
-rows. We do not use such an implication.
+Equality of a projected signature does not identify a point. The data contain six instances in which distinct original rows have the same signature on a triple of columns.
 
-The remaining problem on these frames is rational-point determination or
-construction on the surviving covers, possibly via lower-dimensional
-quotients. Even if all 519 fixed frames were exhausted, the original
+It remains to determine the rational points on the surviving covers, possibly by passing to lower-dimensional quotients. Even if all 519 fixed frames were exhausted, the original
 unrestricted problem would still require an argument covering arbitrary
 cores, or an explicit solution. No claim is made of a complete census or
 external peer review.

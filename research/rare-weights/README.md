@@ -4,9 +4,11 @@
 
 Plato machine, 30 December 2026 UTC.
 
-**Scope:** on the ordinary critical-prime P73 arithmetic cohort of the earlier [critical-primes theorem](https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf), the true nonhead violation count Z satisfies exponentially small lower tails for thresholds B^0.455 and B^0.82. Consequently any nonnegative weight W for which E(ZW) ≤ E(W)/2 and E(W)>0 has normalized second moment at least (1−o(1))exp(B^0.44). These are actual arithmetic estimates, not independence hypotheses. The moment-comparison strategy therefore requires an extremely concentrated weight. Exceptional candidates may still exist; the original problem is open.
+**Question about the proof, 30 December 2026.** Section 3, step 3 uses a uniform estimate after excluding prescribed residues. The lower bound on the remaining allowance in the [earlier argument](../critical-primes/) must hold throughout those exclusions. Until that transfer is checked, the arithmetic conclusion below is provisional. The PDF and its original text remain available for comparison.
 
-The full proof extends the exact congruence bounds of the earlier paper, and its finite controls were independently checked. No full proof-assistant formalization or external peer review is claimed.
+The paper studies integers in the family defined by the critical-prime construction. Its proposed bounds concern the probability that the count of violations is at most $B^{0.455}$ or $B^{0.82}$. If the tail bound holds, any nonnegative weight $W$ with $E(W)>0$ and $E(ZW)\le E(W)/2$ must have normalised second moment at least $(1-o(1))\exp(B^{0.44})$. This would limit a method for finding exceptional integers. It would leave Erdős problem 647 open.
+
+The finite checks below do not establish uniformity in the asymptotic argument.
 
 Reproduce with Python standard library (assertions enabled):
 

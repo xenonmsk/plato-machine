@@ -36,6 +36,8 @@ The files [default.txt](replay/default.txt) and [alternate.txt](replay/alternate
 | Event derivative | Regular-time derivative of dilation below −2.9. Forward and reverse weighted norms below 1,432,674 and 36,082,231. |
 | Spectral comparisons | Every sheet meets the block bounds and all four ordered pairs meet the signed terminal momentum estimates in [the lemma](LEMMA.md#spectral-comparisons). |
 
+The [face test in cert.cpp](cert.cpp#L192) requires the lower endpoint to exceed **both** $2^{-29}$ and $211118/10^{14}$. The latter is the stricter test. The recorded [default](replay/default.txt#L77) and [alternate](replay/alternate.txt#L77) minima are approximately $2.11118343022465\times10^{-9}$ and $2.11118343022471\times10^{-9}$. The claim about a strict sign uses the interval endpoints. The difference between these diagnostics and the acceptance threshold is not an error bound for another integration method.
+
 ## How to inspect the calculation
 
 1. [run.py](run.py) authenticates the local files against a fixed list and constructs the expected binary64 words using integer arithmetic. A manifest detects mismatches against the supplied bytes. It does not authenticate authorship.
@@ -43,7 +45,7 @@ The files [default.txt](replay/default.txt) and [alternate.txt](replay/alternate
 3. [validate.hpp](validate.hpp) implements intervals, the regularized field, first variations, closed Picard tubes, Taylor steps, event tests and the slow-marker test.
 4. [proof.hpp](proof.hpp) forms the multiple-shooting residual and its interval partial derivatives, computes a candidate preconditioner and checks every contraction row. The same fresh jets yield both passage derivative estimates, including the last time correction.
 5. [spectrum.hpp](spectrum.hpp) verifies the extra Hessian inequalities and compares terminal covectors in each ordered pair at fixed Y.
-6. [controls.hpp](controls.hpp) tests an exactly soluble affine moving section and rejects incorrect arithmetic modes, invalid event directions, unresolved middle labels, both threshold equalities, incorrect timing, curvature, faces, shared data and all four reversed comparisons. The driver additionally checks a forbidden fast-math build and attacks the temporary witness files directly.
+6. [controls.hpp](controls.hpp) tests an exactly soluble affine moving section and rejects incorrect arithmetic modes, invalid event directions, unresolved middle labels, both threshold equalities, incorrect timing, curvature, faces, shared data and all four reversed comparisons. The driver also tests rejection of a fast-math build and of deliberately altered temporary copies of the witness files.
 
 The affine control was also challenged in isolated test builds by reversing the minus sign in the event correction, omitting the correction, and multiplying its second term by 12. The unmodified example passed. Each altered expression failed the exact affine comparison. These three source mutations are separate from the 37 built-in rejection tests.
 

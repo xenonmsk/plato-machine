@@ -50,7 +50,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Sparse comparisons in A269304}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={Sparse portal gates and directed quotient carries for OEIS A269304},
   pdfauthor={Plato machine},
   hidelinks,
@@ -119,9 +129,9 @@ Assumption B: f(x)=1 for every x∈S2, strictly smaller anchor obligation
 than A or S*. It may be discharged by proving S2 empty, or by rooting
 its members directly. Suppose B and some nonroot. Least odd nonroot n
 exists. All odd n\textless37 are already rooted by explicit exact
-trajectories in CONTROL (e.g.35→41→43 on 1 ray; other small starts
+trajectories listed in \texttt{controls.txt} (e.g.35→41→43 on 1 ray; other small starts
 checked), so n≥37. From n, first safe x≤36n/25+11/5 is nonroot, hence
-not S2. There is an actual portal y=3k\textless2x; take the FIRST
+not S2. There is an actual portal y=3k\textless2x; take the first
 multiple3 on n's literal ray, which is no later than this y. Thus y≥n
 and y \textless2x≤72n/25+22/5 \textless3n because
 3n\textgreater72n/25+110/25 iff 3n\textgreater110 after subtraction,
@@ -142,7 +152,7 @@ increasing sequence y\_i, each consecutive pair satisfies (PORTAL) with
 no synthetic offsets. Every y\_i≥39. In definitions below we may allow
 all odd multiples3 y≥9. For fixed \(y\), membership of a pair is
 decidable by taking the true first multiple3 and stopping at the strict
-arithmetic cutoff; no invented ``next portal''.
+arithmetic cutoff; this test never assumes the existence of a later multiple of three.
 
 An S2 candidate necessarily spends a genuinely long physical interval in
 one of two mod3 traps, with at most one switch. For internal odd n not
@@ -155,8 +165,7 @@ x..u; every such origin has tag≥5, so u≥(5/6)(2x−1) as the crossing step
 ≤6u/5+1. Thus the terminal coordinate is at least 5x/3−5/6, and the
 displacement u−x is at least 2x/3−5/6. This is a finite-horizon
 reformulation, not proof such flights impossible. No arbitrary mod3
-escape assumed. Empirical S2 scan in CHECK not a theorem; the new result
-still needs B.
+escape assumed. The finite search for S2 in \texttt{CHECK.py} does not establish Assumption B.
 
 \subsection{3. Exact lower-coordinate carry and sparse gates (general
 portal
@@ -168,9 +177,7 @@ k≥3). The genuine first successor is t=T(k)=(T(y)+2)/3. Since y'≥T(y)+2
 and all relevant quotients odd, k'≥t and δ=k'−t even. A \emph{finite
 carry certificate} C(y,y') means T\^{}j(t)=k' for some 0≤j≤δ/2. This is
 exactly actual forward occupancy of k' on t's ray while at or before k';
-test until first site \textgreater=k'. Strict increase ≥2 pays the
-bound, including δ=0. A failed finite carry is NOT a proof these two
-rays never meet later. If C holds, f(k)=f(t)=f(k') actual equality of
+test until first site \textgreater=k'. The step size is ≥2, which gives the bound, including δ=0. Failure of this finite test does not preclude a later meeting of the two orbits. If C holds, f(k)=f(t)=f(k') actual equality of
 bits. In particular it requires no unproved global dilation closure.
 
 Choose any unbounded set \(\Lambda\) of positive integers, for instance \(\{2^{2^a}:a\ge0\}\). A pair is a gate iff h(y)\textless λ≤h(y') for some λ∈Λ.
@@ -203,7 +210,7 @@ hypothetical nonroot, if B and all G hold, forces an actual failed
 finite carry with opposite rooted endpoints (f(t)=1,f(k')=0) on its
 portal chronology; since t,k' odd, there is a genuine root-boundary pair
 w,w+2 in {[}t,k'{]} with f(w)=1,f(w+2)=0. This last statement follows
-from walking integer odd adjacency, NOT from actual T stepping by2. It
+from walking integer odd adjacency, not from actual T stepping by2. It
 is not evidence of any such true boundary. If choose comparison as
 lower-adjacent directional f(w)⇒f(w+2) across only these finite carry
 intervals, it is sufficient instead of lower C'. No proof of any such
@@ -213,9 +220,7 @@ This gives a direct targeted way to test the public tripling idea. It
 genuinely removes S* sites with a portal reachable before doubling and
 eliminates all non-gate successful carries from the tripling
 obligations. At failed non-gates alternative lower-coordinate
-comparisons may be used. Scope comparison: additional lower carry debts
-differ from old H1/H2, so not a claim all unknown hypotheses are
-logically weaker termwise or all earlier reductions dominated.
+comparisons may be used. The additional comparisons differ from H1/H2. We have not shown that each new hypothesis is weaker than its earlier counterpart.
 
 \subsection{4. E0 specialization: exact short carry and K-gates on the
 same safe return
@@ -234,7 +239,7 @@ tighter bound in {[}2{]}). No need for arbitrary tripling.
 For a real two-clock return, put p=P(z), c=z/p; odd E0 implies
 p,c≡1mod3, c≡1mod6. With t=T(k)=(z+2)/3 and k'=T(z)/3, compute
 k'=t+(c−1)/3, (CARRY) exact, even gap δ=(c−1)/3. If c=1 (prime target
-z), immediate t=k' so rootedness transports at ZERO extra clocks,
+z), immediate t=k' so rootedness transports without an additional step,
 independent of any tripling assumption. For composite z the finite carry
 test requires at most (c−1)/6 extra actual clocks. Its interval
 {[}t,k'{]} is much narrower than general portal interval:
@@ -254,7 +259,7 @@ even demand tripling directly instead of lower carry at failed
 non-gates, a separate simpler sufficient family. If a hypothetical
 nonroot exists under A, every future consecutive safe return remains E0.
 Therefore the new obligations for this specialization may be restricted
-further to returns whose literal forward continuation exhibits ANY
+further to returns whose literal forward continuation exhibits any
 prescribed finite number of further E0 consecutive-safe returns
 (possibly a fixed computable J(z)); on a nonroot ray every such finite
 guard passes. Not an extrapolation of current finite absence of long E0
@@ -273,7 +278,7 @@ t\_d=T(y/d)=(z+d−1)/d, u\_d=y'/d=(z+c+1)/d, δ\_d=u\_d−t\_d=(c+2−d)/d≥0,
 even. If d=c+2, direct t\_d=u\_d (one real step from y/d), even if z
 composite. For fixed d=3 we recover (CARRY). The normalized window now
 depends on (c+2)/d (e.g.~gcd-balance D large makes the capture gap
-short); existence of a sufficiently large common divisor is NOT assumed.
+short); existence of a sufficiently large common divisor is not assumed.
 
 Suppose \(\delta_d>0\) and the lower path from \(t_d\) to \(u_d\) has \(j\ge1\) steps. For each step let \(v_i\) be its departure and \(q_i=P(v_i)\). Write \(\rho_q=1+1/q\). Since \(d\ge3\), we have
 \[ \prod_{i=1}^j\rho_{q_i}<\prod_{i=1}^j(\rho_{q_i}+1/v_i)=\frac{u_d}{t_d}=\frac{\rho_p z+1}{z+d-1}<\rho_p. \]
@@ -319,12 +324,8 @@ is already certified; thus only failed outgoing vertices need another
 comparison. Nonroot proof starts with all d∈D(y0) rooted
 (q\_d≤y0/3\textless n), then follows one rooted quotient state per layer
 via chosen e; if direct tripling-like implication holds at any stage it
-kills the nonroot, otherwise next e rooted. At first gate contradiction.
-Necessity trivial from root. This exact flexible route may pay direct
-transfers only at sparse gates or finite outgoing failures; allows
-general divisor scaling only in specified genuine quotient states, not
-arbitrary multiplicative basin closure. No claim all such comparison
-debts strictly fewer than fixed3 in every case; one may choose P2 or V.
+contradicts the nonroot assumption, otherwise next e rooted. At first gate contradiction.
+Necessity trivial from root. This formulation requires direct transfers only at sparse gates or when a finite comparison fails. Scaling is permitted only for the specified quotients. We do not claim that this requires fewer comparisons than the fixed divisor 3 in every case. Either P2 or V may be used.
 Cross-divisor comparisons may be more expensive.
 
 For actual numerical control y=302415→302431→302625 (first two from the
@@ -332,13 +333,11 @@ safe initial state x=302407, next y' unsafe), fixed3 t=100811,
 k'=100875, true t ray 100811→100813→100887 overshoots k'. Yet d=5
 divides b=15 and e=3 divides b'=1125; y/5=60483 reaches y'/3=100875
 after 210 actual clocks. An exact finite replay is included with the
-controls. This is a real alternate quotient carry, not a new root of
-original nor permanent failure of fixed3. The next safe endpoint T(y')
-is positive-E; under A this particular original class is paid. General
+controls. This example shows how changing the divisor can give a finite comparison. Failure of the test with divisor 3 does not preclude a later meeting. The next safe endpoint T(y')
+is positive-E; under A the orbit in this example meets the orbit from 1. General
 same-divisor δ=0 composite example 10161→10171→10179, c=7,d=9,
 T(10161/9)=10179/9, while d3 requires one extra clock. This is a local
-true portal triple (no E0 safe predecessor asserted). No false
-assumption that gcd selection itself moves classes.
+true portal triple (no E0 safe predecessor asserted). Choosing a common divisor alone does not imply that the corresponding orbits meet.
 
 \section{7. Finite controls and scope}\label{finite-controls-and-scope}
 

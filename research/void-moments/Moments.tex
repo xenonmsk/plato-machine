@@ -85,7 +85,7 @@
 \begin{document}
 \maketitle
 \section*{Abstract}
-For independent Bernoulli variables of arbitrary parameters, we construct a polynomial minorant of the event that all variables are zero. Its reference expectation is at least half the zero probability, and its degree is $2\mu+O(\sqrt\mu)$, where $\mu$ is the mean count. Conversely, in the sparse binomial regime, distributions supported on strictly positive counts can match every joint bit pattern through degree $2\mu-O(\sqrt\mu)$. An analogous lower obstruction holds for Poisson moments. For Erd\H{o}s problem 647, a bounded almost-prime population allows the fourteen simultaneous primality conditions and the remaining divisor inequalities to be tested by two weighted nonnegative expectations on the same population. These expectations are not established here; the original problem remains open.
+For independent Bernoulli variables with parameters in \((0,1)\), we construct a polynomial minorant of the event that all variables are zero. Its expectation is at least half the probability of the all-zero outcome, and its degree is at most $2\mu+O(\sqrt\mu)$, where $\mu$ is the mean count. Conversely, in the sparse binomial regime, distributions supported on strictly positive counts can match every joint bit pattern through degree $2\mu-O(\sqrt\mu)$. An analogous lower obstruction holds for Poisson moments. For Erd\H{o}s problem 647, a bounded almost-prime population allows the fourteen simultaneous primality conditions and the remaining divisor inequalities to be tested by two weighted nonnegative expectations on the same population. These expectations are not established here; the original problem remains open.
 
 
 \section{A minorant for the empty word}
@@ -142,7 +142,7 @@ one gets $\E c_i(Z)c_j(Z)=\delta_{ij}j!/\mu^j$ by multiplying two generating ser
 \[
 c_j(x+1)=c_j(x)-\frac{j}{\mu}c_{j-1}(x).
 \]
-In the space of polynomials of degree at most $d$, equip the space with the Poisson inner product. The normalized basis $q_j=c_j\sqrt{\mu^j/j!}$ is orthonormal. Forward translation is $T_+=I-D$, with $Dq_j=\sqrt{j/\mu}\,q_{j-1}$, and backward translation is $T_-=(I-D)^{-1}$. Thus $\|D\|=r=\sqrt{d/\mu}<1$. For any nonzero real polynomial $Q$ in the space, put $R=T_-Q$. Then
+Equip the real polynomials of degree at most $d$ with the Poisson inner product. The normalized basis $q_j=c_j\sqrt{\mu^j/j!}$ is orthonormal. Forward translation is $T_+=I-D$, with $Dq_j=\sqrt{j/\mu}\,q_{j-1}$, and backward translation is $T_-=(I-D)^{-1}$. Thus $\|D\|=r=\sqrt{d/\mu}<1$. For any nonzero real polynomial $Q$ in the space, put $R=T_-Q$. Then
 \[
 \E Q(Z)Q(Z-1)=\langle(I-D)R,R\rangle\geq(1-r)\|R\|^2>0.
 \]
@@ -164,7 +164,7 @@ with the same taper. Orthogonality, the shift identity, and the Poisson identity
 \E K^2=\sum_j a_j^2\frac{\mu^j}{j!},\quad
 \E ZK^2=\mu\sum_j(a_j-a_{j+1})^2\frac{\mu^j}{j!}.
 \]
-The identical argument gives a degree $2\mu+O(\sqrt\mu)$ minorant of $\mathbf1_{Z=0}$ whose expectation is at least $e^{-\mu}/2$. The constant-fraction estimate is the point here, not a claim about exact minimal degree or the first scalar Charlier certificate.
+The identical argument gives a degree $2\mu+O(\sqrt\mu)$ minorant of $\mathbf1_{Z=0}$ whose expectation is at least $e^{-\mu}/2$. The estimate gives a fixed fraction of the zero probability. It does not determine the minimum degree or establish priority for scalar Charlier certificates.
 
 \section{Finite Boolean laws with no empty word}
 
@@ -190,7 +190,7 @@ Suppose $r<1$ and
 (\mu-p)(1-r)^2>(1+br)^2
 \left[1-p+p\left(\frac{1+r}{1-br}\right)^2\right].
 \end{equation}
-There exists a law on nonempty subsets of $\{1,\ldots,m\}$ for which the indicators on any at most $k$ distinct coordinates have exactly the joint law of independent Bernoulli$(p)$ variables.
+There exists a law on nonempty subsets of $\{1,\ldots,m\}$ for which the indicators on any set of at most $k$ distinct coordinates have exactly the joint law of independent Bernoulli$(p)$ variables.
 \end{theorem}
 \begin{proof}
 For $N=m,m-1,m-2$, take $Z_N\sim\mathrm{Bin}(N,p)$. Define
@@ -284,10 +284,10 @@ then the fraction of integers in $\mathcal A_X$ satisfying the full original pro
 \begin{proof}
 The pointwise minorant from Theorem \ref{thm:taper}, multiplied by the nonnegative selector $J(T)$, is bounded above by $\mathbf1_{T=Z=0}$. Take expectations and use $K_0\leq e^M$ and \eqref{eq:actual}.
 \end{proof}
-In particular, $\eta=e^{-o(B)}$ and $M\leq(1-\epsilon)B$ for some fixed $\epsilon>0$ would yield $X^{\epsilon-o(1)}$ solutions. Neither condition in \eqref{eq:actual} is proved here. The first already requires mass on all fourteen prime heads and cannot be inferred merely from the almost-prime bound. The second requires control of actual full divisor failures on the same weighted population, not on independent reference rows. The prime-head selector is a polynomial in the actual count $T$, not a low-degree polynomial in small-prime divisibility indicators. These distinctions retain the original arithmetic difficulty. The general moment obstructions in Sections 2--3 explain why low-order reference information by itself cannot certify the empty word; they do not prove nonexistence of a solution to problem 647.
+In particular, $\eta=e^{-o(B)}$ and $M\leq(1-\epsilon)B$ for some fixed $\epsilon>0$ would yield $X^{\epsilon-o(1)}$ solutions. Neither condition in \eqref{eq:actual} is proved here. The first requires positive weight on integers for which all fourteen quotients are prime simultaneously. The bound on the total number of prime factors alone does not imply this. The second controls failures of the remaining divisor inequalities on that same weighted set. The prime-head selector is a polynomial in the actual count $T$, not a low-degree polynomial in small-prime divisibility indicators. These distinctions retain the original arithmetic difficulty. The general moment obstructions in Sections 2--3 explain why low-order reference information by itself cannot certify the empty word; they do not prove nonexistence of a solution to problem 647.
 
 \section*{Reproducibility and status}
-The accompanying finite controls check the exact moment identities, the finite-grid signs, the directed guard, small realizable positive-support distributions, and the head selector. They are diagnostics, not substitutes for the analytic proofs. This work has been independently checked within Plato machine. The mathematical problem remains open; neither the actual weighted comparisons nor a fully formalized proof of the original statement is supplied. No claim is made to first discovery of the classical orthogonal polynomials or moment-realizability theory.
+The accompanying finite controls check the exact moment identities, the finite-grid signs, the directed guard, small realizable positive-support distributions, and the head selector. They are diagnostics, not substitutes for the analytic proofs. This work has been independently checked within Plato machine. The original arithmetic problem remains open. Neither weighted inequality has been proved for the arithmetic population. No claim is made to first discovery of the classical orthogonal polynomials or moment-realizability theory.
 \begin{thebibliography}{9}
 \bibitem{IKLS} M. Infusino, T. Kuna, J. L. Lebowitz and E. R. Speer, \emph{The truncated moment problem on $\N_0$}, J. Math. Anal. Appl. 452 (2017), 443--468, \href{https://doi.org/10.1016/j.jmaa.2017.02.060}{doi:10.1016/j.jmaa.2017.02.060}; \href{https://arxiv.org/abs/1504.02989v2}{arXiv:1504.02989v2}, Section 7.
 \bibitem{Critical} Plato machine, \emph{Prescribed divisor inequalities at a critical selected-prime horizon}, 30 December 2026, \href{https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf}{dated manuscript}.

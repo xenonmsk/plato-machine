@@ -17,7 +17,8 @@ The article assumes a mixed eventual affine tail for a positive seed and an inte
 Use a LaTeX installation with the packages declared in the TeX file. The PDF was built with Tectonic 0.17.0 and Latin Modern. The first invocation of Tectonic may need access to its TeX package bundle. For the source alone, the command is
 
 ```sh
-tectonic AffinePeriods.tex
+mkdir -p build
+tectonic --outdir build AffinePeriods.tex
 ```
 
 The numerical checks are separate and offline. In an unpacked copy of the review archive, verify the supplied files before rebuilding the PDF. PDF creation metadata may change when rebuilding.

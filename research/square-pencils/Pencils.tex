@@ -49,7 +49,7 @@
 \newenvironment{Shaded}{}{}
 \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
 \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\AttributeTok}[1]{#1}
 \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
 \newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
 \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
@@ -88,14 +88,20 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Square pencils and denominator bounds}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={Square-pencil compactification and denominator bounds for square-additive arrays},
   pdfauthor={Plato machine},
-  colorlinks=true,
-  linkcolor={Maroon},
-  filecolor={Maroon},
-  citecolor={Blue},
-  urlcolor={Blue},
+  hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
 \title{Square-pencil compactification and denominator bounds for
@@ -111,26 +117,16 @@ square-additive arrays}
 We study a sufficient square-polynomial construction of five-by-five
 square-additive arrays, starting from a strict four-by-four rational
 array. For every such core the projective space of candidate quadratic
-squares cuts out a zero-dimensional scheme of length four. A homogeneous
-resultant bounds the common denominator of any actual completion at
-every prime, including two and three. We characterize the exceptional
+squares cuts out a zero-dimensional scheme of length four. After a common square scaling makes the original labels integral, a nonzero homogeneous resultant bounds the common denominator of the two added labels at every prime, including two and three. Even when it vanishes, Section 2 bounds the difference between the two denominator exponents at every prime. We characterize the exceptional
 zero-resultant locus by at most two real square-pencil rays and give
 explicit formulas in the two-ray case. For the classical Lagrange family
 we exclude every exceptional rational core at unrestricted appended
 heights, and exclude all strict cores in the primitive parameter box
 \(|u|\le20000\), \(1\le v\le20000\) within this sufficient construction.
 The finite screen covers 486,361,583 primitive pairs and includes the
-nonintegral projective chart at each odd prime. No assertion is made
-that every solution of the original five-by-five problem must arise from
-this construction.
+nonintegral projective chart at each odd prime. These exclusions concern only this construction.
 
-The original problem asks for two five-element sets of nonnegative
-integers, internally distinct, whose twenty-five cross sums are squares.
-Separate rational labels with nonnegative rational square sums give
-integer labels by an opposite translation followed by common square
-scaling. The procedure here concerns strict cores and the additional
-polynomial-square identity; it is not an exclusion of arbitrary original
-arrays.
+The original problem asks for two sets of five distinct nonnegative integers with square cross sums. For rational labels with rational square sums, translate the two sets in opposite directions to make all labels nonnegative, then clear denominators by scaling both sets by a common square.
 
 \subsection{1. A four-point projective
 intersection}\label{a-four-point-projective-intersection}
@@ -145,17 +141,13 @@ F(X)=\prod_{b\in B}(X+b),\qquad G(X)=\prod_{a\in A}(X-a),
 D=f_3-g_3=\sum_{a\in A}a+\sum_{b\in B}b>0.
 \]
 
-The roots of F and G are each four distinct real rational numbers, all
-F-roots strictly left of all G-roots. They have no common factor,
-including at projective infinity. The sufficient square-polynomial route
+The four distinct rational roots of F lie strictly to the left of those of G. The forms are coprime, including at infinity. The sufficient square-polynomial route
 R2 {[}2{]} seeks rational a,b (distinct from corresponding old labels)
-and R∈Q{[}X{]} of degree at most2 satisfying
+and R∈Q{[}X{]} of degree at most two satisfying
 
 \[ P(X)=X(F-G)+aG+bF=R(X)^2. \tag{1} \]
 
-Its leading coefficient S=D+a+b is positive for an proposed completion;
-indeed total sum of all 25 cells is 5S, old cells positive. Thus R is
-quadratic, leading nonzero. We use R2 for this identity together with
+For any proposed completion, the leading coefficient S=D+a+b is positive. The sum of the 25 entries is 5S, and the original 16 entries are positive. Thus R has degree two. We use R2 for this identity together with
 all twenty-five square and distinctness conditions. It is not assumed
 necessary for every possible original solution.
 
@@ -296,7 +288,7 @@ do not infer that gap. These are necessary only.
 pencils}\label{singular-denominator-resultant-and-square-pencils}
 
 Let f=F/G on real projective line. Its derivative numerator F'G-FG' has
-degree at most6. Three distinct critical points, one inside each open
+degree at most six. Three distinct critical points, one inside each open
 gap of F roots, follow Rolle because G has no zero there; applying Rolle
 to G/F on its three gaps supplies three further distinct points.
 Therefore all six critical points are distinct real finite, derivative

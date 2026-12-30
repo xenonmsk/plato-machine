@@ -8,7 +8,7 @@ fontsize: 10pt
 
 # Abstract
 
-For the clique-avoidance problem of Erdős, Gallai and Tuza, we establish a necessary condition on minimal induced obstructions to a sufficient edge-colouring criterion. Every minimum vertex triangle cover, chosen to minimize the induced number of edges, of a vertex-minimal K4-free graph admitting no spanning triangle-free subgraph that meets all maximal cliques contains at least eight vertices with at least three neighbours outside the cover. The theorem has no order or maximum-degree restriction. The proof treats an unbounded family of low-degree fibres by a physical conflict graph and an independent transversal. The original numerical problem remains open.
+We study a sufficient edge-colouring criterion for the clique-avoidance problem of Erdős, Gallai and Tuza. Let U be a K4-free graph that is minimal under induced subgraphs among those with no triangle-free spanning subgraph containing an edge of every inclusion-maximal clique of size at least two. Among minimum vertex triangle covers of U, choose one inducing as few edges as possible. Every such cover has at least eight vertices with at least three neighbours outside it. The theorem has no order or maximum-degree restriction. The proof treats an unbounded family of low-degree fibres by a physical conflict graph and an independent transversal. The original numerical problem remains open.
 
 # 1. Statement
 

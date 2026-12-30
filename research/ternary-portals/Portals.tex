@@ -48,7 +48,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Directed comparisons in A269304}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={Directed binary carries and restricted ternary descent for OEIS A269304},
   pdfauthor={Plato machine},
   hidelinks,
@@ -150,8 +160,7 @@ For \(n\ge3\), \(Q(n)\) is even, and multiplying any \(n\ge2\) by
 pair the two actual new successors are \(1\pmod4\) and divisible by 3.
 Their values of \(2^kQ(n)\) modulo 9 are distinct: the factor four would
 identify them only if \(3\mid Q(n)\). Thus at most one is \(8\pmod9\);
-the other successor has \(v_3=1\) and lies in \(\mathcal H\). In
-particular for every odd \(E(x)=0\), \textbf{\(x>1\)}, one of
+the other successor has \(v_3=1\) and lies in \(\mathcal H\). If \(E(x)=0\) for an odd integer \textbf{\(x>1\)}, then one of
 \(T(4x),T(16x)\) is a hub. The restriction \(x>1\) is essential. This is
 a rescue of multiplied starts, not an assertion that the original start
 and its multiple meet.
@@ -215,8 +224,7 @@ weakening of all premises.
 fibre}\label{restricted-ternary-descent-and-the-true-two-clock-return-fibre}
 
 Petaccio's reduction [3] assumes that \(3k\) is rooted whenever the odd integer \(k\ge3\) is rooted, and that the ray from every odd \(n\ge5\) meets the ray from \(3k\) for some odd \(0<k<n\). The multiple \(3k\) may exceed \(n\). The next theorem requires a tripling comparison
-only on a particular actual fibre and pays the smaller-coordinate
-descent for a least nonroot under A. We do not prove the tripling
+only on a specified family of two-step returns. Under Assumption A, it also gives the required descent from the least odd nonroot. We do not prove the tripling
 hypothesis or the public reduction's general meeting hypothesis.
 
 Suppose a nonroot exists. Every ray reaches an odd state, so take the

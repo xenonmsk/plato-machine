@@ -48,7 +48,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Cubic norms and square-additive arrays}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={A cubic norm identity for five-by-five square-additive arrays},
   pdfauthor={Plato machine},
   hidelinks,
@@ -76,8 +86,7 @@ the form \(a_i+b_j\), with distinct labels on each side, is equivalent
 to an explicit degree-seven polynomial identity with a cubic numerator,
 a monic linear multiplier and a monic quadratic residual. The residual
 has two distinct real roots on the row side, and its values at all five
-column roots are positive rational squares. Together with a paid strict
-four-by-four array, these conditions suffice for the original problem,
+column roots are positive rational squares. Together with a strict four-by-four array of rational squares, these conditions suffice for the original problem,
 including the shared zero corner. Reciprocal coordinates reduce
 construction to a scalar squareclass condition, a rationally split
 quintic and an affine completion test. For any fixed admitted initial
@@ -111,7 +120,7 @@ strictly greater than \(a_1\), and \(R(-b_j)\) are positive rational
 squares. In the zero-corner normalization \(a_1=b_1=0\), \(V(0)\ne0\).
 Conversely, for separately distinct rational labels with nonnegative
 sums, (1), the positive rational square conditions at all five column
-roots and a strict four-by-four paid core imply every cell is square. In
+roots and a strict four-by-four core of rational squares imply every cell is square. In
 the zero case take the core excluding both zero anchors and require
 \(V(0)\ne0\). A full array always contains such a core. Thus this is an
 existence equivalence, not merely a sufficient special construction.
@@ -191,8 +200,7 @@ therefore gives a positive rational square at zero as well.
 Conversely suppose (1) and the residual square conditions hold. In a
 strict array evaluation at every column root gives its full column
 product a nonzero square. At each row with \(V(a_i)\ne0\), its full row
-product is a square. In the four old columns of the paid core, each old
-four cells are squares; their new-row cells follow from the column
+product is a square. In the four old columns of the given core, all four original entries in each column are squares; their new-row cells follow from the column
 products. All rows except possibly the single multiplier-defective one
 now yield their missing new-column cells from row products. The final
 column product pays the remaining cell. This uses only multiplication in
@@ -235,8 +243,7 @@ is a unit (each \(t_j>\sqrt d\)). For arbitrary rational \(v\) and
 linear \(L\), set
 \[V=X-v,\quad U=\operatorname{rem}_R(VK_0)+RL,\quad Q=(FV^2-U^2)/R.\tag{5}\]
 The quotient is an exact monic quintic. It must split into five distinct
-rational roots that form physical row labels, and satisfy the paid
-strict core and zero guard of Theorem 1. Every canonical full array
+rational roots that form physical row labels, and satisfy the strict square-core condition and the zero-entry condition of Theorem 1. Every canonical full array
 arises in this construction because the possible square roots of
 \(FV^2\) in the quadratic algebra are \(VK_0\) with the described branch
 signs (a zero multiplier at a split branch forces zero numerator). No
@@ -309,12 +316,12 @@ finite exact test exhausts all final affine parameters, either finding a
 fresh valid fifth row or proving every solution collides or fails the
 fixed zero guard. This proves root-completeness of the completion
 interface; the initial search over \(R\), the new-column parameter and
-the paid squares is still unbounded.
+the prescribed square values is still unbounded.
 
 \subsection{4. A second interpolation on a fixed four-by-five
 array}\label{a-second-interpolation-on-a-fixed-four-by-five-array}
 
-A complementary constructive route starts from four actual paid rows and
+A complementary constructive route starts from four rows of rational squares and
 five columns; let \(Q_4\) be the monic quartic of the rows. Interpolate
 arbitrary signed row products by \(U_0\) of degree at most three. Then
 \(F-U_0^2=Q_4 C\). If \(\deg U_0\le2\), \(C\) is monic linear and its
@@ -331,7 +338,7 @@ row interval, not necessarily rational. If distinct rational residual
 roots are available and physical, their nonzero per-column squareclasses
 coincide, because each \(R_0(-b)\) is a square. Both row products are
 squares, so a zero in one row does not obstruct completing the other
-once the remaining cells are paid. A repeated residual root can instead
+once the remaining entries are known to be squares. A repeated residual root can instead
 be a weak row with only its whole product square.
 
 The following avoids requiring a rational split of \(R_0\). Assume its

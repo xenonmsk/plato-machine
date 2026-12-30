@@ -4,14 +4,14 @@ This supplement strengthens the result in [Bare](https://github.com/xenonmsk/pla
 
 **Theorem.** If the graph of bare edges is bipartite, \(n\ge69\), and at least **seven** vertices lie in no triangle, then \(b(G)\ge14\). For orders 67 and 68 the published eight-vertex sufficient condition remains valid.
 
-Suppose \(b(G)\le13\). Fix a colour class and its minimum-edge largest free set. In \(H=G[S_0]\) the \(m=n_2\) isolated pairs from two-contact vertices are components. Write \(R\) for the graph on all remaining vertices, \(r=e(R)\), \(v=|V(R)|=b-2m\). As in Bare,
+Suppose \(b(G)\le13\). Fix a colour class \(U\) of the graph of bare edges and write \(u=|U|\). Let \(a\) count the vertices of \(U\) in no triangle of \(G\), and put \(d=13-a\). Among the largest free subsets of \(U\), choose a set \(S\) inducing the fewest edges. In \(H=G[S_0]\) the \(m=n_2\) isolated pairs from two-contact vertices are components. Write \(R\) for the graph on all remaining vertices, \(r=e(R)\), \(v=|V(R)|=b-2m\). As in Bare,
 \[
  T=2r-n_3+L,\qquad T\ge n_3+L,\qquad r+L\le T.
 \]
 
 ## The trace count
 
-Let \(q\) count distinct traces across all \(D\) outside vertices in the class and \(t\) be the minimum number of vertices meeting every edge of H. For a fixed trace C its holders are independent. Otherwise either would extend the other's relevant clique. Deleting a vertex cover of H from S permits insertion of all holders of C together. Indeed, every one of their traces contains an edge, and no clique contains two holders. Thus C occurs at most t times. At most one holder has C as its only trace, since two could replace any one vertex of C. Counting incidences gives
+Let \(q\) count distinct traces across all \(D\) outside vertices in the class and \(t\) be the minimum number of vertices meeting every edge of H. For a fixed trace C the vertices having that trace are pairwise nonadjacent. Call these vertices its holders. Otherwise either would extend the other's relevant clique. Deleting a vertex cover of H from S permits insertion of all holders of C together. Indeed, every one of their traces contains an edge, and no clique contains two holders. Thus C occurs at most t times. At most one holder has C as its only trace, since two could replace any one vertex of C. Counting incidences gives
 \[
                     2D\le q(t+1). \tag{A}
 \]
@@ -39,14 +39,14 @@ For clarity, with \(B=11\) and \(r\le2\), \(m+r\le6\). At \(r=3\), either \(q\le
 
 With \(d\le B=8\) and \(r\le2\), \(q\le4\). At \(r=3,4\), \(m\le2\). Unless \(q=6\), (A) gives \(D\le15\), with 15 possible only if \(q=t=5\). But \(q=5\) requires \(m\ge1\), and for \(m=1\) and \(r=4\) we have \(v\le6\), where four edges on at most six vertices have a cover of size at most three (cover two incident edges first). For \(m=2\), \(v\le4\) gives \(t\le4\). At \(r=3,m=1\) clearly \(t\le4\). Thus \(q=5\) cannot give 15.
 
-If \(q=6\), then \(m=2,\ v\le4,\ t\le4\). To reach \(D=15\) every trace must have exactly four holders, every trace occurs as a sole trace, and every other holder has exactly two traces. If \(r=3\), R must contain a triangle. Its triple can occur alone at most once. A second trace for the same holder would have to be a separate matching pair since none of the edges of the triple could itself be a trace at that holder. This costs at least five contacts. As \(L\le T-r\le1\), at most one holder can pay this cost. Four holders are impossible.
+If \(q=6\), then \(m=2,\ v\le4,\ t\le4\). To reach \(D=15\) every trace must have exactly four holders, every trace occurs as a sole trace, and every other holder has exactly two traces. If \(r=3\), R must contain a triangle. Its triple can occur alone at most once. A second trace for the same holder would have to be a separate matching pair since none of the edges of the triple could itself be a trace at that holder. A vertex with both traces must therefore have at least five contacts. As \(L\le T-r\le1\), at most one holder can have that many contacts. Four holders are impossible.
 
-If \(r=4\), equality \(T=r\) holds. All six edges occur as traces. Each of the four edges of R has four holders, giving 32 incidences of their endpoints with holders, counted with multiplicity. A holder with four contacts and two traces has disjoint pairs by the no-common-point argument. A holder with three contacts can have two overlapping pairs, but this costs at most one repeated incidence. There are just \(n_3=4\) such holders. Thus at least 28 distinct edges run from R to Y. Yet the maximum degree in F gives at most \(dv-2r\le24\) such edges, a contradiction.
+If \(r=4\), equality \(T=r\) holds. All six edges occur as traces. Each of the four edges of R has four holders, giving 32 incidences of their endpoints with holders, counted with multiplicity. A holder with four contacts and two traces has disjoint pairs by the no-common-point argument. A holder with three contacts can have two overlapping pairs, but this accounts for at most one repeated incidence. There are just \(n_3=4\) such holders. Thus at least 28 distinct edges run from R to Y. Yet the maximum degree in F gives at most \(dv-2r\le24\) such edges, a contradiction.
 
 ## Application
 
-With \(a=1\), \(u\le44\). Indeed, \(s\le12\) gives \(u\le45\), equality requiring \(T=0,D=33\), contrary to (1). At \(s=13,u\ge45\) we have \(d=12,g\le3\), so \(64\le72-10T\), again impossible by (1). For \(a=2,3,5\), equality in the published caps \(42,37,28\) respectively forces \(s=13\) by \(4D\le db\). The corresponding triples \((d,D,T_{\max})\) are \((11,29,5),(10,24,4),(8,15,4)\), all excluded above. Hence the bounds by pure count \(0,1,\ldots,7,\ge8\) are
+With \(a=1\), \(u\le44\). Indeed, \(s\le12\) gives \(u\le45\), equality requiring \(T=0,D=33\), contrary to (1). At \(s=13,u\ge45\) we have \(d=12,g\le3\), so \(64\le72-10T\), again impossible by (1). For \(a=2,3,5\), equality in the earlier bounds \(42,37,28\) respectively forces \(s=13\) by \(4D\le db\). The corresponding triples \((d,D,T_{\max})\) are \((11,29,5),(10,24,4),(8,15,4)\), all excluded above. Hence the upper bounds on \(u\) for the respective values of \(a\) \(0,1,\ldots,7,\ge8\) are
 \[
                  46,\ 44,\ 41,\ 36,\ 32,\ 27,\ 24,\ 21,\ 19.
 \]
-For two shores containing at least seven pure vertices in total, the maximum sum is 68. This contradicts \(n\ge69\). No assumption on how the host graph was selected is used. The cases with a nonbipartite bare graph and the unrestricted problem are not settled by this result.
+If the two colour classes together contain at least seven vertices outside all triangles, the sum of the corresponding bounds is at most 68. This contradicts \(n\ge69\). No assumption on how the host graph was selected is used. The cases with a nonbipartite bare graph and the unrestricted problem are not settled by this result.

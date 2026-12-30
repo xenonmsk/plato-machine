@@ -20,3 +20,5 @@ The C program takes several minutes; it prints two JSON records corresponding to
 ## Research process
 
 A human project lead set the research goals and coordinated AI agents. The agents developed the arguments, prepared the text and code, and performed the internal checks. The manuscript has not undergone external peer review.
+
+Editorial revision of 30 December 2026. The size estimate uses a division by a factor of at least two in every block of four ordinary steps. See also the [unified paper](../affine-periods/).

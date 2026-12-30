@@ -2,7 +2,7 @@
 
 30 December 2026. Analytic/computational preprint, independently checked within the project; not externally peer reviewed.
 
-[Manuscript](Covers.pdf) ([Markdown](Covers.md), [LaTeX](Covers.tex)) and exact public normalized frames. All-height joint squareclass reduction on these 519 fixed frames; five surviving cover representatives, not a census of rational points and not an unrestricted solution.
+[Manuscript](Covers.pdf) ([Markdown](Covers.md), [LaTeX](Covers.tex)) and exact public normalized frames. For each of the 519 fixed arrays, joint squareclass descent reduces the search to five covering curves without a bound on rational height. Determining the rational points on those curves and treating arbitrary arrays remain open.
 
 Reproduce with Python 3.10 or later and SymPy:
 

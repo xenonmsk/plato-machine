@@ -50,7 +50,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Prime factors of the reduced period}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={At least 101 distinct retained primes in a mixed affine calendar for OEIS A262922},
   pdfauthor={Plato machine},
   hidelinks,
@@ -113,8 +123,7 @@ primes}\label{true-retained-rows-and-covering-by-the-retained-primes}
 An addition cannot coexist infinitely often with ordinary divisions on
 one eventual affine residue: its outgoing affine function would then be
 determined by the addition and incompatible with a division. On a
-positive-to-positive or flat-to-flat ordinary D residue, the ratio of
-cash before and after the step tends to a finite positive limit, so its
+positive-to-positive or flat-to-flat ordinary D residue, the ratio of the input to the output tends to a finite positive limit, so its
 integer full gcd eventually stabilizes. At a positive-to-flat mark the
 output is a constant \(C>0\) and \(m/g\) tends to an integer \(Q\),
 giving the reduced incoming germ \(X=mC/Q\), \(Q\mid m,T\). Conversely,
@@ -159,7 +168,7 @@ arbitrarily large simultaneous permitted \(j\), yielding a genuine
 translated D row whose clock avoids every possible raw prime. This is
 impossible. Inner D clocks are covered directly because their raw
 divides \(B\). Therefore every ordinary D clock is nonunit modulo
-\(\Delta\), including in dirty coefficient-stock cases. This assertion
+\(\Delta\). This assertion
 concerns genuine translated calendars, not arbitrary synthetic
 sequences.
 
@@ -214,7 +223,7 @@ clocks. On an ordinary signed row its cash is integral and its
 prescribed raw equals the full signed gcd: an extra prime factor would
 persist after going to a sufficiently large multiple of the actual
 period, contradicting the true raw of that phase. At a signed mark the
-reduced numerator is paid; it is not replaced by a literal signed gcd.
+output is the reduced numerator; it is not replaced by a literal signed gcd.
 At signed 0 a marked germ would have cash zero. We prove that the
 unrotated signed calendar instead has cash at least two at 0, divides to
 1, and its first positive genuine mark \(J\) exceeds \(2^{995}\).
@@ -374,9 +383,8 @@ stopping at the first 101st distinct prime. The supplied C program
 CHECK-RANK.c uses exact binary gcd and a least-prime-factor sieve; no
 floating arithmetic is involved. It checks every parameter value, and it
 rejects any failure to find the required prime count by its finite cap
-of one million steps. The cash is safely represented: with
-\(A_{\max}=\text{cap}+R_{\max}\), each full four-row block has at least
-one division by two and at most three additions, so at block boundaries
+of one million steps. The integer values fit in the chosen arithmetic type. With
+\(A_{\max}=\text{cap}+R_{\max}\), each block of four consecutive steps contains a division by a factor of at least two and at most three additions, so at block boundaries
 cash is at most \(1+6A_{\max}\), and at any partial block at most
 \(1+9A_{\max}<2^{32}\). The recorded maximum actual input is smaller.
 Prime multiplicities are retained in the recurrence update; only

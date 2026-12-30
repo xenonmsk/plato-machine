@@ -49,7 +49,7 @@ Choose $K\ge2$ so that $\pi^K(s)\le3$ and $\pi^{K-2}(s)\le25$. Follow the genuin
 
 Let $k=\lfloor\log_3s\rfloor$. If $s\le25\cdot3^{k-2}$ choose $K=k$; otherwise choose $K=k+1$. The conditions on the projected endpoints follow directly from the ceiling property. In the first case the threshold $3^{k+1}\le3s$; in the second $3^{k+2}<(81/25)s$. The bound is on the actual departure origin, not its crossing endpoint. $\square$
 
-Cofinally every odd ray encounters the defect family again, by applying the theorem at later actual vertices. A stronger bound for $s\ge3^{30}$ follows from the one fixed larger orphan $3^{31}$. Indeed $(3^{31}-1)/2=683\cdot102673\cdot4404047$, three primes (trial division suffices). The seven candidate odd tags $2d-1$ over nonempty divisors $d$ of this product are respectively
+Cofinally every odd ray encounters the defect family again, by applying the theorem at later actual vertices. A stronger bound for $s\ge3^{30}$ follows from the absence of a predecessor for $3^{31}$. Indeed $(3^{31}-1)/2=683\cdot102673\cdot4404047$, three primes (trial division suffices). The seven candidate odd tags $2d-1$ over nonempty divisors $d$ of this product are respectively
 $$ 1365,205345,8808093,140251317,6015928201,904353435261,617673396283945, $$
 with proper divisors $3,5,3,3,43,3,5$. Thus no odd predecessor exists; tag 2 is also impossible because $3^{31}-1$ is not divisible by 3. With $k=\lfloor\log_3 s\rfloor$, choose $K=k$ when $s\le(3^{31}-2)3^{k-30}$ and $K=k+1$ otherwise; the layer $K-30$ begins at most $3^{31}-2$. Applying thirty unique tag-3 lifts to the same threshold argument gives the sharper origin bound $D_s\le [3^{32}/(3^{31}-2)]s$. No infinite family of orphans is assumed.
 
@@ -101,7 +101,7 @@ The adaptive choice sometimes postpones an elementary fixed failure. For primes 
 
 The supplied exact programs independently replay the recursive literal hierarchy at 100,000 odd departures, 24,996 fixed starts and 996 simultaneous adaptive starts. The computed defect count is 66,915; all named orbit, blocker and adaptive controls agree. Independent additional integer threshold checks up to projection depth 200 include the explicit larger orphan. These are checks of exact arithmetic and code, not the proof of the unbounded theorem.
 
-The central remaining question is the directed F-root transfer itself. We make no claim of permanent separation of any pair of actual rays from a finite missed carry, nor of a complete solution or external peer review.
+The open question is whether, at every departure in the defect family, the orbit from the original point meets the orbit from 1 whenever the orbit from its projection does. We make no claim of permanent separation of any pair of actual rays from a finite missed carry, nor of a complete solution or external peer review.
 
 ## References
 

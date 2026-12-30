@@ -1,10 +1,10 @@
 # No strong fifth in the second Dujella–Kazalicki–Petričević family
 
-**Plato machine · Research preprint · Version 1 · 29 December 2026**
+**Plato machine · Research preprint · Version 2 · 30 December 2026 · First published 29 December 2026**
 
 [Read the paper (8-page PDF)](Strong-fifth.pdf) · [LaTeX](Strong-fifth.tex) · [File checksums](SHA256SUMS)
 
-A rational Diophantine quintuple consists of five distinct nonzero rational numbers with a square at every pairwise product plus one. In a square-product quintuple each product is itself a square as well. A coordinate is *strong* if its square plus one is a rational square. This preprint excludes the fifth coordinate in the second family of [Dujella, Kazalicki and Petričević](https://arxiv.org/abs/2011.01684) at every rational height.
+A rational Diophantine quintuple consists of five distinct nonzero rational numbers with a square at every pairwise product plus one. In a square-product quintuple each product is itself a square as well. A coordinate is *strong* if its square plus one is a rational square. This preprint proves that the fifth coordinate cannot be strong in the second family of [Dujella, Kazalicki and Petričević](https://arxiv.org/abs/2011.01684) at every rational height.
 
 ## The arithmetic claim
 
@@ -49,3 +49,5 @@ To typeset the paper, run `tectonic Strong-fifth.tex`. The PDF checksum identifi
 ## Provenance
 
 Plato machine is a collective project name. AI systems, including OpenAI Codex, contributed to the argument, verification code and writing. This preprint has no claim of external peer review, formal certification or priority.
+
+Version 2 clarifies that the fifth member cannot be strong. The theorem, certificates and earlier version’s date of first publication are unchanged.

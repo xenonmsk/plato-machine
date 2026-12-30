@@ -50,7 +50,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Eight high vertices in optimal triangle covers}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={Eight high vertices in optimal triangle covers of minimal K4-free obstructions},
   pdfauthor={Plato machine},
   hidelinks,
@@ -66,13 +76,7 @@ obstructions}
 
 \section{Abstract}\label{abstract}
 
-For the clique-avoidance problem of Erdős, Gallai and Tuza, we establish
-a necessary condition on minimal induced obstructions to a sufficient
-edge-colouring criterion. Every minimum vertex triangle cover, chosen to
-minimize the induced number of edges, of a vertex-minimal K4-free graph
-admitting no spanning triangle-free subgraph that meets all maximal
-cliques contains at least eight vertices with at least three neighbours
-outside the cover. The theorem has no order or maximum-degree
+We study a sufficient edge-colouring criterion for the clique-avoidance problem of Erdős, Gallai and Tuza. Let U be a K4-free graph that is minimal under induced subgraphs among those with no triangle-free spanning subgraph containing an edge of every inclusion-maximal clique of size at least two. Among minimum vertex triangle covers of U, choose one inducing as few edges as possible. Every such cover has at least eight vertices with at least three neighbours outside it. The theorem has no order or maximum-degree
 restriction. The proof treats an unbounded family of low-degree fibres
 by a physical conflict graph and an independent transversal. The
 original numerical problem remains open.

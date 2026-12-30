@@ -50,7 +50,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Ranks and translated Abel curves}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={Rank certificates and intersections of translated Abel curves for square-additive arrays},
   pdfauthor={Plato machine},
   hidelinks,
@@ -74,9 +84,7 @@ fixed corpus of 519 actual strict four-by-five arrays, every distinct
 signed-mask intersection is either nonrational or a repeated held row.
 All 519 Jacobians have rational torsion (Z/2Z)\^{}4 and rank at least
 four; in 40 cases, exact two-descent rank certificates give rank four.
-For these 40, all 600 elliptic character-factor ranks are bounded, 158
-exactly; the natural genus-17 row-cover Jacobian has rank at least 58
-and pairwise nonisogenous simple rational factors. The standard
+For these 40 arrays we bound all 600 elliptic character-factor ranks and determine 158 exactly. In each of the 40 cases the genus-17 row-cover Jacobian has rank at least 58 and pairwise nonisogenous simple rational factors. The standard
 sufficient rank inequalities for linear and quadratic Chabauty therefore
 fail in the very specific classes analysed. Neither a rational
 completion nor an exclusion of all rational completions is established.
@@ -116,7 +124,7 @@ domain}\label{global-involution-at-actual-three-row-fit-no-affine-rank-assumptio
 Let fixed actual strict B=(b1,\ldots,b5), F(X)=∏(X+b\_j), C the smooth
 projective curve y²=F(x), unique point at infinity O, which is rational, J=Jac C,
 p(P)={[}P−O{]}, ι hyperelliptic involution, Θ=p(C)⊂J (Θ=−Θ). Choose any
-three actually paid distinct old rows, and either signed rational
+three distinct rows of the given array, and either signed rational
 ordinate on each. Let P1,P2,P3 be these signed points, S3=Σp(P\_i).
 Stoll Acta Arithmetica 98 (2001) 245--277 DOI10.4064/aa98-3-4
 Lemmas4.1/4.3: monic split odd degree defines exact injective x−θ Kummer
@@ -256,7 +264,7 @@ an actual construction from rational 4-torsion, not just curve rank.
 Also T12+T34=T5 (sum of all five Weierstrass classes zero, div y), so if
 both adjacent finite T12,T34 divisible by2 then zero witness follows.
 Consequently absent an already actual zero witness, J{[}2{]}∩2J(Q) is
-dimension at most1, one of these finite adjacent pair directions. No
+dimension at most one, one of these finite adjacent pair directions. No
 claim it must be nonzero. This is an arbitrary strict four-row core
 torsion guard.
 
@@ -463,8 +471,7 @@ symmetric and negative on skew. Consequently dim of positive definite
 subspace ≤g(g+1)/2. NS embeds there, so claimed bound. For genus2
 rational ρ≤3, regardless of split or CM.
 
-Balakrishnan--Dogra arXiv:1601.00388 Lemma3.2 primary checked: a
-SUFFICIENT condition for rational depth2 Chabauty finiteness over Q is
+Lemma 3.2 of Balakrishnan and Dogra (arXiv:1601.00388) gives the following sufficient condition for finiteness by depth-two Chabauty over Q. The inequality is
 rank r\textless g+ρ−1. For all519 actual J, r≥4, g=2, ρ≤3, hence
 r≥g+ρ−1; classical r\textless g fails too. Translated Abel curves
 isomorphic to C, so changing the fixed shift DOES NOT change g, J or
@@ -476,9 +483,7 @@ inference about arbitrary unlisted 4×5 or all 5×5. The result explains
 why the usual low-rank hypothesis cannot be assumed for any of the
 listed frames.
 
-\subsection{6. Exact full literal genus17 cover rank and factor
-separation on all 40 rank-exact4
-frames}\label{exact-full-literal-genus17-cover-rank-and-factor-separation-on-all-40-rank-exact4-frames}
+\subsection{6. Rank bounds and factor separation for the genus-17 covers of the 40 rank-four frames}\label{exact-full-literal-genus17-cover-rank-and-factor-separation-on-all-40-rank-exact4-frames}
 
 The individual-square row curve X\_B defined by five square roots
 z\_j²=x−e\_j, smooth compactification. Radical classes independent (each
@@ -569,8 +574,7 @@ nonzero Q-isogeny quotient fails for these actual 40 curves. This
 statement does not imply the impossibility of refined quotient Chabauty
 (e.g.~Dogra--Le Fourn, 1906.08751 extra Chow-Heegner terms), alternative
 covers, higher-depth unipotent methods or rational points. It identifies
-exactly why the most common arithmetic finiteness criterion cannot be
-paid by merely selecting an elliptic quotient here.
+exactly why the most common arithmetic finiteness criterion cannot be met by choosing an elliptic quotient here.
 
 \section{7. Conclusion and
 limitations}\label{conclusion-and-limitations}

@@ -1,12 +1,12 @@
 # Discontinuities of brake-to-syzygy maps with binary collisions counted once
 
-**Plato machine · Research preprint · Version 1 · 29 December 2026**
+**Plato machine · Research preprint · 29 December 2026**
 
 [Read the paper (17-page PDF)](Q7.pdf) · [LaTeX source](Q7.tex) · [Original question](https://arxiv.org/html/2612.31057v1#S6.SS1)
 
 ### What happens to the fourth event?
 
-Release three point masses from rest in the plane. Record a syzygy whenever the bodies lie on one line. Continue through an isolated binary collision by regularization and count it at its one physical instant. Stop at total collision.
+Release a positively oriented, noncollinear labelled triangle from rest in the plane. Identify configurations up to translation and rotation. Fix the energy at $-1$ and the gravitational constant at one. Count each positive physical time at which the bodies are collinear as a syzygy. Continue through an isolated binary collision by regularization and count it at its one physical instant. A total collision counts as the last event.
 
 For masses $1,1,\mu$ with $\mu>0$, the paper constructs an isosceles release with two binary collisions followed by total collision. There is no fourth event. Two ways of approaching this same release give different limits, even though the fourth event on each comparison path is itself collision-free.
 

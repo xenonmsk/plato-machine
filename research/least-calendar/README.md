@@ -9,3 +9,5 @@ The paper proves a least-period reconstruction and excludes two entire classes o
 * SHA256SUMS covers the six public files.
 
 The finite checks are controls, not proofs of eventual nonaffinity.
+
+Editorial revision of 30 December 2026. The examples in Section 7 verify finite segments only. For a unified account of the main period results, see [Prime divisors of eventual affine periods](../affine-periods/).

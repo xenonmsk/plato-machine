@@ -13,7 +13,7 @@ python3 -IB audit.py ../generator
 tectonic Trisolaris.tex
 ```
 
-The Python check uses only the standard library and requires Python 3.10 or later. It checks the data used in Figure 1, the two shape entries of Section 6, the event report’s receipt digest, its word and cyclic period, the step counts and contraction upper bounds, and a diagnostic of the paired search. It does not validate any flow or replace the included interval software. The TeX article contains its own figure and references. Recompilation may change PDF metadata.
+The Python check uses only the standard library and requires Python 3.10 or later. It checks the data used in Figure 1, the two shape entries of Section 6, the checksum of the event record, its sequence of middle labels and the shortest cyclic shift preserving that sequence, the step counts and contraction upper bounds, and a diagnostic of the paired search. It does not validate any flow or replace the included interval software. The TeX article contains its own figure and references. Recompilation may change PDF metadata.
 
 ## Stored data, numerical reproduction and fresh validation
 

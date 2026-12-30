@@ -10,3 +10,5 @@ python3 -B CHECK-RAYS.py
 python3 -B CHECK-BOUNDS.py
 ```
 Compare with ray-controls.json and bound-controls.txt. The finite controls check arithmetic/hierarchy, not the unbounded theorem by enumeration.
+
+Editorial revision of 30 December 2026. Section 7 restates the open implication for the orbits starting at n and at its projection.

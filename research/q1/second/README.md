@@ -6,14 +6,16 @@ Keep this directory beside `flights`. The two papers share the eight shooting wi
 
 ## Results and scope
 
-With unit masses and gravitational constant one, fix energy −1. Let D(T) count **different real values** of the least labelled inertial period up to T among collision-free motions released from simultaneous rest. The computer-assisted bound is
+With unit masses and gravitational constant one, fix energy −1. Let $D(T)$ count **different real values** of the least labelled inertial period up to $T$ among collision-free motions released from simultaneous rest. The definition allows $D(T)=+\infty$. A [draft circulated by @jzlegion on 13 December](https://drive.google.com/file/d/1ASooOQal4u8jbBgnPzKFIYr7E83Sd_JU/view) states that, under its conditions H, different least periods approach $5\pi$ from below. This would make $D(5\pi)$ infinite. The fixed-count result below restricts the event count, the time window and the symbolic statistics simultaneously. See the [comparison and attribution](../README.md#what-the-period-estimate-counts).
+
+The computer-assisted bound in Theorem 1.1 is
 
 $$
 \liminf_{T\to\infty} \frac{\log D(T)}{T}
 \ge \frac{\log 2}{4\cdot18.83468268} > 0.00920040.
 $$
 
-At every sufficiently large integer d one can find at least $2^{d/4-o(d)}$ such values in one interval of width $O(d^{-15.23})$. The corresponding orbits have exactly 7d transverse syzygies between stops, with all cyclic middle-label counts identical through length $14\lfloor\log_2 d\rfloor$. The selected values are separated by at least $135000^{3-\lceil d/2\rceil}$. The theorem supplies a family with a common table. It gives no such guarantee for an arbitrarily prescribed table.
+For every sufficiently large integer $d$ one can find at least $2^{d/4-o(d)}$ such values in one interval of width $O(d^{-15.23})$. The corresponding orbits have exactly $7d$ transverse syzygies between consecutive stops, with all cyclic middle-label counts identical through length $14\lfloor\log_2 d\rfloor$. The selected values are separated by at least $135000^{3-\lceil d/2\rceil}$. [Theorem 1.2, item 1](BrakeII.tex#L136-L155) also shows that along each selected orbit the distance between any two bodies exceeds $5.48\times10^{-5}$ at all times. The theorem supplies a family with a common table. It gives no such guarantee for an arbitrarily prescribed table.
 
 The finite examples are separate families. Here k counts the type-1 packets per full cycle. The raw counts agree on the full cycle and on the chosen trips between consecutive brakes.
 

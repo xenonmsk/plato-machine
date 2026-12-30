@@ -37,7 +37,7 @@ Let $\mathcal H=\{v>1:v\equiv1\pmod4,\ v_3(v)=1\}$. Every $v$ here is safe with 
 
 For $n\ge3$, $Q(n)$ is even, and multiplying any $n\ge2$ by $2^k$ leaves its greatest prime unchanged. The literal identity is
 $$T(2^k n)=2^kQ(n)+1.\tag{2}$$
-If $3\nmid Q(n)$, take $k=1,3$ for $Q(n)\equiv1\pmod3$ and $k=2,4$ for $Q(n)\equiv2\pmod3$. In either pair the two actual new successors are $1\pmod4$ and divisible by 3. Their values of $2^kQ(n)$ modulo 9 are distinct: the factor four would identify them only if $3\mid Q(n)$. Thus at most one is $8\pmod9$; the other successor has $v_3=1$ and lies in $\mathcal H$. In particular for every odd $E(x)=0$, **$x>1$**, one of $T(4x),T(16x)$ is a hub. The restriction $x>1$ is essential. This is a rescue of multiplied starts, not an assertion that the original start and its multiple meet.
+If $3\nmid Q(n)$, take $k=1,3$ for $Q(n)\equiv1\pmod3$ and $k=2,4$ for $Q(n)\equiv2\pmod3$. In either pair the two actual new successors are $1\pmod4$ and divisible by 3. Their values of $2^kQ(n)$ modulo 9 are distinct: the factor four would identify them only if $3\mid Q(n)$. Thus at most one is $8\pmod9$; the other successor has $v_3=1$ and lies in $\mathcal H$. If $E(x)=0$ for an odd integer **$x>1$**, then one of $T(4x),T(16x)$ is a hub. The restriction $x>1$ is essential. This is a rescue of multiplied starts, not an assertion that the original start and its multiple meet.
 
 For $n_k=5\cdot7^k$, $k\ge2$, $k-1\not\equiv0\pmod3$, the start is safe of positive $E$, and $T(2n_k)=80\cdot7^{k-1}+1$ is a hub: it is $1\pmod4$ and respectively $3$ or $6\pmod9$. Under A this gives an arbitrarily large family with both $f(n_k)=f(2n_k)=1$.
 
@@ -63,7 +63,7 @@ A different sufficient premise can replace A in this proof: all hubs are rooted,
 
 ## 3. Restricted ternary descent and the true two-clock return fibre
 
-Petaccio's reduction [3] assumes that $3k$ is rooted whenever the odd integer $k\ge3$ is rooted, and that the ray from every odd $n\ge5$ meets the ray from $3k$ for some odd $0<k<n$. The multiple $3k$ may exceed $n$. The next theorem requires a tripling comparison only on a particular actual fibre and pays the smaller-coordinate descent for a least nonroot under A. We do not prove the tripling hypothesis or the public reduction's general meeting hypothesis.
+Petaccio's reduction [3] assumes that $3k$ is rooted whenever the odd integer $k\ge3$ is rooted, and that the ray from every odd $n\ge5$ meets the ray from $3k$ for some odd $0<k<n$. The multiple $3k$ may exceed $n$. The next theorem requires a tripling comparison only on a specified family of two-step returns. Under Assumption A, it also gives the required descent from the least odd nonroot. We do not prove the tripling hypothesis or the public reduction's general meeting hypothesis.
 
 Suppose a nonroot exists. Every ray reaches an odd state, so take the least odd nonroot $n$. The actual rooted ray $1\to3\to5\to7$ shows that $n\ge9$. Advance to the first safe $x$ on this ray. Under A it has $E(x)=0$, and $y=T(x)=3k$ is unsafe with $k$ odd. Because $P(x)\ge7$, (1) gives
 $$y\le(8/7)x+1\le (288/175)n+123/35<3n.$$

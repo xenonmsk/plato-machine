@@ -62,7 +62,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Divisor inequalities at a critical horizon}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={Prescribed divisor inequalities at a critical selected-prime horizon},
   pdfauthor={Plato machine},
   pdflang={en},
@@ -89,12 +99,7 @@ horizon}
 \subsection{Abstract}\label{abstract}
 
 We study the simultaneous inequalities \(\tau(n-h)\le h+2\) arising in
-Erdős problem 647. At the critical scale \(q=\exp(c\sqrt{\log X})\), we
-prove that the selected prime-power contributions can be controlled on
-the same integer as a prescribed sparse pattern of full divisor
-inequalities and strict violations, all sufficiently late inequalities,
-and fourteen rough, pairwise coprime heads of bounded total prime
-multiplicity. The original problem is not resolved.
+Erdős problem 647. At the critical scale \(q=\exp(c\sqrt{\log X})\), we control the contributions of the selected prime powers. The same integer realizes a prescribed admissible sparse pattern of full divisor inequalities and strict violations, satisfies all sufficiently late inequalities and yields fourteen rough, pairwise coprime squarefree integers with total prime multiplicity at most 73. The original problem remains open.
 
 \subsection{Main results}\label{main-results}
 
@@ -273,7 +278,7 @@ columns.
 Centers \(C=[B^{.5},B^{.9}]\) minus J'; \(h<w\) eventually. For each \(p>w\) center residues pairwise
 distinct, but some collide with \(J_{p}\) and are blocked: hit probability 0. For r selected target
 rows let \(r_{p}\) eligible slots. Exact target one-hot law = independent eligible Bernoulli \(u_{p,r}=1/(p-j_{p}-r_{p}+1)\)
-conditioned no collision in column, others zero. Empty odds and singleton probs \(1/(p-j_{p})\) agree;
+conditioned no collision in column, others zero. Empty odds and singleton probabilities \(1/(p-j_{p})\) agree;
 no duplicate modeled slot. Dominate target rows by full independent \(u_{p}=1/(p-J-|C|+1)\), including
 removed columns for upper only; uniform \(\max  p_{h}=P(T\ge k_{h})=o(1)\), \(\lambda =\sum  u_{p}=.5L-\ln L+O_{c}(1)\),
 excess harmonic \(O((J+|C|)/w)=o(1)\). Same arithmetic \(N_{w}(Y)\) as in Appendix A since centers
@@ -522,7 +527,7 @@ true inflated rates and \(\sim 1/p\) uniformly, sum excess \(\le (|C|+K)/w=o(1)\
 T=sum bits mean \(\lambda =.5L-\ln  L+O_{c}(1)\), \(p_{h}=P(T\ge k_{h})\), \(\max  p_{h}\le B^{-\delta }\).
 Since \(T\ge k_{h}\) implies \(2^{T}>t_{h}\ge h/\tau (g_{h})\), \(\sum  p_{h}\le E N_{w}(2^{T})\).
 \(E\,2^{T}=\prod (1+u_{p})\asymp \ln  q/W=c \sqrt{B}/W\) by Mertens, uniform constants for fixed
-c≤1 and sufficiently late X depending on c. Tilt by \(2^{T}\) gives independent probs \(2u_{p}/(1+u_{p})\),
+c≤1 and sufficiently late X depending on c. Tilt by \(2^{T}\) gives independent probabilities \(2u_{p}/(1+u_{p})\),
 mean \(T\sim L\). Exponential Chernoff tails outside compact T/L interval containing 1 are \(B^{-d}\);
 by polynomial moments/cauchy \(E[(1+T)^2;\text{outside}]=o(W)\) under tilt. The capacity lemma in
 Appendix A, in its compact local form on \(\log (2^{T})/W\) near ln2 and global \(O(2^{T} \ln ^{2}(2\cdot 2^{T}))\)

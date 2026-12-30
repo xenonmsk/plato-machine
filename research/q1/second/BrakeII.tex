@@ -63,15 +63,15 @@ Exponential growth of the\\least-period spectrum\par}
 \vspace{8pt}
 
 \noindent\textbf{Abstract.}
-We prove that exponentially many distinct least periods occur for
-collision-free Newtonian three-body orbits released from rest. For three
-unit masses at energy $-1$ the lower exponential rate per unit time
-exceeds $0.00920040$. At each sufficiently large number $7d$ of
-collinearities between stops, one can keep the counts of all short
-strings of middle bodies fixed, up to a length growing as $\log d$.
-The periods in one such family fit into an interval of width
-$O(d^{-15.23})$. At any fixed table depth, differences of least
-periods have a Cantor set of limit values.
+For three unit masses at energy $-1$ with $G=1$, we exhibit at least
+$2^{d/4-o(d)}$ distinct least labelled periods of collision-free brake
+orbits for every sufficiently large integer $d$. Each orbit has $7d$
+transverse syzygies between consecutive stops. The periods lie in a band of width
+$O(d^{-15.23})$, with common cyclic counts of middle-body strings
+through length $14\lfloor\log_2 d\rfloor$. The cumulative count
+has lower exponential rate above $0.00920040$ per unit time.
+At fixed table depth, selected signed differences of least periods
+have a Cantor set of limit values.
 Our proof compares two ways of ending a trajectory.
 A cone estimate for endpoint momenta makes the difference of their
 periods strictly ordered by the preceding word. The computer-assisted
@@ -177,24 +177,24 @@ subtracting nearly equal numerical approximations to long periods.
 
 \IItopic{Why distinguish period values}
 Hristov, Hristova, Montgomery and Trettel \cite[\S\S 4,8]{II:survey}
-ask whether infinitely many periodic brake motions exist for equal
-masses and examine the number of motions at a given syzygy count.
-Earlier work includes the brake-to-syzygy construction of
-Moeckel, Montgomery and Venturelli \cite{II:MMV} and the numerical
-catalogue of Hristov and collaborators \cite{II:catalogue}.
-Dubiel's project \cite{II:dubiel}, which credits Claude with the
-mathematics and code, includes several distinct results. The Coq
-development in Result~IX gives motions with $265+16n$ syzygies
-between consecutive stops and a separate exponential coding at
-$265+578m$. Theorem~2(b) of Dubiel's brake-orbit paper explicitly
-deduces at least $2^m$ physical classes by reading the repeated labels
-in this code. Theorem~A in the interval argument
-for IX asserts existence for every integer count at least 17. This
-last statement has a separate validated-numerics proof. Result~XII
-prescribes a word up to deletion of adjacent equal pairs, allowing
-arbitrarily large raw counts. We explain the relation between these
-codes and ours in Section~\ref{II:flights}. We make no priority claim
-for infinitude or for exponential growth of the number of orbits.
+ask about infinitude and counts at fixed numbers of syzygies. See
+also \cite{II:MMV,II:catalogue}. Dubiel's project \cite{II:dubiel}
+credits Claude with the mathematics and code. Its Coq development in
+Result~IX treats $265+16n$ syzygies between consecutive stops and a
+separate coding at $265+578m$. Theorem~2(b) of the brake-orbit paper
+uses repeated labels to distinguish at least $2^m$ physical classes
+at the latter counts. The separate interval proof of Theorem~A in IX
+gives existence at every count from 17 onward. Result~XII prescribes
+words up to deletion of adjacent equal pairs. Section~\ref{II:flights}
+compares the codes. We claim no priority for infinitude or exponential
+growth of orbit counts.
+
+An earlier \href{https://drive.google.com/file/d/1ASooOQal4u8jbBgnPzKFIYr7E83Sd_JU/view}{draft}
+\href{https://x.com/jzlegion/status/2132188392905695656}{circulated by
+\texttt{@jzlegion} on 13 December 2026} states in Theorem~1, under its
+conditions H, that distinct least periods approach $5\pi$ from below.
+This would give $D(5\pi)=+\infty$. Our fixed-count statement controls
+the period window, gaps and symbolic statistics simultaneously.
 
 Part~I \cite{II:partI} gives the underlying binary subsystem with an
 exact count of physical classes at $7d$ syzygies. Counting motions
@@ -224,17 +224,11 @@ about the smallest gap in the whole spectrum. Nor do we assume the
 existence of a globally minimizing trajectory with specified topology.
 
 \IItopic{Methodology}
-This study grew out of a search for symbolic families with different
-physical return times. AI systems including OpenAI Codex contributed
-to deriving the endpoint estimates, writing the interval and
-arithmetic checks, comparing the literature, checking arguments in
-separate sessions and drafting the text. In particular a comparison
-of two terminal gradients replaced the metric covering argument
-retained in the range supplement. The shared flight data, validator
-and controls are supplied with Part~I. The remaining combinatorial
-and rational checks accompany this paper. The argument relies on
-mathematical deductions from the verified inequalities. It requires no
-numerical discrimination of nearly equal periods.
+AI systems including OpenAI Codex helped derive the endpoint
+estimates, write the interval and arithmetic checks, compare the
+literature, check arguments in separate sessions and draft this paper.
+Part~I supplies the shared flight data and verifier. The remaining
+rational and combinatorial checks accompany this paper.
 
 \IItopic{Argument}
 The local action functions give a discrete variational problem, in
@@ -1755,10 +1749,8 @@ finite counts and selected models of the proofs.
 The calculations use the supplied trial nodes, recomputing the
 interval enclosures. No archived output is a proof input.
 
-Within the Plato machine project, draft-stage reviews suggested the sharper
-matrix bounds, the separated selection, the use of all last-exit
-trees, the two-bit boundary condition and the two-sided dimension
-comparison. The tree counting method itself is classical.
+We use the classical last-exit tree count in Section~5. The two-bit
+boundary correction controls the width of the period interval.
 The numerical assumptions and the division between computations
 and analytical arguments are given in Section~\ref{II:certificate}.
 

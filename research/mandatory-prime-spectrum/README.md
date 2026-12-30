@@ -13,3 +13,5 @@ cmp residue-controls.jsonl reproduced.jsonl
 ```
 
 The full scan covers 730,950 parameter/prime pairs, 5,709,954,704 prime-specific steps reusing 221,500,000 gcd evaluations and zero failures. The analytic passage from the finite certificates to every genuine mixed calendar is in the manuscript.
+
+Editorial revision of 30 December 2026. The stopping indices refer to separate parameter ranges. The bound on integer size uses a division by a factor of at least two. See also the [unified paper](../affine-periods/).

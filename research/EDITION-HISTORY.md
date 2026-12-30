@@ -4,7 +4,19 @@
 
 This collection includes preprints, preliminary notes and supplements. The same theorem can occur in a preliminary note and in a later synthesis. The number of files does not count independent discoveries. The dates in the repository record public versions, not priority or independent peer review.
 
-## Editorial update · 30 December
+## Reading edition · 30 December
+
+[Collection before copyediting](https://github.com/xenonmsk/plato-machine/tree/072dd325ee52b686b24cedb7f7a96bf0de549381/research) · [Results by question](COMPARISONS.md)
+
+This edition revises 32 manuscripts under their existing identifiers. The original dates refer to first publication. The catalogue distinguishes links to earlier versions on alphaXiv from links to matching copies. The Internet Archive deposit preserves its original contents.
+
+* In [Rank](least-calendar-rank/) and [Spectrum](mandatory-prime-spectrum/), the divisor in the upper bound is at least two. It need not equal two.
+* [Transversals](triangle-transversals/) gives the nine cases in Sections 4 and 5 in full. The degree restriction applies to the third case of the theorem.
+* [Grid rank](grid-rank/) distinguishes lower bounds from exact ranks. [Local obstructions](local-grid-obstruction/) specifies the field of irreducibility.
+* [Rarity](rare-weights/) retains its preceding PDF. The uniformity required in Section 3 is under examination. The conditional consequence for weights should be read with this reservation. [Progressions](safe-progressions/) uses the same comparison in Section 4 and also retains its previous PDF.
+* The celestial mechanics papers distinguish separation within an orbit from separation among orbits, and area at fixed masses from area in mass space.
+
+## Earlier editorial update · 30 December
 
 The [comparison of period counts](q1/README.md#what-the-period-estimate-counts) discusses a manuscript circulated on 13 December. The quantitative estimate in Part II fixes the exact syzygy count and short-word frequencies. The unrestricted count can be infinite at finite time. The published Part I and Part II PDFs are unchanged.
 

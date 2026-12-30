@@ -1,6 +1,6 @@
 # Rank certificates for square-additive arrays
 
-The paper Rank.pdf / Rank.md gives a global intersection theorem and exact arithmetic rank certificates for a fixed set of 519 strict 4×5 rational arrays. It certifies rank four on 40 specific genus-two Jacobians and analyses their genus-17 row covers. It does not solve the original 25-square problem; the failure of standard Chabauty rank criteria does not rule out more refined methods.
+The paper Rank.pdf / Rank.md gives a global intersection theorem and exact arithmetic rank certificates for a fixed set of 519 strict 4×5 rational arrays. All 519 genus-two Jacobians have rank at least four. For 40 of them the rank is exactly four, and the Jacobians of the corresponding genus-17 covers have rank at least 58. The latter bound is asserted for those 40 cases only. It does not solve the original 25-square problem; the failure of standard Chabauty rank criteria does not rule out more refined methods.
 
 FRAMES.json contains the exact normalized rational labels used in every calculation, with source categories. All literal 20 sums are verified to be positive rational squares. IDs in the paper refer to the zero-based lexicographic order of the rational pairs. The corpus is not asserted exhaustive. Source categories refer to Egense's square-additive sets table, public Left to Solve challenge submissions and the original Math Stack Exchange discussion, and actually computed near arrays; see references in the paper.
 

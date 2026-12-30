@@ -50,7 +50,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Projection defects in A269304}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={A finite test for unavoidable projection defects in OEIS A269304},
   pdfauthor={Plato machine},
   hidelinks,
@@ -174,7 +184,7 @@ bound is on the actual departure origin, not its crossing endpoint.
 
 Cofinally every odd ray encounters the defect family again, by applying
 the theorem at later actual vertices. A stronger bound for
-\(s\ge3^{30}\) follows from the one fixed larger orphan \(3^{31}\).
+\(s\ge3^{30}\) follows from the absence of a predecessor for \(3^{31}\).
 Indeed \((3^{31}-1)/2=683\cdot102673\cdot4404047\), three primes (trial
 division suffices). The seven candidate odd tags \(2d-1\) over nonempty
 divisors \(d\) of this product are respectively
@@ -341,7 +351,7 @@ integer threshold checks up to projection depth 200 include the explicit
 larger orphan. These are checks of exact arithmetic and code, not the
 proof of the unbounded theorem.
 
-The central remaining question is the directed F-root transfer itself.
+The open question is whether, at every departure in the defect family, the orbit from the original point meets the orbit from 1 whenever the orbit from its projection does.
 We make no claim of permanent separation of any pair of actual rays from
 a finite missed carry, nor of a complete solution or external peer
 review.

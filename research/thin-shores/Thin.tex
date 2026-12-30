@@ -34,8 +34,7 @@ and at least \textbf{seven} vertices lie in no triangle, then
 \(b(G)\ge14\). For orders 67 and 68 the published eight-vertex
 sufficient condition remains valid.
 
-Suppose \(b(G)\le13\). Fix a colour class and its minimum-edge largest
-free set. In \(H=G[S_0]\) the \(m=n_2\) isolated pairs from two-contact
+Suppose \(b(G)\le13\). Fix a colour class \(U\) of the graph of bare edges and write \(u=|U|\). Let \(a\) count the vertices of \(U\) in no triangle of \(G\), and put \(d=13-a\). Among the largest free subsets of \(U\), choose a set \(S\) inducing the fewest edges. In \(H=G[S_0]\) the \(m=n_2\) isolated pairs from two-contact
 vertices are components. Write \(R\) for the graph on all remaining
 vertices, \(r=e(R)\), \(v=|V(R)|=b-2m\). As in Bare, \[
  T=2r-n_3+L,\qquad T\ge n_3+L,\qquad r+L\le T.
@@ -45,7 +44,7 @@ vertices, \(r=e(R)\), \(v=|V(R)|=b-2m\). As in Bare, \[
 
 Let \(q\) count distinct traces across all \(D\) outside vertices in the
 class and \(t\) be the minimum number of vertices meeting every edge of
-H. For a fixed trace C its holders are independent. Otherwise either
+H. For a fixed trace C the vertices having that trace are pairwise nonadjacent. Call these vertices its holders. Otherwise either
 would extend the other's relevant clique. Deleting a vertex cover of H
 from S permits insertion of all holders of C together. Indeed, every one
 of their traces contains an edge, and no clique contains two holders.
@@ -113,16 +112,14 @@ must have exactly four holders, every trace occurs as a sole trace, and
 every other holder has exactly two traces. If \(r=3\), R must contain a
 triangle. Its triple can occur alone at most once. A second trace for
 the same holder would have to be a separate matching pair since none of
-the edges of the triple could itself be a trace at that holder. This
-costs at least five contacts. As \(L\le T-r\le1\), at most one holder
-can pay this cost. Four holders are impossible.
+the edges of the triple could itself be a trace at that holder. A vertex with both traces must therefore have at least five contacts. As \(L\le T-r\le1\), at most one holder can have that many contacts. Four holders are impossible.
 
 If \(r=4\), equality \(T=r\) holds. All six edges occur as traces. Each
 of the four edges of R has four holders, giving 32 incidences of their
 endpoints with holders, counted with multiplicity. A holder with four
 contacts and two traces has disjoint pairs by the no-common-point
 argument. A holder with three contacts can have two overlapping pairs,
-but this costs at most one repeated incidence. There are just \(n_3=4\)
+but this accounts for at most one repeated incidence. There are just \(n_3=4\)
 such holders. Thus at least 28 distinct edges run from R to Y. Yet the
 maximum degree in F gives at most \(dv-2r\le24\) such edges, a
 contradiction.
@@ -133,13 +130,12 @@ contradiction.
 With \(a=1\), \(u\le44\). Indeed, \(s\le12\) gives \(u\le45\), equality
 requiring \(T=0,D=33\), contrary to (1). At \(s=13,u\ge45\) we have
 \(d=12,g\le3\), so \(64\le72-10T\), again impossible by (1). For
-\(a=2,3,5\), equality in the published caps \(42,37,28\) respectively
+\(a=2,3,5\), equality in the earlier bounds \(42,37,28\) respectively
 forces \(s=13\) by \(4D\le db\). The corresponding triples
 \((d,D,T_{\max})\) are \((11,29,5),(10,24,4),(8,15,4)\), all excluded
-above. Hence the bounds by pure count \(0,1,\ldots,7,\ge8\) are \[
+above. Hence the upper bounds on \(u\) for the respective values of \(a\) \(0,1,\ldots,7,\ge8\) are \[
                  46,\ 44,\ 41,\ 36,\ 32,\ 27,\ 24,\ 21,\ 19.
-\] For two shores containing at least seven pure vertices in total, the
-maximum sum is 68. This contradicts \(n\ge69\). No assumption on how the
+\] If the two colour classes together contain at least seven vertices outside all triangles, the sum of the corresponding bounds is at most 68. This contradicts \(n\ge69\). No assumption on how the
 host graph was selected is used. The cases with a nonbipartite bare
 graph and the unrestricted problem are not settled by this result.
 

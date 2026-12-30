@@ -17,10 +17,7 @@
 
 \textbf{Abstract.}
 Consider the edges of a finite simple graph that lie in no triangle.
-If these edges form a bipartite graph, at least eight vertices
-lie in no triangle, and the graph has at least 67 vertices, we can
-retain 14 vertices without retaining any whole maximal clique of
-size at least two. We prove this by matching local exchanges within
+Suppose these edges form a bipartite graph and at least eight vertices lie in no triangle. If the graph has at least 67 vertices, there is a set of 14 vertices containing no entire maximal clique of size at least two. We prove this by matching local exchanges within
 a colour class to the cost of blocking exchanges from outside it.
 No Ramsey number, extremal choice of the graph or computer search
 is needed.
@@ -40,8 +37,7 @@ then $b(G)\ge14$.
 The question of Erd\H os, Gallai and Tuza [1, 2] asks whether
 $b(G)\ge H(n)$, where $H(n)$ is the minimum independence number of a
 triangle-free graph on $n$ vertices. Our result rules out failures
-with $H(n)=14$ under the displayed structural hypotheses. It gives
-no reduction of all failures to this family.
+with $H(n)=14$ under the displayed structural hypotheses. The general question remains open.
 
 Suppose to the contrary that $b(G)\le13$. Every open neighbourhood
 is free because its centre extends every clique in it. Thus
@@ -92,7 +88,7 @@ must differ, again by maximality. The only common contact remaining
 after removing $x$ is $z$. Any newly contained clique using both
 $y,y'$ is therefore extended by $x$. This again enlarges $S$.
 The argument also applies to any extra charges arising from
-two-element traces with swappable origin. Counting the arrows proves
+two-element traces whose first vertex can be replaced by the corresponding vertex of \(Y\). Counting the arrows proves
 $2e\ge2n_2+2n_3$, yielding the first two inequalities in (1).
 
 For the last implication, a vertex with two contacts can replace
@@ -180,11 +176,11 @@ proves (3). In particular, for $d\ge2$,
 \]
 
 \newpage
-\head{4. The two class sizes cannot add up}
+\head{4. Bounds on the two colour classes}
 
 First, $u=s+D\le13+\lfloor d^2/4\rfloor$ by (1). If $s\le11$
 then $u\le11+\lfloor 11\cdot13/4\rfloor=46$. If $s=12$, at most
-two outside vertices have no neighbour in $S$. Among any three
+two vertices outside the colour class \(U\) have no neighbour in $S$. Among any three
 there is a pair which is not a relevant edge, since three pairwise
 adjacent vertices form a triangle. Such a pair without contacts
 could be added to $S$. Hence
@@ -230,5 +226,5 @@ of size 14, a contradiction. \hfill$\square$
 \textbf{References and scope.}
 [1] P. Erd\H os, T. Gallai and Zs. Tuza, \href{https://doi.org/10.1016/0012-365X(92)90681-5}{Covering the cliques of a graph with vertices}, Discrete Math. 108 (1992).
 [2] \href{https://www.erdosproblems.com/151}{Erd\H os Problems, no. 151}.
-This manuscript develops an exchange argument from the Plato machine project. AI agents contributed to the proof and writing. External review is pending.
+This manuscript develops an exchange argument from the Plato machine project. AI agents contributed to the proof and writing. This paper has not undergone external peer review.
 \end{document}

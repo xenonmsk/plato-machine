@@ -50,7 +50,17 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{12pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\rmfamily Plato machine}
+\fancyhead[R]{\footnotesize\rmfamily Reconstructing the least affine period}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
 \hypersetup{
+  pdfsubject={Revised research preprint, 30 December 2026},
   pdftitle={Retained prime skeletons and exact least affine periods in OEIS A262922},
   pdfauthor={Plato machine},
   hidelinks,
@@ -65,12 +75,8 @@ A262922}
 \maketitle
 
 \textbf{Abstract.} We study a hypothetical eventually affine mixed orbit
-of the positive-integer recurrence associated with OEIS A262922. The
-retained prime skeleton captures the true grant-to-grant interior and
-exit labels. The least affine period is reconstructed exactly from
-finitely many local prime tables. Every ordinary division in a terminal
-run must carry a nonunit of the retained skeleton, even when the
-primitive coefficient stock is not clean. This excludes every odd and
+of the positive-integer recurrence associated with OEIS A262922. The retained prime skeleton records the divisibility conditions between the first and last additions of each segment, together with the period of its exit labels. The least affine period is reconstructed exactly from
+finitely many local prime tables. The index of each ordinary division in a terminal run shares a prime factor with the retained skeleton. This excludes every odd and
 every pure dyadic skeleton and yields a uniform bound on the residual
 multiplier in terms of its number of distinct primes. The original
 problem is not solved. All conclusions below are conditional only on the
@@ -90,7 +96,7 @@ among such strides, and a mixed high calendar with positive-slope arms
 and positive-to-flat division marks P. A prime valuation is denoted by
 \(v_p\), rad is the squarefree kernel, and \(j\) denotes the Jacobsthal
 function in the convention stated in Section 5. Each mark is described
-by its true trailing divisions L, flat divisions F, and restored cash U.
+by its true trailing divisions L, flat divisions F, and value U before the next addition.
 No conclusion concerning other possible calendar classes is required for
 the theorem.
 
@@ -263,8 +269,7 @@ v\_p(1),\ldots,v\_p(F−r*) because p\^{}e exceeds their distances. Exit
 arbitrarily deep d it is zero; choosing exact e forces
 S\_slot≤e+v\_p((F−r*)!). Hence z−e bounded by true causal suffix
 factorial. There is no deeper omitted prime-adic coordinate when the
-suffix length is less than p.~These are sharp fixed physical p-depths,
-no synthetic calendar or stock-clean assumption. For shallow axes keep
+suffix length is less than p.~These exponents are exact for the given sequence. For shallow axes keep
 full table, not a claim one-digit sufficiency generally.
 
 \subsection{4. Compulsory retained nonunit core and full skeleton class
@@ -282,11 +287,8 @@ alignment, so product of minima \textgreater1. For each p, min raw≤ min
 achievable physical clock depth ≤e (zero when e=0), since min(g
 valuations)≤min(clock depths), no need minimize stock and clock
 together. Therefore g\_core\textgreater1 divides every raw and gcd(m,Δ)
-for THIS row. For inner D already g\textbar B. Distinct rows may need
-different minimizing siblings; never a false common all-row raw.
-Ordinary Δ-unit clock must A unless a real P mark occurs. Thus every
-actual terminal/flat D-run covered by retained prime bases even under
-dirty coefficient stock, not just stock-clean case.
+for this row. For inner D already g\textbar B. Different rows may attain their minima on different translates.
+Ordinary Δ-unit clock must A unless a real P mark occurs. Thus each division index in a terminal or constant run shares a prime factor with the retained skeleton.
 
 \textbf{Theorem 2 (odd Δ impossible).} Every inner ordinary q,g,E odd:
 qg rad(\textbar E\textbar/g)\textbar B\textbar Δ. Over F2 let a/q=u,
@@ -336,8 +338,7 @@ divide, must A to slope2,b=2R−2 at even, both b values positive
 2-powers, requiring R and R−1 consecutive powers2 impossible R≥4. Thus
 no pure-dyadic full T, and by whole missing prime obstruction no
 pure-dyadic Δ even with extra coefficient axes. Together 2 and some odd
-prime retained. This is new at skeletal level; do not extend to rank2
-mixed case.
+prime retained. The argument applies to the reduced divisor Δ itself. It does not rule out a mixed calendar for which Δ has exactly two distinct prime factors.
 
 \subsection{5. Jacobsthal bound and the carry
 estimate}\label{jacobsthal-bound-and-the-carry-estimate}
@@ -359,37 +360,34 @@ the last display numerator is strictly less than 6(v+k') (differences
 3,8−v,12−2v respectively, all positive); so K\_c/s\textless6. With
 W=R−b/s, the correct normalization is W=1+K\_c/s\textless7. Each actual
 trailing D raises W by1, at P b=0 gives W=R. Thus R\textless7+L and
-integral R,L imply L≥R−6. This is exactly the claimed and used weak
-bound, and yields R≤J+5. No downstream conclusion uses stronger
+integral R,L imply L≥R−6. This gives R≤J+5. The subsequent argument does not use the stronger bound
 W\textless6. The stronger inequality W\textless6 does not follow from
 these envelopes.
 
 Apply Theorem 1 with the larger bound \(H_0=2J-1\); T/Δ divides H0!W\_H0/gcd(Δ,W\_H0)
 ≤ (H0!)³. Iwaniec {[}2, p.~226, Corollary{]} proves the required
-Jacobsthal bound. C(k) maximal run covered by k ARBITRARILY chosen
+Jacobsthal bound. C(k) maximal run covered by k arbitrarily chosen
 primes, not necessarily first k, and absolute upper C(k)\(\ll\)k²(log
 k)² for k\textgreater1. J−1≤C(k) by actual retained bases. Hence
 J−1,R=O(k²log² k) and log(T/Δ)≤3 log(H0!)=O(k² log³ k). Genuine bound on
 residual multiplier independent of magnitudes/exponents of retained
-primes at fixed rank. Does not bound rank or Δ, no numeric constants
-invented. As R grows k≥order √R/log R for large R (invert inequality in
+primes at fixed rank. This estimate bounds neither the rank nor Δ. The implied constant has not been evaluated. As R grows k≥order √R/log R for large R (invert inequality in
 cases k≥√R trivially or log k≤½logR). No finite search resolves the
 original problem.
 
-\subsection{6. Common actual low-lap invoices and exact digit
-law}\label{common-actual-low-lap-invoices-and-exact-digit-law}
+\subsection{6. Simultaneous valuation constraints and the distribution of digits}\label{common-actual-low-lap-invoices-and-exact-digit-law}
 
 Fix any selected omitted deep axes p with t=v\_pT\textgreater e=v\_pΔ≥1,
 p\^{}e\textgreater H (global). Exact period table guarantees one actual
-representative mark in ONE Δ-lap attaining z=t and unique matching clock
+representative mark in one Δ-lap attaining z=t and unique matching clock
 for each. Choose h mod T/Δ shifting same lap by hΔ so each witness
-matching clock has depth EXACT e: one forbidden residue modp for deeper
+matching clock has depth exactly e: one forbidden residue modp for deeper
 divisibility, choose another; CRT across distinct p.~All p witnesses
 live in one actual globally low lap, not a simultaneous row-minimum
 assumption. For a particular p choose high sibling by the unique
 p\^{}\{t−e\} target making depth≥t, retaining all other T-primary phases
 of low lap. This gives another actual mark link with same inner slope
-and other prime components, not independent invented arithmetic raw.
+and other prime components, as required by the congruences.
 
 Center type: t=S\^{}-−w\textgreater e, S\^{}-=v\_p(L!). Low negative
 total e+w, high S\^{}-, low Q exp e, high t, both C exp0. Low G\^{}-
@@ -398,13 +396,11 @@ q\textbar Δ, w≥−e and S\^{}-\textgreater e+w≥0, L≥p and here retained
 e≥2 by p\^{}e\textgreater H≥L+1. Last p-containing negative offset is
 lag p with exact depth1. Earlier negative total S\^{}-−1; low stock
 exhausted by then, so low raw pfree, high gains exactly factor p, other
-p' parts same because T residues preserved. Low row real D and core
-guarantees nonunit sponsor g. At that actual terminal row reduced
+p' parts same because T residues preserved. The step in the lower case is a division, so its gcd g is greater than one. At that actual terminal row reduced
 denominator multiplier b=g/gcd(a\_current,g) divides lag p (derived
 actual its receiving Q\textbar N and raw\textbar N−p), g pfree, so b=1:
 full raw cancellation from current numerator. For several chosen center
-axes on same low arm, lag p distinct, all sponsor full cancellation
-factors multiply dividing a\_i/C\_i (telescoping real numerator
+axes on same low arm, lag p distinct, the product of these cancellation factors divides a\_i/C\_i (telescoping real numerator
 reductions, no grants in trailing Ds), simultaneous product p\^{}e
 divides Q\_i, p\^{}\{t−e\} divides L\_i!/gcd(L\_i!,G\_i\^{}-), true
 common low arm not different high sibling stock. These constraints need
@@ -412,22 +408,21 @@ not contradict one another.
 
 Noncentral type: S\_slot=t\textgreater e. Low matched p-exp e; high t
 consumes full stock. Center ν0\textless e fixed. If before P and p
-divided incoming q at high matched D, owner receipt vp(qg)≤vp(Q)≤ν0
+divided incoming q at high matched D, the inequality vp(qg)≤vp(Q)≤ν0
 contradicts high raw t; if flat q=1. Incoming p-denominator likewise
 absent in low (prior primary responses unchanged); do not infer entire
 high raw fully canceled from numerator here. Then later high p-raws0
 (after P or before P as appropriate), low has t−e remaining. True exit
-U\_p=0 ⇒ exact later low p-production payment t−e with causal cap
-v\_p((F−r*)!). When matched r*\textless0, central P may pay at most ν0;
+U\_p=0 ⇒ exact later contribution to the p-adic valuation in the lower case of t−e with causal cap
+v\_p((F−r*)!). When matched r*\textless0, the central P step may contribute at most ν0;
 the necessary later ordinary p-depth only max(0,t−e−ν0). For
-r*\textgreater0 all later payment ordinary. Therefore global G\_ord
+r*\textgreater0 all later contributions come from ordinary divisions. Therefore global G\_ord
 product of terminal+flat actual raws across the selected common low
 lap's complete links (disjoint even on wrapped boundary, can choose high
 consecutive marks): ∏\_\{noncenter p\} p\^{}t \textbar{} G\_ord ∏
 p\^{}\{c\_p\}, c\_p=min(t−e,ν0) before P, else0. One chosen max witness
 per p, no double count across distinct primes, no adding center and
-noncenter different costs as one common budget. Adverse actual case pays
-all extra at central P, so not claim universal later ordinary payment.
+noncenter different costs as one common budget. The entire difference may occur at the central P step. It need not appear in later ordinary divisions.
 
 As \(h\) runs over \(T/\Delta\) successive laps, the coordinates \(h\bmod p^{t-e}\) are uniform and independent for distinct primes by the Chinese remainder theorem. The coefficient \(\Delta/p^e\) is a unit modulo \(p\). At each chosen witness the clipped depth equals \(e+j\) with frequency \((1-1/p)p^{-j}\) for \(0\le j<t-e\), and equals \(t\) with frequency \(p^{-(t-e)}\). Its mean is \(e+\sum_{j=1}^{t-e}p^{-j}\). These are actual Q exponent center or matched raw exponent noncentral.
 Product distribution only across one witness each distinct p, not
@@ -444,8 +439,7 @@ N≡2 mod8,1 mod3,0 mod7,0 mod11. Pre-last-A input X=17N/7−1 at N−3,
 leaves24N/7. Lag2 binary raw=min(stock4,v2(N−2)) 8 or16, no odd raw
 since 3∤N−2 and other shared primes from N divide2. Lag1 raw3 (odd, 3
 divides N−1 and v3 initial stock1). Reduced receiving Q7 or14, C=1, U=1,
-P genuine high and next A. Low sibling all extra binary payment at
-central P since ν2 N=1 and Q7, high Q14. Thus an actual local high
+P genuine high and next A. In the lower case the whole difference in the exponent of two arises at the central P step since ν2 N=1 and Q7, high Q14. Thus an actual local high
 family where ordinary-only compensation claim is false. Center
 R=4,s=105/22,L=4,F=0,N≡7383552 mod12113640, exact residue 0 mod8,6
 mod9,2 mod5,1 mod7,0 mod11,19,23. Pre-A X=83N/22+1 at N−5, determinant
@@ -454,11 +448,7 @@ mod9,2 mod5,1 mod7,0 mod11,19,23. Pre-A X=83N/22+1 at N−5, determinant
 (N−3≡3 mod9), lag 2 has divisor 5 when ν2N=3 else10 (binary slot1,
 factor5 exact), lag 1 has divisor 7; other odd factors excluded by N
 mod3,5,7 and any shared prime from N dividing lag. Thus Q88 resp176,
-C=U=1, actual P and next A. Low lag2 g5 pfree and completely canceled;
-local sponsor paid. Both initialized local true A-D\ldots P-A words, not
-shown reachable from an earlier reset or initial seed recurrence, no
-accepting whole tape. Independent literal raw and reduced-denominator
-acquisitions checked exact sequential Fraction arithmetic.
+C=U=1, actual P and next A. Low lag2 g5 pfree and completely canceled. Both examples satisfy the update rule on the indicated finite segment. We have not shown that either segment is reachable from a previous reset or an initial seed, or that it extends to an eventual affine tail. The gcds and reduced denominators were checked step by step using exact rational arithmetic.
 
 \subsection{8. Reproducible checks and remaining
 problem}\label{reproducible-checks-and-remaining-problem}

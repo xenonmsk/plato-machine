@@ -1,6 +1,6 @@
 # Moment information and the zero event in sparse Boolean laws
 
-This research manuscript proves a constant-fraction polynomial minorant of the empty word in arbitrary independent Bernoulli laws and a nearly matching obstruction to low-order moment methods in sparse Poisson and binomial models. It develops a conditional two-moment criterion for the original [Erdős problem 647](https://www.erdosproblems.com/647), on the same arithmetic population as the earlier [critical-horizon manuscript](https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf).
+This research manuscript proves a constant-fraction polynomial minorant of the empty word for independent Bernoulli variables with parameters in (0, 1) and a nearly matching obstruction to low-order moment methods in sparse Poisson and binomial models. It develops a conditional two-moment criterion for the original [Erdős problem 647](https://www.erdosproblems.com/647), on the same arithmetic population as the earlier [critical-horizon manuscript](https://github.com/xenonmsk/plato-machine/blob/99340b865123f5011d430443404ffe6314b35779/research/critical-primes/Critical.pdf).
 
 **The original problem remains open.** The two actual weighted estimates are unproved, and the moment-matched positive-only models are abstract reference distributions, not arithmetic counterexamples. The work was independently checked within Plato machine on 2026-12-30 at 00:31 UTC; this is not external peer review or a claim of worldwide priority.
 

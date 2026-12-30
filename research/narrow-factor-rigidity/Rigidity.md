@@ -8,7 +8,7 @@ fontsize: 10pt
 
 # Abstract
 
-Erdős problem 647 seeks an integer n>24 for which every legal offset passes a divisor-count inequality. We study a specified relaxed family of fourteen offsets. Across the 415 coherent multiplier profiles we exclude any two tightly clustered squarefree r-prime residual factors in the same rth-power class, for each fixed r≥3. A simultaneous approximation argument then gives at most two such heads for fixed r under a stricter exponent. Separately, a polynomial identity in a large integer base excludes tightly clustered odd factors on fixed power rays of exponent at least three, and on square rays except the twin-prime boundary. These are all-height conditional exclusions of structural classes, not an exclusion of all endpoints. The original problem remains open.
+Erdős problem 647 seeks an integer n>24 for which every legal offset passes a divisor-count inequality. We study a specified relaxed family of fourteen offsets. For each of the 415 profiles, every fixed $r\ge3$ and sufficiently large $n$, two offsets with narrowly clustered squarefree residuals $(n-h)/d_h$ of $r$ prime factors cannot have their multipliers $d_h$ in the same $r$th-power class. A simultaneous approximation argument then gives at most two such heads for fixed r under a stricter exponent. Separately, a polynomial identity in a large integer base excludes tightly clustered odd factors on fixed power rays of exponent at least three, and on square rays except the twin-prime boundary. These conclusions concern sufficiently large integers under the stated hypotheses. The threshold for the distinct-class bound is ineffective. The original problem remains open.
 
 # 1. Original problem and relaxed profile family
 
