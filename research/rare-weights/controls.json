@@ -1,0 +1,41 @@
+{
+  "concentration": {
+    "abstract_control": "weight 10^6 restricted to mass 10^-6 at Z=0, ordinary rare mass is not contradiction",
+    "hypergeom": 4930
+  },
+  "directed": [
+    {
+      "Z_exp": "91/200",
+      "b": "1/2",
+      "eps": "1/2000",
+      "gamma": "49/100",
+      "rare_exp": "11/25",
+      "rate_lower_nano": 40858019,
+      "rate_upper_nano": 40858020,
+      "rho": "101/200",
+      "sel_lower_nano": 43035666,
+      "sel_upper_nano": 43035667
+    },
+    {
+      "Z_exp": "41/50",
+      "b": "9/10",
+      "eps": "1/1000",
+      "gamma": "9/100",
+      "rare_exp": "1/100",
+      "rate_lower_nano": 75270687,
+      "rate_upper_nano": 75270688,
+      "rho": "181/200",
+      "sel_lower_nano": 440661414,
+      "sel_upper_nano": 440661415
+    }
+  ],
+  "moment_selector": {
+    "head_selector": 60,
+    "kernel_cells": 168
+  },
+  "physical_CRT": {
+    "actual_cases": 12,
+    "actual_full_CRT_period": 85085,
+    "disjoint_exact_tags": 1272
+  }
+}

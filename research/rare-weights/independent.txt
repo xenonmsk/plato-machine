@@ -1,0 +1,4 @@
+independent literal LOW collisions, actual CRT and target tag DP 230945 {'actual_disjoint_tags': 504453, 'actual_tag_DP_count': 2923, 'conditional_no_collision_decreasing': 19, 'infeasible_LOW': 5, 'literal_W0_restore_delete': 304, 'same_LOW_den_lower': 19, 'same_LOW_num_upper': 19, 'tag_literal_caps': 2923, 'tag_partition': 24}
+independent directed intervals 1/2 40858019 40858020 43035666 43035667
+independent directed intervals 9/10 75270687 75270688 440661414 440661415
+ALL independent controls pass {'actual_disjoint_tags': 504453, 'actual_divisor_lower': 480, 'actual_pass_needs_high_cap_exact': 63, 'actual_tag_DP_count': 2923, 'actual_weight_Cauchy': 1500, 'conditional_no_collision_decreasing': 19, 'hypergeom': 6512, 'infeasible_LOW': 5, 'literal_W0_restore_delete': 304, 'normalized_weight_obstruction': 10, 'rare_weight_control': 10, 'same_LOW_den_lower': 19, 'same_LOW_num_upper': 19, 'strict_directed_rates': 2, 'tag_literal_caps': 2923, 'tag_partition': 24}
