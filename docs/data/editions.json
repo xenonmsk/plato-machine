@@ -96,5 +96,10 @@
     "date": "2026-12-30",
     "commit": "3fdea6ebfb43086db41589ac7c91d773bdb525f5",
     "revision": "3fdea6ebfb43086db41589ac7c91d773bdb525f5"
+  },
+  "triangle-transversals/Transversals": {
+    "date": "2026-12-30",
+    "commit": "d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78",
+    "revision": "d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78"
   }
 }

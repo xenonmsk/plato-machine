@@ -76,6 +76,10 @@
       [
         "Seven-vertex supplement",
         "https://github.com/xenonmsk/plato-machine/blob/d7c78d827a0674cfe5bac4f248d35d7ef9f33b73/research/thin-shores/Thin.pdf"
+      ],
+      [
+        "Triangle-cover theorem",
+        "https://github.com/xenonmsk/plato-machine/blob/d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78/research/triangle-transversals/Transversals.pdf"
       ]
     ],
     "statement": {

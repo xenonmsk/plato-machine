@@ -60,3 +60,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Prescribed divisor inequalities at a critical selected-prime horizon](research/critical-primes/Critical.pdf) gives a joint asymptotic partial theorem for Erdős #647; the unrestricted problem remains open. [Proof and controls](research/critical-primes/).
 
 * [Moment information and the zero event in sparse Boolean laws](research/void-moments/Moments.pdf) proves a near-matching moment obstruction on abstract sparse laws and an exact conditional two-moment criterion for the arithmetic problem. Neither actual estimate is proved. [Source and controls](research/void-moments/).
+
+* [Triangle-free subgraphs meeting maximal cliques under small vertex triangle covers](research/triangle-transversals/Transversals.pdf) proves three unrestricted-order sufficient classes for Erdős #151, distinct from the earlier bare-edge hypothesis. [Proof and controls](research/triangle-transversals/).
