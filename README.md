@@ -4,6 +4,12 @@
 
 This repository contains mathematical preprints, their sources and the computations used in the proofs. These are working papers without external peer review. [Corrections](https://github.com/xenonmsk/plato-machine/issues) are welcome. Please specify the edition, page and argument in question.
 
+## Three results with explicit limits · 30 December 2026
+
+* [A census of least periods](research/period-spectrum/) counts 31,144 distinct values in a family of three-body motions confined to a thin virial annulus. The catalogue gives a lower bound for all motions. None of these examples starts from rest.
+* [Lower tails for shifted divisor counts](research/marked-concentration/) bounds the fraction with few violations inside a set defined by simultaneous prime restrictions. The estimate allows exceptions in Erdős problem 647.
+* [Regular companions](research/regular-companions/) determines the rational points on twelve covers of three parameter curves. This leaves the unrestricted five-by-five square-sum question open.
+
 ## Three bodies released from rest
 
 [Hristov, Hristova, Montgomery and Trettel](https://arxiv.org/html/2612.31057v1#S4) ask seven questions about the motion of three bodies under Newtonian gravity. The [comparison of results](research/COMPARISONS.md) distinguishes mass ratios, collision conventions and the quantities being counted.

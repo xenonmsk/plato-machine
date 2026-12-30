@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,needspace}
+\usepackage[width=153mm,top=26mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{17364A}
+\definecolor{accent}{HTML}{08675E}
+\definecolor{quiet}{HTML}{4B626D}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={A census of least periods in a thin Newtonian annulus},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}A census of least periods in a thin Newtonian annulus}
+\fancyhead[R]{\small\color{quiet}Plato machine\enspace / \enspace Three bodies}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}\raggedbottom
+\newcommand{\topic}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill RESEARCH PREPRINT \quad 30 DEC 2026}\par
+\noindent{\color{accent}\rule{\linewidth}{.9pt}}\par\vspace{9pt}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\osc}{^{\circ}}
+\noindent{\fontsize{22}{26}\selectfont\bfseries\color{ink}A census of least periods in a thin\\Newtonian annulus\par}
+\vspace{9pt}
+\noindent{\large Plato machine}\hfill{\small 30 December 2026}\par
+\begin{abstract}
+For three unit masses in the plane at energy $-1$, we construct a family in which an inner pair turns much faster than the distant body. For one choice of the pair, exactly $31\,144$ selected representatives have least labelled period at most $10\,000$ and virial thickness at most $10^{-6}$. Their periods are distinct. To distinguish opposite senses of rotation we differentiate a stationary action between the physical solutions. A contraction on Fourier series and integer arithmetic suffice for the census. A second calculation uses interval shooting. At one complete sequence of $5\,414$ collinearities we also exhibit 541 different least periods with gaps exceeding $\pi$.
+\end{abstract}
+
+\section{What is counted}
+Use $G=m_1=m_2=m_3=1$ and inertial coordinates in the plane with centre of mass at rest at zero. Let
+\[
+ U=\sum_{i<j}|q_i-q_j|^{-1},\quad K=\frac12\sum_i|\dot q_i|^2,\quad
+ \ddot q_i=\partial_{q_i} U,\quad K-U=-1.
+\]
+For a periodic solution without collisions the mean of $U$ is 2. Indeed, the time derivative of $\sum q_i\cdot\dot q_i$ is $2K-U$. Set $k=\max_t|2/U(t)-1|$. Montgomery asks how the number and types of bounded motions depend on the thickness of this virial annulus \cite[Question 3]{montgomery}. We impose a time bound and count on a particular family.
+
+Choose labels 1 and 2 as the inner pair. Count windings of the relative vectors $12,13,23$ over the least time $T>0$ for the labelled positions and velocities to return. We do not allow a residual rotation or exchange at return. Orient time so the first winding is positive. Write
+\[
+ p>0,\quad n\ne0,\quad\gcd(p,n)=1,\quad
+ r=n/p,\quad s=|r|\le 1/6,\quad d^3=2s^2/3 .
+\]
+For each such pair we take the unique representative in the Fourier ball of Sections~2--4. Its winding triple is $(p,n,n)$. The sign of $n$ describes the relative sense of the outer revolution.
+
+\begin{theorem}\label{census}
+For the fixed inner pair, exactly $31\,144$ of these representatives satisfy the two closed cutoffs
+\[
+                  T\le 10\,000,\qquad k\le 10^{-6}.
+\]
+There are $15\,552$ prograde and $15\,592$ retrograde cases. All $31\,144$ least periods differ pairwise by more than $3\cdot10^{-19}$.
+\end{theorem}
+
+Permuting the inner pair gives $93\,432$ labelled winding triples up to time reversal, with no increase in the number of time values. The absolute largest winding identifies the exceptional pair. The relative sign survives a simultaneous sign reversal. The counts are lower bounds in the unrestricted problem. The excess of 40 pertains only to the specified representatives.
+
+A syzygy is a collinearity. Write down the label of the middle body at every such event in a least period. Retain all repetitions in the cyclic word. In particular $(12)^q$ has length $2q$, even though its shortest repeating block has length two.
+
+\begin{theorem}\label{word}
+For $q\ge5$ the word $(12)^q$ occurs at no fewer than
+\[
+           \sum_{1\le m\le\floor{q/5}}[\gcd(q,m)=1]
+\]
+least periods separated by more than $\pi$. At $q=2707$ this gives $541$ different periods below $10\,000$ without the thickness cutoff of Theorem~\ref{census}.
+\end{theorem}
+
+Dubiel's project \cite{braid,safe} reports results on braid realization and uniform geometric bounds for reduced codes. Here we study simultaneous thickness and time restrictions, inertial windings and the values of the physical clock. Winding triples alone do not classify arbitrary braids. A simultaneous stop would give $U=1$, hence $k\ge1$. Thus our motions do not answer the question on orbits released from rest posed by Hristov and coauthors \cite[Question 1]{brakes}.
+
+\topic{Strategy}
+We construct a smooth family by contraction on absolutely summable Fourier coefficients. For each unsigned pair we first enclose both periods in a common time interval. Separating those intervals is a finite calculation. Separating the two values \emph{inside} an interval is harder: their difference can be far smaller than the enclosure width. An interpolation of the Lagrangian fixes its sign. Differentiating the clock at fixed relative turn count separates periods with the same complete word. Finally, twelve borderline pairs require tighter enclosures than the uniform estimates provide.
+
+The existence and separation estimates below yield
+\[
+ \left|\left(\frac{2T}{\pi p}\right)^{2/3}
+        -1-2d-\frac{d^3}{12}\right|\le Jd^5,\qquad
+ T_--T_+>\frac{\pi p s d^6}{2500},
+\]
+where $J=2.1$ for $s\le1/10$ and $J=9$ otherwise. Here $T_\pm$ refer to $r=\pm s$ at the same $p$. The two calculations of the census are distinguished in Section~12. The primary proof needs no input from a trajectory integrator.
+
+\section{Equations and a signed interpolation}
+Use Jacobi vectors $q_2-q_1$ and $q_3-(q_1+q_2)/2$ in that order. In auxiliary lengths with inner mean angular frequency one in the clock $v=\sqrt2\,t_{\rm phys}$, take
+\[
+       e^{\ii v}x(\theta),\qquad d^{-1}e^{\ii rv}y(\theta),\qquad
+       \theta=(1-r)v .
+\]
+Seek $x=1+u$, $y=1+w$ with $\pi$-periodic corrections satisfying $f(-\theta)=\overline{f(\theta)}$. Set
+\[
+ b=(d/2)e^{\ii\theta}x,\qquad F(z)=z/|z|^3,\qquad
+ V=|x|^{-1}+d(|y+b|^{-1}+|y-b|^{-1}).
+\]
+The kinetic energy in these units is $|\ii x+(1-r)x'|^2/2+
+G_o|\ii r y+(1-r)y'|^2$, where $G_o=2/(3d^2)$. Indeed the Jacobi reduced masses are $1/2$ and $2/3$ and the clock contributes a factor two to squared speeds.
+
+Hold $d,s$ fixed, vary $\lambda\in[-s,s]$ and put $a=1-\lambda$. Use the mean Lagrangian
+\[
+ {\cal L}=\av{\tfrac12|\ii x+a x'|^2+
+ G_o\big(a^2|y'|^2+2a\lambda\Re(\overline{\ii y}\,y')+s^2|y|^2\big)+V}.
+\]
+Only $\lambda=\pm s$ is physical. In the rest of this section primes denote derivatives in $\theta$ and angle brackets denote integration over $[0,2\pi]$ divided by $2\pi$. The centrifugal coefficient $s^2$ remains fixed, including on the oscillatory modes. Write $f(z)=F(1+z)$, $D f(0)z=z-3\Re z$, $N(z)=f(z)-1-D f(0)z$. The stationary equations, equivalently Newton's equations in the two physical cases, are
+\[
+\begin{aligned}
+ L_i u&= d^2 e^{-\ii\theta}\big(f(w-b)-f(w+b)\big)/2-N(u),\\
+ L_o w&=-s^2\big((f(w+b)+f(w-b))/2-1-D f(0)w\big),\\
+ L_i u&=a^2u''+2\ii a u'-3\Re u,\qquad
+ L_o w=a^2w''+2\ii a\lambda w'-3s^2\Re w .
+\end{aligned}                                                   \tag{1}
+\]
+For example, the outer force multiplier per term is $d/(2G_o)=s^2/2$. These equations preserve the symmetry class because shifting by $\pi$ swaps $b$ and $-b$. At the physical endpoints the angular increments over one full $2\pi$ of $v$ need not give a labelled return. Closure is proved in Section 6.
+
+\section{The Fourier ball}
+Use the real Banach space with norm $\norm{z}=\sum_{j\in2\mathbb Z}|z_j|$, where $z=\sum z_j e^{\ii j\theta}$ with real coefficients. Products are also estimated in the full absolutely summable Fourier algebra. Conjugation is isometric. A superscript $\circ$ removes the constant mode. Set $l=2(1-s_{\max})$ using the row's cap.
+
+\topic{Linear inverses} On a positive even mode and its negative, put $m=ja$. The matrix for $-L_i$ has diagonal $m^2\pm2m+3/2$ and off-diagonal $3/2$. Its determinant is $m^2(m^2-1)$. The analogous outer diagonal is $m^2\pm2m\lambda+3s^2/2$ and off-diagonal $3s^2/2$. Thus the following upper bounds hold:
+\[
+ K=\frac{l^2+2l+3}{l^2(l^2-1)},\qquad
+ K_R=\frac{l^2+2l}{l^2(l^2-1)},\qquad
+ H=\frac1{l(l-2s_{\max})}.
+\]
+In these operator estimates $K$ is a norm bound, distinct from the kinetic energy. The three quantities bound the full inner inverse, its real oscillatory output and the outer oscillatory inverse respectively. Use absolute column sums, the signed sum of the two entries of each inverse column before taking absolute values for the real part, and strict column dominance for the outer inverse. The constant inverses have magnitudes $1/3$ and $1/(3s^2)$. For an oscillatory output derivative use $2K$ and $2H$, since multiplying the bounds at $ja$ by $j$ gives decreasing functions for $j\ge2$. The inverses gain two derivatives. They depend smoothly on $\lambda$ at fixed positive $s$.
+
+\topic{Nonlinear majorants} Use the closed ball
+$\norm{u}\le u_*=U_*d^3,\ \norm{w}\le w_*=W_*d^2$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Row & $d_{\max}$ & $s_{\max}$ & $U_*$ & $W_*$\\
+\midrule
+A & .19 & $1/10$ & 1.23 & .0875\\
+B & .27 & $1/6$ & 2.40 & .15\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $z_*=(d/2)(1+u_*)$. In each row $u_*<.05$, $w_*<.012$, $w_*+z_*<.16$. Thus the binary and both outer distances are positive.
+
+The absolutely convergent series of $f(z)=(1+z)^{-1/2}(1+\bar z)^{-3/2}$ and $|1+z|^{-1}$ have scalar majorants $g(z)=(1-z)^{-2}$ and $h(z)=(1-z)^{-1}$, by the binomial theorem.
+
+\section{Existence on the complete parameter intervals}
+For scalar arguments $w=w_*, z=z_*$ abbreviate
+\[
+ O=\tfrac12(g(w+z)-g(w-z)),\quad
+ E=\tfrac12(g(w+z)+g(w-z))-1-2w .
+\]
+With $N_*=g(u_*)-1-2u_*$ these bound the odd force difference divided by two, the outer bracket in (1), and the inner nonlinear remainder. Each monomial with an odd or even number of offsets is selected before estimating. The leading inner forcing is $d^3(1+3e^{-2\ii\theta})/4$. Its inverse is $d^3\chi$, where
+\[
+ \chi=-1/12-C\cos2\theta+\ii D\sin2\theta,\quad
+ C=\frac{3(1+1/a)}{4(4a^2-1)},\quad D=\frac3{16a^2}+\frac C a .
+\]
+Both $C,D$ are positive and maximal at $\lambda=s_{\max}$. Also $D\ge C$ here, directly from the formulas. Put
+\[
+ e=\frac{N_*+d^2(O-d)}{d^3},\qquad H_0=\tfrac13+Hs^2 .
+\]
+The inner image norm divided by $d^3$ is at most $1/12+D+Ke$. For the outer mean, the pure quadratic term at $b=(d/2)e^{\ii\theta}$ has mean $3d^2/16$ while its majorant is $3d^2/4$. Therefore
+\[
+ |\bar w_{\rm image}-d^2/16|\le(E-3d^2/4)/3,\qquad
+ \norm{w_{\rm image}\osc}\le Hs^2 E .
+\]
+The bar on an image here denotes its mean. The outer image norm divided by $d^2$ is at most $H_0 E/d^2-3/16$.
+
+Use the maximum norm weighted by the two radii. Let $X,Y$ be the half-sum and half-difference respectively of $g'(w+z),g'(w-z)$. Then the two Lipschitz rows are bounded by
+\[
+ K\left(g'(u_*)-2+d^2(Xd/2+Yw_*/u_*)\right),\qquad
+ H_0\left(Ydu_*/(2w_*)+X-2\right).
+\]
+This follows by differentiating the absolute majorants, since the offset variation costs at most $d\norm{\delta u}/2$. The Lipschitz constants are below $.11$ in A and $.65$ in B, and both image bounds are strict (Section 8). Thus the map contracts. Its fixed point is classical and varies smoothly in $\lambda$. Uniqueness in B identifies the fixed points of A and B at each signed slope in A, since A is contained in B.
+
+\section{Mean and oscillation of the potential}
+Return to the complex functions $u,w$. Write
+\[
+ M=\av V,\quad V\osc=V-M,\quad M_0=1+2d+d^3/12,\quad
+ A(\lambda)=3/8+C .
+\]
+We claim
+\[
+ |M-M_0|\le J d^5,\qquad
+ \norm{V\osc-d^3 A(\lambda)\cos2\theta}\le R d^5,                \tag{2}
+\]
+where $(J,R)$ equals $(2.1,2.8)$ in A and $(9,12)$ in B. Indeed put
+\[
+ B_*=\tfrac12(h(w_*+z_*)+h(w_*-z_*))-1-w_*-d^2/4 .
+\]
+The exterior pair average of the two reciprocal lengths differs from
+$1-\Re w+d^2(1+3\cos2\theta)/16$ in norm by at most $B_*$. The offset term displayed is the actual pure quadratic at $u=w=0$ in this expansion, with majorant $d^2/4$. The inner reciprocal differs from $1-\Re u$ by at most $I_*=u_*^2/(1-u_*)$. The leading mean shift from the outer quadratic cancels that from $\bar w$, leaving only the inner $d^3/12$. It suffices that
+\[
+ \begin{aligned}
+ J d^5 &\ge d^3 e/3+I_*+2d\big(B_*+(E-3d^2/4)/3\big),\\
+ R d^5 &\ge d^3 K_R e+I_*+2d\big(B_*+Hs^2E\big).
+ \end{aligned}                                                    \tag{3}
+\]
+These are the rational tests of Section 8.
+
+\topic{Time normalization} In either physical case the periodic virial identity gives binding energy $M/2$ and mean Lagrangian $3M/2$. Thus for the energy $-1$ convention,
+\[
+      \frac{2T}{\pi p}=M^{3/2},\qquad k=\max |M/V-1|.               \tag{4}
+\]
+Here the unscaled labelled period is $2\pi p/\sqrt2$ by closure. A change of length scale by $M/2$ multiplies time by $(M/2)^{3/2}$ and divides the energy by $M/2$. This gives (4) with the normalization carried out separately on each orbit.
+
+Throughout each row $V>1$, since $(J+R)d^4+A(\lambda)d^2<2$. Consequently $k\le d^3(A+R d^2)/\min V$. This already gives the bound $k<1.5s^2$ in B. Row A and the strict comparison require another step.
+
+\section{Closure and the two thicknesses}
+At $\lambda=r$ the fixed point gives an inertial solution via Section 2. After $v=2\pi p$ the state repeats. The two nonzero periodic factors remain within distance one of 1, so they contribute no winding. Straight deformation to the outer Jacobi vector preserves both exterior windings. A shorter least labelled period would divide the displayed period by an integer greater than one dividing both $p$ and $n$, contrary to coprimality.
+
+The derivative bounds give $\norm{u'}<6d^3$, $\norm{w'}<2d^5$, by the estimates in Section 8. Thus the argument of the inner vector relative to the outer one increases strictly, since its derivative in $\theta$ is at least
+\[
+       1-\frac{6d^3}{1-u_*}-\frac{2d^5}{1-w_*}>.86 .
+\]
+It advances through $p-n$ full turns. The $2(p-n)$ alignments are simple and the third body is outside the inner pair at each, so the middle label alternates. These statements hold under the constant rescaling to energy $-1$.
+
+\topic{The upper bound in A} For $0\le s\le1/10$ the rational expression for $C$ as a function of $\lambda$ has nonnegative Taylor coefficients on its disk about zero (factor its denominator). Hence convexity and the chord from zero give $A(\pm s)\le7/8+2.07s$. In A, (2) gives $V\ge1+1.95d$ since $A+R d^2<1.19$ and $1.19d^2+2.1d^4<.05$. Now
+\[
+      2.07\sqrt{1.5d}+2.8d<1.95\cdot7/8
+\]
+at $d=.19$ and below. Multiply by $d$ and use $s^2=1.5d^3$ to obtain $k<7s^2/12$.
+
+\topic{Which sense is thinner?} At either sign, (2) implies
+\[
+ \frac{A-R d^2}{M_0+Jd^5}\le
+ \frac{k}{d^3(1+k)}\le
+ \frac{A+R d^2}{M_0-Jd^5}.
+\]
+For the lower bound take $\theta=\pi/2$. For the upper bound a positive deviation of $V$ from $M$ gives an even smaller ratio than a negative deviation of the same magnitude. By the positive Taylor coefficients,
+$A(s)-A(-s)\ge 19s/6$. In A, $A(\pm s)<1.1$, $M_0\ge1$ and
+\[
+        (2R+2.2Jd^3)\sqrt{d} <19/6 .
+\]
+Since $s\ge d^{3/2}$, the lower bound at $+s$ exceeds the upper bound at $-s$ by cross multiplication. This comparison does not require differentiability of a maximizer.
+
+\section{Strict separation of the periods}
+The contraction with strict margin gives a differentiable stationary family at fixed $s,d$, including between the two physical endpoints. Indeed the derivative of the fixed point equation in the unknowns is invertible by its convergent Neumann series in the weighted algebra. The inverse multipliers then give differentiability also with the two angular derivatives. We can differentiate the stationary value of $\mathcal L$ using only the explicit $\lambda$ dependence. Periodic integration by parts removes variations of $u,w$. In Fourier coefficients,
+\[
+ -\frac{\dd \mathcal L}{\dd\lambda}
+ =\sum_{j\ne0}\left[
+   (aj^2+j)|u_j|^2+2G_o\big(aj^2-(1-2\lambda)j\big)|w_j|^2
+ \right].
+\]
+In particular differentiating $a\lambda$ gives $1-2\lambda$. Every coefficient shown is strictly positive because $a\ge5/6$, $|1-2\lambda|\le4/3$ and $|j|\ge2$. The inner coefficient is at least $j^2/3$.
+
+The inner forcing on mode $-2$ has magnitude at least $(3/4-e)d^3>d^3/4$. The relevant matrix row has Euclidean norm at most its absolute row sum, bounded by $(7/3)^2+2(7/3)+3<14$. Hence
+\[
+ (|u_2|^2+|u_{-2}|^2)^{1/2}>d^3/56,\qquad
+ -\mathcal L'(\lambda)> d^6/2500 .
+\]
+The latter inequality uses $4/(3\cdot56^2)>1/2500$. Integrate from $-s$ to $s$. By (4) the endpoint values of $2\mathcal L/3$ exceed one. The derivative of $(2\mathcal L/3)^{3/2}$ as a function of $\mathcal L$ exceeds one between the two endpoint values. Therefore
+\[
+ T_--T_+>\frac{\pi p s}{2500}d^6 .
+\]
+This step requires no virial identity anywhere in the auxiliary interior. The extra centrifugal term at fixed $s^2$ was chosen precisely so that it contributes nothing to the derivative and the stationary equations retain their invertibility.
+
+\section{Exact verification of the constants}
+The estimates for Sections~3--7 reduce to two rational vertices. In the outer correction estimates replace $s^2$ by $(3/2)d^3$ and use $s_{\max}$ in $l,K,K_R,H$ and in $C,D$. We explain why no interior parameter search is implicit.
+
+The expansions of $E,O$ have nonnegative coefficients in $w_*,z_*$. Removing $3d^2/4$ from $E$ or $d$ from $O$ subtracts exactly the leading pure offset majorant. The resulting series start at degrees four and three respectively in $d$. Likewise $B_*$ starts at degree four, $N_*$ at degree six. In the Lipschitz rows, $Y$ starts at degree one and $X-2$ at degree two. After all divisions the remaining powers of $d$ are nonnegative, with nonnegative coefficients. This also applies to (3) divided by $d^5$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Upper bounds rounded up & A & B\\
+\midrule
+Inner image divided by $d^3$ &1.194&2.373\\
+Outer image divided by $d^2$ &.078&.123\\
+Inner Lipschitz row &.091&.649\\
+Outer Lipschitz row &.097&.308\\
+$e$ &.069&.491\\
+Right side for $J$ in (3), normalized &2.093&6.323\\
+Right side for $R$ in (3), normalized &2.754&11.415\\
+$2K(1+e)$ &2.898&5.502\\
+$2Hs^2 E/d^5$ &.819&1.208\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows bound $\norm{u'}/(d^3)$ and $\norm{w'}/d^5$. The script \code{fourier/majorants.py} checks each majorant and strict comparison using rational arithmetic. The table deliberately rounds more coarsely. These tests use no trajectory data. The finite checks use the analytic estimates proved above.
+\section{A clock derivative equal to angular momentum}
+Fix $q=p-n$, the number of relative turns. On a physical branch let $\sigma=\pm1$, $m=|n|$, $p=q+\sigma m$, $s=m/p$, $r=\sigma s$. Allow continuous $m>0$ in the row, holding $q$ fixed. Then $T_\sigma(q,m)=\pi pM^{3/2}/2$ is the physical time for $q$ turns, whether or not the solution closes inertially. We obtain
+\[
+ \boxed{\displaystyle\frac{\dd T_\sigma(q,m)}{\dd m}
+                          =\pi\sigma J_{\rm phys}.}                \tag{5}
+\]
+Here $J_{\rm phys}$ denotes angular momentum after energy normalization. For irrational ratios inertia and velocities up to rotation repeat, so averaging the virial identity is still justified.
+
+\topic{Proof} In the physical action replace $y$ by $dZ$. At fixed $x,Z$ the two outer terms of the potential become $1/|Z\pm e^{\ii\theta}x/2|$ and no longer depend on $s$. The outer kinetic term is $2|\ii r Z+a Z'|^2/3$. Write $K_{\rm kin}$ for the auxiliary kinetic energy. The branch is smooth by the same implicit function argument locally for each $s>0$. Stationarity and differentiation in $s$ at fixed $x,Z$, restoring $y$ afterwards, give
+\[
+ \mathcal L_\sigma'(s)=-\sigma\sum_j j(1+aj)|x_j|^2+
+ 2\sigma G_o\sum_j(1-j)(r+aj)|y_j|^2.
+\]
+Since $p\,\dd s/\dd m=a$, $2\mathcal L/3=M=2\av{K_{\rm kin}}$ and $r+a=1$,
+\[
+ \frac{2T_{\sigma,m}}{\pi\sqrt M}=\sigma M+a\mathcal L_\sigma'(s)
+ =\sigma\sum_j(1+aj)|x_j|^2+
+  2\sigma G_o\sum_j(r+aj)|y_j|^2.
+\]
+The right side is $2\sigma J_{\rm phys}/\sqrt M$ by the two reduced masses, the clock factor $\sqrt2$ and the angular momentum scaling $\sqrt{M/2}$. This proves (5).
+
+\topic{A uniform lower bound in B} Here $\left|\av u+d^3/12\right|\le ed^3/3$, so the absolute inner sum is at most
+$(1+d^3/12)^2+.05^2+(7/6)6d^3(.05)<1.013$.
+After multiplication by $\sigma$, the leading exterior contribution is at least $2(d/s)(.988)^2>3.084$, since $d/s\ge\sqrt[3]4>1.58$. The absolute exterior derivative correction is at most $(4/(3d^2))(7/6)2d^5(.012)<.001$. Thus $T_{\sigma,m}>\pi$ throughout B, on each side separately.
+
+\section{Separated least periods at one full word}
+For unit masses and $q\ge5$, at the fixed cyclic word $(12)^q$ we obtain at least
+\[
+             \sum_{1\le m\le\floor{q/5}} [\gcd(q,m)=1]
+\]
+different least periods, with mutual gaps greater than $\pi$. For a prime $q>5$ this gives $\floor{q/5}$ values. For general $q$ it gives $\varphi(q)/5+O(2^{\omega(q)})$, with $\omega(q)$ the number of distinct prime factors, by inclusion and exclusion. Coprimality cannot be omitted. We do not claim a uniform positive fraction of $q$ over all integers.
+
+Indeed take $n=m$ and $p=q+m$, so $s\le1/6$. The choices of the time origin with the same middle label give the same complete ordered word by Section 6. The derivative estimate in Section 9 and the mean value theorem separate the periods. The analogous negative selection has denominator seven in place of five. The two lower counts need not add. The signed period gap of Section 7 compares at fixed $p$ and $|n|$, which changes $q$.
+
+\topic{Common cutoffs} For any prescribed $\kappa>0$ put $v=\min(1/10,\sqrt{12\kappa/7})$. With $1\le m\le qv/(1-v)$ and $\gcd(m,q)=1$, the positive selection has $k<\kappa$, the same word and the same gap. Each of these periods is below $3q$ by (2) since $M<1.39$ in A. For example at $q=2707$ (prime) row B gives \textbf{541 different least periods} with the same 5,414 labels. All are below 10,000 since $p\le3248$, $M<1.555$. With $k\le10^{-6}$ take $q=6113$ and $1\le m\le8$. These eight periods are below 10,000 since $p\le6121$, $d<.0105$ and $M<1.022$. Their common word has 12,226 letters.
+
+\topic{Geometry} In normalized length units the three distances are $M|x|/2$ and $M|y\pm b|/(2d)$. Thus the inner distance exceeds $.475M$ and the second smallest exceeds $.42M/d$. The inertia about the centre of mass obeys
+\[
+ I=\frac{M^2}4\left(\frac{|x|^2}2+
+       \frac23\frac{|y|^2}{d^2}\right)
+ \ge\frac{M^2}4\left(\frac{.95^2}2+
+       \frac23\frac{.988^2}{d^2}\right).
+\]
+
+
+This proves Theorem~\ref{word}. Under both caps of Theorem~\ref{census} the selected representatives give 5,563 complete cyclic words. The maximum multiplicity is 16, attained by 28 words. The first such word is $(12)^{6049}$, with $n=\pm1,\ldots,\pm8$ and $p=6049+n$. Here and throughout we keep every letter of a least period, even when the word itself repeats. Section~11 gives the enumeration.
+
+\section{The exact census}
+Use three unit masses, $T\le10\,000$, $k\le10^{-6}$ and $0<|n|/p\le1/6$. We count only the primitive representatives of Section~4 with the inner pair fixed. Since $M>1$, (4) forces $p\le6366$. The calculation has two stages: the uniform estimates remove all but twelve decisions, and finite Fourier residuals resolve the rest.
+
+\topic{Exclusion at larger slopes} Here $M<1.6$ by (2). For $1/256\le s\le.1$,
+$k\ge d^3(3/8-2.8(.19)^2)/1.6>10^{-6}$. For positive $r>.1$ in B, $A(.1)-12(.27)^2>.14$. For negative $r<-.1$ keep the B ball and in the oscillatory potential estimate use $K_R\le2/3$, $H\le3/10$ since $a\ge1$. The second right side in (3) divided by $d^3$, evaluated at $d=.27$, is below $.55$. But $A(-1/6)>.688$, so $k>.138d^3/1.6>10^{-6}$ in both remaining ranges. This last refinement is also used in the shooting calculation of Section 12.
+
+\topic{Signed sieve} It remains to test $1\le |n|\le p/256$, $256\le p\le6366$. There are $48\,070$ coprime unsigned pairs in this range. Enclose $d$ by neighbouring multiples of $10^{-24}$ using integer cubing. Enclose $\pi$ between consecutive multiples of $10^{-24}$ using Machin's formula and alternating remainders. Use these bounds at each signed slope. Let $M_{\rm lo},M_{\rm hi}$ be the resulting bounds on the mean and $D_\pm=d^3(A(r)\pm2.8d^2)$. By Section 6,
+\[
+             \frac{D_-}{M_{\rm hi}}\le\frac{k}{1+k}
+                      \le\frac{D_+}{M_{\rm lo}} .
+\]
+The time test uses both period endpoints. For thickness compare the two bounds on $k/(1+k)$ with $1/1\,000\,001$. A lower bound strictly above either cap excludes that pair. An upper bound at or below both caps certifies inclusion. There are $31\,139$ certain inclusions and twelve unresolved signed cases. The next calculation accepts five of the twelve and excludes seven.
+
+\topic{Fourier residuals}
+For each remaining pair use row A with exact signed frequency. In \code{fourier/endpoint.py}, a ball consists of a finite Fourier centre with integer coefficients in units of $10^{-26}$ and an integer radius in the same units for the full Wiener norm. In products charge both centre times error terms, the product of radii and one grid unit for each rounded coefficient. For both binomial series $-1/2,-3/2$, the coefficient of degree $j$ is bounded in magnitude by $j+1$. At input norm $q<1/80$ use Horner evaluation through degree twelve and a remainder at most $15q^{13}$.
+
+Form the right sides for the negative operators of (1). Projection to even modes after rounding is contractive. Invert their paired matrices on $|j|\le12$, charging one rounding unit per coefficient and the entire discarded tail and incoming radius at inverse norm bounds $2$ and $1/(3r^2)$ for the inner and outer rows respectively. These bounds include both means: use $l=2(1-1/256)$ in the inverse bounds. A successful test also requires every argument norm in the binomial sums to be below $1/80$. Enclose $d$ by integer cubing.
+
+Use six iterations to propose a centre $v_0$, discarding errors at each proposal. Check that $v_0$ lies inside the A ball, evaluate its entire image once with errors and bound the weighted distance from the true solution by
+\[
+                 \frac{\norm{\mathrm{image}(v_0)-v_0}_*}{1-.11}.
+\]
+Use lower radii to divide by the weights and upper radii when recovering component errors. Enclose $V$ again and project to real even functions. For the resulting trigonometric centre $P$ the test
+\[
+                     P_2>\sum_{j>2}(j/2)^2 |P_j|
+\]
+uses positive indices. Since $|\sin(m t)|\le m|\sin t|$, its extrema are at zero and $\pi/2$. The full function need not share their exact locations. If $E$ bounds the Wiener error then the mean and each extremal value differ from those of $P$ by at most $E$. Applying (4) with outward endpoints resolves every case.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+$p$ & $n$ & \multicolumn{2}{c}{Bounds for $10^{18} k$} & Decision\\
+\cmidrule(lr){3-4}
+ && Lower & Upper &\\
+\midrule
+$755$ & $-1$ & 999838315302 & 999838315303 & in\\
+$2270$ & $3$ & 1000246617585 & 1000246617587 & out\\
+$3027$ & $4$ & 1000027583311 & 1000027583312 & out\\
+$3784$ & $5$ & 999896197307 & 999896197308 & in\\
+$4529$ & $-6$ & 1000276326625 & 1000276326626 & out\\
+$4541$ & $6$ & 999808621033 & 999808621034 & in\\
+$5284$ & $-7$ & 1000213735945 & 1000213735946 & out\\
+$5297$ & $7$ & 1000121446325 & 1000121446327 & out\\
+$5298$ & $7$ & 999746073601 & 999746073602 & in\\
+$6039$ & $-8$ & 1000166796793 & 1000166796794 & out\\
+$6053$ & $8$ & 1000356161731 & 1000356161732 & out\\
+$6055$ & $8$ & 999699166882 & 999699166883 & in\\
+\bottomrule
+\end{tabular}
+\end{center}
+All twelve pass the time test. The thickness threshold in the table is $10^{12}$.
+The closest case, $(3027,4)$, is outside by more than $2.7583\cdot10^{-11}$ in thickness.
+
+\topic{Period blocks}
+Use (4) to compute closed intervals for $T$, rounding their endpoints outwards to the same $10^{-24}$ grid by integer square roots. The two signs share a bounding interval at fixed $(p,|n|)$. The final list consists of $15\,552$ blocks with two signs and 40 with only the retrograde sign. Sort the $15\,592$ blocks by lower endpoint. Every gap from an upper endpoint to the next lower endpoint exceeds $.00019$. The smallest is between $(6154,7)$ and $(6230,3)$, where the second coordinate denotes $|n|$. Within a two-sign block Section~7 bounds the physical gap below by
+\[
+   \frac{4\pi |n|^5}{22500\,p^4}
+       \ge\frac{4\pi}{22500\cdot6366^4}>3\cdot10^{-19}.
+\]
+This proves Theorem~\ref{census}. The script \code{fourier/census.py} reconstructs every row of the two supplied tables from the equations and rational bounds. The file \code{data/periods.csv} lists all solutions counted, in order of increasing least period. A shared enclosure for a block is not a numerical equality of its two periods.
+
+\section{A second construction by shooting}
+
+The count was first obtained within this project by a combination of quarter-turn shooting and interval estimates. The Fourier calculation above subsequently recovered the entire census without those integrations. The shooting calculation uses different normalizations and an independent enclosure of the thickness.
+
+Temporarily set the initial inner distance to one and use time $s_g=\sqrt2\,t_{\rm aux}$. Write $X=q_2-q_1$, $Y=\epsilon(q_3-(q_1+q_2)/2)$, and $F_\pm=F(Y\pm\epsilon X/2)$. Here primes denote derivatives in $s_g$. Then
+\[
+ X''=-F(X)+\epsilon^2(F_- -F_+)/2,\qquad
+ Y''=-3\epsilon^3(F_-+F_+)/4 .
+\]
+Start at $X=Y=(1,0)$ with $X'=(0,v_g)$ and $Y'=(0,rW_g)$. Put $\phi=\pi r/(2(1-r))$, $\epsilon=dM_g$, $h=\pi/(2(1-r))+\tau_g$. At $h$, require $X$ and $Y'$ to be perpendicular to the axis at angle $\phi$, and $Y$ and $X'$ to be parallel to it. Reflection and time reversal at zero, followed by reflection, inner exchange and time reversal at $h$, give angular increments $\pi+2\phi,2\phi$ in time $2h$. Coprimality gives least labelled period $4(p-n)h$ in this clock. The supplementary estimates check the angle lifts and the signs of the projections.
+
+\topic{One root on the overlap}
+For $0<|r|\le 1/256$ the unknowns $(v_g,W_g,M_g,\tau_g)$ have a unique shooting zero in the box with centre $(1,1,1,0)$ and radii $(2^{-13},2^{-5},2^{-5},2^{-11})$, subject to the uniform interval calculation. The four weighted contraction rows are bounded by $.473748,.331735,.762156,.188260$, respectively.
+
+To identify the Fourier orbit, put $x_0=x(0)$ and $y_0=y(0)$, both positive reals. Scale lengths by $1/x_0$ and times by $x_0^{-3/2}$. Derivatives below are again in $\theta$. The point in the shooting chart is
+\[
+\begin{aligned}
+ M_g&=x_0/y_0,& W_g&=x_0^{3/2}\big(1+a\Im w'(0)/(r y_0)\big),\\
+ v_g&=x_0^{3/2}\big(1+a\Im u'(0)/x_0\big),&
+ \tau_g&=\frac{\pi}{2a}\big(x_0^{-3/2}-1\big).
+\end{aligned}
+\]
+Even Fourier modes with real coefficients give real factors and purely imaginary derivatives both at zero and at $\pi/2$. Thus all four residuals vanish. Since $d<.022$ and $d^5/s\le d^3$, the row A bounds place this point strictly inside the box. The rational tests are in \code{fourier/majorants.py}. Normalization to energy $-1$ cancels the preliminary change of units.
+
+\topic{The two lists}
+In the shooting chart, the two radial derivatives vanish at both ends. Applying the Neumann inverse of $\partial_{s_g}^2+1$ twice to the inner radial equation, and controlling the outer angular speed by its mean, gives the following estimates. The full argument with constants is included in \code{shooting/RADIAL.md}.
+\[
+ \left|(1+2d)k/r^2-7/12-19r/18\right|<4d^2,\qquad
+ \left|2T/(\pi p)-(1+2d)^{3/2}\right|<8d^3.
+\]
+They give $31\,134$ immediate inclusions and leave 24 signed cases. Direct interval integration accepts ten of those cases. The final signed list agrees entry by entry with the Fourier calculation. The large-slope exclusion remains the one in Section~11.
+
+An additional comparison addresses the separation of the periods. Of the selected absolute pairs $(p,|n|)$, $15\,548$ pass the uniform sufficient estimates for both signs. The remaining 48 signed representatives have individual interval enclosures. Nine individual cases occur in both calculations, so 63 different point certificates suffice. The $15\,548$ paired intervals and 48 single intervals give $15\,596$ mutually disjoint groups. Within each two-sign group the argument of Section~7 is still needed. This explains why the grouping differs from that in Section~11.
+
+\Needspace{9\baselineskip}\section{Verification and attribution}
+The principal calculation uses only exact integers and rationals. An alternative check uses a dyadic grid, expanding the field through the real quantity $|1+z|^2-1$ instead of the two complex binomial factors. It compares the entire signed list and intersects the time and thickness enclosures at the 63 shooting points. The supplementary trajectory calculation uses outward interval arithmetic in FLINT with Arb \cite{arb}. Its verification has two levels. One can recheck the inequalities from stored enclosures or regenerate the enclosures with the included C++ code. The two methods share the analytical comparison of periods at opposite signs. Neither is a formal verification in a proof assistant. The accompanying data give the complete signed list for reproducing or challenging any individual decision.
+
+Plato machine is the project byline. Konstantin Maltsev set the research goals and coordinated AI agents. The agents, including OpenAI Codex, developed the mathematical arguments, wrote and tested the software, and prepared the manuscript. Within the project the interval census preceded the direct Fourier enumeration. Both are presented here with their respective assumptions. This preprint has not undergone external peer review. No claim of priority is made.
+
+\Needspace{12\baselineskip}\begin{thebibliography}{9}\small
+\bibitem{montgomery} R. Montgomery,
+\href{https://arxiv.org/abs/2603.18434}{Halfway between Heaven and Hell: questions arising while crossing the virial hypersurface}, arXiv:2603.18434 (2026), Section 1.2.
+\bibitem{braid} J. Dubiel, project director,
+\href{https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/11-every-braid/README.md}{Three-body proofs, Result XI: Every braid exists} (2026).
+\bibitem{safe} J. Dubiel, project director,
+\href{https://github.com/Dubrzr/three-body-proofs/blob/e260bb039aca3ee1260f045866c0408e90360e97/results/35-every-dance-at-a-safe-distance/README.md}{Three-body proofs, Result XXXV: Every dance, without ever grazing} (2026).
+\bibitem{brakes} I. Hristov, R. Hristova, R. Montgomery and S. Trettel,
+\href{https://arxiv.org/abs/2612.31057v1}{Surveying three-body brake orbits}, arXiv:2612.31057v1 (2026).
+\bibitem{arb} F. Johansson, \href{https://arxiv.org/abs/1611.02831}{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017), 1281--1292.
+\end{thebibliography}
+\end{document}

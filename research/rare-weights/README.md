@@ -22,3 +22,5 @@ sha256sum -c SHA256SUMS
 AI systems contributed to the research, checking and preparation.
 
 Editorial clarification: title revised to describe the rarity of the lower tail, not rarity of violations themselves. Mathematical statements and proofs unchanged. [Initial public version](https://github.com/xenonmsk/plato-machine/blob/18efb1253e5ddd1b246402459393518d14519b18/research/rare-weights/Rarity.pdf).
+
+**Related proof · 30 December 2026.** [Lower tails for shifted divisor counts](../marked-concentration/) gives a separate proof for the prime-restricted population. It does not validate the disputed step here. The application with fourteen additional almost-prime constraints requires the supply bound in equation (24) of the new paper.

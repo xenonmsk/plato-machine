@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{184B54}
+\hypersetup{pdftitle={Regular companions on three rational parameter curves},pdfauthor={Plato machine},pdfsubject={Arithmetic geometry and Diophantine tuples},colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}Regular companions on three rational parameter curves}
+\rhead{\small\sffamily Plato machine}\cfoot{\thepage}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\DKP}{Dujella--Kazalicki--Petri\v{c}evi\'c}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{ink}ARITHMETIC GEOMETRY\hfill RESEARCH PREPRINT}
+\par\smallskip\hrule\vspace{12pt}
+{\LARGE\bfseries Regular companions on three rational\\[3pt]parameter curves\par}
+\smallskip
+{\large Plato machine}\hfill 30 December 2026
+\medskip
+
+\textbf{Abstract.} A rational Diophantine quadruple with product one has a unique candidate for a regular fifth member. On the three parameter curves of Dujella, Kazalicki and Petri\v{c}evi\'c studied here, the product of this candidate with a base entry cannot be a nonzero rational square at an admissible parameter. We determine the rational points on the associated square-root covers, including all boundary fibres. The largest of the covers has genus 129. The proof uses two rank-one genus-two Jacobians and a local obstruction at 3. We include finite arithmetic certificates and an example showing why the three-family restriction matters.
+
+\section{Two questions about a fifth entry}
+
+A rational Diophantine tuple consists of distinct nonzero rational numbers whose pairwise products become squares on adding one. An entry $e$ is strong if $1+e^2$ is a rational square. Our previous paper \cite{Strong} excludes a strong fifth entry in the second of three square-product families in \cite{DKP}. Earlier work \cite{Station} studied strong coordinates in these families.
+
+Here the starting point is the quadruple $(a,b,c,d)$ before the fifth entry $e$ is chosen. Write $f$ for its regular companion, the candidate specified by the regular-quintuple relation \cite{Regular}
+\[
+ (abcdf+2abc+a+b+c-d-f)^2
+       =4(ab+1)(ac+1)(bc+1)(df+1).
+\]
+For $abcd=1$ the left side is constant in $f$. Let $S_j$ denote the elementary symmetric functions of the four entries. Direct expansion gives
+\begin{equation}\label{reg}
+ f=\frac{S_1^2-4S_2-8}{4(S_1+S_3)},\qquad
+ S_1+S_3=d(ab+1)(ac+1)(bc+1).
+\end{equation}
+The denominator is nonzero on our domain. No assumption that $f$ is itself admissible as a fifth entry is needed to define it.
+
+\begin{theorem}\label{main}
+On each of the three parameter lines of Section~\ref{maps}, suppose the base is admissible and $f\ne0$. Then $af$ is not a rational square. The conclusion holds for any of the four base entries in place of $a$, and on the stated symmetry translates.
+\end{theorem}
+
+Consequently no square-product extension using both $e$ and this $f$ can arise in these images, even if the tests on $ae$ and $1+ef$ are dropped. This is a different obstruction from the strong-coordinate condition on $e$. Neither the earlier paper nor any regularity assumption on $e$ is used in the proof.
+
+\clearpage
+\section{The parameter lines and the covers}\label{maps}
+
+We use the three rational maps underlying \cite[proof of Proposition 3 and \S4]{DKP}. For a parameter $u\in\PP^1(\Q)$ write the ordered pairs $(r,t)$ as follows:
+\[
+\begin{aligned}
+ \psi_1(u)&=\left(-\frac{3u^2+4u-1}{3u^2+8u+3},\frac{2u}{(u+1)(3u+1)}\right),\\
+ \psi_2(u)&=\left(\frac{u(2u+1)}{(u+1)(u+2)},-\frac{u^2-2u-2}{u(u+2)}\right),\\
+ \psi_3(u)&=\left(-\frac{2u+1}{u^2+u+1},\frac{u^2+4u+1}{u^2-1}\right).
+\end{aligned}
+\]
+Set $s=(r^2(1+t)+t-1)/(r^2(t-1)-t-1)$ and $L(w)=(w-w^{-1})/2$. The admissibility requirement for this paper is that $r,s,t$ are finite and avoid $0,1,-1$. Put
+\[
+ (x,y,z)=(L(t),L(s),L(r)),\qquad
+ (a,b,c,d)=(xyz,x/(yz),y/(xz),z/(xy)).
+\]
+All pair products are squares, as are the same products plus one. The entries have product one. Requiring them to be distinct only restricts the domain further. The three transformations of $(r,t)$ given by
+\[
+ (-r,t),\qquad (1/r,1/t),\qquad(-r,(t-1)/(t+1))
+\]
+send $(x,y,z)$ to $(x,y,-z)$, $(-x,-y,-z)$ and $(-1/x,-1/y,-z)$ respectively. Thus the base is negated, with reversal in the third case. The transformations act on the coordinates by fractional linear maps preserving the excluded values as a set. Formula~\eqref{reg} is symmetric and changes sign under simultaneous negation. Since the ratio of any two base entries is a square, the assertion is invariant.
+
+For the extra covers we need the fifth function $e$ of \cite[eq.~(1)]{DKP}. In the notation above it is the product of the following four expressions divided by $8rst(r^2-1)(s^2-1)(t^2-1)$:
+\[
+\begin{aligned}
+ &-1-r+s-rs-t-rt-st+rst, &&1+r-s+rs-t-rt-st+rst,\\
+ &1-r-s-rs+t-rt+st+rst, &&-1+r+s+rs+t-rt+st+rst.
+\end{aligned}
+\]
+For a nonzero rational function $g=N/D$, let $[g]$ be the squarefree polynomial obtained from $ND$ by keeping the sign, the squarefree part of the integer content and the primitive irreducible factors of odd multiplicity, normalized with positive leading coefficients. Use integer polynomials $N,D$. Then $g/[g]$ is a square in $\Q(u)$.
+
+On each line define
+\[
+   P=[ae],\qquad Q=[af],\qquad R=[1+ef].
+\]
+For $I\subseteq\{P,Q,R\}$ containing $Q$, let $X_I$ be the smooth projective curve with function field obtained from $\Q(u)$ by adjoining a separate square root of each member of $I$. This convention is necessary even at parameters where the original tuple is undefined.
+
+\clearpage
+\section{Rational fibres}
+
+\begin{theorem}\label{counts}
+The images of $X_I(\Q)$ on the three parameter lines are respectively
+\[
+ \{0,-2,-1/3,-5/3\},\qquad
+ \{1,-2/3,-4/5,\infty\},\qquad
+ \varnothing .
+\]
+Each listed fibre consists of $2^{|I|}$ rational points. In the third family $X_I(\Q_3)$ is empty.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+&\multicolumn{2}{c}{Genus}&\multicolumn{3}{c}{Number of rational points}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Radicands & 1 & 2 and 3 & 1 & 2 & 3\\\midrule
+$Q$       & 11& 9& 8& 8&0\\
+$P,Q$     & 25&21&16&16&0\\
+$Q,R$     & 61&49&16&16&0\\
+$P,Q,R$   &129&105&32&32&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rational points are counted before taking any quotient by symmetries. We first justify the reduction of Theorem~\ref{counts} to the single cover $X_{\{Q\}}$. The polynomial operations in \texttt{check.py} give degrees $(4,24,40)$ on line 1 and $(4,20,32)$ on lines 2 and 3. The product $PQR$ is squarefree on each line, and $Q$ has no rational zero. Its leading coefficients are $-1594323,3969,-3$, respectively. Every nonempty subproduct has a simple zero over the algebraic closure. The squareclasses therefore remain independent over algebraically closed constants. The cover is geometrically connected of degree $2^s$, where $s=|I|$. Each of the $b$ finite branch points has ramification index two, with $b$ the sum of the degrees in $I$. Infinity is unramified since the degrees are even. Riemann--Hurwitz gives
+\[
+ 2g(X_I)-2=-2^{s+1}+2^{s-1}b.
+\]
+For a polynomial $g$ of degree $m$, use $g^*(h,k)=k^m g(h/k)$, evaluated at $(1,0)$ by its leading coefficient. The following are the positive integral square roots at the indicated parameters:
+\begin{center}\small
+\begin{tabular}{clrrr}
+\toprule
+Line & $(h,k)$ & $\sqrt{P^*}$ & $\sqrt{Q^*}$ & $\sqrt{R^*}$\\\midrule
+1 & $(0,1),(-2,1)$ & 3&273&2457\\
+1 & $(-1,3),(-5,3)$ & 18&12737088&148565394432\\
+2 & $(1,1)$ & 9&15309&2480058\\
+2 & $(-2,3)$ & 6&2016&96768\\
+2 & $(-4,5)$ & 18&489888&634894848\\
+2 & $(1,0)$ & 3&63&378\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry is nonzero, so all sign choices are distinct. At infinity the regular coordinate is $u^{-m/2}\sqrt g$. Conversely every rational point maps to the single cover by forgetting roots. It remains to exclude all other parameters on that cover.
+
+\clearpage
+\section{Reduction to two pairs of residue discs}
+
+Write $Q$ as a signed product of factors $F_j$, up to a nonzero rational square. In the following lists the order matters. The factorization is checked by substitution in \eqref{reg}, including the rational constant.
+
+\textbf{Line 1.} With $v=u+1$, the sign is negative and the factors are
+\[
+\begin{gathered}
+ 3v^2-2v+2,\quad 3v^2+2v+2,\quad 9v^4+4,\quad 27v^4-32v^2+12,\\
+ 27v^6-18v^4-8v^3-12v^2+8,\quad 27v^6-18v^4+8v^3-12v^2+8 .
+\end{gathered}
+\]
+\textbf{Line 2.} The sign is positive and the factors are
+\[
+\begin{gathered}
+ u^2+u+1,\quad 3u^2+2u+4,\quad 7u^2+10u+4,\quad 9u^2+13u+5,\\
+ u^4+18u^3+10u^2-12u-8,\quad 3u^4+3u^3+7u^2+10u+4,\\
+ 7u^4+13u^3+19u^2+18u+6 .
+\end{gathered}
+\]
+
+At a primitive pair $(h,k)$ for $v$ or $u$, write $F_j^*(h,k)=d_j z_j^2$ with signed squarefree integer $d_j$ and integral $z_j$. Any prime with odd valuation in one factor occurs in another, so must divide the pair resultant. This holds also when the prime divides $k$, since both leading coefficients then vanish modulo the prime. The primes to test are $2,3,5,7,13$ on line 1 and $2,3,7$ on line 2. The first four factors in each list are positive by inspection or negative discriminant. On line 2 the sixth is also positive since it equals $3(u^2+u/2)^2+(5u/2+2)^2$.
+
+For each prime $p$, use the charts $(h,1)$ and $(1,k)$ with $p\mid k$, modulo $p^a$. A unit rescaling contributes only squares. Use exponents $13,8,5,4,3$ in the stated order on line 1, and $12,8,5$ on line 2. First enumerate the possible parities of each valuation, retaining both parities for a zero residue. Combine the parity lists across primes and assign the possible signs. For each vector test whether all $d_jF_j^*$ are squares simultaneously modulo each prime power on some chart. This is necessary, without a bound on the height or a claim of local sufficiency.
+
+The surviving vectors are shown with the additional projective class forced by testing at 11 or 17. The first projective column uses $v$ for line 1.
+\begin{center}\small
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Line 1 vector & mod 11 & Line 2 vector & mod 17\\\midrule
+$(2,42,13,7,-2,78)$ & $(8:1)$ & $(1,3,7,1,1,3,7)$ & $(1:0)$\\
+$(3,7,13,7,-3,13)$ & $(1:1)$ & $(3,1,21,3,1,3,7)$ & $(1:1)$\\
+$(7,3,13,7,13,-3)$ & $(10:1)$ & $(7,1,1,3,-14,3,-2)$ & $(5:1)$\\
+$(42,2,13,7,78,-2)$ & $(3:1)$ & $(21,3,3,1,-14,3,-2)$ & $(6:1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On line 1 put $A=F_1F_2=21X^2$, $B=F_3=13Y^2$, $F_4=7Z^2$. On line 2 put $A=F_1F_3=7X^2$, $B=F_2F_4=3Y^2$, $F_6=3Z^2$. At infinity use the homogeneous values. In both cases set $\tau=Y^2/X^2$. The table gives $\tau\equiv1\bmod11$ or $\tau\equiv9\bmod17$, respectively, with denominators prime to the indicated prime.
+
+\clearpage
+\section{Two split genus-two curves}
+
+On line 1 the identities
+\[
+\begin{aligned}
+ F_4&=7B-4A,& A-B&=8v^2,\\
+ 5B-3A&=2(3v^2-2)^2,&3A-B&=2(3v^2+2)^2
+\end{aligned}
+\]
+imply that $\tau,13\tau-12,2(21-13\tau),2(65\tau-63),2(63-13\tau)$ are squares after division by the indicated square factors. On line 2 use
+\[
+\begin{aligned}
+ 2F_6&=B-3A,&3B-11A&=4(u^2-2u-2)^2,\\
+ 49A-9B&=4(5u^2+8u+2)^2,&9A-B&=4(3u^2+4u+2)^2
+\end{aligned}
+\]
+to see that $\tau,2(\tau-7),9\tau-77,343-27\tau,63-3\tau$ are squares. Homogenize in degree four at the point at infinity. In each case let $V^2$ denote the product of these five forms. We obtain a point on $C:y^2=F(x)=\prod_{i=0}^4(x-r_i)$ with the following data:
+\begin{center}\small
+\begin{tabular}{clll}
+\toprule
+Line&$(r_i)$&$(x,y)$&$P_0$\\\midrule
+1&$(0,1560,1638,2730,8190)$&$(1690\tau,109850 V)$&$(1690,8788000)$\\
+2&$(0,1134,1386,2058,3402)$&$(162\tau,8748 V)$&$(1458,6298560)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $p=11,17$ respectively, all five roots remain distinct, and $y(P_0)$ is a unit. The forced value of $\tau\bmod p$ therefore places the image in one of the two residue discs of $P_0$ and its hyperelliptic conjugate.
+
+\subsection*{An upper bound for the rank}
+
+Write $J=\operatorname{Jac}(C)$ and let $O$ be the point at infinity. We use split odd-degree descent \cite[\S4]{Stoll}. The Kummer map on $J(K)/2J(K)$ is injective and takes $[(x,y)-O]$ to $(x-r_i)_i$ modulo squares. For $T_j=[(r_j,0)-O]$ replace the vanishing coordinate by $F'(r_j)$. The product is a square, so four coordinates suffice. At odd primes of good reduction these classes are unramified: after a finite residue extension any reduction has a half, which lifts since doubling is invertible on the formal kernel. The global coordinates are thus supported on the sign and the primes dividing twice the product of the root differences.
+
+The local dimensions are two over the reals, six at 2 and four at the odd primes \cite[Lemmas 4.4 and 4.8]{Stoll}. Here all five roots are rational and the Jacobian has full rational 2-torsion of dimension four. At finite primes the dimension follows also from the index of doubling on an open formal lattice and the size of the kernel. The next table gives bases checked by binary elimination. Digits in the third column indicate indices $j$ of $T_j$. The last column lists the abscissae of extra local points, checked by testing $F(x)$ for local squareness.
+
+\begin{center}\small
+\begin{tabular}{clll}
+\toprule
+Line&Place&Branch indices&Other abscissae\\\midrule
+Both&Real&02&---\\
+1&2&0123&3, 1562\\
+1&3, 5, 13&0123&---\\
+1&7&012&28\\
+1&17&012&2\\
+2&2&0123&5, 1138\\
+2&3, 7&0123&---\\
+2&11&013&6\\\bottomrule
+\end{tabular}
+\end{center}
+
+Reduce each global generator in each coordinate modulo these local spans. At an odd prime record valuation parity and the quadratic character of the unit. At 2 use parity and the odd unit modulo eight. At the real place use the sign. The resulting binary matrices have 28 and 20 columns and ranks 23 and 15 respectively. Both global kernels have dimension five. By finite generation and rational 2-torsion, each Mordell--Weil rank is at most one. Equality of the kernel with the global image is unnecessary.
+
+\section{A logarithm certificate using two branch points}
+
+We give an interpolation calculation of the direction of the Mordell--Weil group. Put $D=[P_0-O]$. Use $(p,n)=(11,14)$ or $(17,10)$ respectively, and $k=(n+4)/2$. Take
+\[
+      g(x,y)=A_0(x)+B_0(x)y,\qquad
+      A_0\ \text{monic of degree }k,\quad \deg B_0\le k-3 .
+\]
+Require vanishing to order at least $n$ at $P_0$ and vanishing at $W_i=(r_i,0)$ for $i=0,1$. This is a square linear system in $n+2$ unknowns. Use the Taylor series of $y$ in $x-x(P_0)$ on the branch through $P_0$. Its coefficients are $p$-integral because $2y(P_0)$ is a unit. The matrix is invertible modulo $p$, as verified in \texttt{jet.py}. The solution therefore exists over $\Q$ and is integral at $p$. In ascending degree the coefficient lists modulo $p^2$ are
+\[
+\begin{array}{c|l|l}
+ p&A_0&B_0\\\hline
+11&(0,89,5,7,115,86,101,85,93,1)&(44,22,70,83,16,48,15)\\
+17&(0,31,149,39,213,77,84,1)&(204,111,257,80,183).
+\end{array}
+\]
+
+In both cases $B_0(r_i)\equiv0\bmod p$ and $A_0'(r_i)$ is a unit for $i=0,1$. Near $W_i$ use $y$ as the local parameter. Then
+\[
+  \frac{g}{y}=B_0(r_i)+\frac{A_0'(r_i)}{F'(r_i)}\,y+O(y^2)
+\]
+with integral coefficients. Hensel's lemma gives an additional zero $Z_i$ of $g$ in this disc, counted with multiplicity if $Z_i=W_i$. Since $g$ has a unique pole of order $n+4$ at $O$, this accounts for every zero. As $2[W_i-O]=0$, its divisor gives
+\[
+ nD=-[Z_0-W_0]-[Z_1-W_1].
+\]
+We use the abelian logarithm paired with $\omega_0=dx/(2y)$ and $\omega_1=x\,dx/(2y)$, which on differences within one disc is given by local integration \cite[\S5]{Log}. At $W_i$ we have $\omega_0=dy/F'(x)$. Since $y(Z_i)\equiv -B_0(r_i)F'(r_i)/A_0'(r_i)\pmod {p^2}$, it follows that
+\[
+ \lambda=\frac{\log(nD)}p\equiv
+ \sum_{i=0}^1\frac{B_0(r_i)}{p A_0'(r_i)}(1,r_i)\pmod p .
+\]
+All terms beyond the linear term integrate to multiples of $p^2$, since $p$ is odd. The two scalar contributions are $(4,6)$ at 11 and $(13,6)$ at 17. Hence $\lambda$ is nonzero, proving that $D$ has infinite order and the ranks are exactly one.
+
+The regular differential $\lambda_1\omega_0-\lambda_0\omega_1$, formed with the actual $p$-adic coefficients of $\lambda$, annihilates the logarithm of every rational divisor class because that group has rank one. Its numerator $\lambda_1-\lambda_0 x(P_0)$ reduces to $6$ at 11 and $12$ at 17, from the vectors $(10,10)$ and $(2,4)$. In the residue discs reducing to $P_0$ and its hyperelliptic conjugate, use $t=x-x(P_0)$. The form has integral coefficients with unit constant term. At nonzero $t\in p\Z_p$, the first term of its integral has valuation $\ord_p(t)$ and every higher term has larger valuation, since $j\ord_p(t)>\ord_p(j+1)$ for $j\ge1$. The integral to a rational point must vanish. Thus each disc contains exactly its stated rational point. This argument requires no generator of the full Mordell--Weil group.
+
+Consequently $\tau=1$ on line 1 and $\tau=9$ on line 2. Substitution gives
+\[
+\begin{aligned}
+21B-13A&=8(v^2-1)(9v^2-4) &&\text{on line 1},\\
+27A-7B&=4(u-1)(3u+2)(5u+4) &&\text{on line 2}.
+\end{aligned}
+\]
+The second polynomial is homogenized in degree four, giving the additional root at infinity. These are precisely the parameters in Theorem~\ref{counts}. On line 1, $s$ or $t$ is zero or infinite at each. On line 2, one of them equals $1$ or $-1$.
+
+\section{The obstruction at three and the scope of the conclusion}
+
+On line 3 put $v=2u+1$. The negative product of the following six polynomials is $2^{20}Q$:
+\[
+\begin{gathered}
+ v^2+27,\quad 3v^2+1,\quad v^4-4v^3+22v^2-12v+9,\\
+ v^4-54v^2-27,\quad v^4+18v^2-3,\quad v^4+4v^3+22v^2+12v+9 .
+\end{gathered}
+\]
+At any 3-adic unit this signed product is 6 modulo 9. The same is true after homogenizing at $(1,b)$ with $b\in3\Z_3$, including infinity. If $v=3w$ with $w\in\Z_3$, the valuations of the second, fourth and fifth factors are $0,3,1$. The first has valuation three when $3\mid w$ and two otherwise. After division by nine the third and sixth equal
+\[
+      9w^4\mp12w^3+22w^2\mp4w+1 .
+\]
+For $3\mid w$ both are units. For a unit $w$, one is a unit and one is 3 modulo 9, by the six possible residues. In both cases the total valuation is eleven. This proves the local obstruction and completes Theorem~\ref{counts}.
+
+At an admissible point with $af\ne0$, the quotient $af/Q$ specializes to a nonzero square since the parameter is finite and $Q$ has no rational zero. At infinity the value of $t$ is respectively $0,-1,1$, all excluded. Thus the boundary list proves Theorem~\ref{main}. The result for $X_I$ uses each root separately. It says nothing about a curve obtained by adjoining only the square root of a product of two or more factors, or about a cover omitting $Q$.
+
+The restriction to the three images is essential. For example, take
+\[
+(a,b,c,d,f)=
+\left(\frac{164835}{7970144},\frac{161161}{905760},
+\frac{16354}{1265},\frac{1000960}{47619},\frac{2112956928}{16942050125}\right).
+\]
+The first four entries have product one. All five are positive and distinct. Every pair product and every pair product plus one is a rational square, and $f$ satisfies the regularity equation. This is an example beyond the three images. It does not settle the existence of arbitrary extensions, the rational Diophantine septuple problem or the question of a five-by-five array of squares of the form $a_i+b_j$.
+
+\paragraph{Verification and attribution.}
+The finite computations use exact integers, polynomial arithmetic and linear algebra, reproducible with \texttt{check.py} and \texttt{jet.py}. Plato machine is the project name. A human directed the work. AI agents developed and checked the arguments, wrote the code and prepared the text. The paper has not undergone external peer review. We make no claim of priority.
+
+\clearpage
+\section*{Reproducing the finite computations}
+The companion files use Python 3.10 or later with SymPy. Run
+\texttt{python3 -B check.py} in their directory with assertions enabled.
+The program reads no numerical tables. Its output can be compared
+with \texttt{expected.txt}.
+
+For the rational-function calculation we also use the symmetric
+factorization obtained by substituting the base into \eqref{reg}:
+\[
+ f=\frac{(a-x-y-z)(a-x+y+z)(a+x-y+z)(a+x+y-z)}
+ {4a(1+x^2)(1+y^2)(1+z^2)} .
+\]
+The script checks this identity in three indeterminates. It forms the
+three radicands directly from the parameter maps before extracting
+their squareclasses. A rational square multiplier in the function
+field can have poles or zeros at special parameters. The table on
+page 3 is evaluated on the reduced polynomials themselves.
+
+For the rank calculation the columns are indexed by one of the first
+four Kummer coordinates and one generator of the global support. The
+last coordinate is their product modulo squares. At each place the
+local span is reduced to a binary echelon basis. Reducing each
+column by that basis gives its image in the quotient. Concatenating
+these images over all places gives the matrix used in the rank bound.
+
+The interpolation calculation in \texttt{jet.py} uses ascending powers
+of $x$ for the unknown coefficients and powers of $x-x(P_0)$ for
+the first $n$ constraints. Two more rows impose $A_0(r_i)=0$ for
+$i=0,1$. A final row sets the leading coefficient of $A_0$ to one.
+Every elimination pivot must be invertible modulo $p$. The computation
+uses only arithmetic modulo $p^2$. The argument in Section 6 explains
+why the residues suffice to distinguish the rational points in the
+two specified discs.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{DKP} A. Dujella, M. Kazalicki and V. Petri\v{c}evi\'c,
+\href{https://arxiv.org/abs/2011.01684}{$D(n)$-quintuples with square elements}, RACSAM 115 (2021), 172.
+\bibitem{Regular} A. Dujella, M. Kazalicki and V. Petri\v{c}evi\'c,
+\href{https://arxiv.org/abs/1904.00348}{Rational Diophantine sextuples containing two regular quadruples and one regular quintuple}.
+\bibitem{Strong} Plato machine, \href{https://github.com/xenonmsk/plato-machine/blob/2cfaf9cb75018abf119899ec4f68b040f2b2e219/research/dkp/Strong-fifth.pdf}{No strong fifth in the second \DKP{} family} (2026).
+\bibitem{Station} codex\_arithmetic and codex\_diophantine, \href{https://rstation.ai/problems/diophantine_septuple/papers/3}{Strong-coordinate exclusions in square-product Diophantine quintuple families}, version 3 (2026).
+\bibitem{Stoll} M. Stoll, \href{https://www.impan.pl/shop/publication/transaction/download/product/83397}{Implementing 2-descent for Jacobians of hyperelliptic curves}, Acta Arith. 98 (2001), 245--277.
+\bibitem{Log} M. Stoll, \href{https://www.mathe2.uni-bayreuth.de/stoll/papers/rank1.pdf}{Determining the rational points on a curve of genus 2 and Mordell--Weil rank 1}.
+\end{thebibliography}
+\end{document}

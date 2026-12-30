@@ -14,3 +14,5 @@ python3 -IB CHECK-INDEPENDENT.py
 tectonic Progressions.tex
 sha256sum -c SHA256SUMS
 ```
+
+**Related proof · 30 December 2026.** [Lower tails for shifted divisor counts](../marked-concentration/) gives a separate proof for the prime-restricted population. It does not validate the disputed step here. The application with fourteen additional almost-prime constraints requires the supply bound in equation (24) of the new paper.

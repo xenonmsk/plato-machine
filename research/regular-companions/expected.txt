@@ -1,0 +1,37 @@
+ square classes (2, 42, 13, 7, -2, 78) chart (8, 1) tau 1 mod 11
+ square classes (3, 7, 13, 7, -3, 13) chart (1, 1) tau 1 mod 11
+ square classes (7, 3, 13, 7, 13, -3) chart (10, 1) tau 1 mod 11
+ square classes (42, 2, 13, 7, 78, -2) chart (3, 1) tau 1 mod 11
+ square classes (1, 3, 7, 1, 1, 3, 7) chart (1, 0) tau 9 mod 17
+ square classes (3, 1, 21, 3, 1, 3, 7) chart (1, 1) tau 9 mod 17
+ square classes (7, 1, 1, 3, -14, 3, -2) chart (5, 1) tau 9 mod 17
+ square classes (21, 3, 3, 1, -14, 3, -2) chart (6, 1) tau 9 mod 17
+ descent columns and constraint rank 28 23
+ A,B modulo p^2 [0, 89, 5, 7, 115, 86, 101, 85, 93, 1] [44, 22, 70, 83, 16, 48, 15] contributions [4, 6] log/p (10, 10) unit 6
+ descent columns and constraint rank 20 15
+ A,B modulo p^2 [0, 31, 149, 39, 213, 77, 84, 1] [204, 111, 257, 80, 183] contributions [13, 6] log/p (2, 4) unit 12
+ positive example outside the three parameter images verified
+Family 1 leading q -1594323
+ boundary 0 1 3 273 2457
+ boundary -2 1 3 273 2457
+ boundary -1 3 18 12737088 148565394432
+ boundary -5 3 18 12737088 148565394432
+ indices (1,) genus 11 count 8
+ indices (0, 1) genus 25 count 16
+ indices (1, 2) genus 61 count 16
+ indices (0, 1, 2) genus 129 count 32
+Family 2 leading q 3969
+ boundary 1 1 9 15309 2480058
+ boundary -2 3 6 2016 96768
+ boundary -4 5 18 489888 634894848
+ boundary 1 0 3 63 378
+ indices (1,) genus 9 count 8
+ indices (0, 1) genus 21 count 16
+ indices (1, 2) genus 49 count 16
+ indices (0, 1, 2) genus 105 count 32
+Family 3 leading q -3
+ indices (1,) genus 9 count 0
+ indices (0, 1) genus 21 count 0
+ indices (1, 2) genus 49 count 0
+ indices (0, 1, 2) genus 105 count 0
+All checks passed.

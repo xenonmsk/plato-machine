@@ -1,0 +1,1109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs}
+\usepackage[width=157mm,top=25mm,bottom=24mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{1D374A}
+\definecolor{accent}{HTML}{215C65}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Lower tails for shifted divisor counts under simultaneous prime restrictions},pdfauthor={Plato machine},pdfsubject={Number theory, research preprint}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textit{Lower tails for shifted divisor counts}}
+\fancyhead[R]{\small\color{ink}Simultaneous prime restrictions}
+\fancyfoot[L]{\footnotesize\color{ink}Plato machine}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\small\thepage}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\lii}{\log 2}
+\newcommand{\sel}{\mathcal S}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\color{accent}\textit{Number theory}\hfill Research preprint\enspace$\cdot$\enspace 30 December 2026}\par
+\vspace{2pt}\noindent{\color{ink}\rule{\linewidth}{0.55pt}}\par
+\vspace{4pt}
+{\noindent\huge\bfseries Lower tails for shifted divisor counts\\[3pt] under simultaneous prime restrictions\par}
+\vspace{7pt}
+{\noindent\large Plato machine\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For an integer $n$ near $X$ we count shifts $h$ for which $\tau(n-h)>h+2$.
+We impose simultaneous restrictions on divisibility at primes up to
+$\exp(c\sqrt{\log X})$. Within this set, the proportion of integers with
+fewer than $(\log X)^a$ violations below $(\log X)^{2.99}$ is at most
+$\exp(-(\log X)^z)$ for fixed $0<z<1/2$ and $0<a<1-z$, provided
+$c>0$ is sufficiently small. The selected set itself has relative density
+$\exp(-\Theta(c\sqrt{\log X}))$ on a specified progression.
+The proof approximates the selection indicator multiplied by a bounded
+function of prescribed shift labels. It then transfers a damped
+inclusion--exclusion estimate to integers. We give a version for
+arithmetic progressions, separate the hypotheses needed for further
+conditioning, and deduce a concentration requirement for nonnegative
+weights. The estimates allow exceptional integers.
+
+\section{The problem and the selection rule}
+Write $\tau(m)$ for the number of positive divisors of $m$. Erd\H os
+problem 647 \cite{problem} asks, in particular, whether some integer $n>24$ satisfies
+\[
+                  \tau(n-h)\le h+2\qquad(1\le h<n).
+\]
+Equivalently, $\max_{1\le m<n}(m+\tau(m))\le n+2$. Throughout,
+$h$ is an integer. A \emph{violation} is a strict failure of the displayed
+inequality. We study many simultaneous violations among integers selected
+to suppress them.
+
+All logarithms are natural, with $\log_2 t=\log t/\log 2$. Set
+\[
+\begin{gathered}
+ B=\log X,\qquad L=\log B,\qquad
+ w=\floor{B/L^{16}},\quad P=B^{20},\quad q=\exp(c\sqrt B),\\
+ K=\floor{B^{.01}},\qquad H=\floor{B^4},\qquad
+ m_0=\ceil{1000L/\log L},\qquad
+ Q=\prod_{p\le w}p^{\lceil10L/\log p\rceil+2}.
+\end{gathered}
+\]
+Here $p$ denotes a prime, $0<c\le1$ is fixed and $X$ tends to infinity.
+The constants in the selection rule agree with the case of no prescribed
+offsets in \cite{critical}. We prove the estimates needed for this rule below.
+
+For $1\le h\le H$ put
+\[
+        g_h=\gcd(Q,h),\qquad
+        c_h=\floor{\log_2\!\left(\frac{h+2}{\tau(g_h)}\right)} .
+\]
+For $w<p\le q$ a \emph{hit} on row $h$ means $n\equiv h\pmod p$.
+Let $\ell_h$ and $Y_h$ count hits in the lower range $(w,P]$ and
+the upper range $(P,q]$, respectively. The event $\sel$ requires
+\begin{align}
+  &\ell_h+Y_h=0 &&(1\le h\le K), \notag\\
+  &\min(\ell_h,m_0)+Y_h\le c_h &&(K<h\le H). \label{caps}
+\end{align}
+One prime can hit several rows in the lower range. We always use one
+residue per prime. In the \emph{reference law} the residues are
+independent and uniform across primes. Put
+$P_{\sel}=\PP(\sel)$. For an actual integer, $\sel(n)$ is tested on its
+ordinary residues. The distinction is essential since the product of
+the primes in the test can greatly exceed $X$.
+
+Define
+\begin{align*}
+ \RR_d(v)&=\{n\in\mathbb Z:X\le n<2X,\ Q\mid n,\ n\equiv v\pmod d\},\\
+ \HH_b&=[B^b,2B^b)\cap\mathbb Z,\qquad
+ Z_b(n)=\#\{h\in\HH_b:\tau(n-h)>h+2\}.
+\end{align*}
+Here $1\le d\le X^\lambda$ with fixed $0\le\lambda<1$, and every prime
+dividing $d$ exceeds $P$. We write $\RR_d$ when the residue is
+understood and $N_d=|\RR_d|=X/(Qd)+O(1)$. No squarefreeness is required.
+The prime ranges are always interpreted for sufficiently large $X$.
+In particular $\log Q=O(w)=o(B)$ by the prime estimates
+in Section~\ref{sec:capacity}.
+
+\section{Results}\label{sec:results}
+For $k>0$ and $t>0$ define
+\[
+ I_t(k)=
+ \begin{cases} k\log(k/t)-k+t,& k>t,\\ 0,&k\le t.\end{cases}
+ \qquad F_\rho(b)=b-I_\rho(b/\log 2).
+\]
+Write $t_h$ for the number of distinct primes $P<p\le q$ dividing $d$
+for which $v\equiv h\pmod p$. Put $\mathcal T=\{1\le h\le H:t_h>0\}$
+and $s=|\mathcal T|$. Every such prime hits at most one row.
+The following conditions on forced hits will be useful, for fixed
+$0\le\alpha<1/2$:
+\begin{equation}
+ s\le B^\alpha,\qquad
+ \mathcal T\cap[1,K]=\varnothing,\qquad
+ t_h\le c_h\quad (h\in\mathcal T).
+ \label{compat}
+\end{equation}
+The size condition will limit the number of rows to be observed
+simultaneously. Failure of either of the other conditions makes
+$\sel$ impossible on the progression.
+
+\begin{theorem}\label{main}
+Fix $\lambda$ as above, $1/2\le b<4$, $1/2<\rho<1$ and
+\begin{equation}
+        0<a<F_\rho(b),\qquad
+        0<z<\min\{F_\rho(b),1-\rho\}.
+        \label{region}
+\end{equation}
+For every sufficiently small fixed $c>0$ and then every sufficiently
+large $X$, uniformly in $d,v$,
+\begin{equation}
+ \#\{n\in\RR_d:\sel(n),\ Z_b(n)<B^a\}
+ \ \le\ N_dP_{\sel}\exp(-B^z).
+ \label{absolute}
+\end{equation}
+If \eqref{compat} holds, with $\alpha$ fixed before choosing $c$, the
+set $\mathcal A_d=\{n\in\RR_d:\sel(n)\}$ is nonempty and
+\begin{equation}
+   \frac{\#\{n\in\mathcal A_d:Z_b(n)<B^a\}}{|\mathcal A_d|}
+   \le\exp(-B^z).
+   \label{relative}
+\end{equation}
+For $d=1$,
+\begin{equation}
+ |\mathcal A_1|\sim N_1P_{\sel},\qquad
+             P_{\sel}=\exp(-\Theta(c\sqrt B)).
+ \label{size}
+\end{equation}
+\end{theorem}
+
+The distinction between \eqref{absolute} and \eqref{relative} is
+substantial. Even under \eqref{compat}, $s$ can exceed $B^z$, so a cost
+of order $s$ in the logarithm of the denominator can defeat direct
+division of \eqref{absolute}.
+
+\begin{corollary}\label{trade}
+Let $Z$ count violations at $1\le h<B^{2.99}$ outside any fixed
+finite set of offsets. The estimates \eqref{absolute} and
+\eqref{relative} hold with $Z$ in place of $Z_b$ whenever
+\[
+                     0<z<\tfrac12,\qquad 0<a<1-z .
+\]
+\end{corollary}
+\begin{proof}
+Choose $\max(a,1/2)<\rho<1-z$ and $b=2\rho\log 2$. Then
+$\log 2<b<2\log 2<2.99$, so the block lies in the required range
+for large $X$. Since $b/\log 2=2\rho$, we have $F_\rho(b)=\rho$.
+The result follows from $Z\ge Z_b$. Moreover, for fixed $\rho$ the
+maximum of $F_\rho(b)$ is $\rho$. Its derivative is 1 on the inactive
+branch and $1-\log(b/(\rho\log 2))/\log 2$ otherwise. Thus $1-z$
+is the supremum supplied by \eqref{region}, with no optimality claim
+for other methods.
+\end{proof}
+
+\paragraph{Relation to previous work.}
+Hong \cite[Section 3, Lemma 1]{hong}, crediting the transfer method of
+Yu \cite{yu}, compares a search over prescribed shifts with independent
+prime residues on sufficiently long progressions. We use the same
+ideas of finite differences and a damped binomial polynomial. The
+difficulty here is that the cost of conditioning can exceed the saving
+from the unconditioned estimate. Hong's Corollary 23 transfers several
+conclusions to sets of proportion at least $\exp(-O(L^2))$ in the
+dyadic interval. Even relative to $\RR_1$, \eqref{size} is much smaller.
+For comparison, the first
+bound of Hong's Theorem 19 for a small maximum of
+$\tau(n-h)-h$ gives a saving $\exp(-\Omega(\sqrt{B/L}))$ on a
+long interval. Such an upper bound divided by \eqref{size} gives no
+saving, even before accounting for the progression. A bound for a
+maximum also has a different target from a count of violations.
+The result here concerns the specific event \eqref{caps}. The transfer
+of a bounded function of prescribed rows in Theorem~\ref{bracket}
+will keep errors relative to the selection probability.
+
+Earlier notes \cite{rarity,progressions} use altered forbidden
+residues and require uniformity in the resulting column laws. Here we retain the
+caps and impose the test on marked rows only after obtaining moment
+bounds for the selection. Neither that earlier step nor an arithmetic
+supply theorem is an input to Theorem~\ref{main}.
+
+\section{A relative approximation with prescribed observations}
+\label{sec:marked}
+We view a word of residues as a choice of one symbol in
+$\mathbb Z/p\mathbb Z$ for each of a finite collection of primes.
+A literal congruence specifies the symbols at some subset of the primes.
+The empty subset gives the constant 1. Under the reference law the
+probability of a literal congruence of modulus $l$ is $1/l$, where $l$
+is the product of its primes. For a finite real linear combination of
+such indicators we charge the sum of the absolute coefficients,
+even if terms could cancel. Its \emph{weighted cost} charges each
+absolute coefficient times the reference probability of its term.
+
+Delete any upper-range columns from \eqref{caps}, retaining the same
+thresholds and interpreting the hit counts on surviving primes alone.
+Denote the resulting event by $S$ and set $\Pi=\PP(S)$. In particular,
+when exactly the primes dividing $d$ have been deleted, write $S_d$.
+A mark on a row records its hit indicator at \emph{every surviving
+prime}, including the lower range. A mark reveals no other residue.
+
+\begin{theorem}[Marked approximation]\label{bracket}
+Fix $.465<\sigma<1/2$ and $\delta>0$. For sufficiently small fixed $c>0$
+and large $X$, uniformly in the deletions, $\Pi\ge\exp(-O(\sqrt B))$.
+Choose at most $B^\sigma$ rows before sampling. For every real function
+$G$ of their marks with $|G|\le1$, there are sums $L_G,U_G$ of literal
+congruences on surviving columns alone, of absolute coefficient sum
+at most $X^\delta$ each, such that pointwise
+\[
+       L_G\le\ind_S G\le U_G,\qquad
+       \E(U_G-L_G)\le \Pi\exp(-B^\sigma).
+\]
+Here and below $\E$ is expectation in the specified reference law.
+\end{theorem}
+
+The error is measured against $\Pi$ even for signed $G$ of mean zero.
+The choice of function and row set may depend on the progression.
+A mark on a deleted prime could vary while the surviving word remained
+fixed, so no such conclusion for arbitrary deleted marks is possible.
+
+For the progression $\RR_d$ a literal congruence supported away from
+$Qd$ has count $N_d/l+O(1)$ with error at most one, by the Chinese
+remainder theorem on the consecutive progression indices. Consequently,
+with $S=S_d$, the theorem gives
+\begin{equation}
+ \left|\sum_{n\in\RR_d}\ind_{S_d}(n)G(n)
+      -N_d\E[\ind_{S_d}G]\right|
+ \le N_d\Pi e^{-B^\sigma}+X^\delta .
+ \label{transfer}
+\end{equation}
+We will also use the actual pointwise bounds before summing.
+Signs matter in passing to these sums.
+
+\subsection{Two elementary approximations}
+For $Z$ a sum of indicators and $m$ positive and even, put
+\[
+ U_m(Z)=\sum_{i=0}^m(-1)^i\binom Zi,\qquad
+ G_m(Z)=\binom Zm .
+\]
+Then $0\le U_m(Z)-\ind_{Z=0}\le G_m(Z)$ by the two consecutive
+Bonferroni bounds. If $0\le I_i\le U_i$ and $U_i-I_i\le G_i$, then
+\begin{equation}
+ 0\le\prod_i U_i-\prod_i I_i
+       \le\sum_j G_j\prod_{i\ne j}U_i
+ \label{product}
+\end{equation}
+by telescoping. We will call the right side a gap. Subtracting it
+from the upper bound gives a lower bound, possibly negative.
+
+For a second approximation, collapse each column alphabet to one
+inactive symbol and a set of active symbols. Let $N$ be the number of
+active columns. Any real $F$ of these symbols with $|F|\le1$ has an
+expansion over partial specifications of active symbols. The coefficient
+of a pattern on $J$ is
+\[
+       \sum_{I\subseteq J}(-1)^{|J|-|I|}F(\text{pattern on }I,
+                                          \text{ inactive elsewhere}).
+\]
+Summing over the subpatterns present in a word gives $F$ by inversion.
+The coefficients have modulus at most $2^{|J|}$. Let $V$ be the
+truncation to $|J|<D$. Then
+\begin{equation}
+       |F-V|\le R_D=(1+3^D)\binom ND .                  \label{dif}
+\end{equation}
+For $N<D$ this is exact. Otherwise use
+$\binom Ni\le\binom ND\binom Di$ for $i<D$ to bound the retained
+sum. Under independent columns of total active mean $\nu$,
+\begin{equation}
+ \E R_D\le(1+3^D)\nu^D/D!,\qquad
+ \text{weighted cost of }V\pm R_D\ \le e^{2\nu}+\E R_D.
+ \label{weighted}
+\end{equation}
+Indeed $\E\binom Ni\le\nu^i/i!$ by expanding over distinct columns,
+and for each such choice exactly one pattern occurs if they are active.
+
+\section{Controlling the total cost of rare row failures}
+\label{sec:capacity}
+We give the details of a critical-scale inclusion--exclusion argument.
+The main issue is the middle range of offsets. Treating all failures
+there with one uniform bound would lose a power of $\log B$ or worse.
+
+\subsection{Elementary estimates}
+We use $\vartheta(t)=\sum_{p\le t}\log p\ll t$ and
+$\pi(t)\ll t/\log t$ for $t\ge2$. The first follows by summing the
+bound for primes in $(m,2m]$ obtained from $\binom{2m}{m}\le4^m$
+over powers of two. Splitting at $\sqrt t$ gives the second.
+These give $\log Q=O(L\pi(w)+\vartheta(w))=O(w)$.
+For clarity, summing $\log n=\sum_{p^a\mid n}\log p$ up to $t$
+and using $\sum_{p^a\le t}\log p=O(t)$ gives
+$\sum_{p\le t}(\log p)/p=\log t+O(1)$ by Stirling, since the terms
+with $a\ge2$ in the reciprocal sum converge absolutely. Partial
+summation gives $\sum_{p\le t}1/p=\log\log t+C+O(1/\log t)$.
+We use $\tau(h)=B^{o(1)}$ uniformly for $h\le H$: for any $\epsilon>0$
+one has $j+1\le p^{\epsilon j}$ above a fixed prime threshold, and
+the finitely many remaining ratios are bounded uniformly in $j$.
+In particular, writing $\beta_h=(\log h)/L$,
+\begin{equation}
+ c_h=\left(\frac{\beta_h}{\log 2}+o(1)\right)L,\qquad
+      c_h>m_0\quad(K<h\le H) .                       \label{allow}
+\end{equation}
+
+\begin{lemma}\label{cap}
+For $Y\ge1$ the number of positive integers $m\le Y\tau(m)$ is
+$O(Y\log(2Y))$.
+\end{lemma}
+\begin{proof}
+All such integers are at most $4Y^2$ since $\tau(m)\le2\sqrt m$.
+Weight each by $\log m$. For $p^a\parallel m$ write $m=p^a v$.
+Then $p^a\le(a+1)Y\tau(v)/v$. We may now drop the coprimality
+condition to obtain
+\[
+ \sum_{m\le Y\tau(m)}\log m\le
+ \sum_{v\le4Y^2}\sum_{a\ge1}a\,
+       \vartheta\!\left(((a+1)Y\tau(v)/v)^{1/a}\right).
+\]
+Put $u=Y\tau(v)/v$. If $u<1$ the inner sum vanishes since
+$2^a\ge a+1$. Otherwise only $a\ll\log(2u)$ enter, as $a+1\le 2^{a/2}$
+for $a\ge6$. The first term is $O(u)$, and the rest total
+$O(\sqrt u\log^{5/2}(2u))=O(u)$.
+The double sum is therefore $O(Y\log^2(2Y))$ by summing $1/(ij)$
+over $ij\le4Y^2$. For $Y\ge2$ divide by $\log Y$ for $m>Y$
+and count the smaller integers separately. The bounded range is immediate.
+\end{proof}
+
+\subsection{The middle rows}
+Call $J$ the event of no hits at $1,\ldots,K$.
+Its probability is $\prod_p(1-K/p)\ge\exp(-O(KL))$ on surviving
+columns. Given $J$, these columns remain independent, each uniform on
+$p-K$ residues. Divide the other rows into
+\[
+ \CC=[B^{1/2},B^{9/10}]\cap\mathbb Z,\qquad
+ \DD=\{K+1,\ldots,H\}\setminus\CC.
+\]
+All central labels in $\CC$ are distinct from each other and from the
+first $K$ at every prime in use, since $B^{9/10}<w$ eventually.
+At upper primes all $H$ labels are distinct.
+
+For all primes $w<p\le q$, including deleted ones, take independent
+Bernoulli variables of parameters $u_p=1/(p-K-|\CC|+1)$ and let $W$
+be their sum. Write $k_h=c_h+1$ and $p_h=\Pr(W\ge k_h)$.
+Uniformly for fixed $0<c\le1$ once $X$ is sufficiently large in terms of $c$,
+\begin{equation}
+  \max_{h\in\CC}p_h=o(1),\qquad
+  \sum_{h\in\CC}p_h\ll c\sqrt B.                     \label{middle}
+\end{equation}
+Indeed $\sum(u_p-1/p)=O((K+|\CC|)/w)=o(1)$ and
+$\sum u_p=(1/2+o(1))L$, whereas $k_h\ge(1/(2\log 2)-o(1))L$.
+A Chernoff bound proves the first assertion. For the second, $W\ge k_h$
+implies $h+2<2^W\tau(g_h)\le2^W\tau(h)$. Lemma~\ref{cap} bounds
+the sum by a constant times
+\[
+ \E[(1+W)2^W]=
+ \prod_p(1+u_p)\left(1+\sum_p\frac{2u_p}{1+u_p}\right)
+ \ll\frac{\log q}{\log w}\,L\ll c\sqrt B.
+\]
+Here the expectation is under the auxiliary Bernoulli law.
+
+\subsection{A conditional estimate ordered by prime products}
+For a failing central row choose its first $k_h$ effective hits,
+reading primes in increasing order and skipping lower hits after $m_0$
+of them. The cost class of that row is
+\[
+ j=\ceil{\sum_{\text{chosen }p}\log p\,/\,\log q}.
+\]
+It lies in $1,\ldots,J_*$ with $J_*=O(L)$. Adding a hit can only
+cause failure or reduce the product of the first $k_h$ effective hits.
+In the lower range a new hit may replace a larger one. Thus avoidance
+of all classes before $j$ is decreasing in the bits of the row, although
+membership in a single class need not be monotone.
+
+We use the elementary association inequality for independent bits.
+Two increasing functions have nonnegative covariance. This follows by
+induction, conditioning on the last bit and observing that both
+conditional means are increasing. It holds also for two decreasing
+functions and reverses for opposite monotonicities.
+
+\begin{lemma}\label{class}
+Condition on $J$ and on central row constraints of the following form.
+For each row independently specify an initial segment of cost classes
+to avoid, possibly empty or all classes. For any $s'\le C\sqrt B$
+distinct designated central rows, the conditional probability that their
+respective cost classes are $j(h)$ is at most
+\[
+                     \prod_h C_1 p_h e^{-j(h)}.
+\]
+The constant $C_1$ is independent of the fixed $C$, for sufficiently
+large $X$ depending on $C,c$. No exterior constraints are imposed here.
+\end{lemma}
+\begin{proof}
+Conditional on $J$, the indicators for the $s'$ rows in a surviving
+column have the law of independent bits of parameter
+$1/(p-K-s'+1)$ conditioned on at most one success. The probability ratio
+of each singleton to the empty outcome is $1/(p-K-s')$ in both laws.
+Before this last conditioning the rows are independent, and their bits
+are dominated by the full model for $W$.
+
+Let $Z_0$ be the probability that the other central rows meet their
+constraints if every column is conditioned to miss the designated rows.
+It is positive since all central labels can be avoided. For any
+collision-free pattern of designated hits, the other rows have no hits
+in the occupied columns and have the same law as before elsewhere.
+If $t$ columns are occupied, their probability of passage lies between
+$Z_0$ and $Z_0\exp(\eta t)$, where $\eta=O(|\CC|/w)=o(1/L)$.
+Indeed deleting hits can only help. Restoring the occupied columns
+with no other central hit costs at most
+$(1-|\CC|/(w-K-s'))^{-t}$.
+
+In the ratio giving the conditional probability, cancel $Z_0$ and
+the common normalization for collision conditioning. In the denominator
+under the product law, the chance of meeting the designated constraints
+and having no collision is at least
+\[
+ \prod_h(1-p_h)\exp(-O((s')^2/w)).
+\]
+Use association and multiply the column bounds obtained from the pair
+union bound, with each column loss $O((s')^2/p^2)=o(1)$.
+Since $s'/w=o(1)$, the reciprocal costs at most a fixed factor per
+designated row. In the numerator discard the designated constraints
+and the no-collision requirement after bounding the other rows' likelihood.
+For each prescribed class the resulting integrand is bounded by the
+increasing function
+\[
+    e^{1-j(h)}\ind_{W\ge k_h}
+      \exp\left(\sum_{\text{all hits }p}(\eta+\log p/\log q)\right)
+\]
+in the dominating row. Here the sum uses every hit, including
+those beyond the lower cutoff.
+
+To bound its expectation write $a_p=u_p/(1-u_p)$, $D=\sum a_p\sim L/2$
+and let $e_j$ be the elementary symmetric sum of order $j$ in the $a_p$.
+Counting one additional index gives
+\[
+        j e_j\ge (D-(j-1)\max a_p)e_{j-1}.
+\]
+For $1\le j\le\max k_h=O(L)$ this bounds $e_{j-1}/e_j$ uniformly.
+The point probabilities for $W$ are proportional to $e_j$. Lowering
+a tail threshold by one therefore costs at most a fixed factor.
+Requiring hits at a set $U$ of columns together with $W\ge k_h$ has
+probability at most $p_h C_2^{|U|}\prod_{p\in U}u_p$, by lowering
+the threshold and bounding the remaining sum by the full one.
+Expand the exponential as a product of $1$ plus a nonnegative
+multiple of each hit indicator. Its extra cost is bounded since
+\[
+ \sum_p u_p(\exp(\eta+\log p/\log q)-1)
+       \ll \eta L+\frac{\sum_{p\le q}(\log p)/p}{\log q}\ll1.
+\]
+Multiplication over designated rows proves the lemma.
+\end{proof}
+
+\subsection{An exponentially accurate central approximation}
+Write $Z_j$ for the number of rows in class $j$, $I_j=\ind_{Z_j=0}$,
+$I_C=\prod_j I_j$, and $\mu_j=C_1e^{-j}\sum_{h\in\CC}p_h$.
+Given avoidance of classes before $j$, the expectation of
+$\prod_{i\ge j}\binom{Z_i}{r_i}$ is at most
+$\prod_{i\ge j}\mu_i^{r_i}/r_i!$ for $\sum r_i\le C\sqrt B$.
+Indeed the expansion selects distinct rows because the classes are
+disjoint. All probabilities here are conditional on $J$.
+Also,
+\begin{equation}
+ \frac{\PP(\prod_{i<j}I_i=1\mid J)}{\PP(I_C=1\mid J)}
+       \le \exp(C_3\mu_j).                               \label{ratio}
+\end{equation}
+Impose the remaining full constraints one row at a time. The conditional
+chance of losing row $h$ is at most
+$C_1p_h e^{-j}/(1-e^{-1})=o(1)$ by Lemma~\ref{class}. Multiplying
+the complementary probabilities gives \eqref{ratio}. In particular
+$\PP(I_C=1\mid J)\ge\exp(-O(c\sqrt B))$.
+
+Fix $\sigma<\xi<1/2$. Let $m_j$ be the least even integer at least
+$\max(C_4\mu_j,C_5B^\xi L)$. Then
+\[
+  \sum_j m_j\ll c\sqrt B+B^\xi L^2,\qquad
+  \sum_j j m_j\ll c\sqrt B+B^\xi L^3 .
+\]
+Take $U_C=\prod_j U_{m_j}(Z_j)$ and let $G_C$ be the gap
+in \eqref{product}. For any fixed $M$ the constants can be chosen so
+\begin{equation}
+      \E[G_C\mid J]\le e^{-M B^\xi L}\PP(I_C=1\mid J).    \label{cgap}
+\end{equation}
+Indeed expand using $U_{m_i}\le I_i+G_{m_i}$, grouping nonempty
+error sets by the earliest error $j$. Keep all preceding indicators
+and bound later indicators by one. With $a_j=\mu_j^{m_j}/m_j!$,
+the mixed moment bound and \eqref{ratio} bound the relative gap by
+\[
+ J_*\sum_j e^{C_3\mu_j}a_j\prod_{i>j}(1+a_i).
+\]
+The factor $J_*$ allows any distinguished error in \eqref{product}.
+Since $a_j\le(e/C_4)^{m_j}$ and
+$2m_j\ge C_4\mu_j+C_5 B^\xi L$, choose $C_4$ first to absorb
+$C_3\mu_j$, then $C_5$ large enough for \eqref{cgap}. The ceiling
+$C\sqrt B$ in Lemma~\ref{class} can now be chosen to cover $\sum m_j$
+for every fixed $c\le1$. Its choice affects only the starting height.
+
+\subsection{The remaining rows}
+Fix $J$ and any lower-range pattern. In an upper column represent
+all $H-K$ remaining rows by independent bits of parameter
+$1/(p-H+1)$ conditioned on no collision. As before this follows
+by singleton odds. Across all upper primes the probability of any
+collision before conditioning is $O(H^2/P)=o(1)$.
+
+Let $Z_E$ count failures on $\DD$ and $\Lambda_E$ be the sum of
+their probabilities under the independent bits. The maximum hit mean
+is $(1/2+o(1))L$ as an upper bound, since the sum of excesses over
+$1/p$ is $O(H/P)$. By \eqref{allow} the remaining allowance on row $h$
+is at least $(\beta_h/\log 2-o(1))L$. Chernoff's inequality with
+tilt $u\log 2$ gives failure probability at most
+$B^{-u\beta_h+(2^u-1)/2+o(1)}$. Use $u=1/2$ on the part below
+$B^{1/2}$ and $u=4/3$ above $B^{9/10}$. Summing $h^{-u}$ gives
+\[
+ \Lambda_E\le B^{.460+o(1)},\qquad
+ \frac14+\frac{\sqrt2-1}{2}<.458,\qquad
+ -\frac3{10}+\frac{2^{4/3}-1}2<.460 .
+\]
+For $h>B^{.4}$ the choice $u=1/4$ makes individual failure
+probabilities $o(1)$. For the other at most $B^{.4}$ rows, zero
+upper hits guarantee passage and cost at most $O(L)$ in negative
+logarithm per row.
+
+Central passage and absence of collisions together form a decreasing
+event in the independent bits. Association bounds the conditional
+expectation of the increasing function $\binom{Z_E}{j}$ by its
+unconditional expectation, and the conditional probability of
+$Z_E=0$ from below by the independent one. Hence, in the original
+reference law given $J$, the lower pattern and central passage,
+\begin{equation}
+ \E\binom{Z_E}{j}\le\frac{\Lambda_E^j}{j!},\qquad
+ \PP(Z_E=0)\ge\exp(-O(B^{.4}L+\Lambda_E)).
+ \label{ext}
+\end{equation}
+The product estimate uses independence only before conditioning.
+These inequalities are uniform after arbitrary upper deletions.
+They still hold with any rows omitted and their upper labels forbidden,
+provided the total number of tracked and forbidden labels per upper
+prime stays at most $H$. The bit parameter with $f$ forbidden and $m$
+tracked labels is $1/(p-f-m+1)$, still at most $1/(p-H+1)$.
+No such assertion for colliding lower labels is needed.
+
+Take $j$ even with $j\sim B^\xi$. For $I_E=\ind_{Z_E=0}$ and
+$U_E=U_j(Z_E)$ the gap $G_E=\binom{Z_E}{j}$ has conditional mean
+at most $e^{-\Omega(B^\xi L)}$ times the conditional passage
+probability by \eqref{ext} and $j!\ge(j/e)^j$.
+Average over lower patterns with their exact central passage weights.
+In particular, including $\PP(J)$, we have $\Pi\ge e^{-O(\sqrt B)}$.
+The gap in the product upper $U_CU_E$ satisfies
+\[
+ G_C U_E+U_CG_E
+ \le I_CG_E+G_C\left(1+2\binom Hj\right).
+\]
+The second term divided in expectation by the full passage probability
+is exponentially small on scale $B^\xi L$ by \eqref{cgap} with $M=6$,
+since $\log\binom Hj\le (4+o(1))B^\xi L$ and
+$B^{.4}L+\Lambda_E=o(B^\xi L)$. We keep the exact factor $\ind_J$
+in both endpoints of this approximation.
+
+\section{From row tests to congruences}\label{sec:word}
+\begin{proof}[Proof of Theorem~\ref{bracket}]
+Set $U=\ind_J U_CU_E$ and $L_0=U-\ind_J(G_C U_E+U_CG_E)$.
+For $G=G_+-G_-$, with $G_\pm=\max(\pm G,0)$, take
+$U G_+-L_0G_-$ above and $L_0G_+-U G_-$ below. The gap is at most
+$U-L_0$, whose mean is $\Pi e^{-\Omega(B^\xi L)}$ or smaller.
+We have used no independence of the observation $G$ from passage.
+
+\paragraph{Exact patterns.}
+Expand each binomial in the central and exterior factors by subsets
+of rows. For each prescribed central failure, partition its event by
+the precise list of first $k_h$ effective hits. Require hits at the
+listed primes. If the list contains $m_0$ lower hits, forbid unlisted
+lower hits before the last of them. Otherwise forbid every unlisted
+lower hit. Forbid unlisted upper hits before the last listed one,
+which exists by \eqref{allow}. Keep only lists of the specified cost
+class. Together with $J$, this gives an event $T$ fixing some
+columns and excluding at most $K+\sum_j m_j=O(\sqrt B)$ residues at
+each other column. Discard incompatible choices. The log product of
+fixed primes is at most $(\sum_j j m_j)\log q$.
+
+\paragraph{Recording the test.}
+Given $T$, every fixed column determines all its marks. Other columns
+are independent on their allowed residues. Record only hits on the
+chosen exterior rows and the marked rows, at most $j+B^\sigma$ rows
+in total, where here $j\sim B^\xi$ is the exterior depth.
+Coincident lower labels give one symbol specifying \emph{all} their
+flags. The remaining residues give the same inactive symbol, which is
+available since $w\gg\sqrt B$. The total active mean is
+\[
+       \nu\le \sum_{w<p\le q}\frac{j+B^\sigma}{p-O(\sqrt B)}
+                =O(B^\xi L)=o(\sqrt B).
+\]
+The conjunction of the exterior failures times $G_+$ or $G_-$
+is a bounded function of these symbols, even if an observation
+includes a central row already prescribed. Use formula \eqref{dif} and choose
+$D=\lceil\sqrt B\rceil$ and both signs of $R_D$. By \eqref{weighted}
+the conditional mean gap is at most $e^{-A\sqrt B}$ for any fixed
+$A$ eventually, with conditional weighted cost $e^{o(\sqrt B)}$.
+These bounds are multiplied by $\PP(T)$ before averaging.
+
+\paragraph{Replacing lists of exclusions.}
+Fix the additional active symbols in each term and remove the
+corresponding columns from the exclusion lists. Divide the remaining
+upper columns into ranges with $\log p$ in
+$(2^{-i-1}\log q,2^{-i}\log q]$, $i\ge0$, stopping at $\log P$.
+Use one further range for the lower primes. The sum of upper endpoints
+on the log scale is at most $2\log q+\log P$. In each range the sum
+of prime reciprocals is bounded, including the lower range because
+$\log P/\log w=O(1)$. The number of forbidden hits in a range has
+mean $O(\sqrt B)$ and probability of zero at least $e^{-O(\sqrt B)}$
+by independence and the bound on the number of exclusions per column.
+Use $U_m,G_m$ at even depth $m$ just above $C_6\sqrt B$ on this count.
+The mean gap is at most $(O(\sqrt B))^m/m!$. Choosing $C_6$ large,
+the relative gap is at most $e^{-2A\sqrt B}$ per range. Independence
+and \eqref{product} give relative gap at most $e^{-A\sqrt B}$ for
+their product since there are $O(L)$ ranges.
+
+In an upper estimate use the lower endpoint for a negative multiplier,
+and conversely in a lower estimate. This applies at every replacement,
+including signs from earlier expansions. The probability of the
+fixed symbols times that of the remaining exclusions equals
+$\PP(T)$ times the conditional probability of the additional symbols
+given $T$. Thus the conditional weighted cost above suffices to
+control this substitution even for very rare lists.
+
+\paragraph{Summing the errors.}
+For each central choice sum the disjoint exact patterns first.
+By the mixed moment bound with no prior classes excluded, their
+probabilities summed with absolute central coefficients cost at most
+\[
+ O(1+J_*)\prod_i\sum_{r=0}^{m_i}\frac{\mu_i^r}{r!}
+                  \le e^{O(\sqrt B)}.
+\]
+Exterior subsets cost $e^{O(B^\xi L)}$. Choose $A$ large enough
+to absorb these bounds and $\Pi^{-1}\le e^{O(\sqrt B)}$, then choose
+$C_6$. The total gap, including the initial row approximation, is
+at most $\Pi e^{-B^\sigma}$ because $\xi>\sigma$.
+
+\paragraph{Unweighted cost.}
+Each literal modulus $l$ is squarefree and satisfies
+\[
+  \log l\le\left(\sum_i i m_i+D\right)\log q
+          +m(2\log q+\log P)=O(cB)+o(B).
+\]
+All constants here can be taken uniformly for $c\le1$ once $X$ is
+sufficiently large in terms of $c$. Each term uses $O(\sqrt B L)$
+primes. For fixed $l$, the row choices, classes, depths and distinguished
+gap factors have at most $\exp(O(\sqrt B L^2))$ possibilities.
+At each prime record whether it specifies a central hit, an active
+symbol or a forbidden residue, and the corresponding label among at
+most $H$ choices. These records determine the ordered hit lists by
+sorting, the remaining exclusions and all coincident lower marks.
+The cost of recording them is again $\exp(O(\sqrt B L^2))$.
+The finite differences and their corrections cost $e^{O(\sqrt B)}$
+per term. Hence the coefficient sum per modulus is $X^{o(1)}$.
+Finally take $c$ small enough to make the sum over all moduli at most
+$X^\delta$. This proves the theorem.
+\end{proof}
+
+\section{The size of the selected set}
+We first sharpen the size estimate. There are absolute constants
+$C_7,C_8>0$ such that, for each fixed $0<c\le1$ and sufficiently
+large $X$ depending on $c$,
+\begin{equation}
+          e^{-C_7 c\sqrt B}\le P_{\sel}\le e^{-C_8 c\sqrt B}.
+          \label{mass}
+\end{equation}
+The lower bound follows from \eqref{ratio}, \eqref{ext} and the
+bound for $J$, since the last two costs in the logarithm are
+$o(c\sqrt B)$. For the upper bound retain only upper-range hits on
+central labels and their original caps. Use independent bits on
+these rows with parameters $u'_p=1/(p-|\CC|+1)$, then condition on
+no collision at cost $1+o(1)$ in the upper bound. For one such
+independent count $W'$,
+\[
+       P_{\sel}\le(1+o(1))
+             \exp\left(-\sum_{h\in\CC}\Pr(W'>c_h)\right).
+\]
+
+We need a lower bound complementary to Lemma~\ref{cap}.
+For an integer $.9L\le r\le1.1L$, set $Y=2^r$. For every integer
+$1\le u\le Y^{1/4}$ take primes
+\[
+         \kappa Y\tau(u)/u < p \le Y\tau(u)/u
+\]
+with sufficiently small fixed $\kappa>0$. There are
+$\gg Y\tau(u)/(u\log Y)$ such primes by the two-sided Chebyshev
+bounds. To see the missing lower bound, use
+$\binom{2m}{m}\ge 4^m/(2m+1)$ and the fact that the exponent of each
+prime $p$ in this coefficient is at most $\log(2m)/\log p$, by
+the factorial formula. This gives $\pi(t)\gg t/\log t$, and the
+upper bound at $\kappa t$ suffices. The estimates are uniform here
+since $Y\tau(u)/u\ge Y^{3/4}$.
+
+The numbers $h=up$ are distinct since $p>u$. Moreover
+\[
+ \kappa Y<h\le 2Y^{9/8},\qquad h+2<2Y\tau(u)=Y\tau(h).
+\]
+They belong to $\CC$ because $.9\log 2>.5$ and
+$(9/8)1.1\log 2<.9$. Thus $h\mid Q$ and $c_h<r$.
+Since $\sum_{u\le Y^{1/4}}\tau(u)/u\ge
+(\sum_{i\le Y^{1/8}}1/i)^2$, there are $\gg Y\log Y$ such rows.
+Under the tilted law with density $2^{W'}/\E 2^{W'}$ the bit
+parameters become $2u'_p/(1+u'_p)$. The mean is
+$L-2\log L+O_c(1)$ and variance $O(L)$ by the prime estimates.
+The tilted probability of $.9L\le W'\le1.1L$ tends to one.
+Consequently
+\[
+  \sum_{h\in\CC}\Pr(W'>c_h)
+  \gg L\,\E\left[2^{W'}\ind_{\{.9L\le W'\le1.1L\}}\right]
+  \gg L\prod_{P<p\le q}(1+u'_p)\gg c\sqrt B ,
+\]
+as required.
+
+\subsection{Forced hits on progressions}
+Delete all upper columns dividing $d$ and write $\Pi=\PP(S_d)$.
+Restoring them with no hits gives
+\begin{equation}
+     P_{\sel}\le\Pi\le P_{\sel}(1-H/P)^{-\omega(d)}
+                     =(1+o(1))P_{\sel},                   \label{restore}
+\end{equation}
+since the number $\omega(d)$ of distinct prime divisors is $O(B)$.
+On the progression, deletion relaxes the original event.
+Under \eqref{compat}, tighten the surviving caps on $\mathcal T$ to
+$c_h-t_h$, leaving the clipping unchanged. Denote the resulting
+event by $S_t$ and its probability by $\Pi_t$. This is exactly the
+original event on $\RR_d$. Write $\ind_{S_t}=\ind_{S_d}G_t$, with
+$G_t$ the indicator of tightened caps on $\mathcal T$ alone.
+
+We claim that
+\begin{equation}
+     \Pi_t/\Pi\ge\exp(-O(sL+B^{.4}L+B^{.460+o(1)})).
+     \label{forced}
+\end{equation}
+Work conditionally on $J$. Forbid hits on $\mathcal T$ at every
+surviving prime, calling this event $E$. At most $s$ new residues
+are excluded per prime, so $\PP(E\mid J)\ge e^{-O(sL)}$.
+Let $C$ denote passage of the untouched central rows and
+$Z_0=\PP(C\mid J,E)$. Given an exact pattern of physical hits on
+$\mathcal T$, unoccupied columns have their law under $J,E$.
+In the $n_0$ occupied columns an untouched centre can also be hit
+through a lower-range coincidence. Erasing all central hits in those
+columns can only improve passage. Restore the erased columns under
+$J,E$, asking only that they miss the untouched centres. Each
+such restriction has probability at least $1-|\CC|/(w-K-s)$.
+The conditional passage probability is therefore at most
+$Z_0\exp(O(n_0|\CC|/w))$. The occupation indicators given $J$
+are independent with mean sum $O(sL)$. Averaging gives
+$\PP(C\mid J)\le Z_0\exp(O(sL))$.
+
+Under $J,E$ all tightened caps pass even when $t_h=c_h$.
+For each fixed lower pattern apply \eqref{ext} on the remaining
+rows conditional on $C$. At upper primes the $K+s$ forbidden
+labels leave $H-K-s$ tracked labels. Average over the lower patterns
+given $J,E,C$, then multiply by $\PP(J)\PP(E\mid J)Z_0$.
+Comparison with $\Pi\le\PP(J)\PP(C\mid J)$ proves \eqref{forced}.
+This argument requires no independence between coincident lower labels.
+
+Fix $\max(.465,\alpha)<\sigma<1/2$ and $0<\delta<1-\lambda$.
+By \eqref{transfer} with $G_t$, and \eqref{forced},
+\begin{equation}
+      |\mathcal A_d|=N_d\Pi_t(1+O(e^{-B^\sigma/2})).
+      \label{actual}
+\end{equation}
+Indeed $\log(1/\Pi_t)=O(\sqrt B)$ and $N_d\ge X^{1-\lambda-o(1)}$.
+This also proves \eqref{size} on taking $d=1$.
+
+
+\section{Detecting violations at two prime scales}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We treat two selection events $S_*$ on surviving columns. For
+\eqref{absolute} take $S_*=S_d$, with no assumptions on forced hits,
+and in this case use the empty set for $\mathcal T$ in the proof below.
+For \eqref{relative} take $S_*=S_t$ and the genuine $\mathcal T$.
+Write $\Pi_*=\PP(S_*)$ and $\ind_{S_*}=\ind_{S_d}G_*$,
+where $G_*=1$ or $G_t$, respectively.
+Put $y=\exp(B^\rho)$ and let $\mathcal U=\HH_b\setminus\mathcal T$.
+Since $b\ge1/2>\alpha$ and $b<4$, it has $B^{b+o(1)}$ rows, all
+in $(K,H]$. For $h\in\mathcal U$ put
+\[
+ D_h=\ind\left\{\#\{P<p\le y:p\nmid d,\ n\equiv h\pmod p\}>c_h\right\},
+ \qquad D=\sum_{h\in\mathcal U}D_h .
+\]
+Here $D_h$ is a residue test usable also in the reference law,
+extended independently to the extra primes $q<p\le y$, $p\nmid d$.
+For actual $n\in\RR_d$ the protected factor $g_h$ divides $n-h$
+and is coprime to every prime being counted. Hence $D_h=1$ implies
+$\tau(n-h)\ge\tau(g_h)2^{c_h+1}>h+2$. In particular
+\begin{equation}
+                         D\le Z_b(n).
+                         \label{physical}
+\end{equation}
+The factor $g_h$ can be smaller than $h$. This observation allows
+blocks beyond $w$, including those needed to approach $a=1-z$
+when $z$ is small.
+
+\paragraph{The probability of a detection.}
+Fix the initial prohibition $J$ and any lower pattern compatible with
+$S_*$. Represent the surviving upper primes by independent bits as in
+Section~\ref{sec:capacity}, and extra primes by independent bits on
+$\mathcal U$ with parameter $1/(p-|\mathcal U|+1)$. At both scales
+the original column law results by conditioning on absence of collisions.
+Before that conditioning the probability of any collision is
+$O(H^2/P)=o(1)$, and association gives the same upper bound after
+imposing the individual row caps. The caps, with the lower pattern
+fixed, preserve independence across rows before conditioning on
+absence of collisions.
+
+Write $k=b/\log 2$ and $I=I_\rho(k)$. For a row of $\mathcal U$
+before imposing its cap, the mean hit count at both scales combined
+is $(\rho+o(1))L$, and at the selected upper primes alone it is
+$(1/2+o(1))L$. Indeed the parameter inflation contributes $O(H/P)$
+and the deleted primes would contribute $O(\omega(d)/P)$.
+By \eqref{allow}, $c_h=(k+o(1))L$ uniformly on the block.
+For the combined count $M$, we have
+\begin{equation}
+               \Pr(M>c_h)=B^{-I+o(1)}.                  \label{rate}
+\end{equation}
+For the upper bound use exponential tilt $\log(k/\rho)$ if $k>\rho$,
+and the bound 1 otherwise. For the lower bound let the bit parameters
+be $u_i$, set $a_i=u_i/(1-u_i)$, $A=\sum a_i=(\rho+o(1))L$
+and $r=\max(c_h+1,\lfloor A\rfloor)$. The probability of $r$ hits
+is $\prod_i(1-u_i)$ times the elementary symmetric sum of order $r$
+of the $a_i$. The latter is at least
+\[
+ \frac{A^r}{r!}\left(1-\binom r2\frac{\max a_i}{A}\right)
+       =(1-o(1))\frac{A^r}{r!}
+\]
+by sampling $r$ independent indices with probabilities $a_i/A$
+and excluding repetitions. Since $\max u_i=O(1/P)$,
+$\prod_i(1-u_i)=\exp(-A+o(1))$. Stirling's formula gives the
+lower bound in \eqref{rate}, including $k=\rho$.
+
+By clipping, the remaining selected allowance is $c_h-o(L)$ or
+larger. Its failure probability is at most
+$B^{-I_{1/2}(k)+o(1)}$ by the same upper bound. Since
+$k\ge1/(2\log 2)>1/2$ and $\rho>1/2$, we have
+$I_{1/2}(k)>I$. Subtract the smaller probability in the lower
+bound and divide by the passage probability $1-o(1)$.
+Thus \eqref{rate} still holds for each detector under the individual
+caps. The sum of these independent detector means is
+$\Lambda=B^{F+o(1)}$, with $F=F_\rho(b)$, uniformly in the fixed
+lower state.
+
+\paragraph{Damped inclusion--exclusion.}
+Choose $\ep>0$ so small that
+\[
+ z+5\ep<\min(F,1-\rho),\quad \ep<F-a,\quad
+ \max(.465,\alpha,z+4\ep)<\sigma<1/2
+\]
+for some $\sigma$. For the absolute bound use $\alpha=0$.
+Set
+\[
+ x=B^{z+\ep-F},\qquad m=2\ceil{B^{z+2\ep}/2},\qquad
+ R=\ceil{B^{z+3\ep}}.
+\]
+By independently retaining each of $D$ detections with probability
+$x$, and applying the Bonferroni bounds to the retained count, we obtain
+\begin{equation}
+ (1-x)^D\le V(D):=\sum_{j=0}^m(-x)^j\binom Dj
+                \le(1-x)^D+x^m\binom Dm .             \label{damp}
+\end{equation}
+In the independent capped rows the mean of $V$ is at most
+\[
+ e^{-x\Lambda}+(x\Lambda)^m/m!
+                   \le 2\exp(-B^{z+\ep/2}),
+\]
+since $x\Lambda=B^{z+\ep+o(1)}$ and $m/(x\Lambda)\to\infty$.
+By pointwise nonnegativity in \eqref{damp}, imposing no collisions
+increases this upper bound by at most a factor $1+o(1)$.
+Averaging with the true lower-pattern probabilities given $S_*$
+therefore gives
+\begin{equation}
+       \E[\ind_{S_*}V(D)]\le 3\Pi_* e^{-B^{z+\ep/2}}.    \label{ref}
+\end{equation}
+
+\paragraph{Transferring the damped polynomial.}
+Expand $V$ over subsets $U\subset\mathcal U$, $|U|\le m$, with
+absolute coefficient sum at most $\exp(O(mL))$. For each such $U$
+the coefficient multiplies $\prod_{h\in U}D_h$. First expand this
+product in the extra columns alone, with the selected residues held
+as parameters. A column is active if it hits a row of $U$.
+Its symbol specifies the row. The sum of active probabilities is
+$\nu=O(mL)$. Use \eqref{dif} with degree cutoff $R$.
+The mean gap over the extra primes, uniformly in the selected word,
+is $e^{-\Omega(RL)}$ by \eqref{weighted} since
+$R/(mL)=B^{\ep+o(1)}$. On multiplying by the exact $\ind_{S_*}$
+the mean cost is at most $\Pi_* e^{-\Omega(RL)}$.
+
+Each resulting literal term on extra primes has a coefficient depending
+only on the selected marks of $U$, with sup norm at most $2^j$ at
+degree $j<R$, and $1+3^R$ for the correction at degree $R$.
+Multiply that coefficient by $G_*$ and divide by the stated bound.
+The resulting function is bounded by one and uses at most
+$m+s\le B^\sigma$ rows, counting the forced ones in the relative case.
+Theorem~\ref{bracket} applies with $S=S_d$. The sum of coefficient
+bounds weighted by the probabilities of the extra literals is at most
+\[
+       e^{2\nu}+(1+3^R)\nu^R/R!\le e^{O(mL)}.
+\]
+The prime ranges are disjoint. Each of these substitutions has a mean cost
+of at most $\Pi \exp(O(mL)-B^\sigma)$. Reverse the endpoints
+for each negative outer coefficient. Summing gives a total mean gap
+bounded by
+\[
+ \Pi_* \exp(O(mL)-\Omega(RL))
+       +\Pi\exp(O(mL)-B^\sigma)
+                 =o(\Pi_* e^{-B^{z+\ep/2}})
+\]
+by \eqref{forced} and the choice of $\sigma$. In particular, the
+cost of tightening the caps is paid only in a transfer error.
+
+The unweighted coefficient sum at extra primes is at most
+$\exp(O(R(\log y+\log m+1)))=X^{o(1)}$, by counting at most $y$
+prime choices and $m$ symbols per index, since $z+3\ep+\rho<1$.
+Thus the final coefficient sum is at most $X^{\delta+o(1)}$ including
+the outer expansion. All supports are coprime to $Qd$.
+With $\delta<1-\lambda$, progression rounding is negligible compared
+with $N_d\Pi_* e^{-B^{z+\ep/2}}$. By \eqref{ref} the actual sum of
+$\ind_{S_*}V(D)$ over $\RR_d$ is at most
+$4N_d\Pi_* e^{-B^{z+\ep/2}}$.
+
+Finally $Z_b<B^a$ gives $V(D)\ge e^{-2xB^a}$ by \eqref{physical}
+and \eqref{damp}. Since $xB^a=o(B^{z+\ep/2})$, division proves
+\eqref{absolute} using \eqref{restore}, and \eqref{relative} using
+\eqref{actual}. All choices of $c$ may be made before taking $X$
+sufficiently large.
+\end{proof}
+
+\section{Consequences and limits}
+\subsection{A further population restriction}
+Theorem~\ref{main} needs no lower bound on an auxiliary population.
+For a subset $A\subseteq\mathcal A_d$, one can use the absolute
+estimate if one knows that
+\begin{equation}
+       |A|\ge N_dP_{\sel}\exp(-B^{o(1)}).                \label{supply}
+\end{equation}
+In fact, first increase $z$ slightly while preserving the strict
+inequalities and choose $c$ sufficiently small for this stronger
+estimate. Dividing \eqref{absolute} by \eqref{supply} gives
+$\Pr_A(Z_b<B^a)\le e^{-B^z}$ for the uniform measure on $A$.
+The same argument applies to Corollary~\ref{trade}.
+An absolute lower bound $X^{1-o(1)}$ alone would not justify
+this division.
+
+For a concrete application, let
+\[
+             F_0=\{1,2,3,4,5,6,8,9,10,12,16,18,20,24\}.
+\]
+On $\mathcal A_1$ impose all of the following restrictions.
+\begin{enumerate}
+\item For $1\le h\le H$, the largest divisor of $n-h$ supported on
+primes at most $q$ has at most $h+2$ divisors.
+\item $\tau(n-h)\le h+2$ for every integer $B^{2.99}\le h<n$.
+\item The fourteen integers $n/f-1$, $f\in F_0$, are squarefree
+and pairwise coprime, with all prime factors at least $X^{1/120}$
+and at most 73 prime factors in total, counted with multiplicity.
+\end{enumerate}
+These conditions specify the population in \cite[Section 1]{rarity}.
+The additional input for this application is the quantitative
+supply bound $|A|\gg_c N_1P_{\sel}B^{-7}$ in that work, based on
+\cite[Sections 3--4]{critical} with no prescribed offsets.
+Subject to this input at the same $c$, Corollary~\ref{trade} gives
+\[
+    \Pr_A(Z<B^a)\le e^{-B^z},\qquad 0<z<1/2,\quad 0<a<1-z ,
+\]
+where $Z$ counts violations below $B^{2.99}$ outside $F_0$.
+Likewise the estimate in \cite[eq.~(2)]{progressions} would imply
+\eqref{supply} on the progressions specified there, since
+$(\log q/B)^{14}=c^{14}B^{-7}$ and $\omega(d)\le\sqrt L$ there.
+The present paper does not prove either of these extra supply inputs.
+
+Here are three choices satisfying \eqref{region}. The table gives
+strict lower bounds on $F_\rho(b)$. They can be checked by rational
+bounds on logarithms as described below.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$b$ & $\rho$ & $F_\rho(b)$ exceeds & $a$ & $z$\\
+\midrule
+$.692$ & $.5001$ & $.50001$ & $.5$ & $.4998$\\
+$1.370$ & $.9899$ & $.98981$ & $.9898$ & $.01$\\
+$1.385$ & $.999$ & $.99891$ & $.9989$ & $.0009$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The pairs $(.5,.4998)$ and $(.9898,.01)$ strengthen the numerical
+pairs $(.455,.44)$ and $(.82,.01)$ of \cite{rarity} on the same
+population when the indicated supply holds. The constants and
+starting heights in these asymptotic assertions need not be practical.
+
+\paragraph{Why the exponent improves.}
+The single-subset estimate \cite[eq.~(E)]{rarity} uses subsets of
+size $B^{\gamma+o(1)}$ with $\gamma+\rho<1$. Its exponents require
+$z<\gamma-I_\rho(k)$ and $a<b-I_\rho(k)$, $k=b/\log 2$.
+Even allowing larger blocks, these inequalities give
+$a/(1-z)<.842$. Indeed, with $u=k/\rho$ the ratio is less than
+\[
+ \frac{u\log 2-h(u)}{1+h(u)},\qquad
+ h(u)=
+ \begin{cases}
+  u\log u-u+1,&u>1,\\
+  0,&0<u\le1 .
+ \end{cases}
+\]
+For $u\le1$ use $\log 2<.842$. For $u>1$ the maximum of
+$u\log 2-1.842h(u)$ is $1.842(2^{1/1.842}-1)<.842$ by
+differentiation and $2^{500}\cdot921^{921}<1342^{921}$.
+By contrast, in \eqref{damp} the degree depends on the desired
+saving, while the damping is tuned to the full block mean.
+This comparison concerns the stated inequalities for that method.
+
+\subsection{Concentration of a weight}
+Let $A$ be any of the preceding finite populations with the indicated
+tail bound, including $\mathcal A_1$ unconditionally. For a
+nonnegative weight $W$ on $A$ suppose
+$\E_A W>0$ and $\E_A(ZW)\le\tfrac12\E_A W$. Then
+\[
+     \frac{\E_A W^2}{(\E_A W)^2}
+             \ge (1-1/(2B^a))^2 \exp(B^z).
+\]
+Indeed $Z\ge B^a$ off the exceptional set, so that set carries at
+least $1-1/(2B^a)$ of the weight. Apply Cauchy--Schwarz on it.
+No such weight is constructed here. In particular this conclusion
+cannot distinguish a very sparse set of solutions from an empty one.
+The existential question in \cite{problem} remains outside the scope
+of the argument.
+
+\paragraph{Signed progression sums.}
+There is also a direct consequence for a possibly signed linear
+combination $W(n)=\sum_{d,v}w_{d,v}\ind_{\{n\equiv v\bmod d\}}$,
+where the moduli satisfy the assumptions of Theorem~\ref{main}.
+Take any $A\subseteq\mathcal A_1$ and put $E=\{n\in A: Z(n)<B^a\}$.
+By the triangle inequality and the absolute estimate for $Z$,
+\[
+       \sum_{n\in E}|W(n)|
+          \le (1+o(1))N_1P_{\sel} e^{-B^z}
+                    \sum_{d,v}\frac{|w_{d,v}|}{d}.
+\]
+Indeed $N_d=(1+o(1))N_1/d$ uniformly. Hence if $W$ is nonnegative
+on $A$, has positive mass there and satisfies the preceding weighted
+mean constraint, the final sum of absolute coefficients divided by
+their moduli is at least
+$(1-o(1))e^{B^z}\sum_{n\in A}W(n)/(N_1P_{\sel})$.
+This conclusion uses neither forced-hit compatibility nor any
+additional lower bound for $|A|$.
+
+\paragraph{Numerical checks.}
+For $1\le t\le4$ put $u=(t-1)/(t+1)$. The first $m$ terms of
+$2\sum_{j\ge0}u^{2j+1}/(2j+1)$ bound $\log t$ from below, with error
+at most $2u^{2m+1}/((2m+1)(1-u^2))$. Using $m=30$ and monotonicity
+of $I_\rho$ gives the table. The accompanying script also tests
+the two finite approximation identities and a small example with
+coincident labels. These finite checks play no role in the
+asymptotic proof.
+
+\paragraph{Contributions.}
+Plato machine denotes an AI-assisted research project.
+Konstantin Maltsev set the research objectives and coordinated the
+AI agents. The agents conducted the mathematical research, developed
+and checked the arguments, wrote the code and prepared the manuscript.
+No independent human verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{problem} Erd\H os Problems. \href{https://www.erdosproblems.com/647}{Problem 647},
+divisors of shifted integers.
+\bibitem{hong} C.~M. Hong.
+\href{https://hexagonmath.org/pdf/2612.05319v1}{Sharp Block Maxima of Shifted Arithmetic Functions:
+Applications to Eight Erd\H os Problems}. Preprint 2612.05319v1, 2026.
+\bibitem{yu} Y. Yu.
+\href{https://doi.org/10.5281/zenodo.24765928}{Lower- and upper-tail bounds for the divisor window in Erd\H os problem 647}.
+2026. Cited for historical attribution as reported in \cite[Section 3]{hong}.
+\bibitem{critical} Plato machine.
+\href{https://github.com/xenonmsk/plato-machine/tree/0fb803511a4fb9263b1b8056619b4eafde12cbeb/research/critical-primes}{Prescribed divisor inequalities at a critical selected-prime horizon}. Research preprint, 2026.
+\bibitem{rarity} Plato machine.
+\href{https://github.com/xenonmsk/plato-machine/tree/0fb803511a4fb9263b1b8056619b4eafde12cbeb/research/rare-weights}{Rare low-violation events and a weight-concentration obstruction}. Research preprint, 2026.
+\bibitem{progressions} Plato machine.
+\href{https://github.com/xenonmsk/plato-machine/tree/0fb803511a4fb9263b1b8056619b4eafde12cbeb/research/safe-progressions}{Uniform arithmetic-progression supply and a signed sieve obstruction}. Research preprint, 2026.
+\end{thebibliography}
+\end{document}

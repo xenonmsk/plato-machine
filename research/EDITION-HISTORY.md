@@ -4,6 +4,14 @@
 
 This collection includes preprints, preliminary notes and supplements. The same theorem can occur in a preliminary note and in a later synthesis. The number of files does not count independent discoveries. The dates in the repository record public versions, not priority or independent peer review.
 
+## Three results with explicit limits · 30 December 2026
+
+* [A census of least periods](period-spectrum/) counts 31,144 distinct values in a family of three-body motions confined to a thin virial annulus. The catalogue gives a lower bound for all motions. None of these examples starts from rest.
+* [Lower tails for shifted divisor counts](marked-concentration/) bounds the fraction with few violations inside a set defined by simultaneous prime restrictions. The estimate allows exceptions in Erdős problem 647.
+* [Regular companions](regular-companions/) determines the rational points on twelve covers of three parameter curves. This leaves the unrestricted five-by-five square-sum question open.
+
+The first result has a separate catalogue and two ways to check the boundary cases. The second supplies a proof independent of the estimates under examination in *Rarity* and *Progressions*. The third concerns a different square condition from *Strong-fifth*. All earlier papers retain their PDF bytes. The new editions are available here and on the project website.
+
 ## Reading edition · 30 December
 
 [Collection before copyediting](https://github.com/xenonmsk/plato-machine/tree/072dd325ee52b686b24cedb7f7a96bf0de549381/research) · [Results by question](COMPARISONS.md)

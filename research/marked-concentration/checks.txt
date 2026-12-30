@@ -1,0 +1,8 @@
+b rho printed_bound a z | floor(10^10 F)
+.692 .5001 .50001 .5 .4998 | 5000982787
+1.370 .9899 .98981 .9898 .01 | 9898972351
+1.385 .999 .99891 .9989 .0009 | 9989999955
+Capacity range, exterior tilts, single-subset ceiling verified
+Damped polynomial checks 2090
+Signed marked checks 72 negative truncations 29
+Protected-factor checks 5040 detections 14
