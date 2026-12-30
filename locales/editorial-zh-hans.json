@@ -196,5 +196,13 @@
   "Uniform arithmetic-progression supply and exceptional violations": "算术级数的一致供给与例外违例",
   "The earlier critical-prime population remains nonempty in every safe high-prime arithmetic progression of bounded squarefree modulus. The true residual violation count remains exponentially unlikely to be very small in every such atom. A stronger absolute bound controls signed high-prime sieve weights.": "此前构造的临界素数集合在每个安全的、大素因子平方自由模数算术级数中仍非空。每个此类级数中，实际剩余违例数极少的事件仍具有指数小的概率。更强的绝对上界约束一类带符号高素数筛权。",
   "The 73-factor cohort is retained through X^0.016; an 81-factor cohort with the same late cutoff is retained through X^0.235. With adjusted parameters the supply holds for every fixed modulus exponent below one half. The absolute rarity bound holds for every fixed exponent below one, not a conditional lower bound.": "至多 73 个素因子的集合可保留到模数 X^0.016；具有同一尾部截断且至多 81 个素因子的集合可达 X^0.235。调整参数后，一致供给对任何固定小于 1/2 的模数指数成立。绝对稀有性上界对任意固定小于 1 的指数成立，并非条件下界。",
-  "Neither simultaneous primeness of the fourteen heads nor an integer with zero true residual violations is proved. The original problem is open.": "尚未证明十四个头项同时为素数，也未证明存在没有真实剩余违例的整数。原问题仍未解决。"
+  "Neither simultaneous primeness of the fourteen heads nor an integer with zero true residual violations is proved. The original problem is open.": "尚未证明十四个头项同时为素数，也未证明存在没有真实剩余违例的整数。原问题仍未解决。",
+  "Diophantine arrays · Equivalent formulation": "丢番图数组 · 等价表述",
+  "A cubic norm identity for five-by-five square-additive arrays": "五乘五平方加法数组的三次范数恒等式",
+  "The entire 25-square problem is equivalent to a cubic polynomial norm identity, five residual square conditions and a paid four-by-four core, including a possible zero corner. Reciprocal coordinates and finitely many affine systems exhaust the last completion variables for each admitted initial parameter choice. The initial rational parameter locus remains open.": "原 25 个平方数问题等价于三次多项式范数恒等式、五个剩余二次多项式取值为平方的条件以及一个已满足平方条件的四乘四子数组，包括零角。固定可接受初始参数后，互反坐标和有限个仿射线性系统穷尽最后的补全变量。初始有理参数是否存在仍是开放问题。",
+  "Cubic norm characterization": "三次范数刻画",
+  "An equivalent cubic norm identity": "等价的三次范数恒等式",
+  "The complete 25-square problem is equivalent to a polynomial identity of degrees 1, 3 and 2, five residual square evaluations, and a strict four-by-four core. The formulation covers ordinary arrays and the possible shared zero corner.": "完整的 25 个平方数问题等价于次数为 1、3、2 的多项式恒等式、剩余多项式的五个平方取值条件和严格的四乘四平方子数组。表述涵盖普通数组及共同零角情形。",
+  "After fixing admissible initial residual and new-column parameters, at most sixteen linear systems per branch choice determine the final affine variables, with a finite exact collision test. The equivalence does not assume the earlier restricted square-pencil construction.": "固定可接受的初始剩余多项式和新列参数后，每个分支选择最多十六个线性系统确定最终仿射变量，并可用有限精确检验排除标签重合。该等价性不依赖此前受限的平方铅笔构造。",
+  "The necessary initial rational parameters have not been found or excluded in general. No complete five-by-five square array is known from this result.": "所需的初始有理参数尚未在一般情形下找到或排除。此结果尚未构造出完整的五乘五平方数组。"
 }

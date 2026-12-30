@@ -121,5 +121,10 @@
     "date": "2026-12-30",
     "commit": "93e66bf486eba367ef9edf2dac95a0f70c9a29ec",
     "revision": "93e66bf486eba367ef9edf2dac95a0f70c9a29ec"
+  },
+  "reciprocal-grids/Grids": {
+    "date": "2026-12-30",
+    "commit": "3e8208c7689997775ad20eab0a54b105f6b7fa66",
+    "revision": "3e8208c7689997775ad20eab0a54b105f6b7fa66"
   }
 }

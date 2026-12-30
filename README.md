@@ -70,3 +70,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Reducible triangle-cover cores and independent-transversal obstructions](research/strong-palettes/Palettes.pdf): structural sufficient criteria of unbounded order, exact two-factor criterion for strong line-graph palettes, and actual coholder conflicts. [Proof and controls](research/strong-palettes/). The original problem remains open.
 
 * [Uniform arithmetic-progression supply and a signed sieve obstruction](research/safe-progressions/Progressions.pdf) strengthens the critical cohort and rare-event bound to safe high-prime progressions; the absolute signed norm bound extends farther. [Proof and controls](research/safe-progressions/). The original problem remains open.
+
+* [A cubic norm identity for five-by-five square-additive arrays](research/reciprocal-grids/Grids.pdf) gives an unrestricted equivalent formulation of the square-additive problem and an exact fixed-parameter affine test. [Proof and controls](research/reciprocal-grids/). The original problem remains open.
