@@ -74,3 +74,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [A cubic norm identity for five-by-five square-additive arrays](research/reciprocal-grids/Grids.pdf) gives an unrestricted equivalent formulation of the square-additive problem and an exact fixed-parameter affine test. [Proof and controls](research/reciprocal-grids/). The original problem remains open.
 
 * [Common bounded row weights and local integer moments in full no-three-in-line sets](research/row-moments/Moments.pdf) establishes exact common bounded row weights and local polynomial moments on hypothetical full no-three-in-line grids. [Proof and controls](research/row-moments/). Green problem 72 remains open.
+
+* [Infinitely many locally square completions with irrational additional rows](research/local-grid-obstruction/Local.pdf) strengthens the cubic norm chart by showing infinite genuine residual parameters and a finite-place local-global obstruction. [Proof and controls](research/local-grid-obstruction/). The original problem remains open.

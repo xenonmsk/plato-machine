@@ -49,6 +49,10 @@
       [
         "Cubic norm characterization",
         "https://github.com/xenonmsk/plato-machine/blob/3e8208c7689997775ad20eab0a54b105f6b7fa66/research/reciprocal-grids/Grids.pdf"
+      ],
+      [
+        "Finite-place obstruction",
+        "https://github.com/xenonmsk/plato-machine/blob/3cb2b12834fc06e6529c509b6caf91eb76d1fe79/research/local-grid-obstruction/Local.pdf"
       ]
     ],
     "statement": {

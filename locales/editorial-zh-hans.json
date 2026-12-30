@@ -212,5 +212,13 @@
   "Common row weights and local integer moments": "共同的行权重与精确局部整数矩",
   "A hypothetical full ordinary grid gives a common matrix of bounded signed weights with independent unit pivots. A simultaneous bank of prime directions yields exact polynomial moments on every actual scaled residue cell.": "假设存在普通极大网格集合，可得到一个具有独立单位主元的共同有界符号权矩阵。同步的素数方向条件给出每个实际缩放剩余类单元中的精确多项式矩。",
   "The matrix has pivots on at least 8 percent of retained rows, with growing global and local moment degrees. The same weights yield actual incidence and selector inequalities, not full polynomial evaluation at the medium prime.": "矩阵在至少百分之八的保留行上具有主元，全局和局部矩次数均增长。同一组权重给出实际关联与分离多项式约束，但并非中等素数模下的完整多项式求值条件。",
-  "Neither parity of the original eventual upper-bound question is decided. A configuration that attains the full size would need to violate the new constraints or meet them; no global contradiction has been proved.": "原问题的偶数和奇数分支均未解决。目前尚未证明极大集合必然违反新约束。"
+  "Neither parity of the original eventual upper-bound question is decided. A configuration that attains the full size would need to violate the new constraints or meet them; no global contradiction has been proved.": "原问题的偶数和奇数分支均未解决。目前尚未证明极大集合必然违反新约束。",
+  "Diophantine arrays · Local-global obstruction": "丢番图数组 · 局部整体障碍",
+  "Infinitely many locally square completions with irrational additional rows": "具有无理附加行的无穷多局部平方补全",
+  "On a strict four-by-five frame with positive Jacobian rank, infinitely many rational residuals share three exact rational rows and admit every individual square cell over any prescribed finite set of local fields. The remaining monic quadratic is nevertheless irreducible over the rationals for infinitely many of them. The original 25-square problem remains open.": "对雅可比簇秩为正的严格四乘五数组，存在无穷多个有理剩余参数，保留三条精确有理行，并在任意预先指定的有限局部域集合中使每个单元为平方。然而，对其中无穷多个参数，剩余首一二次多项式在有理数域上不可约。原 25 个平方数问题仍未解决。",
+  "Finite-place obstruction": "有限局部域检验障碍",
+  "Finite local tests cannot force rational completion": "有限局部检验不能保证有理补全",
+  "Using the cubic norm characterization and a genus-two Jacobian of positive rank, the initial residual conditions and three rational rows are realized exactly. Infinitely many such residuals allow all 25 cell squares at the real place and any prescribed finite collection of primes, but the two additional row labels are irrational.": "利用三次范数刻画及正秩的亏格二雅可比簇，可精确实现初始剩余条件和三条有理行。无穷多此类参数在实数域及任意预先指定的有限素数局部域中使所有25个单元为平方，但两条附加行的标签均为无理数。",
+  "The positive-rank hypothesis was independently certified on all 519 audited strict four-by-five configurations. A separate construction varies a fifth column while keeping three rational rows. Neither construction is an original rational 25-square array.": "已独立验证全部519个经审核的严格四乘五配置具有正秩。另一个构造保持三条有理行而改变第五列。这两个构造均未给出原始有理五乘五平方数组。",
+  "An exact rational fourth-row completion or an unrestricted exclusion remains open. Passing arbitrarily many finite local tests is insufficient.": "第四行的精确有理补全或无条件排除仍未解决。通过任意多有限局部检验并不足够。"
 }

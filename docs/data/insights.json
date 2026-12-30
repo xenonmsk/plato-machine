@@ -163,5 +163,16 @@
     "scope": "The matrix has pivots on at least 8 percent of retained rows, with growing global and local moment degrees. The same weights yield actual incidence and selector inequalities, not full polynomial evaluation at the medium prime.",
     "gap": "Neither parity of the original eventual upper-bound question is decided. A configuration that attains the full size would need to violate the new constraints or meet them; no global contradiction has been proved.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/23feeb2afed2ee8794dee538e8a6ef02669f1be3/research/row-moments/Moments.pdf"
+  },
+  {
+    "id": "square-grid-local-obstruction",
+    "problem": "mse-3099983",
+    "title": "Finite local tests cannot force rational completion",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "Using the cubic norm characterization and a genus-two Jacobian of positive rank, the initial residual conditions and three rational rows are realized exactly. Infinitely many such residuals allow all 25 cell squares at the real place and any prescribed finite collection of primes, but the two additional row labels are irrational.",
+    "scope": "The positive-rank hypothesis was independently certified on all 519 audited strict four-by-five configurations. A separate construction varies a fifth column while keeping three rational rows. Neither construction is an original rational 25-square array.",
+    "gap": "An exact rational fourth-row completion or an unrestricted exclusion remains open. Passing arbitrarily many finite local tests is insufficient.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/3cb2b12834fc06e6529c509b6caf91eb76d1fe79/research/local-grid-obstruction/Local.pdf"
   }
 ]
