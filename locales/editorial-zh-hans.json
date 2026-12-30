@@ -184,5 +184,9 @@
   "Erdős #647 · Arithmetic rarity": "埃尔德什第 647 题 · 算术稀有事件",
   "Rare low-violation events and a weight-concentration obstruction": "低违例稀有事件与权重集中障碍",
   "On the same critical arithmetic cohort, true low-violation events have exponentially small probability. Any nonnegative weight satisfying the two actual moment comparisons must have exponentially large normalized second moment. This rules out regular weights, not exceptional candidates or the existence of solutions.": "在同一临界算术族中，实际违例数很小的事件具有指数小的概率。满足实际两个矩估计的任何非负权重都必须具有指数大的归一化二阶矩。这排除了正则权重，但不排除例外候选或解的存在。",
-  "Rare arithmetic events": "算术稀有事件"
+  "Rare arithmetic events": "算术稀有事件",
+  "Erdős #151 · Structural criteria": "埃尔德什第 151 题 · 结构判据",
+  "Reducible triangle-cover cores and independent-transversal obstructions": "可约三角形覆盖核心与独立横截集障碍",
+  "New sufficient classes of arbitrary finite order arise from an iterative core-deletion rule, line graphs of triangle-free subcubic sources with a directed selection, and actual maximal-triangle holder conflicts. In cubic sources the strong-palette criterion is equivalent to existence of a two-factor. No strong palette does not imply no clique-hitting subgraph. The unrestricted problem remains open.": "迭代核心顶点删除规则、无三角形次立方图的线图有向选择，以及实际极大三角形持有者冲突，给出任意有限阶的新充分条件。三正则源图的强着色条件等价于存在二因子。不存在强着色并不意味着不存在与所有极大团相交的子图。一般问题仍未解决。",
+  "Structural core theorem": "结构核心定理"
 }

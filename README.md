@@ -66,3 +66,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Square-pencil compactification and denominator bounds](research/square-pencils/Pencils.pdf): four projective rays, denominator bounds and exact Lagrange-family exclusions for a sufficient square-polynomial construction. The unrestricted original remains open. [Proof and controls](research/square-pencils/).
 
 * [Rare low-violation events and a weight-concentration obstruction](research/rare-weights/Rarity.pdf) strengthens the moment criterion with actual arithmetic lower-tail estimates at the critical selected-prime scale. [Proof and controls](research/rare-weights/). The original problem remains open.
+
+* [Reducible triangle-cover cores and independent-transversal obstructions](research/strong-palettes/Palettes.pdf): structural sufficient criteria of unbounded order, exact two-factor criterion for strong line-graph palettes, and actual coholder conflicts. [Proof and controls](research/strong-palettes/). The original problem remains open.

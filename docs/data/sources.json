@@ -84,6 +84,10 @@
       [
         "Triangle-cover theorem",
         "https://github.com/xenonmsk/plato-machine/blob/d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78/research/triangle-transversals/Transversals.pdf"
+      ],
+      [
+        "Structural core theorem",
+        "https://github.com/xenonmsk/plato-machine/blob/599af231a4f51fc232436cabebae67c4d2e1cdae/research/strong-palettes/Palettes.pdf"
       ]
     ],
     "statement": {

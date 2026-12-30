@@ -111,5 +111,10 @@
     "date": "2026-12-30",
     "commit": "18efb1253e5ddd1b246402459393518d14519b18",
     "revision": "0bbf04c6224606f0da9dc1f3801b6743197d2528"
+  },
+  "strong-palettes/Palettes": {
+    "date": "2026-12-30",
+    "commit": "599af231a4f51fc232436cabebae67c4d2e1cdae",
+    "revision": "599af231a4f51fc232436cabebae67c4d2e1cdae"
   }
 }
