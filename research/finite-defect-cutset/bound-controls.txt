@@ -1,0 +1,1 @@
+{'fixed-bound-big-integer-controls': 1985, 'adaptive-bound-big-integer-controls': 1985, 'large-orphan31-bound-controls': 1708, '31-orphan-candidates': {1365: 3, 205345: 5, 8808093: 3, 140251317: 3, 6015928201: 43, 904353435261: 3, 617673396283945: 5}, 'gcd-Dirichlet': [1, 1]}
