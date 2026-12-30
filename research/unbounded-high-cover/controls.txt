@@ -1,0 +1,18 @@
+all unlabeled trianglefree neighborhood counts: [1, 2, 3, 7, 14, 38, 107]
+{
+  "assignment_checks": 12972,
+  "bikov_colored_neighborhoods": 28735,
+  "covers": 2682,
+  "fibre_bank_queries": 42954,
+  "host": 1319,
+  "independent_exact_formulas": 10733,
+  "independent_high_bank": 5110,
+  "matching_deletion": 3628,
+  "monotone_unique_pairs": 9696,
+  "multi_fibre": 114,
+  "odd_block_signed": 300,
+  "physical_direct_adverses": 5,
+  "pseudoforest_signed": 1500,
+  "sat_word": 11946,
+  "trace_bank": 79003
+}
