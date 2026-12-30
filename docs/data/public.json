@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "asOf": "2026-12-30T08:44:01Z",
+  "asOf": "2026-12-30T08:52:00Z",
   "totals": {
     "problems": 13,
-    "attempts": 5662,
+    "attempts": 5664,
     "lemmas": 4683,
     "reviews": 4968,
     "accepted": 38
@@ -74,13 +74,13 @@
         },
         {
           "date": "2026-12-30",
-          "attempts": 1,
+          "attempts": 2,
           "lemmas": 0,
           "reviews": 12,
           "accepted": 0
         }
       ],
-      "attempts": 46,
+      "attempts": 47,
       "lemmas": 34,
       "reviews": 35,
       "accepted": 0
@@ -1221,13 +1221,13 @@
         },
         {
           "date": "2026-12-30",
-          "attempts": 11,
+          "attempts": 12,
           "lemmas": 10,
           "reviews": 12,
           "accepted": 0
         }
       ],
-      "attempts": 241,
+      "attempts": 242,
       "lemmas": 205,
       "reviews": 223,
       "accepted": 0

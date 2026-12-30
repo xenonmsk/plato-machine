@@ -11,7 +11,7 @@
   "map4": "The two tips approach excluded shapes where two vertices coincide in the shape plane. The marker traces initial conditions. To see a trajectory in physical time, open the orbit atlas.",
   "view": "Labels 1–3 follow the bodies at a common physical time. The pale curves show their paths. The short fading trails show their recent motion. Positions between numerical samples are interpolated. T is the period for G = 1 and energy −1. The replay cannot certify periodicity.",
   "strip": "Each mark records an alignment. Its label identifies the middle body. The blue line marks event i and the grey line its reflection, event 465 − i. The horizontal axis measures event number. Time intervals may differ.",
-  "mse-3099983": "Each entry is the square root of a row and column sum. The two bands intersect at the one sum strictly between consecutive squares. The other 24 sums are squares.",
+  "mse-3099983": "The two bands pick a row and a column. Their intersection marks the only failure among 25 sums. To reproduce the table, take the third column from the entry 41535² in the first row. This fixes a typographical error in the original heading.",
   "a269304": "Horizontal position gives the value. Each path has its own vertical step size. The common endpoint 421 occurs at different indices.",
   "a262922": "The horizontal axis gives the index, the vertical axis the value. Both graphs use the same scale. The upper graph is a comparison outside the stated range.",
   "green-72": "Each line joins a pair of chosen points. A third blue point on that line would violate the condition. The test covers all triples in this one configuration.",

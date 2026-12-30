@@ -191,12 +191,17 @@ import runpy
 plate=runpy.run_path(str(root.parent/'figures.py'))['plate']
 insights={x["problem"]:x for x in json.loads((root/'data/insights.json').read_text())} if (root/'data/insights.json').is_file() else {}
 bibliography=json.loads((root/'data/sources.json').read_text())
+method_labels={'analytic': 'Analytic argument', 'conditional': 'Conditional result', 'interval': 'Interval computation', 'exact': 'Computer-assisted argument'}
 def dated_statement(key):
     r=bibliography[key].get('statement')
-    if not r:return ''
+    credit=bibliography[key]['credit']
+    if not r:
+        origin='External work' if credit['origin']=='external' else 'Illustrative example'
+        return f'<div class="dateproof"><a href="~/about/#attribution">{origin}</a></div>'
+    label=method_labels[credit['method']]
     x,y=r['lines']
     href=f"{repo}/blob/{r['commit']}/{r['file']}#L{x}-L{y}"
-    return f'<div class="dateproof"><span>Public version</span> · <time>{r["date"]}</time> · <a href="{href}">Read the statement</a></div>'
+    return f'<div class="dateproof"><a href="~/about/#attribution">{label}</a> · <span>Public version</span> · <time>{r["date"]}</time> · <a href="{href}">Read the statement</a></div>'
 def references(key):
     row=bibliography[key]
     return '<div class="source-links">'+''.join(f'<span><sup>[{i}]</sup> <a href="{esc(url)}">{esc(label)}</a></span>' for i,(label,url) in enumerate(row["links"],1))+'</div>'
@@ -291,6 +296,7 @@ intro=lead('About Plato machine','Research methods',legend['lab'])
 about=intro+f'''<section class="story" id="map"><h2>{legend['mapTitle']}</h2><div>{starts()}<p>{legend['map1']}</p><p>{legend['map2']}</p>
 <div class="rest-eq"><i>r</i> = ½ + 1/√((<i>x</i> + 1)² + <i>y</i>²) + 1/√((<i>x</i> − 1)² + <i>y</i>²)</div>
 <p>{legend['map3']}</p><p>{legend['map4']}</p><div class="actions">{link(repo+'/blob/1e0125ea15a1ec1d8dc8fff91bc9c40974e5b31b/docs/assets/landscape.js#L8-L16','Surface equation and code')}{link(repo+'/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L82-L90','Q1 · E = −1')}{link('~/atlas/','Orbit atlas')}</div></div></section>
+<section class="story" id="attribution"><h2>Attribution and dates</h2><div><p>A date identifies a public version of a particular statement. It does not establish priority or peer review. Numerical evidence, conditional results and analytic arguments are labelled separately. Where earlier work overlaps, we state what is shared and which hypotheses or conclusions differ.</p><div class="actions">{link('~/data/sources.json','Research record')}{link(repo+'/blob/'+release+'/research/EDITION-HISTORY.md','Edition history')}</div></div></section>
 <section class="story"><h2>How to read a result</h2><div><p>{legend['how']}</p>
 <p>The project is human-directed. AI systems contributed to the analysis, code, checking and writing of these preprints. Internal reviews are performed by agents. External peer review remains open.</p>{link('~/papers/','Read the manuscripts')}</div></section>
 <section class="story"><h2>What counts<br>as evidence?</h2><div><p>Analytic arguments can be read directly. Computer-assisted proofs also rely on explicit numerical or finite checks. An interval calculation gives bounds under stated arithmetic assumptions. A simulation illustrates a motion.</p>
@@ -314,7 +320,7 @@ def diagram():
     yy=''.join(f'<text x="34" y="{322-n*.096}" text-anchor="end">{n}</text><path d="M38 {318-n*.096}H726"/>' for n in (0,1000,2000,3000))
     return '<figure class="scatter"><div class="micro">Sampled alignments in one period</div><svg viewBox="-16 0 760 356" aria-label="Periods versus sampled numbers of alignments in 100 records" role="group">'+xx+yy+''.join(lines)+'</svg><figcaption class="micro">Normalized period T*</figcaption></figure>'
 tool=lead('Scientific tools · Trisolaris','The orbit <em>generator</em>','Start near a known motion. Look for another triangle whose three bodies come to rest together again. Then test whether the motion is genuinely distinct.')
-tool+=f'''<div class="actions">{link(research+'generator','Get the code','action')}{link('~/atlas/#catalogue','Browse the catalogue')}</div>
+tool+=f'''<div class="actions">{link(research+'generator','Get the code','action')}{link(repo+'/blob/7f23f3543876fd507e0c24ba7fdc263463564dc5/research/trisolaris/Trisolaris.tex#L25-L27','Catalogue and methods')}{link('~/atlas/#catalogue','Browse the catalogue')}</div>
 {(root.parent/'strip.html').read_text().replace('</figure>',note('strip',repo+'/blob/8ecb83c2a85a42b6b589efe878299b410b9e190d/research/generator/encounters/records/S0417_8_7_1.events.json.gz')+'</figure>')}<section class="block">{section('A hundred returns',link('~/data/orbits.csv','Source data'))}
 <div class="plotrow">{diagram()}<div class="prose"><h3>What the dots mean</h3><p>Each mark represents one orbit. Select an overlapping point to choose a record. The horizontal coordinate is the period multiplied by the absolute energy to the power 3/2. This quantity is invariant under Newtonian scaling.</p><p>The vertical coordinate counts alignments in a numerical sample. Some marks overlap. Their proximity alone cannot tell us whether two orbits are the same.</p></div></div>
 {meters(dict(a=100,b=26,c=4948,d=2),[('a','Interval inclusions'),('b','Parent orbits'),('c','Pairs separated by time'),('d','Pairs separated by shape')])}</section>

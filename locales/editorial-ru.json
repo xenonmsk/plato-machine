@@ -413,5 +413,17 @@
   "The collection includes preprints and their supplements. Several papers may address the same question. The date links to the first public copy. PDF opens the current edition. The papers have not undergone external peer review.": "В собрание входят препринты и приложения к ним. Несколько работ могут относиться к одной задаче. По дате открывается первая публичная версия, по ссылке PDF — текущая редакция. Работы ещё не прошли внешнее рецензирование.",
   "alphaXiv AI": "alphaXiv AI",
   "At 10,906 syzygies between consecutive stops, at least 1.6 × 10⁸² distinct least periods occur in one interval of width less than 3.4 × 10⁻⁴¹. All the selected orbits have identical counts for every word of at most 98 middle-body labels.": "У орбит с 10 906 сизигиями между соседними остановками не менее 1,6 × 10⁸² различных наименьших периодов попадают в один интервал ширины менее 3,4 × 10⁻⁴¹. Если записывать номер среднего тела в каждой сизигии, у всех выбранных орбит совпадут числа вхождений каждого слова длиной до 98 символов.",
-  "Compare period counts": "Как считали периоды"
+  "Compare period counts": "Как считали периоды",
+  "Analytic argument": "Аналитическое доказательство",
+  "Conditional result": "Условный результат",
+  "Interval computation": "Интервальные вычисления",
+  "Computer-assisted argument": "Доказательство с вычислениями",
+  "External work": "Результат других авторов",
+  "Illustrative example": "Иллюстративный пример",
+  "Attribution and dates": "Авторство и даты",
+  "What a date means": "Что означает дата",
+  "A date identifies a public version of a particular statement. It does not establish priority or peer review. Numerical evidence, conditional results and analytic arguments are labelled separately. Where earlier work overlaps, we state what is shared and which hypotheses or conclusions differ.": "Дата указывает на открытую версию конкретного утверждения. Сама по себе она не устанавливает первенство и не свидетельствует о рецензировании. Мы отдельно отмечаем вычислительные и условные результаты. При пересечении с более ранней работой поясняем, чем различаются предпосылки и выводы.",
+  "Catalogue and methods": "Каталог и методы",
+  "The entries are square roots of sums in Oleg567’s first table. Only the sum in row 3, column 4 lies strictly between consecutive squares.": "В клетках указаны квадратные корни сумм из первой таблицы Oleg567. Только в третьей строке четвёртого столбца сумма лежит строго между соседними квадратами.",
+  "The two bands pick a row and a column. Their intersection marks the only failure among 25 sums. To reproduce the table, take the third column from the entry 41535² in the first row. This fixes a typographical error in the original heading.": "На пересечении выделенных полос находится единственная из 25 сумм, не являющаяся полным квадратом. При воспроизведении третьего столбца использовано значение 41535² из первой строки. В заголовке исходной таблицы была опечатка."
 }

@@ -145,6 +145,16 @@ def main():
         credit = dict(sources[q['id']]['links'])
         check(q['source'] in credit.values() and credit.get(q['citation']) == q['prior'], q['id'])
     for slug, record in sources.items():
+        credit = record['credit']
+        check(credit['priority'] == 'not_claimed', (slug, 'priority requires a separate evidence review'))
+        if 'statement' in record:
+            check(credit['origin'] == 'project' and credit['review'] == 'preprint'
+                  and credit['method'] in {'interval','analytic','conditional','exact'},
+                  (slug, 'unsupported project attribution'))
+            check(re.fullmatch('[0-9a-f]{40}', record['statement']['commit']), (slug, 'mutable claim'))
+        else:
+            check(credit['origin'] in {'external','illustration'} and credit['method'] == 'reference'
+                  and credit['review'] == 'see_source', (slug, 'unattributed claim'))
         for prefix in ('', 'en/', 'ru/', 'zh-hans/'):
             name = prefix + ('three-body/' if slug.startswith('q') else 'problems/'+slug+'/') + 'index.html'
             if 'statement' in record:

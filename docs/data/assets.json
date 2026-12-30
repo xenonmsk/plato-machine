@@ -33,14 +33,6 @@
     "orbits/s1367_5_2_1.json": "orbits/s1367_5_2_1-34bc0decff38.json",
     "orbits/s1367_5_2_1.svg": "orbits/s1367_5_2_1-42cef8461197.svg"
   },
-  "previous": [
-    "assets/app-d5c5e52a4a9d.js",
-    "assets/figures-176a007ee46a.css",
-    "assets/landscape-25dcb1961455.js",
-    "assets/pages-235d25a33113.css",
-    "assets/strip-84cc61817608.css",
-    "assets/strip-999ab29edea0.js",
-    "assets/style-dd4d67a462eb.css"
-  ],
-  "revision": 37
+  "previous": [],
+  "revision": 38
 }

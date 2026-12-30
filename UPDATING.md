@@ -52,3 +52,9 @@ A new manuscript belongs to one section in [subjects.json](docs/data/subjects.js
 An update to the activity counts preserves the scientific text. A change of status requires its own evidence. Here “active” means included in the research programme. It carries no claim about who solved a problem, whether a computation is running, or the date of the latest external source check. The date of the data snapshot is reported separately.
 
 Check all language mirrors. A build with missing translations stops before publication. As a final check, run the build twice and compare the two copies of `docs/MANIFEST.json` byte for byte. In the published edition the manifest must match on both the main site and the GitHub Pages mirror.
+
+## Dates, attribution and priority
+
+Each record in [sources.json](docs/data/sources.json) describes one scoped result, external contribution or illustration. A project result must point to the exact lines of a public statement. The date identifies that public version. No part of the activity log, the delivery time of an archive, or the presence of a formal companion establishes priority. Do not infer the status of an entire problem from a partial theorem.
+
+The routine update cannot assert priority. A proposed priority statement requires a separate editorial change with a dated search record, permanent links to the earliest located versions, explicit comparison of assumptions and conclusions, and independent review of that comparison. State the limits of the search. When evidence changes, correct the attribution and preserve the older version.

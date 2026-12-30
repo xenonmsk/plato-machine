@@ -28,6 +28,12 @@
         114
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "interval",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "mse-3099983": {
@@ -64,13 +70,19 @@
       ]
     ],
     "statement": {
-      "commit": "40428a09d8c3ce8cb5a4230b6dc252d3263e050c",
-      "file": "research/dkp/Strong-fifth.tex",
+      "file": "research/edge-ratio-covers/Covers.md",
+      "commit": "dc6b1311f44f07194ac27bee0e7d5e52ceb263ae",
+      "date": "2026-12-30",
       "lines": [
-        27,
-        41
-      ],
-      "date": "2026-12-29"
+        63,
+        95
+      ]
+    },
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "erdos-151": {
@@ -122,6 +134,12 @@
         3,
         5
       ]
+    },
+    "credit": {
+      "origin": "project",
+      "method": "analytic",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "green-72": {
@@ -144,7 +162,22 @@
         "Local moment theorem",
         "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/row-moments/Moments.pdf"
       ]
-    ]
+    ],
+    "statement": {
+      "file": "research/row-moments/Moments.md",
+      "commit": "23feeb2afed2ee8794dee538e8a6ef02669f1be3",
+      "date": "2026-12-30",
+      "lines": [
+        12,
+        28
+      ]
+    },
+    "credit": {
+      "origin": "project",
+      "method": "analytic",
+      "priority": "not_claimed",
+      "review": "preprint"
+    }
   },
   "a329230": {
     "id": "grasshopper-triangular-permutation",
@@ -162,7 +195,13 @@
         "Research record",
         "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
       ]
-    ]
+    ],
+    "credit": {
+      "origin": "illustration",
+      "method": "reference",
+      "priority": "not_claimed",
+      "review": "see_source"
+    }
   },
   "a269304": {
     "id": "a269304-finite-cutset",
@@ -188,7 +227,22 @@
         "Finite hierarchical defect cutset",
         "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/finite-defect-cutset/Cutset.pdf"
       ]
-    ]
+    ],
+    "statement": {
+      "file": "research/finite-defect-cutset/Cutset.md",
+      "commit": "6aab860824640c16c1ece0e903c399e0b0dbb7c7",
+      "date": "2026-12-30",
+      "lines": [
+        35,
+        54
+      ]
+    },
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "priority": "not_claimed",
+      "review": "preprint"
+    }
   },
   "a262922": {
     "id": "affine-period-primes",
@@ -210,7 +264,22 @@
         "Rank 100 exclusion",
         "https://github.com/xenonmsk/plato-machine/blob/182dabcdf3cd95d7aa7a83cb3ca691d4b589c34b/research/least-calendar-rank/Rank.pdf"
       ]
-    ]
+    ],
+    "statement": {
+      "file": "research/mandatory-prime-spectrum/Spectrum.md",
+      "commit": "b4ebd7d58294a16ece29cb26cba05cde4f0878c1",
+      "date": "2026-12-30",
+      "lines": [
+        27,
+        29
+      ]
+    },
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "priority": "not_claimed",
+      "review": "preprint"
+    }
   },
   "mo-415350": {
     "id": "cube-fixed-k-divisors",
@@ -224,7 +293,13 @@
         "Research record",
         "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
       ]
-    ]
+    ],
+    "credit": {
+      "origin": "illustration",
+      "method": "reference",
+      "priority": "not_claimed",
+      "review": "see_source"
+    }
   },
   "erdos-647": {
     "id": "erdos-647-narrow-powerclass",
@@ -275,6 +350,12 @@
         20,
         34
       ]
+    },
+    "credit": {
+      "origin": "project",
+      "method": "analytic",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "erdos-661": {
@@ -298,6 +379,12 @@
         92
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "analytic",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "erdos-813": {
@@ -320,7 +407,13 @@
         "Bucić & Sudakov (2023), Theorem 1.3",
         "https://arxiv.org/pdf/2007.03667#page=2"
       ]
-    ]
+    ],
+    "credit": {
+      "origin": "external",
+      "method": "reference",
+      "priority": "not_claimed",
+      "review": "see_source"
+    }
   },
   "hadamard-2676": {
     "id": "hadamard-2676-orthogonality",
@@ -334,7 +427,13 @@
         "Research record",
         "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
       ]
-    ]
+    ],
+    "credit": {
+      "origin": "external",
+      "method": "reference",
+      "priority": "not_claimed",
+      "review": "see_source"
+    }
   },
   "a077408": {
     "id": "reverse-add-ternary-carries",
@@ -348,7 +447,13 @@
         "Research record",
         "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
       ]
-    ]
+    ],
+    "credit": {
+      "origin": "illustration",
+      "method": "reference",
+      "priority": "not_claimed",
+      "review": "see_source"
+    }
   },
   "q1": {
     "id": "three-body-q1",
@@ -391,6 +496,12 @@
         114
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "interval",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "q2": {
@@ -414,6 +525,12 @@
         724
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "conditional",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "q3": {
@@ -437,6 +554,12 @@
         108
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "conditional",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "q4": {
@@ -460,6 +583,12 @@
         735
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "conditional",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "q5": {
@@ -491,6 +620,12 @@
         735
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "conditional",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "q6": {
@@ -514,6 +649,12 @@
         59
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "interval",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   },
   "q7": {
@@ -545,6 +686,12 @@
         185
       ],
       "date": "2026-12-29"
+    },
+    "credit": {
+      "origin": "project",
+      "method": "analytic",
+      "priority": "not_claimed",
+      "review": "preprint"
     }
   }
 }

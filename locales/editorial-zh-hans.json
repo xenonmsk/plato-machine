@@ -401,5 +401,17 @@
   "The collection includes preprints and their supplements. Several papers may address the same question. The date links to the first public copy. PDF opens the current edition. The papers have not undergone external peer review.": "本集收录预印本及其补充材料，多篇论文可能讨论同一问题。点击日期可查阅首次公开的版本，点击 PDF 可查阅当前版本。论文尚未经过外部同行评审。",
   "alphaXiv AI": "alphaXiv AI",
   "At 10,906 syzygies between consecutive stops, at least 1.6 × 10⁸² distinct least periods occur in one interval of width less than 3.4 × 10⁻⁴¹. All the selected orbits have identical counts for every word of at most 98 middle-body labels.": "当相邻两次同时静止之间有 10,906 次共线时，至少有 1.6 × 10⁸² 个不同的最小周期落在同一个宽度小于 3.4 × 10⁻⁴¹ 的区间内。每次共线时记下中间天体的编号，所有入选轨道中每个长度不超过 98 的词出现的次数都相同。",
-  "Compare period counts": "周期计数的比较"
+  "Compare period counts": "周期计数的比较",
+  "Analytic argument": "解析证明",
+  "Conditional result": "条件性结果",
+  "Interval computation": "区间计算",
+  "Computer-assisted argument": "计算机辅助证明",
+  "External work": "外部研究成果",
+  "Illustrative example": "示例",
+  "Attribution and dates": "成果归属与日期",
+  "What a date means": "日期说明",
+  "A date identifies a public version of a particular statement. It does not establish priority or peer review. Numerical evidence, conditional results and analytic arguments are labelled separately. Where earlier work overlaps, we state what is shared and which hypotheses or conclusions differ.": "日期标识具体论断的公开版本，不能单凭日期认定优先权或同行评审。数值证据、条件性结论与解析论证分别标明。与前人研究有重叠时，我们说明哪些结论相同，哪些假设或结论不同。",
+  "Catalogue and methods": "目录与方法",
+  "The entries are square roots of sums in Oleg567’s first table. Only the sum in row 3, column 4 lies strictly between consecutive squares.": "各格给出 Oleg567 第一张表中对应和的平方根。只有第 3 行第 4 列的和严格介于两个相邻的平方数之间。",
+  "The two bands pick a row and a column. Their intersection marks the only failure among 25 sums. To reproduce the table, take the third column from the entry 41535² in the first row. This fixes a typographical error in the original heading.": "两条色带的交点标出 25 个和中唯一不是完全平方数的一项。复现第三列时采用首行的 41535²，以更正原表标题中的笔误。"
 }
