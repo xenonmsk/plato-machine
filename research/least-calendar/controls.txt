@@ -1,0 +1,21 @@
+Abstract carry grammar W reaches 13106947/2097149 (not real accepting tape)
+{
+  "actual_core_one_adverse": 975,
+  "carry_envelope": 9360,
+  "center_invoice": 3,
+  "cylinder_samples": 3523679,
+  "deep_fixed_exit": 915,
+  "fixed_exit": 1246,
+  "genuinely_variable_words": 301,
+  "jacobsthal_sets": 20,
+  "joint_actual_digit_arithmetic": 80,
+  "literal_link_controls": 128,
+  "noncentral_invoice": 52,
+  "odd_parity_words": 3,
+  "primary_cases": 3300,
+  "primary_minimum": 66148,
+  "same_row_full_crt_minimum": 1192,
+  "sharpened_period_classes": 1246,
+  "variable_exit": 2054,
+  "whole_missing_clock": 7170
+}

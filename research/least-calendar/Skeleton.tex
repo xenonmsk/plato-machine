@@ -1,0 +1,493 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.0cm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Retained prime skeletons and exact least affine periods in OEIS A262922},
+  pdfauthor={Plato machine},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Retained prime skeletons and exact least affine periods in OEIS
+A262922}
+\author{Plato machine}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Abstract.} We study a hypothetical eventually affine mixed orbit
+of the positive-integer recurrence associated with OEIS A262922. The
+retained prime skeleton captures the true grant-to-grant interior and
+exit labels. The least affine period is reconstructed exactly from
+finitely many local prime tables. Every ordinary division in a terminal
+run must carry a nonunit of the retained skeleton, even when the
+primitive coefficient stock is not clean. This excludes every odd and
+every pure dyadic skeleton and yields a uniform bound on the residual
+multiplier in terms of its number of distinct primes. The original
+problem is not solved. All conclusions below are conditional only on the
+indicated type of genuine eventual affine calendar; synthetic local
+words are not claimed to be globally attainable.
+
+\subsection{0. Recurrence, hypotheses and
+notation}\label{recurrence-hypotheses-and-notation}
+
+Let the physical integer clock be \(m=n+2\) and let \(X>0\) denote the
+current integer value. For a fixed integer \(R\ge4\) the next value is
+\(X+(m+R)\) if \(\gcd(X,m)=1\), and \(X/\gcd(X,m)\) otherwise; increment
+the clock by one. Call these steps A and D, respectively. The original
+problem concerns the absence of an eventual affine stride for arbitrary
+positive seed. We assume a genuine eventual affine stride \(T>0\), least
+among such strides, and a mixed high calendar with positive-slope arms
+and positive-to-flat division marks P. A prime valuation is denoted by
+\(v_p\), rad is the squarefree kernel, and \(j\) denotes the Jacobsthal
+function in the convention stated in Section 5. Each mark is described
+by its true trailing divisions L, flat divisions F, and restored cash U.
+No conclusion concerning other possible calendar classes is required for
+the theorem.
+
+\subsection{1. Conditional original mixed high calendar and the genuine
+canonical
+Δ}\label{conditional-original-mixed-high-calendar-and-the-genuine-canonical-ux3b4}
+
+If the recurrence has an eventual affine stride T\textgreater0, fixed
+high residues have affine polynomials X=(a m+E)/q, reduced gcd(a,q)=1,
+q\textgreater0, a≥0 (nonnegative actual high values), q\textbar T by
+integer increment aT/q. Actual A/D decisions stabilize on each phase:
+positive-to-positive addition would have output slope s+1, division
+slope≤s/2, so both infinite alternatives cannot coexist; flat addition
+grows, flat divide stays bounded. When actual division with positive
+output slope, integer g=X/Y tends finite ratio, hence eventually fixed;
+flat-flat also fixed. Positive-to-flat P has fixed positive integer
+output C and integer m/g tending finite Q, hence exactly Q for high
+values, X=Cm/Q, gcd(C,Q)=1 by true full gcd, Q\textbar m,T and high
+variable raw m/Q. Conversely a positive proportional germ gives P, so
+all ordinary input E≠0. After flat exit every positive arm has actual
+first A then actual last A before its receiving P. A preserves reduced
+q; ordinary D maps q to qg/gcd(a,g), a multiple by gcd(a,q)=1. Thus
+p\textbar q implies each factor of p in the actual divisor contributes
+its full valuation into receiver denominator,
+v\_p(qg)≤v\_p(Q\_own)≤v\_p(N). The denominator at the receiving mark
+itself provides the bound.
+
+On ordinary row g\textbar E from qX−am=E; g divides m and X at all
+sufficiently large occurrences, so g\textbar T and g\textbar aT/q. For
+p\textbar q the numerator a unit gives depth of qg; other primes follow
+g\textbar T; qg\textbar T. For any p\textbar E/g, the nonzero normalized
+pair (X/g,m/g) mod p lies on line generated by (a,q). Translation by T
+adds this vector times T/(qg). If scalar p-unit, some sufficiently large
+occurrence reaches pair (0,0), contradicting full g. Thus
+\[qg\operatorname{rad}(|E|/g)\mid T.\] The absolute value permits
+negative intercepts; for flat rows q=1.
+
+Cut each actual P/P arm at first A after prior flat prefix and last A
+inclusive. N is receiving P; L terminal ordinary Ds at N−L,\ldots,N−1, F
+flat ordinary Ds at N+1,\ldots,N+F; next A at N+F+1 starts true U. Let
+H\_i=L+F+1, H=max H\_i. Backwards from actual proportional P through
+true ordinary divisors, last-A output centered germ X=s N at clock N−L,
+s\textgreater0 a/q and q\textbar N. Let B=lcm of all proved qg rad
+factors on exactly actual first-through-last A rows over T. Let d\_e be
+least period of cyclic label word, with a star at nonmarks and (L,F,U)
+at marks (without the payout as a label). T is a period of each, least
+d\_e divides T (period group on cyclic length T); B\textbar T. Canonical
+Δ=lcm(B,d\_e)\textbar T.
+
+Every sufficiently high N' congruent to given actual mark modΔ is itself
+a true mark in the same original calendar with same labels. Its
+preceding mark is shifted by same difference using complete label word
+over all phases, so previous restored U and first grant date agree. For
+shifted first A and each successive inner actual row, qg rad guard
+retained by Δ gives integrality, same full gcd: other prime common to
+normalized pair would divide E/g and be forbidden by retained p in rad.
+Start same positive U, induct preserving literal A/D and actual
+absolute-clock germs up to and incl last A. Hence same centered input s
+N' at N'−L. All true terminal/flat Ds with fixed restored U already
+present by actual labels, not guessed valid from finite arithmetic. The
+intermediate value C is not assumed to be constant across the retained
+class. This choice of Δ is essential; the conclusion does not assert the
+same rule for a smaller arbitrary Δ.
+
+\subsection{2. Exact finite primary table and least T
+reconstruction}\label{exact-finite-primary-table-and-least-t-reconstruction}
+
+For each actual mark residue in a half-open Δ-lap and each p, set
+e=v\_pΔ, w=v\_p(s), ν=v\_p(N'). Integer stock initial ν+w≥0 because
+q\textbar Δ,N'. On ordinary row offset r (ordered −L..−1 then +1..F)
+consume min(stock,v\_p(N'+r)). Include real central P at r=0, consumes
+min(stock,ν). Let S\^{}-=sum negative clock depths,
+A\_p=min(ν+w,S\^{}-). Then reduced Q\_p=max(A\_p−w,0),
+C\_p=max(w−A\_p,0), central raw exponent ν−Q\_p; all remaining after P
+is C\_p and following flat consumes until fixed U\_p.~The payout
+denominator Q can vary with N'; a constant central divisor is not
+assumed. The independent control implements term-by-term integer gcd.
+
+Relevant ordinary raw p outside numerator of s must divide N' as well as
+a nonzero lag and so p≤L (possibly compatible q-denominator). P payout
+and flat support from numerator of s. Entire denominator at receiving P
+divides q L! because at each terminal D multiplicative denominator
+purchase b=g/gcd(a\_current,g) divides q\_next and therefore its
+receiving Q\textbar N', and divides g\textbar N'−j, hence b\textbar j.
+Thus finite primes across all templates, with all Δ primes included.
+
+For fixed mark and p define least z\_\{ip\}≥e such that ordered ordinary
+p-raw vector and Q\_p,C\_p depend only on N' modp\^{}z on this retained
+class. Since all Δ-lifts are the same actual calendar, arbitrary other Δ
+coordinates are fixed and other primary stock does not enter p
+computation. The clipping bound is as follows: if p\textgreater H\_i,
+Z=e; otherwise K=floor(log\_p H\_i), Ftot=v\_p(H\_i!),
+Z=Ftot+max(e,K+1). Write total nonzero offset depth S, fixed exit
+U\_p={[}w−S{]}\_+. If no nonzero offset matches modulo p\^{}e, all these
+depths are fixed. In this case only centered ν can vary; for ν≥Z and
+p≤H\_i, w≥−e ensures initial stock ≥Ftot≥S\^{}- when all offsets
+nonmatching and center high, since for ν\textgreater K their depths are
+their own v\_p(offset). Thus complete negative consumption; when
+ν\textless Z exact residue determines ν. If nonzero offset matches, S
+unbounded by lifting that root, fixed exit requires U\_p=0 and w≤min S.
+When ν\textless e, center valuation fixed; in H\_i consecutive clocks
+counts at levels 1..e are c\_b=floor(H\_i/p\^{}b)+ε\_b with
+ε\_b∈\{0,1\}. The c\_e matched quotients are consecutive integers under
+high p\^{}e-lifts. Minimum product valuation is v\_p(c\_e!) by factorial
+divisibility and sufficiently deep replicate of residues of 1..c\_e.
+Thus min total depth = Σ c\_b+v\_p(c\_e!)≤Ftot+e+ε\_e
+v\_p(floor(H\_i/p\^{}e)+1)≤Z. Hence ν+w≤ν+min S≤Z. All ordered raws and
+central and flat outputs determine by clipping to Z due bounded initial
+stock. When center matches ν≥e and any nonzero offset matches, choose ν
+arbitrarily high so nonzero offsets have fixed v\_p(offset); then w≤min
+S≤Ftot. For ν≤K initial stock≤K+Ftot\textless Z; for
+K\textless ν\textless Z all valuations known. For ν≥Z\textgreater K,
+nonzero offsets fixed and full negative consumption as above; marked Q,C
+fixed despite larger variable raw. In no offset match case and
+ν\textless e initial and all clocks fixed, no cap problem. For
+p\textgreater H\_i,e≥1 at most one matched clock, noncentral match has
+ν=0, matching depth minimum e and all other depths0; w≤e from fixed
+exit, so Z=e suffices. Center-only match has no nonzero p-depth, exact
+Q,C fixed. If p\textgreater H\_i,e=0 and nonzero offsets exist, at most
+H\_i−1\textless p residues; choose N' avoiding all nonzero offset roots
+and choose high matching one, fixed U forces w≤0 while q\textbar Δ makes
+w≥0; so p inert. If H\_i=1 no ordinary row, Q,C fixed. This is punctured
+factorial saturation, not mere finite test. Full table of all retained
+p\^{}Z residues gives exact z by fiber constancy. Different p's
+requirements are not added as if all local raw values could be fixed
+across any hypothetical program.
+
+\textbf{Theorem 1 (exact least period).} The least affine period is
+obtained by refining Δ using the local prime tables. Let t=v\_p T. When
+t≥Z done; otherwise any two p\^{}Z residues in retained class agreeing
+modp\^{}t can be combined with the same other T primary residues and
+fixed other Δ coordinates by CRT, realized arbitrarily high on original
+calendar. They occupy same T mark phase and all ordered physical rows.
+Ordinary g and C,Q fixed on that phase, hence z≤t. Let K product of each
+p\^{}max(e,max\_i z\_\{ip\}); K\textbar T and Δ\textbar K. For all
+sufficiently large phase shifts by K marks shift with exact labels and
+same prior U; inner absolute-clock germs coincide by retained guards. On
+each shifted link ordinary full raws, Q,C equal prime-by-prime by
+definition of z; centered entry at offset r is formula s(m−r) with same
+s, then dividing by identical ordinary raw prefix preserves identical
+affine coefficients. Central input proportional with same C/Q, actual
+output constant C, subsequent real flat raw word same, next A U same.
+Every high time is covered by these inner or link rows; wrap and full
+label align. So original sequence truly has eventual affine stride K,
+not just periodic labels or raw totals. Least positive T≤K, and
+K\textbar T yields K=T. This gives v\_p T=max(e,max\_i z\_\{ip\}). z=e
+for p\textgreater H. With W\_H=rad(H!)*lcm(1,\ldots,H), bound for all p
+\[ T\mid H!\operatorname{lcm}(\Delta,W_H),\qquad \frac T\Delta\mid \frac{H!W_H}{\gcd(\Delta,W_H)}. \]
+This is stronger than an individual word period at fixed payout; it does
+not imply that Δ is a proper divisor of T.
+
+\subsection{3. Deep closed thresholds and causal exit
+cap}\label{deep-closed-thresholds-and-causal-exit-cap}
+
+For retained e≥1, p\^{}e\textgreater H\_i, at most one matching offset
+r∈{[}-L,F{]} since H\_i consecutive clocks. Nonmatching all fixed below
+e. None ⇒ z=e. Center match r=0: ν≥e, all negative depths v\_p(lag), sum
+S\^{}- =v\_p(L!). If b=S\^{}-−w\textgreater e, actual ν=b−1 vs ≥b share
+residue 0 mod p\^{}\{b−1\}, give different total negative consumption
+and Q by one; above b all negatives fully consumed, no other coefficient
+variation. Thus z=max(e,S\^{}-−w), sharp even w negative and L=0. If
+unique noncentral match r*, ν0=v\_p(r*)\textless e fixed, all preceding
+incl central when after mark have fixed depths; pre-row stock
+S\_slot={[}ν0+w−Σ\_\{r\textless r*\}v\_p(N+r){]}\_+. Current ordinary
+raw exponent min(S\_slot,d) with d=v\_p(N'+r*)≥e. Its difference at
+d=S\_slot−1 vs d≥S\_slot proves exact z=max(e,S\_slot), and saturation
+determines all later Q,C and raws. All later clock depths equal
+v\_p(1),\ldots,v\_p(F−r*) because p\^{}e exceeds their distances. Exit
+{[}S\_slot−d−v\_p((F−r*)!){]}\_+ constant along actual siblings, at
+arbitrarily deep d it is zero; choosing exact e forces
+S\_slot≤e+v\_p((F−r*)!). Hence z−e bounded by true causal suffix
+factorial. There is no deeper omitted prime-adic coordinate when the
+suffix length is less than p.~These are sharp fixed physical p-depths,
+no synthetic calendar or stock-clean assumption. For shallow axes keep
+full table, not a claim one-digit sufficiency generally.
+
+\subsection{4. Compulsory retained nonunit core and full skeleton class
+exclusions}\label{compulsory-retained-nonunit-core-and-full-skeleton-class-exclusions}
+
+For any given actual ordinary terminal/flat D row, minimize its raw v\_p
+over all p-lifts in particular retained Δ class. All outputs integer and
+min achieved on some sufficiently high lift; we can specify finite depth
+residue realizing it because finite nonzero clock valuations and initial
+p-stock then fixed. With finite prime support proved above choose one
+such residue for each relevant p, preserving all other Δ coordinates,
+combine by CRT into one arbitrarily high N'. This is an actual member of
+same original Δ cohort. That row is an actual D by true label and inner
+alignment, so product of minima \textgreater1. For each p, min raw≤ min
+achievable physical clock depth ≤e (zero when e=0), since min(g
+valuations)≤min(clock depths), no need minimize stock and clock
+together. Therefore g\_core\textgreater1 divides every raw and gcd(m,Δ)
+for THIS row. For inner D already g\textbar B. Distinct rows may need
+different minimizing siblings; never a false common all-row raw.
+Ordinary Δ-unit clock must A unless a real P mark occurs. Thus every
+actual terminal/flat D-run covered by retained prime bases even under
+dirty coefficient stock, not just stock-clean case.
+
+\textbf{Theorem 2 (odd Δ impossible).} Every inner ordinary q,g,E odd:
+qg rad(\textbar E\textbar/g)\textbar B\textbar Δ. Over F2 let a/q=u,
+E/q=v; all inner input v=1 from E odd. A sends (u,v)→(u+1,v+R−u−1), D by
+odd g sends (u,v)→(u,v−u). First inner A from flat U\textgreater0 starts
+(0,1). If R even it leaves v'=0 so only one inner row. If R odd it
+leaves (1,1); any further ordinary A/D gives v'=0, so at most two rows
+and if two second is A since definition ends last grant. Thus k=1 or2
+consecutive As (k=1 even R), s=k. If at least one terminal D, at last
+lag1 its actual cash divides initial kN, gcd with N−1 therefore divides
+k; retained compulsory core nonunit with odd Δ impossible (odd divisor
+of k≤2). So L=0. Literal sum of k grants from previous flat cash U at
+first clock N−L−k: \[ kN=U+\sum_{j=1}^k(N-L-j+R), \] so
+U=k(L−R)+k(k+1)/2\textless0 for R≥4 and L=0. Contradiction. T could have
+been even via omitted axes; proof concerns Δ, not merely odd T.
+
+\textbf{No missing whole p with p\textgreater max(L,F) on any template.}
+e=0, q\textbar Δ gives w≥0. If no nonzero offsets, raw vector empty Q,C
+fixed. Otherwise choose actual N' multiple p using other Δ coordinates,
+all nonzero offsets p-units (individual L,F\textless p), exit U\_p=w.
+Choose actual high lift arbitrary deep at any one nonzero offset; center
+then p-unit, that clock exhausts stock w by or before itself (possible
+central P if positive offset, ν=0). Exit 0. Constant U requires w=0. No
+negative raw can then contain p because initial stock solely from ν and
+both N' and a negative clock p-divisible would force
+p\textbar lag\textless L+1≤p; flat no p-stock. Q,C p-free, z=0. Hence
+any whole missing actual T-prime has p≤max(L\_i,F\_i) for some real
+link. Uses p\textgreater max rather than stronger p\textgreater H.
+
+\textbf{Theorem 3 (pure binary Δ impossible).} Odd Δ already excluded,
+so Δ=2\^{}e with e≥1 case. Core implies every ordinary D clock even,
+consecutive L and F at most1. By immediately previous result no odd p
+can be missing in T, so T itself power2. To exclude such a calendar, use
+the following argument: every payout C just after P supported on 2 by
+next ordinary flat row (E=C and primitive guard), each ordinary g
+power2. If at P Q\textgreater1, C=1 coprime to Q, N even; preceding odd
+clock cannot divide (g\textgreater1 divides odd clock and power2),
+cannot be P because current slope positive, hence A giving slope≥1,
+contrary C/Q\textless1. So all receiver Q=1; divisibility nesting forces
+integral slopes in entire arms. Every ordinary nonzero integral
+intercept b signed 2-power by primitive guard. A first at odd clock from
+true flat C'≥1 leaves slope1, b=C'+R−1≥4 at next even; cannot be P
+(b\textgreater0), cannot divide while integral slope1 retained, cannot A
+because b even (power2≥4) and m even. A first at even clock from
+2-smooth C' must be odd⇒1. Leaves slope1,b=R at odd; no P, odd cannot
+divide, must A to slope2,b=2R−2 at even, both b values positive
+2-powers, requiring R and R−1 consecutive powers2 impossible R≥4. Thus
+no pure-dyadic full T, and by whole missing prime obstruction no
+pure-dyadic Δ even with extra coefficient axes. Together 2 and some odd
+prime retained. This is new at skeletal level; do not extend to rank2
+mixed case.
+
+\subsection{5. Jacobsthal bound and the carry
+estimate}\label{jacobsthal-bound-and-the-carry-estimate}
+
+Set J=j(radΔ) least length guaranteeing a coprime residue. Every
+consecutive actual L/F run covered by retained primes, so L,F≤J−1,
+H≤2J−1, any whole missing p≤J−1. k=ωΔ≥2. The carry estimate follows
+directly: let K\_c=(m+R−1)s−X=(R−1)s−b, s\textgreater0 on positive
+phase. At grant A, slope s+1 and carry K\_c+s; D g≥2 maps slope s/g and
+carry (K\_c+s)/g, starts K\_c=−C at s=0 after P. Four consecutive true
+As impossible since two even grant clocks two apart would have opposite
+cash parity by sum of two successive added amounts, requiring odd both.
+Thus ≤3 As between divisions; induction from flat gives s\textless6,
+post-D v=s/g\textless3. Inductive envelope K\_c≤6+4s: after division
+K'≤3+5v≤6+4v; after k'≤3 following As, K'≤3+(5+k')v+k'(k'−1)/2≤6+4(v+k')
+(check all k'=0..3, v\textless3). From flat start carry negative, first
+up-to3 grants have smaller bound. Crucially after any A, for k'=1,2,3
+the last display numerator is strictly less than 6(v+k') (differences
+3,8−v,12−2v respectively, all positive); so K\_c/s\textless6. With
+W=R−b/s, the correct normalization is W=1+K\_c/s\textless7. Each actual
+trailing D raises W by1, at P b=0 gives W=R. Thus R\textless7+L and
+integral R,L imply L≥R−6. This is exactly the claimed and used weak
+bound, and yields R≤J+5. No downstream conclusion uses stronger
+W\textless6. The stronger inequality W\textless6 does not follow from
+these envelopes.
+
+Apply (2) H0=2J−1 increasing H bound; T/Δ divides H0!W\_H0/gcd(Δ,W\_H0)
+≤ (H0!)³. Iwaniec {[}2, p.~226, Corollary{]} proves the required
+Jacobsthal bound. C(k) maximal run covered by k ARBITRARILY chosen
+primes, not necessarily first k, and absolute upper C(k)\(\ll\)k²(log
+k)² for k\textgreater1. J−1≤C(k) by actual retained bases. Hence
+J−1,R=O(k²log² k) and log(T/Δ)≤3 log(H0!)=O(k² log³ k). Genuine bound on
+residual multiplier independent of magnitudes/exponents of retained
+primes at fixed rank. Does not bound rank or Δ, no numeric constants
+invented. As R grows k≥order √R/log R for large R (invert inequality in
+cases k≥√R trivially or log k≤½logR). No finite search resolves the
+original problem.
+
+\subsection{6. Common actual low-lap invoices and exact digit
+law}\label{common-actual-low-lap-invoices-and-exact-digit-law}
+
+Fix any selected omitted deep axes p with t=v\_pT\textgreater e=v\_pΔ≥1,
+p\^{}e\textgreater H (global). Exact period table guarantees one actual
+representative mark in ONE Δ-lap attaining z=t and unique matching clock
+for each. Choose h mod T/Δ shifting same lap by hΔ so each witness
+matching clock has depth EXACT e: one forbidden residue modp for deeper
+divisibility, choose another; CRT across distinct p.~All p witnesses
+live in one actual globally low lap, not a simultaneous row-minimum
+assumption. For a particular p choose high sibling by the unique
+p\^{}\{t−e\} target making depth≥t, retaining all other T-primary phases
+of low lap. This gives another actual mark link with same inner slope
+and other prime components, not independent invented arithmetic raw.
+
+Center type: t=S\^{}-−w\textgreater e, S\^{}-=v\_p(L!). Low negative
+total e+w, high S\^{}-, low Q exp e, high t, both C exp0. Low G\^{}-
+ordinary terminal raw product has spare v\_p(L!)−v\_p(G\^{}-)=t−e. Since
+q\textbar Δ, w≥−e and S\^{}-\textgreater e+w≥0, L≥p and here retained
+e≥2 by p\^{}e\textgreater H≥L+1. Last p-containing negative offset is
+lag p with exact depth1. Earlier negative total S\^{}-−1; low stock
+exhausted by then, so low raw pfree, high gains exactly factor p, other
+p' parts same because T residues preserved. Low row real D and core
+guarantees nonunit sponsor g. At that actual terminal row reduced
+denominator multiplier b=g/gcd(a\_current,g) divides lag p (derived
+actual its receiving Q\textbar N and raw\textbar N−p), g pfree, so b=1:
+full raw cancellation from current numerator. For several chosen center
+axes on same low arm, lag p distinct, all sponsor full cancellation
+factors multiply dividing a\_i/C\_i (telescoping real numerator
+reductions, no grants in trailing Ds), simultaneous product p\^{}e
+divides Q\_i, p\^{}\{t−e\} divides L\_i!/gcd(L\_i!,G\_i\^{}-), true
+common low arm not different high sibling stock. These constraints need
+not contradict one another.
+
+Noncentral type: S\_slot=t\textgreater e. Low matched p-exp e; high t
+consumes full stock. Center ν0\textless e fixed. If before P and p
+divided incoming q at high matched D, owner receipt vp(qg)≤vp(Q)≤ν0
+contradicts high raw t; if flat q=1. Incoming p-denominator likewise
+absent in low (prior primary responses unchanged); do not infer entire
+high raw fully canceled from numerator here. Then later high p-raws0
+(after P or before P as appropriate), low has t−e remaining. True exit
+U\_p=0 ⇒ exact later low p-production payment t−e with causal cap
+v\_p((F−r*)!). When matched r*\textless0, central P may pay at most ν0;
+the necessary later ordinary p-depth only max(0,t−e−ν0). For
+r*\textgreater0 all later payment ordinary. Therefore global G\_ord
+product of terminal+flat actual raws across the selected common low
+lap's complete links (disjoint even on wrapped boundary, can choose high
+consecutive marks): ∏\_\{noncenter p\} p\^{}t \textbar{} G\_ord ∏
+p\^{}\{c\_p\}, c\_p=min(t−e,ν0) before P, else0. One chosen max witness
+per p, no double count across distinct primes, no adding center and
+noncenter different costs as one common budget. Adverse actual case pays
+all extra at central P, so not claim universal later ordinary payment.
+
+As h enumerates actual T/Δ laps, each p's h-coordinate modulo
+p\^{}\{t−e\} uniformly independent across distinct primes by CRT, with
+affine coefficient Δ/p\^{}e unit. At chosen witness depth clipped at t:
+value e+j fraction (1−1/p)p\^{}-j for 0≤j\textless t−e and top t
+fraction p\^{}\{−(t−e)\}; mean e+Σ\_\{j=1\}\textsuperscript{\{t−e\}p}-j.
+These are actual Q exponent center or matched raw exponent noncentral.
+Product distribution only across one witness each distinct p, not
+unrelated rows or full words across same p.~This is an exact CRT
+distribution, not an independence assumption about arbitrary rows.
+
+\subsection{7. Two exact local counterexamples to stronger
+assertions}\label{two-exact-local-counterexamples-to-stronger-assertions}
+
+The following families establish that the inequalities cannot simply be
+strengthened. Noncenter R=4, s=24/7, L=2,F=0, N≡154 mod1848 equivalent
+N≡2 mod8,1 mod3,0 mod7,0 mod11. Pre-last-A input X=17N/7−1 at N−3,
+7X−17(N−3)=44=4*11, clock odd not divisible11. Therefore true A
+leaves24N/7. Lag2 binary raw=min(stock4,v2(N−2)) 8 or16, no odd raw
+since 3∤N−2 and other shared primes from N divide2. Lag1 raw3 (odd, 3
+divides N−1 and v3 initial stock1). Reduced receiving Q7 or14, C=1, U=1,
+P genuine high and next A. Low sibling all extra binary payment at
+central P since ν2 N=1 and Q7, high Q14. Thus an actual local high
+family where ordinary-only compensation claim is false. Center
+R=4,s=105/22,L=4,F=0,N≡7383552 mod12113640, exact residue 0 mod8,6
+mod9,2 mod5,1 mod7,0 mod11,19,23. Pre-A X=83N/22+1 at N−5, determinant
+22X−83(N−5)=437=19*23 excluded; true A leaves105N/22. Lag4 raw4
+(v2(N−4)=2, no odd numerator factor at that clock), lag 3 has divisor 3
+(N−3≡3 mod9), lag 2 has divisor 5 when ν2N=3 else10 (binary slot1,
+factor5 exact), lag 1 has divisor 7; other odd factors excluded by N
+mod3,5,7 and any shared prime from N dividing lag. Thus Q88 resp176,
+C=U=1, actual P and next A. Low lag2 g5 pfree and completely canceled;
+local sponsor paid. Both initialized local true A-D\ldots P-A words, not
+shown reachable from an earlier reset or initial seed recurrence, no
+accepting whole tape. Independent literal raw and reduced-denominator
+acquisitions checked exact sequential Fraction arithmetic.
+
+\subsection{8. Reproducible checks and remaining
+problem}\label{reproducible-checks-and-remaining-problem}
+
+The supplied independent arithmetic program uses actual integer gcd
+stock and direct CRT minima, not just an exponent-symbol recurrence. Its
+finite controls include 3,523,679 prime-adic samples, 1,192 whole
+initialized CRT minima, 66,148 primary minima and 9,360 rational carry
+envelopes. These controls illustrate and challenge the analytical
+arguments; they do not upgrade a finite search into a global theorem.
+
+The residual problem is to rule out arbitrary genuine mixed calendars
+with unbounded retained mixed prime rank, including the case in which
+the skeleton is already saturated. Neither a bounded rank nor a forced
+proper skeleton is proved here. No claim is made that the original
+problem is solved or that this manuscript has external peer review.
+
+\subsection{References}\label{references}
+
+{[}1{]} OEIS A262922. \url{https://oeis.org/A262922}. Formal problem
+statement: \url{https://lefttosolve.com/p/oeis-a262922}.
+
+{[}2{]} H. Iwaniec, On the problem of Jacobsthal, Demonstratio
+Mathematica 11 (1978), 225--232.
+\url{https://doi.org/10.1515/dema-1978-0121}.
+
+\end{document}
