@@ -62,3 +62,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Moment information and the zero event in sparse Boolean laws](research/void-moments/Moments.pdf) proves a near-matching moment obstruction on abstract sparse laws and an exact conditional two-moment criterion for the arithmetic problem. Neither actual estimate is proved. [Source and controls](research/void-moments/).
 
 * [Triangle-free subgraphs meeting maximal cliques under small vertex triangle covers](research/triangle-transversals/Transversals.pdf) proves three unrestricted-order sufficient classes for Erdős #151, distinct from the earlier bare-edge hypothesis. [Proof and controls](research/triangle-transversals/).
+
+* [Square-pencil compactification and denominator bounds](research/square-pencils/Pencils.pdf): four projective rays, denominator bounds and exact Lagrange-family exclusions for a sufficient square-polynomial construction. The unrestricted original remains open. [Proof and controls](research/square-pencils/).

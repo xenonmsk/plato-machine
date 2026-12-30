@@ -176,5 +176,9 @@
   "Erdős #151 · Triangle covers": "埃尔德什第 151 题 · 三角形顶点覆盖",
   "Triangle-free subgraphs meeting maximal cliques under small vertex triangle covers": "小三角形顶点覆盖下与所有极大团相交的无三角形子图",
   "For graphs of any finite order, a triangle-free spanning subgraph meets every maximal clique of size at least two when the clique number is at most five and a vertex triangle transversal has size at most six, or the clique number is at most four and the transversal has size at most seven. With maximum degree at most thirteen, size seven also suffices at clique number five. The unrestricted problem remains open.": "对任意有限阶图，若团数不超过五且三角形顶点覆盖大小不超过六，或团数不超过四且覆盖大小不超过七，则存在无三角形生成子图，包含每个大小至少为二的极大团的一条边。若最大度不超过十三，则团数为五时覆盖大小七也足够。一般问题仍未解决。",
-  "Triangle-cover theorem": "三角形覆盖定理"
+  "Triangle-cover theorem": "三角形覆盖定理",
+  "25 squares · Denominator bounds": "25 个平方数 · 分母界",
+  "Square-pencil compactification and denominator bounds for square-additive arrays": "平方和矩阵中的平方多项式束紧化与分母界",
+  "A sufficient square-polynomial route from a strict four-by-four core has at most four projective candidate rays. A resultant bounds the denominators of actual completions at every prime. All exceptional rational Lagrange cores and all 486,361,583 primitive parameter pairs in the stated box are excluded within this route, without a bound on appended labels. The unrestricted five-by-five problem remains open.": "从严格的四乘四核心出发，平方多项式充分构造至多存在四个射影候选。结式在每个素数处限制实际扩展的分母。拉格朗日族的所有有理例外核心以及指定参数范围内的 486,361,583 个本原参数对在此构造中均被排除，无需限制追加标签。一般五乘五问题仍未解决。",
+  "Square-pencil theorem": "平方多项式束定理"
 }

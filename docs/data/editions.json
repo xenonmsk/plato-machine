@@ -101,5 +101,10 @@
     "date": "2026-12-30",
     "commit": "d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78",
     "revision": "d6bb15e389bd56bd4802dcc2c1768fa07b1e2d78"
+  },
+  "square-pencils/Pencils": {
+    "date": "2026-12-30",
+    "commit": "0e8faa1be2465a80fb8687144819d86a6feb0dad",
+    "revision": "0e8faa1be2465a80fb8687144819d86a6feb0dad"
   }
 }
