@@ -194,6 +194,7 @@ def main():
             check('ref-'+slug in pages[name].ids, (prefix,slug))
             check(all(url in pages[name].links for label,url in record['links']), (name, 'sources'))
             check((ROOT/name).read_text().count('data-record="'+record['id']+'"') == 1, name)
+    subprocess.run([sys.executable, '-IB', ROOT.parent/'semantic.py'], check=True)
     subprocess.run([sys.executable, '-IB', ROOT/'data/validate_public.py',
                     ROOT/'data/public.json'], check=True)
     print(len(pages), 'pages,', len(links), 'references,', len(files), 'files,', total, 'bytes')

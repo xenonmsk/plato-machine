@@ -56,7 +56,8 @@ def archive(key):
     prior = editions[key]['alphaXiv']['status'] == 'previous'
     return link(archives[key], 'alphaXiv · prior edition' if prior else 'alphaXiv AI')
 def note(key,url):
-    return f'<details class="explain"><summary>{legend["guide"]}</summary><div><p>{esc(legend[key])}</p><a href="{esc(url)}">{legend["origin"]}</a></div></details>'
+    extra = '<span class="diagram-key">The highlights show how to read the diagram. They do not represent physical motion.</span>' if key in ('mo-415350','erdos-647','hadamard-2676','green-72','erdos-661','erdos-813','erdos-151','mse-3099983') else ''
+    return f'<details class="explain"><summary>{legend["guide"]}</summary><div><p>{esc(legend[key])}</p>{extra}<a href="{esc(url)}">{legend["origin"]}</a></div></details>'
 def starts():
     def triangle(e,offset):
         xi=(1+math.sqrt(1+4*e*e))/2
@@ -150,6 +151,14 @@ def paper(i):
     f,ref,title,expl,kind=papers[i]
     source_root=repo+'/tree/'+release+'/research/'
     article_id=editions[f]['articleId']
+    target=editions[f]['problem']
+    related = {
+        "q2-q5": ("~/three-body/#q2","Q2–Q5"),
+        "q6": ("~/three-body/#q6","Q6"),
+        "q7": ("~/three-body/#q7","Q7"),
+        "trisolaris": ("~/generator/","Generator")
+    }.get(target, ("~/problems/"+target+"/","Problem page"))
+    back=link(*related,ic="arrow")
     relation = editions[f]['relation']
     if relation == 'incorporated':
         target = editions[editions[f]['synthesis']]['articleId']
@@ -161,7 +170,7 @@ def paper(i):
         extra = ''
     return f'''<article id="p-{article_id}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
 <div><h3><a href="{pdf(i)}">{esc(title)}</a></h3><p>{esc(expl)}</p></div>
-<div class="group">{link(pdf(i),'PDF')}{archive(f)}{extra}{'' if 'qualification' in editions[f] else link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
+<div class="group">{link(pdf(i),'PDF')}{archive(f)}{extra}{back}{'' if 'qualification' in editions[f] else link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
     return f'<header class="lead"><div class="eyebrow">{pre}</div><h1>{title}</h1><p class="intro">{desc}</p></header>'
 def hero(left,first=None):return f'<section class="hero {"" if first else "splash"}"><div class="copy">{left}</div>{(player(first) if first else cartography())}</section>'
@@ -169,12 +178,11 @@ def cartography():
     return f"""<figure class="optical">
 <img src="~/assets/scenery.png" alt="" width="864" height="436">
 <canvas id="relief" role="img" aria-label="Equal-mass rest surface at energy −1. The marker follows a level curve."></canvas>
-<figcaption><a class="map-key" href="~/about/#map">Shape at rest · E = −1 {icon("arrow")}</a><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
+<figcaption><div class="surface-caption"><span>Three unit masses at rest, E = −1. The marker selects initial shapes. It does not trace an orbit.</span><a class="read-figure map-key" href="~/about/#map">{legend["guide"]} {icon("arrow")}</a></div><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
 </figure>"""
 overview=hero(f'''<div class="eyebrow">An independent research project</div>
 <h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">We study open problems in mathematics and publish proofs, numerical experiments and the data needed to reproduce them.</p>
 <div class="actions">{link('#research','Explore research','action','down')}{link('~/atlas/','Orbit atlas')}</div>''')
-overview+=f'''<div class="rest-explainer"><div>{starts()}<span>{legend["samples"]}</span></div><div><h2>{legend["start"]}</h2><p>{legend["observer"]}</p><a class="read-figure" href="~/about/#map">{legend["guide"]} {icon("arrow")}</a></div></div>'''
 focus=f'''<section class="block focus">{section("Selected research",link('~/papers/','All papers','inline','arrow'))}
 {paper(0)}{paper(1)}{paper(paper_id['affine-periods/AffinePeriods'])}</section>'''
 feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","Open the atlas","inline","arrow"))}<div class="feature">
@@ -232,7 +240,10 @@ def statusbox(p):
     related=[paper_id[key] for key in reading[k]]
     body=f'''<div class="crumb">{link('~/#research','Research index','inline','back')}{badge(p)}</div>'''+lead(esc(p["short"]),esc(p["title"]),esc(p["summary"]))
     body='<section class="questionhead">'+body+plate(k).replace('</figcaption>',note(k,'~/data/motifs.json')+'</figcaption>')+'</section>'
-    body+='<div class="story"><h2>Results and limitations</h2><div><p>'+esc(p['result'])+'</p>'
+    heading='Our contribution' if 'statement' in bibliography[k] else 'Results and limitations'
+    body+=f'<div class="story"><h2>{heading}</h2><div><p>'+esc(p['result'])+'</p>'
+    if k=='erdos-647':
+        body+='<p class="small">In Section 5 of Rarity, the normalised weight requires a nonzero denominator. The taper used there has a₀ = 1. An arbitrary nonnegative taper need not satisfy this condition.</p>'+link(repo+'/blob/'+release+'/research/rare-weights/Rarity.md#L154-L171','Normalisation in Section 5')
     body+=dated_statement(k)
     if k=='three-body-brake-infinity':body+=f'<div class="actions">{link("~/three-body/","All seven questions")}{link(research+"q1/#what-the-period-estimate-counts","Compare period counts")}{link("~/atlas/","Orbit atlas")}</div>'
     body+='</div></div>'
@@ -359,6 +370,13 @@ tool+=f'''<div class="story"><h2>04 &nbsp; Compare</h2><div><p>For two pairs eve
 <p>Compare the two continuations from row 28. Both use the same rotation integers. The signs give two different outcomes.</p><div class="actions">{link('~/atlas/#S0028_41_30_-1','Negative sign')}{link('~/atlas/#S0028_41_30_1','Positive sign')}</div></div></div>
 <section class="story"><h2>Limits</h2><div><p>All 100 listed orbits are linearly unstable. The sample is a targeted selection. It cannot estimate the frequency of stability or establish a global speed advantage over other searches.</p>
 <p>Three additional close-encounter certificates have been compared with 205 reference entries. These checks establish separation within the stated comparisons. They do not establish worldwide novelty.</p><div class="actions">{link(research+'generator/encounters','Close encounters')}{link('~/three-body/','Seven questions')}</div></div></section>'''
+tool+=f'''<!-- generator-evidence-7acb5dcb254bfa705c2da4e7ba9f85c8401064fb -->
+<section class="story" id="generator-inputs"><h2>Where the search starts</h2><div><p>The initial velocities and the quarter-period construction come from Hristov and collaborators. Trisolaris uses selected rows of their Sofia table to predict and correct other periodic motions. The row number identifies the starting data. It does not establish a continuous family connecting the two orbits.</p><div class="actions">{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/generator/docs/references.md#L3-L7','Original methods and credit')}{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/generator/atlas/inputs.csv','Atlas inputs')}</div></div></section>
+<section class="story" id="generator-shape-test"><h2>Can the two stops be exchanged?</h2><div><p>The 100 atlas entries give only 81 distinct sampled sequences of middle-body labels. Even the two pairs with overlapping period intervals have identical sampled sequences within each pair.</p><p>At each stop, divide the two shorter sides of the triangle by the longest and sort the ratios. Compare both ways of pairing the stops. In each pairing, take the largest gap between corresponding ratio intervals. Even the smaller of these two gaps exceeds 0.000648 for row 28 and 0.001636 for row 656. A zero bound would leave the comparison open.</p><div class="actions">{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/trisolaris/Trisolaris.tex#L262-L282','Shape test and bounds')}{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/trisolaris/audit.py#L24-L42','Check both pairs')}</div></div></section>
+<section class="story" id="generator-paired-search"><h2>What regularization changed</h2><div><p>We ran both methods on the same starting orbits with equal CPU limits per orbit. On four held-out cases, the ordinary method found no numerical returns and the regularized method found two, with a limit of 150 seconds each. On 28 cases selected for earlier failures, the counts were zero and seven at 60 seconds each.</p><p>Only the candidate from row 417 preserved every sampled quarter sequence. It later passed interval verification. In the second group regularization also changed the initial screening. The counts show how often each method found a return within the time limit. They cannot establish a speed ratio.</p><div class="actions">{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/generator/encounters/README.md#L46-L57','Selection and CPU times')}{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/generator/encounters/benchmark.csv','Paired observations')}</div></div></section>
+<section class="story" id="generator-replay"><h2>What can be checked offline?</h2><div><p>From the generator directory, these two commands check stored data and recount the paired experiment. They use the Python standard library. They neither integrate the trajectories again nor repeat the timing measurements.</p><p>For the paper, we repeated the physical-time integration for S0068_7_3_1 with the same verifier and recovered the same certificate. We did not repeat the other 102 integrations. Of the 205 comparison records, 105 outside the atlas supplied interval bounds that we took as inputs.</p><pre>python3 -IB ../trisolaris/audit.py .
+python3 -IB encounters/count.py</pre><div class="actions">{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/trisolaris/README.md#L15-L31','Reproduction record')}{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/trisolaris/Trisolaris.tex#L284-L298','Reference intervals')}</div></div></section>
+'''
 tool+=section('Research paper')+paper(next(i for i,x in enumerate(papers) if x[0]=='trisolaris/Trisolaris'))
 page('generator/','Orbit generator',tool)
 page('tools/','Scientific tools',lead('Scientific tools','Explore the <em>data.</em>','Use the same data to watch a motion, run a search or check a certificate.')+f"""<div class="story"><h2>Orbit atlas</h2><div><p>Follow three masses together or compare the 100 records by period. Move the clock back and forth to see the two stops.</p>{link('~/atlas/','Launch viewer','action')}</div></div>

@@ -70,3 +70,9 @@ When a new PDF replaces an archived one, keep the first digest and date intact. 
 Each record in [sources.json](docs/data/sources.json) describes one scoped result, external contribution or illustration. A project result must point to the exact lines of a public statement. The date identifies that public version. No part of the activity log, the delivery time of an archive, or the presence of a formal companion establishes priority. Do not infer the status of an entire problem from a partial theorem.
 
 The routine update cannot assert priority. A proposed priority statement requires a separate editorial change with a dated search record, permanent links to the earliest located versions, explicit comparison of assumptions and conclusions, and independent review of that comparison. State the limits of the search. When evidence changes, correct the attribution and preserve the older version.
+
+## Page and result relationships
+
+The home page and its English alias represent the same document. Language and mirror URLs are alternate routes. Run `python3 -IB semantic.py --json` after the build to inspect the derived pages, questions, statements, articles, evidence and outgoing links. Keep that report outside the served tree. The source of truth remains the versioned data and generated pages. The normal site check also validates the relationships. Run `python3 -IB test_semantic.py` to exercise the negative controls.
+
+Every paper links back to its problem or scientific instrument. A group covering several questions links to its first question, with the others following in numerical order. Keep the first-edition date distinct from the current evidence link and preserve archived versions. Keep an illustration separate from a mathematical claim. A display sequence on a static diagram is only a reading aid.

@@ -23,25 +23,30 @@
  .motif[data-visual="a262922"] .equation math{font-size:clamp(12px,3.75vw,16px)}
 }
 @media(prefers-reduced-motion:no-preference){
- .motif .draw{stroke-dasharray:1;animation:proof-path 20s cubic-bezier(.42,0,.34,1) infinite}
- .motif .retain{animation:proof-hold 20s infinite}
- .motif .first{animation:proof-row 20s infinite}
- .motif .second{animation:proof-column 20s infinite}
+ .motif .draw{stroke-dasharray:1;animation:proof-path 10s cubic-bezier(.42,0,.34,1) infinite}
+ .motif .retain{animation:proof-hold 10s infinite}
+ .motif .first{animation:proof-row 10s infinite}
+ .motif .second{animation:proof-column 10s infinite}
  /* Keep one complete triangle (seven rings) or one selected line in every frame. */
- .motif .cycle{animation:proof-pair 24s steps(1,end) infinite}
- .motif .distance{animation:proof-group 24s infinite}
+ .motif .cycle{animation:proof-pair 12s steps(1,end) infinite}
+ .motif .distance{animation:proof-group 12s infinite}
  .motif[data-visual="erdos-661"] .distance{animation-name:proof-distance;animation-timing-function:steps(1,end)}
- .motif .cycle.c1{animation-delay:-16s}
- .motif .cycle.c2{animation-delay:-8s}
- .motif .distance.c1{animation-delay:-18s}
- .motif .distance.c2{animation-delay:-12s}
- .motif .distance.c3{animation-delay:-6s}
+ .motif .cycle.c1{animation-delay:-8s}
+ .motif .cycle.c2{animation-delay:-4s}
+ .motif .distance.c1{animation-delay:-9s}
+ .motif .distance.c2{animation-delay:-6s}
+ .motif .distance.c3{animation-delay:-3s}
+ .motif .scan{animation:proof-scan 10s linear infinite}
+ .motif .s1{animation-delay:-7.5s}
+ .motif .s2{animation-delay:-5s}
+ .motif .s3{animation-delay:-2.5s}
+ .motif .distance.blue{animation-name:proof-group}
  .motif.is-static svg *{animation-play-state:paused}
 }
-@keyframes proof-path{0%{stroke-dashoffset:1}61%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes proof-hold{0%,55%,100%{opacity:.12}68%,88%{opacity:.94}}
-@keyframes proof-row{0%,86%,100%{opacity:.1}16%,53%{opacity:.85}}
-@keyframes proof-column{0%,26%,93%,100%{opacity:.05}45%,69%{opacity:.9}}
+@keyframes proof-path{0%{stroke-dashoffset:1}74%,84%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes proof-hold{0%,47%,100%{opacity:.18}64%,86%{opacity:.94}}
+@keyframes proof-row{0%,90%,100%{opacity:.1}20%,49%{opacity:.85}}
+@keyframes proof-column{0%,18%,96%,100%{opacity:.05}44%,70%{opacity:.9}}
 @keyframes proof-pair{0%{opacity:1}33.333333333333%,100%{opacity:0}}
 @keyframes proof-distance{0%{opacity:.92}25%,100%{opacity:.05}}
 @keyframes proof-group{0%,25%,100%{opacity:.055}5%,20%{opacity:.91}}
@@ -55,3 +60,6 @@
  .motif text.distance:not(.c0){opacity:.34}
  .motif[data-visual="erdos-813"] .cycle:not(.c0){opacity:0}
 }
+
+@keyframes proof-scan{0%,32%,100%{opacity:.03}10%,22%{opacity:.86}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.motif .scan{display:none}}

@@ -221,6 +221,7 @@ def plate(key):
             trace(pts,'blue' if i else '',1.2)
             for x,y in pts:dot(x,y,i,1.45)
     if key=='erdos-647':
+        for i in range(4):box(17+78*i,21,78,188,f"area scan s{i}")
         for m,y in zip(d['m'],d['sums']):
             x=11+13*m
             line([(x,207),(x,207-y*5.6)],'blue' if m==24 else 'light',6)
@@ -238,6 +239,7 @@ def plate(key):
         for i,t in enumerate((d['A'],d['B'])):
             for q in t:dot(*pt661(q),i,4.8)
     if key=='hadamard-2676':
+        for j in range(4):box(65+60*j,7,60,222,f"area scan s{j}")
         for i in d['compare']:box(65,7+28*i,240,26,'area first')
         for i,r in enumerate(d['matrix']):
             for j,a in enumerate(r):
@@ -250,6 +252,7 @@ def plate(key):
     if key=='mo-415350':
         for i in range(20):
             x=55+54*(i%5);y=22+47*(i//5)
+            box(x-4,y-9,48,48,f"area scan s{i//5}")
             for seq in [[(0,0),(23,-6),(40,6),(17,12),(0,0),(0,24),(17,36),(40,30),(40,6)],[(17,12),(17,36)]]:
                 points=[(x+a,y+b) for a,b in seq]
                 line(points,'blue' if i==19 else 'light',1 if i==19 else .8)

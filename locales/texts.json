@@ -3231,5 +3231,113 @@
   "Estimate under examination": {
     "ru": "Оценка требует проверки",
     "zh-hans": "估计尚待核实"
+  },
+  "Generator": {
+    "ru": "Генератор",
+    "zh-hans": "生成器"
+  },
+  "Problem page": {
+    "ru": "К задаче",
+    "zh-hans": "问题详情"
+  },
+  "Our contribution": {
+    "ru": "Наш результат",
+    "zh-hans": "我们的结果"
+  },
+  "The highlights show how to read the diagram. They do not represent physical motion.": {
+    "ru": "Подсветка задаёт порядок чтения схемы. Она не изображает движение физических тел.",
+    "zh-hans": "高亮依次标出图中需要关注的部分，不表示物体的运动。"
+  },
+  "Three unit masses at rest, E = −1. The marker selects initial shapes. It does not trace an orbit.": {
+    "ru": "Три тела единичной массы в покое, E = −1. Точка на поверхности отмечает разные начальные конфигурации. Линия не изображает орбиту.",
+    "zh-hans": "三个单位质量的天体从静止出发，E = −1。曲面上的点依次标出不同的初始构型。曲线并非天体的轨道。"
+  },
+  "In Section 5 of Rarity, the normalised weight requires a nonzero denominator. The taper used there has a₀ = 1. An arbitrary nonnegative taper need not satisfy this condition.": {
+    "ru": "В § 5 статьи о редких событиях деление на K₀ допустимо, если K₀ ≠ 0. В используемом сглаживании это следует из a₀ = 1. Одной неотрицательности коэффициентов недостаточно.",
+    "zh-hans": "在稀有事件论文的第 5 节中，归一化要求 K₀ ≠ 0。文中采用的截断系数满足 a₀ = 1，从而保证 K₀ 为正。仅有系数非负并不足够。"
+  },
+  "Normalisation in Section 5": {
+    "ru": "Нормировка в § 5",
+    "zh-hans": "第 5 节的归一化"
+  },
+  "Where the search starts": {
+    "ru": "Откуда взяты начальные условия",
+    "zh-hans": "搜索从哪里开始"
+  },
+  "The initial velocities and the quarter-period construction come from Hristov and collaborators. Trisolaris uses selected rows of their Sofia table to predict and correct other periodic motions. The row number identifies the starting data. It does not establish a continuous family connecting the two orbits.": {
+    "ru": "Начальные скорости и способ построить четверть периода взяты из работы Христова и соавторов. По выбранным строкам Софийского каталога Trisolaris предсказывает начальные условия для других периодических движений и уточняет их. Номер строки указывает источник данных. Существование непрерывного семейства, соединяющего две орбиты, отсюда не следует.",
+    "zh-hans": "初速度和四分之一周期的构造来自 Hristov 等人的工作。Trisolaris 从索非亚目录中选取若干行，据此预测并校正其他周期运动的初值。行号只标明数据来源，不能据此断定两条轨道属于同一个连续族。"
+  },
+  "Original methods and credit": {
+    "ru": "Исходные методы и авторы",
+    "zh-hans": "原始方法与出处"
+  },
+  "Atlas inputs": {
+    "ru": "Входные данные атласа",
+    "zh-hans": "图集的输入数据"
+  },
+  "Can the two stops be exchanged?": {
+    "ru": "Можно ли поменять остановки местами?",
+    "zh-hans": "两个静止时刻可以互换吗？"
+  },
+  "The 100 atlas entries give only 81 distinct sampled sequences of middle-body labels. Even the two pairs with overlapping period intervals have identical sampled sequences within each pair.": {
+    "ru": "Для 100 орбит атласа численный расчёт дал лишь 81 различную последовательность номеров среднего тела. В каждой из двух пар с пересекающимися интервалами периода последовательности тоже совпали.",
+    "zh-hans": "对图集中的 100 条轨道作数值采样，只得到 81 种不同的居中天体编号序列。周期区间重叠的两对轨道中，每对的两个采样序列也完全相同。"
+  },
+  "At each stop, divide the two shorter sides of the triangle by the longest and sort the ratios. Compare both ways of pairing the stops. In each pairing, take the largest gap between corresponding ratio intervals. Even the smaller of these two gaps exceeds 0.000648 for row 28 and 0.001636 for row 656. A zero bound would leave the comparison open.": {
+    "ru": "При каждой остановке делим две меньшие стороны треугольника на наибольшую и упорядочиваем отношения. Сопоставить остановки двух орбит можно двумя способами. Для каждого находим наибольший зазор между интервалами соответствующих отношений. Даже меньший из двух зазоров превышает 0,000648 для пары из строки 28 и 0,001636 для пары из строки 656. Нулевая оценка не позволила бы сделать вывод.",
+    "zh-hans": "在每个静止时刻，把三角形的两条较短边分别除以最长边，再将两个比值排序。两条轨道的静止时刻有两种配对方式。对每种配对，取对应比值区间之间的最大间距。两个最大间距中较小的一个，对第 28 行的轨道对也超过 0.000648，对第 656 行的轨道对则超过 0.001636。若下界为零，就无法据此判定两条轨道是否等价。"
+  },
+  "Shape test and bounds": {
+    "ru": "Критерий и оценки",
+    "zh-hans": "构型判据与界"
+  },
+  "Check both pairs": {
+    "ru": "Проверить обе пары",
+    "zh-hans": "核验两对轨道"
+  },
+  "What regularization changed": {
+    "ru": "Что дала регуляризация",
+    "zh-hans": "正则化改变了什么"
+  },
+  "We ran both methods on the same starting orbits with equal CPU limits per orbit. On four held-out cases, the ordinary method found no numerical returns and the regularized method found two, with a limit of 150 seconds each. On 28 cases selected for earlier failures, the counts were zero and seven at 60 seconds each.": {
+    "ru": "Мы сравнили два метода на одних и тех же исходных орбитах с одинаковым лимитом процессорного времени на каждую. На четырёх отложенных для проверки примерах обычный метод не нашёл ни одного численного возврата, а с регуляризацией нашлись два. Лимит составлял 150 секунд. На 28 примерах, отобранных после прежних неудач, при лимите 60 секунд получили соответственно 0 и 7 возвратов.",
+    "zh-hans": "两种方法对同一批参考轨道逐一搜索，每条轨道的 CPU 时间上限相同。在预留的 4 个算例中，每例限时 150 秒，常规方法没有找到数值返回解，正则化方法找到 2 个。另选 28 个此前积分失败的算例，每例限时 60 秒，两种方法分别找到 0 个和 7 个数值返回解。"
+  },
+  "Only the candidate from row 417 preserved every sampled quarter sequence. It later passed interval verification. In the second group regularization also changed the initial screening. The counts show how often each method found a return within the time limit. They cannot establish a speed ratio.": {
+    "ru": "Из девяти кандидатов только у орбиты из строки 417 сохранились все последовательности сизигий, полученные численно на четвертях периода. Позднее эта орбита прошла интервальную проверку. Во второй группе регуляризация изменила и предварительный отбор. По числу находок при таких лимитах нельзя оценить ускорение.",
+    "zh-hans": "9 个候选解中，只有第 417 行的算例保留了每个四分之一周期内采样得到的全部编号序列，后来也通过了区间验证。在第二组中，正则化还改变了初筛过程。这些计数只反映给定限时下的搜索结果，无法据此推算加速比。"
+  },
+  "Selection and CPU times": {
+    "ru": "Отбор и затраты времени",
+    "zh-hans": "选例与 CPU 用时"
+  },
+  "Paired observations": {
+    "ru": "Результаты по каждой орбите",
+    "zh-hans": "逐例对照数据"
+  },
+  "What can be checked offline?": {
+    "ru": "Что можно проверить локально?",
+    "zh-hans": "离线可以核验什么？"
+  },
+  "From the generator directory, these two commands check stored data and recount the paired experiment. They use the Python standard library. They neither integrate the trajectories again nor repeat the timing measurements.": {
+    "ru": "Эти две команды из каталога генератора проверяют сохранённые данные и пересчитывают результаты парного эксперимента. Достаточно стандартной библиотеки Python. Команды не интегрируют траектории заново и не повторяют замеры времени.",
+    "zh-hans": "在生成器目录中运行以下两条命令，即可用 Python 标准库核查已保存的数据并重新统计配对实验的结果。这两条命令不会重新积分轨道，也不会重新计时。"
+  },
+  "For the paper, we repeated the physical-time integration for S0068_7_3_1 with the same verifier and recovered the same certificate. We did not repeat the other 102 integrations. Of the 205 comparison records, 105 outside the atlas supplied interval bounds that we took as inputs.": {
+    "ru": "При подготовке статьи мы заново проинтегрировали в физическом времени орбиту S0068_7_3_1 и той же программой получили прежний сертификат. Для остальных 102 орбит интегрирование не повторяли. Из 205 контрольных записей 105 взяты за пределами атласа. Их интервальные оценки использованы как исходные данные.",
+    "zh-hans": "撰写论文时，我们用同一验证程序按物理时间对 S0068_7_3_1 重新积分，得到相同的证书。其余 102 条轨道没有重新积分。205 条对照记录中有 105 条来自图集之外，计算直接采用了这些记录给出的区间界。"
+  },
+  "Reproduction record": {
+    "ru": "Какие расчёты повторены",
+    "zh-hans": "复算记录"
+  },
+  "Reference intervals": {
+    "ru": "Контрольные интервалы",
+    "zh-hans": "对照区间"
+  },
+  "python3 -IB ../trisolaris/audit.py .\npython3 -IB encounters/count.py": {
+    "ru": "python3 -IB ../trisolaris/audit.py .\npython3 -IB encounters/count.py",
+    "zh-hans": "python3 -IB ../trisolaris/audit.py .\npython3 -IB encounters/count.py"
   }
 }
