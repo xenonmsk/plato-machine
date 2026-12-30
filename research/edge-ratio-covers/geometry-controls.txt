@@ -1,0 +1,1 @@
+{'actual-local-half-identities': 6138, 'one-zero-branch-halves': 1008, 'signed-quartic-identities': 2790, 'edge-sign-commutator-controls': 5580, 'infinity-patterns': 24, 'two-row-collision-identity-controls': 1020}
