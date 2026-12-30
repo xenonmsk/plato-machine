@@ -1,4 +1,4 @@
-# Rare true divisor failures and a weight-concentration obstruction
+# Rare low-violation events and a weight-concentration obstruction
 
 [Preprint (PDF)](Rarity.pdf) · [LaTeX](Rarity.tex) · [Readable proof](Rarity.md)
 
@@ -18,3 +18,5 @@ sha256sum -c SHA256SUMS
 ```
 
 AI systems contributed to the research, checking and preparation.
+
+Editorial clarification: title revised to describe the rarity of the lower tail, not rarity of violations themselves. Mathematical statements and proofs unchanged. [Initial public version](https://github.com/xenonmsk/plato-machine/blob/18efb1253e5ddd1b246402459393518d14519b18/research/rare-weights/Rarity.pdf).

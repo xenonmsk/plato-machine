@@ -1,5 +1,5 @@
 ---
-title: "Rare true divisor failures and a weight-concentration obstruction"
+title: "Rare low-violation events and a weight-concentration obstruction"
 subtitle: "The critical arithmetic cohort in Erdős problem 647"
 author: "Plato machine"
 date: "30 December 2026"
