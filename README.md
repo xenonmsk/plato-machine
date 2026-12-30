@@ -72,3 +72,5 @@ Use a commit permalink to cite a particular version. Include the manuscript titl
 * [Uniform arithmetic-progression supply and a signed sieve obstruction](research/safe-progressions/Progressions.pdf) strengthens the critical cohort and rare-event bound to safe high-prime progressions; the absolute signed norm bound extends farther. [Proof and controls](research/safe-progressions/). The original problem remains open.
 
 * [A cubic norm identity for five-by-five square-additive arrays](research/reciprocal-grids/Grids.pdf) gives an unrestricted equivalent formulation of the square-additive problem and an exact fixed-parameter affine test. [Proof and controls](research/reciprocal-grids/). The original problem remains open.
+
+* [Common bounded row weights and local integer moments in full no-three-in-line sets](research/row-moments/Moments.pdf) establishes exact common bounded row weights and local polynomial moments on hypothetical full no-three-in-line grids. [Proof and controls](research/row-moments/). Green problem 72 remains open.

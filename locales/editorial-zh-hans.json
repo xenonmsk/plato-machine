@@ -204,5 +204,13 @@
   "An equivalent cubic norm identity": "等价的三次范数恒等式",
   "The complete 25-square problem is equivalent to a polynomial identity of degrees 1, 3 and 2, five residual square evaluations, and a strict four-by-four core. The formulation covers ordinary arrays and the possible shared zero corner.": "完整的 25 个平方数问题等价于次数为 1、3、2 的多项式恒等式、剩余多项式的五个平方取值条件和严格的四乘四平方子数组。表述涵盖普通数组及共同零角情形。",
   "After fixing admissible initial residual and new-column parameters, at most sixteen linear systems per branch choice determine the final affine variables, with a finite exact collision test. The equivalence does not assume the earlier restricted square-pencil construction.": "固定可接受的初始剩余多项式和新列参数后，每个分支选择最多十六个线性系统确定最终仿射变量，并可用有限精确检验排除标签重合。该等价性不依赖此前受限的平方铅笔构造。",
-  "The necessary initial rational parameters have not been found or excluded in general. No complete five-by-five square array is known from this result.": "所需的初始有理参数尚未在一般情形下找到或排除。此结果尚未构造出完整的五乘五平方数组。"
+  "The necessary initial rational parameters have not been found or excluded in general. No complete five-by-five square array is known from this result.": "所需的初始有理参数尚未在一般情形下找到或排除。此结果尚未构造出完整的五乘五平方数组。",
+  "Green 72 · Local moments": "格林第 72 题 · 局部矩",
+  "Common bounded row weights and local integer moments in full no-three-in-line sets": "极大无三点共线集合中的共同有界行权重与局部整数矩",
+  "On any sufficiently large hypothetical full grid, one bounded integer weight matrix has unit pivots on at least 8 percent of its retained rows and simultaneous exact global and local polynomial moments of growing degree. This yields physical incidence and selector constraints, but does not yet exclude a full grid.": "在任何假设存在的足够大极大网格集合上，可构造一个共同的有界整数权矩阵，至少百分之八的保留行具有单位主元，并同时满足次数增长的精确全局和局部多项式矩条件。这导出实际关联与分离多项式约束，但尚未排除极大集合。",
+  "Local moment theorem": "局部矩定理",
+  "Common row weights and local integer moments": "共同的行权重与精确局部整数矩",
+  "A hypothetical full ordinary grid gives a common matrix of bounded signed weights with independent unit pivots. A simultaneous bank of prime directions yields exact polynomial moments on every actual scaled residue cell.": "假设存在普通极大网格集合，可得到一个具有独立单位主元的共同有界符号权矩阵。同步的素数方向条件给出每个实际缩放剩余类单元中的精确多项式矩。",
+  "The matrix has pivots on at least 8 percent of retained rows, with growing global and local moment degrees. The same weights yield actual incidence and selector inequalities, not full polynomial evaluation at the medium prime.": "矩阵在至少百分之八的保留行上具有主元，全局和局部矩次数均增长。同一组权重给出实际关联与分离多项式约束，但并非中等素数模下的完整多项式求值条件。",
+  "Neither parity of the original eventual upper-bound question is decided. A configuration that attains the full size would need to violate the new constraints or meet them; no global contradiction has been proved.": "原问题的偶数和奇数分支均未解决。目前尚未证明极大集合必然违反新约束。"
 }

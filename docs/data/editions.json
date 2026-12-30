@@ -126,5 +126,10 @@
     "date": "2026-12-30",
     "commit": "3e8208c7689997775ad20eab0a54b105f6b7fa66",
     "revision": "3e8208c7689997775ad20eab0a54b105f6b7fa66"
+  },
+  "row-moments/Moments": {
+    "date": "2026-12-30",
+    "commit": "23feeb2afed2ee8794dee538e8a6ef02669f1be3",
+    "revision": "23feeb2afed2ee8794dee538e8a6ef02669f1be3"
   }
 }

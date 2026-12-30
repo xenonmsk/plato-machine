@@ -152,5 +152,16 @@
     "scope": "After fixing admissible initial residual and new-column parameters, at most sixteen linear systems per branch choice determine the final affine variables, with a finite exact collision test. The equivalence does not assume the earlier restricted square-pencil construction.",
     "gap": "The necessary initial rational parameters have not been found or excluded in general. No complete five-by-five square array is known from this result.",
     "url": "https://github.com/xenonmsk/plato-machine/blob/3e8208c7689997775ad20eab0a54b105f6b7fa66/research/reciprocal-grids/Grids.pdf"
+  },
+  {
+    "id": "grid-local-integer-moments",
+    "problem": "green-72",
+    "title": "Common row weights and local integer moments",
+    "kind": "Analytic preprint",
+    "date": "2026-12-30",
+    "explanation": "A hypothetical full ordinary grid gives a common matrix of bounded signed weights with independent unit pivots. A simultaneous bank of prime directions yields exact polynomial moments on every actual scaled residue cell.",
+    "scope": "The matrix has pivots on at least 8 percent of retained rows, with growing global and local moment degrees. The same weights yield actual incidence and selector inequalities, not full polynomial evaluation at the medium prime.",
+    "gap": "Neither parity of the original eventual upper-bound question is decided. A configuration that attains the full size would need to violate the new constraints or meet them; no global contradiction has been proved.",
+    "url": "https://github.com/xenonmsk/plato-machine/blob/23feeb2afed2ee8794dee538e8a6ef02669f1be3/research/row-moments/Moments.pdf"
   }
 ]

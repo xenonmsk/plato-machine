@@ -119,6 +119,10 @@
       [
         "Research record",
         "https://github.com/xenonmsk/plato-machine/blob/5849c9ce99fdddbe70029004fb091d989690f2d7/docs/data/insights.json"
+      ],
+      [
+        "Local moment theorem",
+        "https://github.com/xenonmsk/plato-machine/blob/23feeb2afed2ee8794dee538e8a6ef02669f1be3/research/row-moments/Moments.pdf"
       ]
     ]
   },
