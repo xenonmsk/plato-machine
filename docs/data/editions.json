@@ -803,5 +803,32 @@
     "articleId": "spectrum",
     "relation": "incorporated",
     "synthesis": "affine-periods/AffinePeriods"
+  },
+  "period-spectrum/Periods": {
+    "commit": "4dee139efcaec4dd4ad7e45f52d713392e15ddbd",
+    "date": "2026-12-30",
+    "sha256": "313d2ea83bbcb3790800644e80d975904f76c727fbbf0d79866b15b0a483882a",
+    "firstSha256": "313d2ea83bbcb3790800644e80d975904f76c727fbbf0d79866b15b0a483882a",
+    "problem": "virial",
+    "articleId": "period-spectrum",
+    "relation": "lead"
+  },
+  "marked-concentration/Concentration": {
+    "commit": "4dee139efcaec4dd4ad7e45f52d713392e15ddbd",
+    "date": "2026-12-30",
+    "sha256": "a2a42ed1819a9358cf5603ccfe9aded0ae98f8700713aea2dce322cf45bb0f15",
+    "firstSha256": "a2a42ed1819a9358cf5603ccfe9aded0ae98f8700713aea2dce322cf45bb0f15",
+    "problem": "erdos-647",
+    "articleId": "marked-concentration",
+    "relation": "lead"
+  },
+  "regular-companions/Companions": {
+    "commit": "4dee139efcaec4dd4ad7e45f52d713392e15ddbd",
+    "date": "2026-12-30",
+    "sha256": "08b47e7760dd949bb201d201be03ed04337b3f08945e08c426cc0ec1d1cdbb33",
+    "firstSha256": "08b47e7760dd949bb201d201be03ed04337b3f08945e08c426cc0ec1d1cdbb33",
+    "problem": "mse-3099983",
+    "articleId": "regular-companions",
+    "relation": "lead"
   }
 }

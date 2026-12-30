@@ -1,8 +1,9 @@
 [
   {
     "id": "brakes",
-    "title": "Brake orbits and syzygies",
+    "title": "Three-body dynamics",
     "papers": [
+      "period-spectrum/Periods",
       "q1/second/BrakeII",
       "q1/first/BrakeI",
       "q1/second/Ranges",
@@ -22,6 +23,7 @@
       "trisolaris/Trisolaris"
     ],
     "lead": [
+      "period-spectrum/Periods",
       "q1/second/BrakeII",
       "q7/Q7",
       "q2-q5/BrakeAtlas",
@@ -50,6 +52,7 @@
     "id": "squares",
     "title": "Square sums",
     "papers": [
+      "regular-companions/Companions",
       "edge-ratio-covers/Covers",
       "grid-rank/Rank",
       "local-grid-obstruction/Local",
@@ -58,6 +61,7 @@
       "dkp/Strong-fifth"
     ],
     "lead": [
+      "regular-companions/Companions",
       "edge-ratio-covers/Covers",
       "dkp/Strong-fifth"
     ]
@@ -83,6 +87,7 @@
     "id": "divisors",
     "title": "Divisor counts",
     "papers": [
+      "marked-concentration/Concentration",
       "critical-primes/Critical",
       "void-moments/Moments",
       "rare-weights/Rarity",
@@ -90,6 +95,7 @@
       "safe-progressions/Progressions"
     ],
     "lead": [
+      "marked-concentration/Concentration",
       "critical-primes/Critical",
       "narrow-factor-rigidity/Rigidity"
     ]

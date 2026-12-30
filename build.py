@@ -8,7 +8,7 @@ problems=info['problems']
 totals=info['totals']
 asof=info['asOf'].replace('T',' ')[:16]+' UTC'
 repo='https://github.com/xenonmsk/plato-machine'
-release="2cfaf9cb75018abf119899ec4f68b040f2b2e219"
+release="4dee139efcaec4dd4ad7e45f52d713392e15ddbd"
 research=repo+f"/tree/{release}/research/"
 survey='https://arxiv.org/html/2612.31057v1#S4'
 dub='https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/'
@@ -138,6 +138,9 @@ papers=[
  ('edge-ratio-covers/Covers', 'Diophantine geometry · Joint descent', 'Joint squareclass descent on five-column square-sum frames', 'All-height reduction for 519 fixed strict frames: independent geometric edge-ratio classes, 11,418 excluded global signatures, five canonical connected covers of genus 8193, and simultaneous same-reference divisibility on sixteen factor abelian varieties. Unrestricted 25/25 remains open.', 'Computer-assisted preprint'),
  ('affine-periods/AffinePeriods', 'Integer recurrences · Synthesis', 'Prime divisors of eventual affine periods in the generalized A262922 recurrence', 'For a mixed affine tail, the least period contains all 330 primes up to 2213 as factors. Separately, the reduced period data Δ must have at least 101 distinct prime factors. We recover the period from local tables for an actual tail.', 'Computer-assisted preprint'),
  ('mandatory-prime-spectrum/Spectrum', 'Integer recurrences · Computational supplement', 'All 330 primes up to 2213 must divide the least mixed affine period', 'Fix an integer R ≥ 4 and a positive integer seed. Suppose that, beyond some index, the recurrence splits into constant and increasing arithmetic progressions along residue classes, with both types present. The least such stride is divisible by the product of all 330 primes up to 2213, a 933-digit number.', 'Computer-assisted preprint'),
+ ('period-spectrum/Periods', 'Three bodies · Periods', 'A census of least periods in a thin Newtonian annulus', 'At energy −1, exactly 31,144 orbits of the chosen family meet both bounds on period and annulus thickness. Their least periods are all distinct. This gives a lower bound for the full system.', 'Research preprint'),
+ ('marked-concentration/Concentration', 'Erdős #647 · Divisor counts', 'Lower tails for shifted divisor counts under simultaneous prime restrictions', 'How often do few of the divisor inequalities fail? Even among integers selected to suppress violations, the proportion is exponentially small in a power of log X. Exceptions remain possible.', 'Research preprint'),
+ ('regular-companions/Companions', 'Square sums · Rational points', 'Regular companions on three rational parameter curves', 'The rational points on twelve covers rule out a square product af for the nonzero regular companion f in three families. The five-by-five square-sum problem allows other families.', 'Research preprint'),
 ]
 editions=json.loads((root/'data/editions.json').read_text())
 paper_id={p[0]:i for i,p in enumerate(papers)}
@@ -153,6 +156,7 @@ def paper(i):
     article_id=editions[f]['articleId']
     target=editions[f]['problem']
     related = {
+        "virial": ("~/three-body/#virial","Thin annuli"),
         "q2-q5": ("~/three-body/#q2","Q2–Q5"),
         "q6": ("~/three-body/#q6","Q6"),
         "q7": ("~/three-body/#q7","Q7"),
@@ -184,7 +188,7 @@ overview=hero(f'''<div class="eyebrow">An independent research project</div>
 <h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">We study open problems in mathematics and publish proofs, numerical experiments and the data needed to reproduce them.</p>
 <div class="actions">{link('#research','Explore research','action','down')}{link('~/atlas/','Orbit atlas')}</div>''')
 focus=f'''<section class="block focus">{section("Selected research",link('~/papers/','All papers','inline','arrow'))}
-{paper(0)}{paper(1)}{paper(paper_id['affine-periods/AffinePeriods'])}</section>'''
+{paper(paper_id['period-spectrum/Periods'])}{paper(paper_id['marked-concentration/Concentration'])}{paper(paper_id['regular-companions/Companions'])}</section>'''
 feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","Open the atlas","inline","arrow"))}<div class="feature">
 <a href="~/atlas/#catalogue"><h3>Trisolaris</h3><p>Inspect 100 periodic motions from 26 starting orbits, compare their periods and test their certificates.</p></a>
 <a href="~/about/#metrics"><h3>Research methods</h3><p>Research reports are dated by their public versions. The activity counts below record work on a question and cannot measure how close it is to a proof.</p></a></div></section>'''
@@ -244,6 +248,10 @@ def statusbox(p):
     body+=f'<div class="story"><h2>{heading}</h2><div><p>'+esc(p['result'])+'</p>'
     if k=='erdos-647':
         body+='<p class="small">In Section 5 of Rarity, the normalised weight requires a nonzero denominator. The taper used there has a₀ = 1. An arbitrary nonnegative taper need not satisfy this condition.</p>'+link(repo+'/blob/'+release+'/research/rare-weights/Rarity.md#L154-L171','Normalisation in Section 5')
+    if k=='erdos-647':
+        body+='<p>'+esc('Write B = log X. For fixed 0 < z < 1/2 and 0 < a < 1 − z, the fraction of selected integers with fewer than Bᵃ violations is at most exp(−Bᶻ) for sufficiently small fixed c and sufficiently large X. The selection is defined in equation (1).')+'</p>'+link('~/papers/#p-marked-concentration','Preprint · 30 December 2026')
+    if k=='mse-3099983':
+        body+='<p>'+esc('The rational points on twelve covers rule out a square product af for the nonzero regular companion f in three families. The five-by-five square-sum problem allows other families.')+'</p>'+link('~/papers/#p-regular-companions','Preprint · 30 December 2026')
     body+=dated_statement(k)
     if k=='three-body-brake-infinity':body+=f'<div class="actions">{link("~/three-body/","All seven questions")}{link(research+"q1/#what-the-period-estimate-counts","Compare period counts")}{link("~/atlas/","Orbit atlas")}</div>'
     body+='</div></div>'
@@ -292,6 +300,7 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 </section><section class="block">{section('Formal verification',link(research+'q1/brake-key','Lean sources'))}
 <div class="feature"><p>Our public Lean module verifies the link between the first positive stop and the least period under its stated assumptions. The full Newtonian existence proof in Lean remains incomplete.</p>
 <p>The interval checks in the papers are separate calculations. The period spectrum is a computer-assisted argument. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.</p></div></section>'''
+tb+=f'''<section class="story" id="virial"><h2>Periods without a stop</h2><div><p>For equal unit masses at energy −1, let U be the positive potential. We count orbits with least labelled period at most 10,000 and max |2/U − 1| at most 10⁻⁶. At a simultaneous stop U = 1. The second bound therefore excludes every orbit in Q1.</p><p>At energy −1, exactly 31,144 orbits of the chosen family meet both bounds on period and annulus thickness. Their least periods are all distinct. This gives a lower bound for the full system.</p><div class="actions">{link('~/papers/#p-period-spectrum','Period catalogue')}{link(pdf(paper_id['period-spectrum/Periods']),'PDF')}{link('https://arxiv.org/html/2603.18434v1#Thmoproblem3','Montgomery · Question 3')}</div></div></section>'''
 page("three-body/","The seven questions",tb)
 sub="""<p class="caption">Labels 1, 2 and 3 follow the bodies. Fading trails record earlier positions. Marker sizes are illustrative. The camera moves only outside flat view. Drag the time control to move all three at once.</p>"""
 gallery=''.join(f'''<button data-track="{k}" aria-pressed="false"><img src="~/orbits/{k}.svg" alt="" loading="lazy"><span class="num">{esc(traj[k]["name"])}</span><small>T = {traj[k]["period"]:.5f}</small></button>''' for k in tracks)

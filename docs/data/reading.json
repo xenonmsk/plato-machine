@@ -7,6 +7,7 @@
     "q1/brake-key/BrakeKeys"
   ],
   "mse-3099983": [
+    "regular-companions/Companions",
     "edge-ratio-covers/Covers",
     "grid-rank/Rank",
     "local-grid-obstruction/Local",
@@ -39,6 +40,7 @@
   ],
   "mo-415350": [],
   "erdos-647": [
+    "marked-concentration/Concentration",
     "critical-primes/Critical",
     "narrow-factor-rigidity/Rigidity",
     "safe-progressions/Progressions",

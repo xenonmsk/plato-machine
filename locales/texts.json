@@ -3339,5 +3339,77 @@
   "python3 -IB ../trisolaris/audit.py .\npython3 -IB encounters/count.py": {
     "ru": "python3 -IB ../trisolaris/audit.py .\npython3 -IB encounters/count.py",
     "zh-hans": "python3 -IB ../trisolaris/audit.py .\npython3 -IB encounters/count.py"
+  },
+  "Three-body dynamics": {
+    "ru": "Динамика трёх тел",
+    "zh-hans": "三体动力学"
+  },
+  "Three bodies · Periods": {
+    "ru": "Три тела · Периоды",
+    "zh-hans": "三体问题 · 周期"
+  },
+  "A census of least periods in a thin Newtonian annulus": {
+    "ru": "Наименьшие периоды в тонком вириальном кольце",
+    "zh-hans": "牛顿三体问题中薄维里环域内的最小周期计数"
+  },
+  "At energy −1, exactly 31,144 orbits of the chosen family meet both bounds on period and annulus thickness. Their least periods are all distinct. This gives a lower bound for the full system.": {
+    "ru": "При энергии −1 ограничениям на период и толщину кольца удовлетворяют ровно 31 144 орбиты выбранного семейства. Их наименьшие периоды попарно различны. Для всех движений это нижняя оценка.",
+    "zh-hans": "能量为 −1 时，所选轨道族中恰有 31,144 条轨道同时满足周期和环域厚度的限制。它们的最小周期两两不同。因此该数给出了整个系统的下界。"
+  },
+  "Research preprint": {
+    "ru": "Препринт",
+    "zh-hans": "研究预印本"
+  },
+  "Erdős #647 · Divisor counts": {
+    "ru": "Эрдёш №647 · Число делителей",
+    "zh-hans": "埃尔德什第 647 题 · 约数个数"
+  },
+  "Lower tails for shifted divisor counts under simultaneous prime restrictions": {
+    "ru": "Нижний хвост распределения числа нарушений при ограничениях на простые делители сдвигов",
+    "zh-hans": "同时施加素数限制时移位约数计数的下尾估计"
+  },
+  "How often do few of the divisor inequalities fail? Even among integers selected to suppress violations, the proportion is exponentially small in a power of log X. Exceptions remain possible.": {
+    "ru": "Часто ли нарушаются лишь немногие неравенства для числа делителей? Даже среди специально отобранных чисел доля таких случаев экспоненциально мала по степени логарифма X. Оценка допускает исключения.",
+    "zh-hans": "有多少整数只违反少数几个约数不等式？即使预先筛选整数以减少违反次数，这类整数所占的比例仍随 log X 的某个幂指数衰减。估计允许例外。"
+  },
+  "Square sums · Rational points": {
+    "ru": "Суммы-квадраты · Рациональные точки",
+    "zh-hans": "平方和问题 · 有理点"
+  },
+  "Regular companions on three rational parameter curves": {
+    "ru": "Регулярные продолжения на трёх рациональных параметрических кривых",
+    "zh-hans": "三条有理参数曲线上的正则伴随元"
+  },
+  "The rational points on twelve covers rule out a square product af for the nonzero regular companion f in three families. The five-by-five square-sum problem allows other families.": {
+    "ru": "По рациональным точкам на двенадцати накрытиях доказано, что в трёх семействах произведение af не бывает квадратом для ненулевого регулярного продолжения f. В задаче о таблице 5 × 5 возможны и другие семейства.",
+    "zh-hans": "十二条覆盖曲线的有理点表明，对三个族中的非零正则伴随元 f，乘积 af 不可能是平方数。五行五列的平方和问题还允许其他族。"
+  },
+  "Thin annuli": {
+    "ru": "Тонкие кольца",
+    "zh-hans": "薄环域"
+  },
+  "Periods without a stop": {
+    "ru": "Периоды движений без остановок",
+    "zh-hans": "不停顿运动的周期"
+  },
+  "For equal unit masses at energy −1, let U be the positive potential. We count orbits with least labelled period at most 10,000 and max |2/U − 1| at most 10⁻⁶. At a simultaneous stop U = 1. The second bound therefore excludes every orbit in Q1.": {
+    "ru": "Пусть массы равны единице, энергия равна −1, а U — положительный потенциал. Мы считаем орбиты, на которых каждое тело возвращается в исходное состояние за общий наименьший период не более 10 000 и max |2/U − 1| ≤ 10⁻⁶. При одновременной остановке U = 1, поэтому второе условие исключает все орбиты из Q1.",
+    "zh-hans": "设三个质量均为 1，能量为 −1，U 为正势函数。我们要求各带标号天体共同回到初始状态的最小周期不超过 10,000，且 max |2/U − 1| ≤ 10⁻⁶。三体同时静止时 U = 1，因此第二个条件排除了 Q1 中的所有轨道。"
+  },
+  "Period catalogue": {
+    "ru": "Каталог периодов",
+    "zh-hans": "周期目录"
+  },
+  "Montgomery · Question 3": {
+    "ru": "Монтгомери · Вопрос 3",
+    "zh-hans": "蒙哥马利 · 问题 3"
+  },
+  "Write B = log X. For fixed 0 < z < 1/2 and 0 < a < 1 − z, the fraction of selected integers with fewer than Bᵃ violations is at most exp(−Bᶻ) for sufficiently small fixed c and sufficiently large X. The selection is defined in equation (1).": {
+    "ru": "Пусть B = log X. Зафиксируем 0 < z < 1/2 и 0 < a < 1 − z. Среди чисел, отобранных по условию (1), доля тех, у которых меньше Bᵃ нарушений, не превосходит exp(−Bᶻ) при достаточно малом фиксированном c и достаточно большом X.",
+    "zh-hans": "令 B = log X。固定 0 < z < 1/2 和 0 < a < 1 − z。当固定的正数 c 充分小且 X 充分大时，按式 (1) 选出的整数中违反次数小于 Bᵃ 的比例至多为 exp(−Bᶻ)。"
+  },
+  "Preprint · 30 December 2026": {
+    "ru": "Препринт · 30 декабря 2026",
+    "zh-hans": "预印本 · 2026 年 12 月 30 日"
   }
 }
