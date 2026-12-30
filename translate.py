@@ -1,61 +1,62 @@
-"""Publish locale mirrors while keeping all data, files and page identifiers shared."""
+"""Render audited language mirrors from one parallel set of editorial texts."""
 from pathlib import Path
 from html import escape,unescape
-import json, re
-from urllib.parse import urlsplit
-languages=('en','ru','zh-hans')
-missing={k:set() for k in languages}
-def tr(k,v,d):
-    if k=='en':return d.get(v,v)
-    if not re.search(r'[A-Za-z]',v):return v
-    if v in d:return d[v]
-    captures=re.fullmatch(r'Trace ([0-9,]+) research passes across ([0-9,]+) questions\. Learn how we test a claim and what a review can establish\.',v)
-    if captures:
-        a,b=captures.groups()
-        return f'Задач в журнале — {b}, исследовательских проходов — {a.replace(",", " ")}. Как мы проверяем результат и что показывает рецензия.' if k=="ru" else f'在 {b} 个问题上开展了 {a} 轮研究。了解我们如何检验命题，以及评审能确认什么。'
-    if re.match(r"^.+ · 20[0-9]{2}-",v) and v.split(' · ')[0] in d: return d[v.split(' · ')[0]]+' · '+v.split(' · ')[-1]
-    if v.startswith('Fig. '):return ('Рис. ' if k=='ru' else '图 ')+v[5:]
-    if v.startswith('Trisolaris · from Sofia '):return ('Trisolaris · София ' if k=='ru' else 'Trisolaris · 索非亚 ')+v.split()[-1]
-    if v.startswith("Q") and " · " in v and k!="en":
-        a,b=v.split(" · ",1)
-        if b in ("Part I","Part II","Further results","Supplement","Related"):
-            w={"Part I":("Часть I","第一部分"),"Part II":("Часть II","第二部分"),"Further results":("Дополнение","进一步的结果"),"Supplement":("Приложение","补充材料"),"Related":("Связанная задача","相关问题")}
-            return a+" · "+w[b][k=="zh-hans"]
-    if v.endswith(' · Plato machine'):return tr(k,v.removesuffix(' · Plato machine'),d)+' · Plato machine'
-    for x in ('Plato machine','Trisolaris','GitHub','MIT','PDF','JSON','OEIS ','S0','S1','S4','S8','S2','T = ','T* ','© Plato','N = ','Q1','Q2','Q3','Q4','Q5','Q6','Q7','python ','bash ','T^'):
-        if v.startswith(x) and x not in ('Plato machine',):return v
-    if v in ['Plato machine','T','T*','N','n','G','T =','OEIS','π']:return v
-    if v.startswith('Launch (x, y) ='):return d.get('Launch (x, y)','Launch (x, y)')+v[len('Launch (x, y)'):]
-    if 'research passes' in v and v[0].isdigit():return d.get('Research passes','Research passes')+' · '+v.split()[0]
-    daily=re.fullmatch(r'Research passes by day · (\d+) days ending ([\d-]+)',v)
-    if daily:
-        days,end=daily.groups()
-        return f'Исследовательские проходы по дням · {days} дней по {end} включительно' if k=='ru' else f'每日研究轮次 · 截至 {end} 的 {days} 天'
-    interval=re.fullmatch(r'Passes over the last (\d+) days, ending ([\d-]+)',v)
-    if interval:
-        days,end=interval.groups()
-        return f'Исследовательские проходы за {days} дн. по {end} включительно' if k=='ru' else f'截至 {end} 的近 {days} 天研究轮次'
-    if v.startswith('First logged '):return v.replace('First logged', d.get('First logged','First logged')).replace('Last activity',d.get('Last activity','Last activity'))
-    if v.startswith('Snapshot · '):return d.get('Snapshot','Snapshot')+v[8:]
-    if re.match(r'^S\d{4}',v) or re.fullmatch(r'[\d .·,:+-]+UTC',v):return v
-    missing[k].add(v)
-    return v
+import json,re
+
+languages = ('en', 'ru', 'zh-hans')
+missing = {lang: set() for lang in languages}
+unchanged = re.compile(r'(?:S\d{4}(?:_\d+_\d+_-?1)?(?: · [\d.]+)?|T\*? = [\d.]+|d² = \d+|[A-Za-z]|[\d :.,-]+UTC)')
+def unique(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError('Duplicate editorial key')
+    return data
+
+def tr(lang, value, catalogue):
+    if value in catalogue:
+        return catalogue[value].get(lang,value)
+    if not re.search(r'[a-zA-Z]',value):
+        if lang=='ru' and re.fullmatch(r'\d{1,3}(,\d{3})+',value):
+            return value.replace(',', '\u202f')
+        return value
+    if unchanged.fullmatch(value):
+        return value
+    if re.fullmatch(r'Snapshot · \d{4}-\d\d-\d\d \d\d:\d\d UTC',value):
+        return {'en':'Snapshot','ru':'Данные на','zh-hans':'数据快照'}[lang]+value[8:]
+    m=re.fullmatch(r'First logged (\d{4}-\d\d-\d\d) · Last activity (\d{4}-\d\d-\d\d)',value)
+    if m:
+        a,b=m.groups()
+        return {'ru':f'Первая запись {a} · Последняя запись {b}',
+                'zh-hans':f'首次记录 {a} · 最近记录 {b}','en':value}[lang]
+    m=re.fullmatch(r'(\d+) research passes',value)
+    if m:
+        n=m[1]
+        return {'en':'1 research pass' if n=='1' else value,'ru':'Завершённые попытки · '+n,
+                'zh-hans':'研究次数 · '+n}[lang]
+    m=re.fullmatch(r'(?:Research passes by day · |Passes over the last )(\d+) days,? ending (\d{4}-\d\d-\d\d)',value)
+    if m:
+        n,end=m.groups()
+        return {'en':value, 'ru':f'Число завершённых попыток по дням за {n} дней по {end} включительно',
+                'zh-hans':f'截至 {end} 的 {n} 天内每日研究次数'}[lang]
+    if re.fullmatch(r'Launch \(x, y\) = \([-0-9.]+, [-0-9.]+\)',value):
+        return {'ru':'Начальная точка','zh-hans':'初始坐标','en':'Launch'}[lang]+value[6:]
+    m=re.fullmatch(r'Fig\. (\d+)',value)
+    if m:
+        return {'ru':'Рис. ','zh-hans':'图 ','en':'Fig. '}[lang]+m[1]
+    m=re.fullmatch(r'Trisolaris · from Sofia (\d+)',value)
+    if m:
+        return {'en':'Trisolaris · Sofia catalogue, row ','ru':'Trisolaris · Софийский каталог, строка ',
+                'zh-hans':'Trisolaris · 索非亚目录第 '}[lang]+m[1]+(' 行' if lang=='zh-hans' else '')
+    missing[lang].add(value)
+    return value
 
 def mirror(root):
     locale=root.parent/'locales'
-    books={lang:{} for lang in languages}
-    for lang in languages[1:]:
-        for field in ('portfolio','science','ui','extra','patch','latest'):
-            p=locale/(field+'-'+lang+'.json')
-            if p.is_file():books[lang].update(json.loads(p.read_text()))
-    for lang in languages:
-        books[lang].update(json.loads((locale/('editorial-'+lang+'.json')).read_text()))
-    reader=json.loads((locale/'reader-ru.json').read_text())
-    def edited(lang,value):
-        if lang!='ru':return value
-        if value.startswith("Исследовательские проходы · "):
-            return value.replace('Исследовательские проходы','Завершённые исследования',1)
-        return reader.get(value,value)
+    catalogue=json.loads((locale/'texts.json').read_text(),object_pairs_hook=unique)
+    for source, entry in catalogue.items():
+        if not {'ru','zh-hans'} <= set(entry) <= set(languages) or not all(
+                isinstance(text,str) and text.strip() for text in (source,*entry.values())):
+            raise ValueError('Incomplete translation: '+source[:100])
     originals=[p for p in sorted(root.rglob('index.html')) if p.relative_to(root).parts[0] not in languages]
     rev=json.loads((root/'data/version.json').read_text())['revision']
     for file in originals:
@@ -65,17 +66,17 @@ def mirror(root):
         base='../'*(len(rel.parts)-1) or './'
         for lang in ('',*languages):
             k=lang or 'en'
-            d=books[k]
+            d=catalogue
             prefix=base+('../' if lang else '')
             def tx(v):
                 inner=unescape(v).strip()
                 if not inner:return v
-                trans=edited(k,tr(k,inner,d))
+                trans=tr(k,inner,d)
                 return v if inner==trans else v[:len(v)-len(v.lstrip())]+escape(trans,quote=False)+v[len(v.rstrip()):]
             def attr(m):
                 name,value=m.groups()
                 if name in ('placeholder','aria-label','alt','title') or (name=='content' and 'width=' not in value):
-                    value=escape(edited(k,tr(k,unescape(value),d)),quote=True)
+                    value=escape(tr(k,unescape(value),d),quote=True)
                 elif lang:
                     if name in ('data-base','src'):value='../'+value
                     elif name=='href' and value.startswith(base) and value[len(base):].startswith(('assets/','orbits/','data/','fonts/')):value='../'+value

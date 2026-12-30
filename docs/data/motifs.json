@@ -5,9 +5,9 @@
     "role": "finite example",
     "source": "https://math.stackexchange.com/questions/3099983/5-times-5-square-additive-set",
     "label": {
-      "en": "The entries are square roots of sums in Oleg567’s first table. Only the sum in row 3, column 4 lies strictly between consecutive squares.",
-      "ru": "В клетках указаны квадратные корни сумм из первой таблицы Oleg567. Только в третьей строке четвёртого столбца сумма лежит строго между соседними квадратами.",
-      "zh-hans": "各格给出 Oleg567 第一张表中对应和的平方根。只有第 3 行第 4 列的和严格介于两个相邻的平方数之间。"
+      "en": "The numbers shown are square roots of the sums in Oleg567’s first table. Only the sum in row 3, column 4 falls strictly between consecutive squares.",
+      "ru": "В таблице Oleg567 указаны квадратные корни из 24 сумм. В третьей строке четвёртого столбца сумма лежит строго между двумя соседними квадратами.",
+      "zh-hans": "各格给出 Oleg567 第一张表中相应和的平方根。只有第 3 行第 4 列的和严格介于两个相邻的完全平方数之间。"
     },
     "data": {
       "rows": [
@@ -132,9 +132,9 @@
     "role": "finite example",
     "source": "https://oeis.org/A269304",
     "label": {
-      "en": "From 314 and 97, the paths reach 421 after 9 and 33 steps respectively. Horizontal position records the integer. The step scales differ.",
-      "ru": "Из 314 и 97 пути приходят в 421 за 9 и 33 шага соответственно. По горизонтали отложено значение числа. Масштабы шагов различны.",
-      "zh-hans": "从 314 与 97 出发，分别经过 9 步和 33 步到达 421。横坐标为整数值，两条路径的步数刻度不同。"
+      "en": "Starting from 314 and 97, the two sequences reach 421 after 9 and 33 steps respectively. Horizontal position gives the integer value. Each sequence has its own vertical scale.",
+      "ru": "Из 314 попадаем в 421 за 9 шагов, из 97 — за 33 шага. По горизонтали отложены значения членов последовательностей. Масштабы по вертикали различны.",
+      "zh-hans": "从 314 出发经 9 步到达 421，从 97 出发则需 33 步。横坐标表示迭代值，两条轨道的纵轴刻度不同。"
     },
     "data": {
       "paths": [
@@ -210,9 +210,9 @@
     "role": "finite example",
     "source": "https://oeis.org/A262922",
     "label": {
-      "en": "First 48 terms from seed 1, on a common scale. The control R = 2 lies outside the question, which starts at R = 4.",
-      "ru": "Первые 48 членов при начальном значении 1, в одном масштабе. Случай R = 2 приведён для сравнения. Вопрос начинается с R = 4.",
-      "zh-hans": "初值为 1，前 48 项使用同一纵轴刻度。R = 2 仅作对照，原问题从 R = 4 开始。"
+      "en": "The first 48 terms for starting value 1, plotted on the same scale. The case R = 2 provides a comparison outside the range R ≥ 4.",
+      "ru": "В одном масштабе показаны первые 48 членов двух последовательностей с начальным значением 1. Из двух показанных случаев условию задачи отвечает только R = 4. График при R = 2 дан для сравнения.",
+      "zh-hans": "两图都从初值 1 出发，用相同的纵轴刻度绘出前 48 项。R = 2 仅供对照，原问题要求 R ≥ 4。"
     },
     "data": {
       "startIndex": 1,
@@ -433,9 +433,9 @@
     "role": "finite example",
     "source": "https://wwwhomes.uni-bielefeld.de/achim/no3in/table.html",
     "label": {
-      "en": "Flammenkamp’s 8 × 8 configuration. None of the 560 triples is collinear.",
-      "ru": "Конфигурация Фламменкампа на решётке 8 × 8. Ни одна из 560 троек не лежит на прямой.",
-      "zh-hans": "Flammenkamp 的 8 × 8 点阵构型。560 个三点组合均不共线。"
+      "en": "In Flammenkamp’s 8 × 8 configuration, none of the 560 triples is collinear.",
+      "ru": "Расстановка Фламменкампа на решётке 8 × 8. Среди 560 троек нет ни одной тройки коллинеарных точек.",
+      "zh-hans": "Flammenkamp 给出的 8 × 8 点阵构型。从 16 个选中点中任取 3 个，共有 560 种选法，没有一组三点共线。"
     },
     "data": {
       "n": 8,
@@ -542,9 +542,9 @@
     "role": "finite example",
     "source": "https://oeis.org/A329230",
     "label": {
-      "en": "Choose an unvisited forward point first. Modulo 18, both dashed moves at step 13 lead to visited points. Modulo 16, the walk covers the circle.",
-      "ru": "Приоритет у шага вперёд на новую точку. По модулю 18 оба пунктирных перехода на шаге 13 ведут на пройденные точки. По модулю 16 обход полный.",
-      "zh-hans": "优先向前走到新点。模 18 时，第 13 步的两条虚线都通向已访问的点。模 16 时可遍历整圈。"
+      "en": "The walk prefers an unvisited point ahead. Modulo 18, both dashed moves at step 13 lead to points already visited. Modulo 16, the walk visits every point.",
+      "ru": "Сначала пробуем шаг вперёд. По модулю 18 на шаге 13 оба возможных хода ведут в уже посещённые точки. По модулю 16 удаётся посетить все точки.",
+      "zh-hans": "优先向前跳到未访问过的点。模 18 时，第 13 步的两条虚线都指向已访问过的点。模 16 时可以遍历所有点。"
     },
     "data": {
       "walks": [
@@ -639,9 +639,9 @@
     "role": "conjecture · schematic",
     "source": "https://www.erdosproblems.com/151",
     "label": {
-      "en": "Illustration. Blue vertices meet every maximal clique of size at least two. Omitting the centre v forces both leaves.",
-      "ru": "Пример. Синие вершины пересекают все максимальные по включению клики размера не менее двух. Если не брать центр v, придётся взять оба листа.",
-      "zh-hans": "示意图。蓝色顶点与所有至少含两个顶点的极大团相交。若不选中心 v，就必须选两个叶顶点。"
+      "en": "The blue vertices meet every maximal clique of size at least two. Omitting the centre v forces us to choose both leaves.",
+      "ru": "В каждой максимальной по включению клике из двух или более вершин есть синяя вершина. Если не выбирать центр v, придётся выбрать оба листа.",
+      "zh-hans": "图中每个至少含两个顶点的极大团都含有蓝色顶点。若不选中心顶点 v，就必须选中两个叶顶点。"
     },
     "data": {
       "points": [
@@ -748,9 +748,9 @@
     "role": "finite example",
     "source": "https://www.erdosproblems.com/647",
     "label": {
-      "en": "Each bar gives m + τ(m). At n = 25 the limit is 27. The eight divisors of 24 rule out every n from 25 to 29.",
-      "ru": "Высота столбца равна m + τ(m). При n = 25 граница равна 27. Восемь делителей числа 24 исключают все n от 25 до 29.",
-      "zh-hans": "每根柱的高度为 m + τ(m)。n = 25 时上界为 27。24 有八个因数，因此所有从 25 到 29 的 n 均不成立。"
+      "en": "Each bar shows m + τ(m). For n = 25, the threshold is 27. Since 24 has eight divisors, the bar at 24 rules out every n from 25 to 29.",
+      "ru": "Высота столбца равна m + τ(m). У числа 24 восемь положительных делителей, поэтому соответствующий столбец достигает 32. Это исключает все n от 25 до 29 включительно.",
+      "zh-hans": "柱高为 m + τ(m)。当 n = 25 时，上界 n + 2 等于 27。由于 24 有 8 个正约数，取 m = 24 就能排除从 25 到 29 的所有 n。"
     },
     "data": {
       "n": 25,
@@ -864,9 +864,9 @@
     "role": "finite countercheck",
     "source": "https://mathoverflow.net/questions/415350/simple-diophantine-equation",
     "label": {
-      "en": "Each block represents 7³. The 20 blocks give 19³ + 1, but the quotient would need to be less than 19.",
-      "ru": "Один блок соответствует 7³. Из 20 блоков получается 19³ + 1, но частное должно быть меньше 19.",
-      "zh-hans": "每块代表 7³。20 块合计 19³ + 1，但商必须小于 19。"
+      "en": "Each of the 20 blocks represents 7³. Together they give 19³ + 1. For a solution, the number of blocks would have to be less than 19.",
+      "ru": "Каждый блок изображает 7³. Сумма двадцати таких кубов равна 19³ + 1. Частное 20 не подходит, поскольку оно больше 19.",
+      "zh-hans": "每块的体积为 7³。20 块的总体积等于 19³ + 1，但题目要求商严格小于 19。"
     },
     "data": {
       "identity": "x³ + 1 = (x + 1)(x² − x + 1)",
@@ -890,9 +890,9 @@
     "role": "finite illustration",
     "source": "https://www.erdosproblems.com/661",
     "label": {
-      "en": "Eight points of each colour define 64 cross-pairs but only four squared distances. External report under review.",
-      "ru": "По восемь точек каждого цвета образуют 64 разноцветные пары. Квадраты расстояний принимают четыре значения. Внешнее решение на проверке.",
-      "zh-hans": "每种颜色各八点。64 对异色点只有四种距离平方值。外部解答仍在评估中。"
+      "en": "Eight points of each colour give 64 pairs of opposite colours and only four squared distances. An external result is under review.",
+      "ru": "В каждой из двух групп по восемь точек. Для 64 пар точек разных цветов квадраты расстояний принимают всего четыре значения. Пример показывает, как повторяются расстояния.",
+      "zh-hans": "两种颜色各有 8 个点。64 对异色点之间的距离平方只取 4 个不同的值。其他研究者给出的解答仍在核查中。"
     },
     "data": {
       "A": [
@@ -1250,9 +1250,9 @@
     "role": "finite illustration",
     "source": "https://www.erdosproblems.com/813",
     "label": {
-      "en": "Illustration. Any seven of these nine vertices contain a triangle. The asymptotic bounds are due to other authors.",
-      "ru": "Схема. Среди любых семи из этих девяти вершин есть треугольник. Асимптотические оценки получены другими авторами.",
-      "zh-hans": "示意图。九个顶点中任取七个都包含三角形。渐近界由其他研究者给出。"
+      "en": "Every set of seven of these nine vertices contains a triangle. The asymptotic bounds are due to other authors.",
+      "ru": "Среди любых семи из этих девяти вершин есть треугольник. Пример иллюстрирует условие задачи. Асимптотические оценки получены другими авторами.",
+      "zh-hans": "图中共有 9 个顶点，任取 7 个都包含一个三角形。渐近上下界由其他研究者给出。"
     },
     "data": {
       "points": [
@@ -1683,9 +1683,9 @@
     "role": "identity · schematic",
     "source": "https://arxiv.org/pdf/2610.27175v3#page=10",
     "label": {
-      "en": "At order 2676, two rows agree in 1338 places. The miniature illustrates orthogonality at order 8. The larger construction is external.",
-      "ru": "При порядке 2676 две строки совпадают в 1338 позициях. Ортогональность показана на примере порядка 8. Большую матрицу построили другие авторы.",
-      "zh-hans": "2676 阶矩阵中任意两行在 1338 个位置相同。用 8 阶矩阵示意正交性。高阶构造来自其他研究者。"
+      "en": "Two distinct rows of a Hadamard matrix of order 2676 agree in 1338 positions. The diagram illustrates orthogonality at order 8. The larger matrix was constructed by T. Miller.",
+      "ru": "В матрице Адамара порядка 2676 две разные строки совпадают ровно в 1338 позициях. На рисунке ортогональность показана для матрицы порядка 8. Матрицу порядка 2676 построил Т. Миллер.",
+      "zh-hans": "2676 阶阿达马矩阵中，任意两行恰有 1338 个位置的元素相同。图中用 8 阶矩阵演示正交性。2676 阶矩阵由其他研究者构造。"
     },
     "data": {
       "matrix": [
@@ -1799,9 +1799,9 @@
     "role": "finite example",
     "source": "https://oeis.org/A077408",
     "label": {
-      "en": "In base three, a carry breaks the symmetry. These first steps cannot settle the infinite question.",
-      "ru": "В троичной системе перенос нарушает симметрию. Первые шаги не решают вопрос для всей последовательности.",
-      "zh-hans": "三进制进位打破了对称性。最初几步无法决定整个无穷数列的性质。"
+      "en": "In the first base-three addition, a carry breaks the symmetry. These initial steps leave the long-term behaviour open.",
+      "ru": "Уже при первом сложении перенос единицы нарушает симметрию. По начальным членам нельзя установить, появится ли палиндром позднее.",
+      "zh-hans": "三进制加法中的进位会破坏对称性。仅凭最初几步无法判定这一过程最终是否会产生回文数。"
     },
     "data": {
       "start": 103,
@@ -1865,9 +1865,9 @@
     "role": "Computer-assisted lower bound",
     "source": "https://github.com/xenonmsk/plato-machine/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L1016-L1121",
     "label": {
-      "en": "At energy −1, N counts distinct least periods in a single interval of width below 3.4 × 10⁻⁴¹ for orbits with 10,906 syzygies between stops. S1367 illustrates one motion. The curves are traced by arc length, not by time.",
-      "ru": "При энергии −1 число N показывает, сколько различных наименьших периодов попадает в один интервал ширины менее 3,4 × 10⁻⁴¹ у орбит с 10 906 сизигиями между остановками. На рисунке — отдельный пример S1367. Линии прорисованы по длине дуги, без учёта времени.",
-      "zh-hans": "在能量为 −1 时，N 表示相邻两次全体静止之间有 10,906 次共线的轨道在宽度小于 3.4 × 10⁻⁴¹ 的同一区间内的不同最小周期数。图中 S1367 仅为运动示例。曲线按弧长绘制，描线进度不代表时间。"
+      "en": "At energy −1, N counts distinct least periods in a single interval of width below 3.4 × 10⁻⁴¹ for orbits with 10,906 syzygies between stops. S1367 illustrates a separate motion. The curves are drawn at a rate determined by arc length.",
+      "ru": "Для орбит с 10 906 сизигиями между остановками N обозначает число различных наименьших периодов в одном интервале шириной менее 3,4 × 10⁻⁴¹ при энергии −1. На рисунке показан отдельный пример S1367. Линии прорисованы по длине дуги без привязки к физическому времени.",
+      "zh-hans": "设总能量为 −1。在相邻两次同时静止之间恰有 10,906 次共线的轨道中，N 表示落在同一个宽度小于 3.4 × 10⁻⁴¹ 的区间内的不同最小正周期的个数。图中的 S1367 仅用于演示运动。曲线按弧长依次绘出，描线进度不代表物理时间。"
     },
     "data": {
       "orbit": "S1367"

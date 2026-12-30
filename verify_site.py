@@ -111,14 +111,40 @@ def main():
     check(set(reading) == ids, 'incomplete problem bibliography')
     for slug, keys in reading.items():
         check(set(keys) <= editions.keys() and len(keys) == len(set(keys)), (slug, 'invalid paper'))
+    article_ids = [e['articleId'] for e in editions.values()]
+    check(len(set(article_ids)) == len(editions), 'duplicate article ID')
+    leads = set()
+    for group in subjects:
+        lead = group['lead']
+        check(lead and set(lead) <= set(group['papers']) and len(set(lead)) == len(lead),
+              (group['id'], 'missing or invalid lead article'))
+        leads.update(lead)
     for key, edition in editions.items():
+        check(re.fullmatch(r'[A-Za-z0-9-]+', edition['articleId']), (key, 'invalid article ID'))
+        problem = edition['problem']
+        check(key in reading[problem] if problem in reading else
+              (problem in {'q2-q5', 'q6', 'q7', 'trisolaris'} and key.startswith(problem+'/')),
+              (key, 'problem mismatch'))
+        check(edition['relation'] in ('lead', 'companion', 'incorporated')
+              and (edition['relation'] == 'lead') == (key in leads), (key, 'reading order'))
+        if edition['relation'] == 'incorporated':
+            later = edition['synthesis']
+            check(later in leads and editions[later]['problem'] == problem, (key, 'unrelated synthesis'))
+        if 'previous' in edition:
+            earlier = edition['previous']
+            check(re.fullmatch('[0-9a-f]{40}', earlier['commit'])
+                  and re.fullmatch('[0-9a-f]{64}', earlier['sha256'])
+                  and earlier['sha256'] != edition['sha256'], (key, 'invalid previous edition'))
         for field in ('sha256', 'firstSha256'):
             check(re.fullmatch('[a-f0-9]{64}', edition[field]), (key, field))
         check(('alphaXiv' in edition) == (key in archives), (key, 'preprint mismatch'))
         if key in archives:
             record = edition['alphaXiv']
-            check(record['url'] == archives[key] and record['status'] == 'public'
-                  and record['sha256'] == edition['sha256'] and record['track'] == 'alphaXiv AI Track'
+            same = record['sha256'] == edition['sha256']
+            check(record['status'] == ('public' if same else 'previous')
+                  and (same or record['sha256'] == edition['previous']['sha256']),
+                  (key, 'external record does not match a known edition'))
+            check(record['url'] == archives[key] and record['track'] == 'alphaXiv AI Track'
                   and re.fullmatch(r'https://www[.]alphaxiv[.]org/abs/[A-Za-z0-9._-]+', record['url']),
                   (key, 'wrong or superseded external version'))
         if research.is_dir():
@@ -137,6 +163,8 @@ def main():
                 check(any(u.endswith('/research/'+key+'.pdf') for u in pages[path].links),
                       (slug, key, 'missing related paper'))
         for key in editions:
+            check('p-'+editions[key]['articleId'] in pages[lang+'papers/index.html'].ids,
+                  (lang, key, 'missing article anchor'))
             suffix = '/research/'+key+'.pdf'
             check(any(u.startswith('https://raw.githubusercontent.com/xenonmsk/plato-machine/')
                       and u.endswith(suffix) for u in catalogue), (lang, key, 'missing PDF'))

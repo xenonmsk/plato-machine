@@ -8,7 +8,7 @@ problems=info['problems']
 totals=info['totals']
 asof=info['asOf'].replace('T',' ')[:16]+' UTC'
 repo='https://github.com/xenonmsk/plato-machine'
-release="f2c5927cfb8c486cb8c85b35c6e9427cdbb3e8fd"
+release="2cfaf9cb75018abf119899ec4f68b040f2b2e219"
 research=repo+f"/tree/{release}/research/"
 survey='https://arxiv.org/html/2612.31057v1#S4'
 dub='https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/'
@@ -51,7 +51,10 @@ traj={k:json.loads((root/'orbits'/(k+'.json')).read_bytes()) for k in tracks}
 legend=json.loads((root.parent/'locales/guide.json').read_text())
 archives=json.loads((root/'data/archives.json').read_text())
 def archive(key):
-    return link(archives[key],'alphaXiv AI') if key in archives else ''
+    if key not in archives:
+        return ''
+    prior = editions[key]['alphaXiv']['status'] == 'previous'
+    return link(archives[key], 'alphaXiv · prior edition' if prior else 'alphaXiv AI')
 def note(key,url):
     return f'<details class="explain"><summary>{legend["guide"]}</summary><div><p>{esc(legend[key])}</p><a href="{esc(url)}">{legend["origin"]}</a></div></details>'
 def starts():
@@ -145,11 +148,20 @@ def pdf(i):
     return f'https://raw.githubusercontent.com/xenonmsk/plato-machine/{paper_revision(key)}/research/{key}.pdf'
 def paper(i):
     f,ref,title,expl,kind=papers[i]
-    source_root=repo+'/tree/'+paper_revision(f)+'/research/'
-    article_id={'critical-primes/Critical':'critical-primes','row-moments/Moments':'row-moments','least-calendar-rank/Rank':'least-calendar-rank'}.get(f,f.split('/')[-1].lower())
+    source_root=repo+'/tree/'+release+'/research/'
+    article_id=editions[f]['articleId']
+    relation = editions[f]['relation']
+    if relation == 'incorporated':
+        target = editions[editions[f]['synthesis']]['articleId']
+        extra = link('~/papers/#p-'+target,'Later synthesis')
+    elif 'qualification' in editions[f]:
+        kind = 'Estimate under examination'
+        extra = link(source_root+f.rsplit('/',1)[0],'Scope of the estimate')
+    else:
+        extra = ''
     return f'''<article id="p-{article_id}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
 <div><h3><a href="{pdf(i)}">{esc(title)}</a></h3><p>{esc(expl)}</p></div>
-<div class="group">{link(pdf(i),'PDF')}{archive(f)}{link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
+<div class="group">{link(pdf(i),'PDF')}{archive(f)}{extra}{'' if 'qualification' in editions[f] else link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
     return f'<header class="lead"><div class="eyebrow">{pre}</div><h1>{title}</h1><p class="intro">{desc}</p></header>'
 def hero(left,first=None):return f'<section class="hero {"" if first else "splash"}"><div class="copy">{left}</div>{(player(first) if first else cartography())}</section>'
@@ -177,13 +189,22 @@ def catalogue():
     toc='<div class="contents">'+''.join(link('#'+g['id'],g['title'],'inline','down') for g in subjects)+'</div>'
     parts=[]
     for group in subjects:
-        rows=''.join(paper(paper_id[k]) for k in group['papers'])
+        lead = group['lead']
+        if not lead or not set(lead) <= set(group['papers']) or len(lead) != len(set(lead)):
+            raise ValueError('Invalid reading order for ' + group['id'])
+        rows = ''.join(paper(paper_id[k]) for k in lead)
+        other = [k for k in group['papers'] if k not in lead]
+        if other:
+            supplement = ''.join(paper(paper_id[k]) for k in other)
+            rows += (f'<details class="reading"><summary><span>Supporting papers and earlier notes</span>'
+                     f'<sup>{len(other)}</sup></summary>{supplement}</details>')
         heading=section(esc(group['title']),link('#contents','Contents','inline','back'),len(group['papers']))
         parts.append(f'<section class="topic" id="{group["id"]}">{heading}{rows}</section>')
-    archive=link('https://archive.org/details/plato-machine-mathematics-2026-12-30','Internet Archive')
+    archive=link('https://archive.org/details/plato-machine-mathematics-2026-12-30','Archive · earlier collection')
     history=link(repo+f"/blob/{release}/research/EDITION-HISTORY.md","Edition history")
     records=link('~/data/editions.json','Versions and checksums')
-    buttons=f'<div class="archive-index">{archive}{history}{records}</div>'
+    comparison=link(repo+f"/blob/{release}/research/COMPARISONS.md","Comparing Q1–Q7")
+    buttons=f'<div class="archive-index">{comparison}{archive}{history}{records}</div>'
     return '<section id="contents">'+section('Manuscripts',link(research,'Research archive'),len(keys))+toc+buttons+'</section>'+''.join(parts)
 page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","The collection includes preprints and their supplements. Several papers may address the same question. The date links to the first public copy. PDF opens the current edition. The papers have not undergone external peer review.")+catalogue()+f'''<section class="block">{section("Reproduction kits")}
 <div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-key','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')

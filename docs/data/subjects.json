@@ -20,6 +20,13 @@
       "q6/Escape",
       "q6/FirstSyzygy",
       "trisolaris/Trisolaris"
+    ],
+    "lead": [
+      "q1/second/BrakeII",
+      "q7/Q7",
+      "q2-q5/BrakeAtlas",
+      "q6/Escape",
+      "trisolaris/Trisolaris"
     ]
   },
   {
@@ -32,6 +39,11 @@
       "eight-high-vertices/High",
       "unbounded-high-cover/Cover",
       "strong-palettes/Palettes"
+    ],
+    "lead": [
+      "bare-edges/Bare",
+      "thin-shores/Thin",
+      "unbounded-high-cover/Cover"
     ]
   },
   {
@@ -43,6 +55,10 @@
       "local-grid-obstruction/Local",
       "reciprocal-grids/Grids",
       "square-pencils/Pencils",
+      "dkp/Strong-fifth"
+    ],
+    "lead": [
+      "edge-ratio-covers/Covers",
       "dkp/Strong-fifth"
     ]
   },
@@ -57,6 +73,10 @@
       "finite-defect-cutset/Cutset",
       "sparse-portal-gates/Gates",
       "ternary-portals/Portals"
+    ],
+    "lead": [
+      "affine-periods/AffinePeriods",
+      "finite-defect-cutset/Cutset"
     ]
   },
   {
@@ -68,12 +88,20 @@
       "rare-weights/Rarity",
       "narrow-factor-rigidity/Rigidity",
       "safe-progressions/Progressions"
+    ],
+    "lead": [
+      "critical-primes/Critical",
+      "narrow-factor-rigidity/Rigidity"
     ]
   },
   {
     "id": "geometry",
     "title": "Discrete geometry",
     "papers": [
+      "pins/ExceptionalPins",
+      "row-moments/Moments"
+    ],
+    "lead": [
       "pins/ExceptionalPins",
       "row-moments/Moments"
     ]

@@ -44,9 +44,6 @@
 @media(max-width:760px){.hero{display:flex;flex-direction:column;gap:31px;align-items:stretch;padding-top:33px;padding-bottom:31px}.hero .copy{padding-bottom:0}.hero .chart{height:auto;aspect-ratio:1.53}.hero .scene{margin:0}.hero h1{font-size:clamp(52px,12.8vw,74px)}.hero .intro{max-width:40ch}.hero .ctrl{margin:8px 0 0}.hero .actions{gap:23px;margin-top:24px}.hero+.focus{padding-top:28px}}
 @media(max-width:420px){.ctrl .micro b{display:none}.hero .intro{font-size:16px}.hero .action{padding:13px 16px}.scene .ctrl .group{gap:0}}
 @media(prefers-reduced-motion:no-preference){
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:out .19s ease-in both}::view-transition-new(root){animation:in .36s ease-out both}
-@keyframes out{to{opacity:0}}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .record, .copy,.lead{animation:reveal .55s cubic-bezier(.23,.68,.3,1) both}
 }
@@ -232,3 +229,10 @@ details.explain>summary,.read-figure{min-height:40px}
 .paper .group{flex-wrap:wrap;gap:10px 17px}
 @media(max-width:1000px){.contents{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.contents{grid-template-columns:1fr}.contents a{padding:10px 0}.archive-index{gap:14px 20px}.topic .sectionhead{flex-wrap:wrap;gap:8px}.map-key{font-size:10px}.paper .micro a{margin-left:0}.paper .micro a:before{content:' · '}}
+
+.reading{margin:.4rem 0 1.5rem}
+.reading>summary{cursor:pointer;padding:1.1rem 0;line-height:1.4;font-weight:500}
+.reading>summary sup{font-weight:400;margin-left:.5em}
+.reading>summary:hover,.reading>summary:focus-visible{text-decoration:underline;text-underline-offset:.24em}
+.paper:target{scroll-margin-top:2rem}
+@media print{.reading:not([open])::details-content{display:block;content-visibility:visible}}

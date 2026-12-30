@@ -1,10 +1,24 @@
 "use strict";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],base=document.body.dataset.base;
 const legacyURL=new URL(location.href);
-if(legacyURL.searchParams.has("v")){
-  legacyURL.searchParams.delete("v");
+const releaseParams=["v","rev","version"];
+if(releaseParams.some(key=>legacyURL.searchParams.has(key))){
+  releaseParams.forEach(key=>legacyURL.searchParams.delete(key));
   history.replaceState(null,"",legacyURL.pathname+legacyURL.search+legacyURL.hash);
 }
+// Open an article from a bookmark even if it is in a collapsed reading list.
+function revealPaper(){
+  const id=location.hash.slice(1);
+  if(!id.startsWith("p-")) return;
+  const article=document.getElementById(id);
+  const reading=article?.closest("details.reading");
+  if(reading && !reading.open){
+    reading.open=true;
+    article.scrollIntoView({block:"start"});
+  }
+}
+window.addEventListener("hashchange",revealPaper);
+revealPaper();
 const orbitFiles=/* orbit-filenames */{};
 const resource=(name,ext)=>base+orbitFiles["orbits/"+name+"."+ext];
 const lang=document.documentElement.lang,words=(en,ru,zh)=>lang==='ru'?ru:lang==='zh-hans'?zh:en;
@@ -186,7 +200,7 @@ function showOrbit(){
        bounds[2]=Math.max(bounds[2],p[j]);bounds[3]=Math.max(bounds[3],p[j+1]);
      }
    }
-   $("#attribution").textContent=name.includes("_")?words("Trisolaris · from Sofia ","Trisolaris · София ","Trisolaris · 索非亚 ")+Number(name.slice(1,5)):words("Sofia seed · Hristov et al.","София · Христов и соавт.","索非亚 · Hristov 等");
+   $("#attribution").textContent=name.includes("_")?words("Trisolaris · Sofia catalogue, row ","Trisolaris · Софийский каталог, строка ","Trisolaris · 索非亚目录第 ")+Number(name.slice(1,5))+(lang==="zh-hans"?" 行":""):words("Sofia seed · Hristov et al.","Исходные данные из софийского каталога Христова и соавторов","索非亚目录中的参考轨道 · Hristov 等");
    $("#period-label").textContent="T = "+track.period.toFixed(5);
    if(atlas){
      $("#source").textContent=name.includes("_")?words(track.source,"Атлас Trisolaris · ","Trisolaris 图集 · ")+(lang==="en"?"":track.name):words(track.source,"Софийский каталог · "+track.name,"索非亚目录 · "+track.name);$("#period").textContent=track.period.toFixed(8);
