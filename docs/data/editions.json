@@ -136,5 +136,10 @@
     "date": "2026-12-30",
     "commit": "3cb2b12834fc06e6529c509b6caf91eb76d1fe79",
     "revision": "3cb2b12834fc06e6529c509b6caf91eb76d1fe79"
+  },
+  "ternary-portals/Portals": {
+    "date": "2026-12-30",
+    "commit": "545cc432ca75c3fb1f98da137c1417d12473ec69",
+    "revision": "545cc432ca75c3fb1f98da137c1417d12473ec69"
   }
 }

@@ -220,5 +220,13 @@
   "Finite local tests cannot force rational completion": "有限局部检验不能保证有理补全",
   "Using the cubic norm characterization and a genus-two Jacobian of positive rank, the initial residual conditions and three rational rows are realized exactly. Infinitely many such residuals allow all 25 cell squares at the real place and any prescribed finite collection of primes, but the two additional row labels are irrational.": "利用三次范数刻画及正秩的亏格二雅可比簇，可精确实现初始剩余条件和三条有理行。无穷多此类参数在实数域及任意预先指定的有限素数局部域中使所有25个单元为平方，但两条附加行的标签均为无理数。",
   "The positive-rank hypothesis was independently certified on all 519 audited strict four-by-five configurations. A separate construction varies a fifth column while keeping three rational rows. Neither construction is an original rational 25-square array.": "已独立验证全部519个经审核的严格四乘五配置具有正秩。另一个构造保持三条有理行而改变第五列。这两个构造均未给出原始有理五乘五平方数组。",
-  "An exact rational fourth-row completion or an unrestricted exclusion remains open. Passing arbitrarily many finite local tests is insufficient.": "第四行的精确有理补全或无条件排除仍未解决。通过任意多有限局部检验并不足够。"
+  "An exact rational fourth-row completion or an unrestricted exclusion remains open. Passing arbitrarily many finite local tests is insufficient.": "第四行的精确有理补全或无条件排除仍未解决。通过任意多有限局部检验并不足够。",
+  "Integer recurrences · Root transport": "整数递推 · 根轨道归属传递",
+  "Directed binary carries and restricted ternary descent for OEIS A269304": "OEIS A269304 的定向二进制进位与受限三进制下降",
+  "Two exact conditional reductions of coalescence for the greatest-prime-factor recurrence: directed binary root transport and a restricted two-clock ternary fibre. The original conjecture remains open.": "对最大素因子递推的轨道合并给出两个精确条件化归约：定向二进制归属传递和受限双步三进制纤维。原猜想仍未解决。",
+  "Directed root transport": "定向根轨道归属传递",
+  "Root membership reduces to directed carry conditions": "根轨道归属归约为定向进位条件",
+  "A bounded binary rescue requires four levels of directed membership comparisons. An alternative ternary descent reduces a least nonroot to an exact two-clock return fibre.": "有界二进制救援需要四层定向归属比较。另一种三进制下降将最小非根元素归约为精确的双步返回纤维。",
+  "Both reductions retain an explicit rooting premise and open directional comparisons. The finite controls check exact identities, not the conjecture.": "两个归约均保留明确的根轨道归属前提及未证明的定向比较。有限检验验证精确恒等式，而非猜想。",
+  "Prove the remaining rooting premise and directed comparisons, or find a genuine noncoalescing orbit.": "证明剩余的归属前提与定向比较，或找到真正不合并的轨道。"
 }
