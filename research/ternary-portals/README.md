@@ -1,0 +1,5 @@
+# Ternary portals and binary root transport for A269304
+
+This note gives a conditional reduction for the original recurrence, not a proof of the conjecture. The exact guards, scope and remaining proof obligation are in Portals.md and Portals.pdf.
+
+Run `python3 CHECK.py` to reproduce the finite controls in controls.txt. These controls are not used in place of the unbounded algebraic argument. Verify the release files with `sha256sum -c SHA256SUMS`.
