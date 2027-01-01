@@ -1,4 +1,4 @@
-/* The equal-mass three-body rest surface, E=-1. See /about/#map. */
+/* The equal-mass three-body rest surface, E=-1. See /three-body/#map. */
 (function(){
   'use strict';
   const {sin,cos,pow,PI,exp,abs,sqrt,min,max,floor}=Math, tau=PI*2;

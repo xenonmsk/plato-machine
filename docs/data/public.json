@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "asOf": "2027-01-01T07:37:43Z",
+  "asOf": "2027-01-01T08:02:20Z",
   "totals": {
     "problems": 13,
-    "attempts": 5952,
-    "lemmas": 4914,
-    "reviews": 5211,
+    "attempts": 5954,
+    "lemmas": 4956,
+    "reviews": 5255,
     "accepted": 38
   },
   "problems": [
@@ -374,21 +374,21 @@
         {
           "date": "2026-12-31",
           "attempts": 16,
-          "lemmas": 10,
+          "lemmas": 13,
           "reviews": 13,
           "accepted": 0
         },
         {
           "date": "2027-01-01",
           "attempts": 7,
-          "lemmas": 2,
-          "reviews": 4,
+          "lemmas": 5,
+          "reviews": 11,
           "accepted": 0
         }
       ],
       "attempts": 557,
-      "lemmas": 522,
-      "reviews": 530,
+      "lemmas": 528,
+      "reviews": 537,
       "accepted": 3
     },
     {
@@ -534,21 +534,21 @@
         {
           "date": "2026-12-31",
           "attempts": 11,
-          "lemmas": 6,
+          "lemmas": 7,
           "reviews": 9,
           "accepted": 0
         },
         {
           "date": "2027-01-01",
           "attempts": 7,
-          "lemmas": 5,
-          "reviews": 6,
+          "lemmas": 6,
+          "reviews": 8,
           "accepted": 0
         }
       ],
       "attempts": 766,
-      "lemmas": 650,
-      "reviews": 732,
+      "lemmas": 652,
+      "reviews": 734,
       "accepted": 4
     },
     {
@@ -715,7 +715,7 @@
         {
           "date": "2026-12-31",
           "attempts": 17,
-          "lemmas": 15,
+          "lemmas": 17,
           "reviews": 17,
           "accepted": 0
         },
@@ -723,13 +723,13 @@
           "date": "2027-01-01",
           "attempts": 7,
           "lemmas": 7,
-          "reviews": 7,
+          "reviews": 9,
           "accepted": 0
         }
       ],
       "attempts": 1300,
-      "lemmas": 932,
-      "reviews": 958,
+      "lemmas": 934,
+      "reviews": 960,
       "accepted": 17
     },
     {
@@ -868,21 +868,21 @@
         {
           "date": "2026-12-31",
           "attempts": 17,
-          "lemmas": 10,
+          "lemmas": 15,
           "reviews": 10,
           "accepted": 0
         },
         {
           "date": "2027-01-01",
-          "attempts": 6,
+          "attempts": 7,
           "lemmas": 6,
-          "reviews": 9,
+          "reviews": 14,
           "accepted": 0
         }
       ],
-      "attempts": 591,
-      "lemmas": 500,
-      "reviews": 560,
+      "attempts": 592,
+      "lemmas": 505,
+      "reviews": 565,
       "accepted": 1
     },
     {
@@ -1014,21 +1014,21 @@
         {
           "date": "2026-12-31",
           "attempts": 20,
-          "lemmas": 13,
+          "lemmas": 20,
           "reviews": 12,
           "accepted": 0
         },
         {
           "date": "2027-01-01",
           "attempts": 7,
-          "lemmas": 0,
-          "reviews": 9,
+          "lemmas": 7,
+          "reviews": 23,
           "accepted": 0
         }
       ],
       "attempts": 379,
-      "lemmas": 339,
-      "reviews": 342,
+      "lemmas": 353,
+      "reviews": 356,
       "accepted": 0
     },
     {
@@ -1181,21 +1181,21 @@
         {
           "date": "2026-12-31",
           "attempts": 18,
-          "lemmas": 12,
+          "lemmas": 17,
           "reviews": 15,
           "accepted": 0
         },
         {
           "date": "2027-01-01",
           "attempts": 6,
-          "lemmas": 2,
-          "reviews": 3,
+          "lemmas": 6,
+          "reviews": 13,
           "accepted": 0
         }
       ],
       "attempts": 663,
-      "lemmas": 590,
-      "reviews": 601,
+      "lemmas": 599,
+      "reviews": 611,
       "accepted": 3
     },
     {
@@ -1327,21 +1327,21 @@
         {
           "date": "2026-12-31",
           "attempts": 22,
-          "lemmas": 19,
+          "lemmas": 21,
           "reviews": 22,
           "accepted": 0
         },
         {
           "date": "2027-01-01",
-          "attempts": 7,
-          "lemmas": 5,
-          "reviews": 7,
+          "attempts": 8,
+          "lemmas": 7,
+          "reviews": 11,
           "accepted": 0
         }
       ],
-      "attempts": 283,
-      "lemmas": 242,
-      "reviews": 261,
+      "attempts": 284,
+      "lemmas": 246,
+      "reviews": 265,
       "accepted": 0
     },
     {

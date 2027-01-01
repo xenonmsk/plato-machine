@@ -1,6 +1,11 @@
 "use strict";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],base=document.body.dataset.base;
 const legacyURL=new URL(location.href);
+// Preserve pre-R45 links to the home surface explanation, in the same locale.
+if (legacyURL.hash === '#map' && /\/about\/(?:index\.html)?$/.test(legacyURL.pathname)) {
+  const mapLink = document.querySelector('#map a');
+  if (mapLink) location.replace(mapLink.href);
+}
 const releaseParams=["v","rev","version"];
 if(releaseParams.some(key=>legacyURL.searchParams.has(key))){
   releaseParams.forEach(key=>legacyURL.searchParams.delete(key));

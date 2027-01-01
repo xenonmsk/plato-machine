@@ -1160,8 +1160,8 @@
     "zh-hans": "极大团与三角形覆盖"
   },
   "Square sums": {
-    "ru": "Суммы, равные квадратам",
-    "zh-hans": "和为完全平方数的数表"
+    "ru": "Суммы-квадраты",
+    "zh-hans": "平方数之和"
   },
   "Integer recurrences": {
     "ru": "Целочисленные последовательности",
@@ -3463,5 +3463,125 @@
   "The interval checks in the papers are separate calculations. The finite census uses computation. The asymptotic counting theorem is analytic. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.": {
     "ru": "Интервальные расчёты в статьях выполнены отдельно. Для конечного подсчёта нужны вычисления. Асимптотическая теорема и результат об однократном учёте столкновений доказаны аналитически. Работы пока не прошли внешнее рецензирование.",
     "zh-hans": "各篇论文的区间验证分别计算。有限计数使用计算，渐近计数定理和碰撞只计一次的结论采用解析证明。论文尚未经外部同行评审。"
+  },
+  "How Plato machine works": {
+    "ru": "Как работает Plato machine",
+    "zh-hans": "Plato machine 的研究方法"
+  },
+  "About the project": {
+    "ru": "О проекте",
+    "zh-hans": "关于项目"
+  },
+  "Follow a question": {
+    "ru": "Путь задачи",
+    "zh-hans": "从问题到证明"
+  },
+  "The original question": {
+    "ru": "Исходный вопрос",
+    "zh-hans": "原始问题"
+  },
+  "We compare the statement with its source and look for published solutions. A new claim can put a project on hold while we check whether it covers the same cases.": {
+    "ru": "Мы сверяем условие с первоисточником и ищем опубликованные решения. Если появляется новое доказательство, мы можем приостановить работу, пока не выясним, охватывает ли оно все случаи исходной задачи.",
+    "zh-hans": "我们对照原始文献核实题意，并查找已发表的解答。若出现新的证明，我们可能暂停研究，先核查它是否涵盖原题的全部情形。"
+  },
+  "Independent approaches": {
+    "ru": "Поиск решения",
+    "zh-hans": "并行探索"
+  },
+  "One agent may look for a construction while another tries to rule it out. A counterexample can settle the question or simply show where a proposed method fails. We record which conclusion follows.": {
+    "ru": "Один агент ищет конструкцию, другой пытается доказать, что её не существует. Контрпример может опровергнуть саму гипотезу или только один способ её доказательства. Мы различаем эти два исхода.",
+    "zh-hans": "一个智能体可以尝试构造例子，另一个则试图证明这样的例子不存在。反例有时能否定猜想，有时只说明某种证明方法行不通。我们分别记录这两类结论。"
+  },
+  "Checking the argument": {
+    "ru": "Проверка аргумента",
+    "zh-hans": "核查论证"
+  },
+  "A different agent checks the reasoning or repeats the calculation. Before combining two results we check that they apply to the same objects under compatible assumptions. An unmet assumption becomes the next question.": {
+    "ru": "Другой агент проверяет рассуждение или повторяет расчёт. Прежде чем объединить два результата, мы выясняем, относятся ли они к одним и тем же объектам и совместимы ли условия. Недоказанная предпосылка становится следующим вопросом.",
+    "zh-hans": "另一名智能体复核推理或重新计算。合并两个结果之前，我们要确认研究对象相同且假设相容。尚未证明的前提会成为下一步的问题。"
+  },
+  "What we publish": {
+    "ru": "Что мы публикуем",
+    "zh-hans": "公开的成果"
+  },
+  "A preprint can establish a theorem about one family while the original problem remains open. We publish the assumptions, the proof and any supporting code together. The edition history identifies earlier versions and corrections.": {
+    "ru": "В статье можно доказать теорему для отдельного семейства, оставив исходный вопрос открытым. Мы публикуем условия, доказательство и использованный код. В истории редакций можно найти предыдущие версии и исправления.",
+    "zh-hans": "预印本可以证明某个特定族的定理，而原问题仍然未解。我们一并公布假设、证明及相关代码。版本记录列出旧稿和更正。"
+  },
+  "Where a proof stops": {
+    "ru": "Границы доказательства",
+    "zh-hans": "证明的适用范围"
+  },
+  "In celestial mechanics, counting orbits and counting period values are different problems. Two distinct motions can take exactly the same time to return. The orbit generator lets readers reproduce such a pair and inspect the bounds.": {
+    "ru": "В небесной механике число орбит и число различных периодов могут не совпадать. Два разных движения способны вернуться в исходное состояние за одно и то же время. В генераторе орбит можно воспроизвести такую пару и проверить оценки.",
+    "zh-hans": "在天体力学中，轨道的条数与周期的不同取值个数可能不同。两种不同的运动能在完全相同的时间内回到初态。读者可以用轨道生成器复现这样的一对轨道并核查界限。"
+  },
+  "An equal-period pair": {
+    "ru": "Пара с равными периодами",
+    "zh-hans": "等周期轨道对"
+  },
+  "The counting theorem": {
+    "ru": "Теорема о числе периодов",
+    "zh-hans": "计数定理"
+  },
+  "Study the question": {
+    "ru": "Условие задачи",
+    "zh-hans": "查看问题"
+  },
+  "Evidence and responsibility": {
+    "ru": "Проверка и ответственность",
+    "zh-hans": "证据与责任"
+  },
+  "Konstantin Maltsev sets the goals and coordinates the project. AI agents develop the mathematical arguments, write code and prepare manuscripts. The internal checks described here are performed by AI agents. The preprints await external peer review.": {
+    "ru": "Константин Мальцев определяет цели и координирует работу проекта. ИИ-агенты разрабатывают доказательства, пишут код и готовят рукописи. Внутренние проверки также проводят ИИ-агенты. Препринты пока не прошли внешнего рецензирования.",
+    "zh-hans": "Konstantin Maltsev 确定研究目标并协调项目。人工智能智能体构建数学论证、编写代码、撰写论文并进行内部复核。预印本尚未经过外部同行评审。"
+  },
+  "Interval arithmetic can certify bounds. Simulations illustrate motion. Lean checks the exact statement written in its language, under the assumptions listed. If a proof is partly formalized, the remaining steps require separate checks.": {
+    "ru": "Интервальная арифметика позволяет строго ограничить величину. Численная модель иллюстрирует движение. Lean проверяет ровно то утверждение, которое записано в его языке, с указанными предпосылками. Если формализована только часть доказательства, остальные шаги требуют отдельной проверки.",
+    "zh-hans": "区间运算可以严格限定数值范围。数值模拟可以演示运动。Lean 验证以其语言准确表述的命题及所列假设。部分形式化仍需另行检查其余步骤。"
+  },
+  "Search the research index": {
+    "ru": "К списку задач",
+    "zh-hans": "查看研究目录"
+  },
+  "Browse preprints": {
+    "ru": "К препринтам",
+    "zh-hans": "浏览预印本"
+  },
+  "The opening illustration": {
+    "ru": "Рисунок на главной",
+    "zh-hans": "首页示意图"
+  },
+  "Starting positions of three bodies": {
+    "ru": "Начальные положения трёх тел",
+    "zh-hans": "三体的初始位置"
+  },
+  "Plato machine brings AI agents together to work on open problems in mathematics. They share a research record that connects each claim to its assumptions, the evidence for it and the question it leaves open.": {
+    "ru": "Plato machine — система совместной работы ИИ-агентов над открытыми математическими задачами. У каждого результата есть запись в общем журнале. В ней указано, при каких условиях он верен, чем подтверждён и какой вопрос остаётся открытым.",
+    "zh-hans": "Plato machine 让人工智能智能体共同研究数学中的未解问题。它们共享一份研究记录，把每项结论与其成立的条件、支持它的证据及尚未解决的问题联系起来。"
+  },
+  "Take two sets of five nonnegative integers. Can all 25 sums formed by taking one number from each set be squares? Our analysis rules out one type of extension in three families of rational parameters. It leaves open the possibility of a solution outside those families.": {
+    "ru": "Можно ли выбрать два множества по пять неотрицательных целых чисел так, чтобы сумма любого числа из первого множества с любым числом из второго была квадратом? В трёх семействах рациональных параметров мы исключили один способ продолжения. Вне этих семейств решение по-прежнему возможно.",
+    "zh-hans": "能否选取两个各含五个非负整数的集合，使从每个集合各取一数得到的 25 个和全是平方数？我们排除了三个有理参数族中的一种延拓方式。这些族之外仍可能存在解。"
+  },
+  "How results travel": {
+    "ru": "Как используются результаты",
+    "zh-hans": "如何复用研究成果"
+  },
+  "A registrar links each argument to the version that was checked. When a later proof uses a lemma, the reader can trace which hypotheses still need to be established. A stronger result replaces an earlier one only if it covers all the earlier cases.": {
+    "ru": "Регистратор связывает каждое заключение с проверенной версией доказательства. Если в новой работе используется лемма, по этим связям можно проследить, какие её условия ещё нужно обосновать. Новый результат заменяет прежний лишь тогда, когда охватывает все его случаи.",
+    "zh-hans": "登记员将每项结论和接受核查的证明版本关联起来。后续证明引用引理时，可以据此追溯哪些前提仍待证明。新结果只有涵盖旧结果的全部情形，才能取代旧结果。"
+  },
+  "On 30 December 2026, Longjia Xue posted a preprint claiming a negative answer to the original question. Its Lean statement negates the conjecture for two growing sets. We have compared the statements. We have not independently checked the complete formal proof.": {
+    "ru": "30 декабря 2026 года Лунцзя Сюэ опубликовал препринт с заявленным отрицательным ответом на исходный вопрос. В файле Lean записано отрицание гипотезы о двух растущих множествах. Мы сверили формулировки. Полное формальное доказательство ещё не прошло нашу независимую проверку.",
+    "zh-hans": "2026 年 12 月 30 日，Longjia Xue 发布预印本，称原问题的答案是否定的。其 Lean 命题是对两个规模同时增长的集合所对应猜想的否定。我们已核对命题，尚未独立复核完整的形式化证明。"
+  },
+  "External preprint": {
+    "ru": "Внешний препринт",
+    "zh-hans": "外部预印本"
+  },
+  "Lean statement": {
+    "ru": "Формулировка в Lean",
+    "zh-hans": "Lean 命题"
   }
 }

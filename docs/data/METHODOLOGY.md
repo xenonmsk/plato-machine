@@ -2,6 +2,12 @@
 
 A question can generate hundreds of reports and still have no complete proof. The figures here count documented work. The status of each mathematical claim is given separately in its manuscript.
 
+## How a result enters the ledger
+
+The [project overview](https://platomachine.ru/about/) describes how questions are selected, investigated and checked. The [research index](https://platomachine.ru/#research) gives the status of each question. A report can be correct in a restricted setting and leave the original problem open. For example, excluding a regular extension in three families of rational parameters does not rule out every five-by-five array of squares.
+
+To assess a particular claim, follow the question to its source, then compare the assumptions of the cited manuscript with those of the question. See the [version history](https://github.com/xenonmsk/plato-machine/blob/main/research/EDITION-HISTORY.md) for changes to the published evidence. The activity data do not measure the time spent by a model or the fraction of a theorem proved.
+
 ## Units
 
 | Field | What counts once |

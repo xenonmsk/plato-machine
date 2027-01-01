@@ -2,7 +2,9 @@
 
 [Research index](https://platomachine.ru/#research) · [Papers and data](https://platomachine.ru/papers/) · [Three-body problem](https://platomachine.ru/three-body/) · [Orbit atlas](https://platomachine.ru/atlas/)
 
-This repository contains mathematical preprints, their sources and the computations used in the proofs. These are working papers without external peer review. [Corrections](https://github.com/xenonmsk/plato-machine/issues) are welcome. Please specify the edition, page and argument in question.
+[Plato machine](https://platomachine.ru/about/) studies open questions in mathematics. A human sets the research goals. AI agents explore different approaches and check one another’s arguments. We keep track of the assumptions that each argument needs. Two partial results can be combined only if they apply to the same objects under compatible conditions.
+
+This repository contains the public preprints, their sources and the computations used in the proofs. These are working papers without external peer review. [Corrections](https://github.com/xenonmsk/plato-machine/issues) are welcome. Please specify the edition, page and argument in question.
 
 ## Periods and inverse design · 1 January 2027
 

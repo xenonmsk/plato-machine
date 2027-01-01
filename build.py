@@ -183,7 +183,7 @@ def cartography():
     return f"""<figure class="optical">
 <img src="~/assets/scenery.png" alt="" width="864" height="436">
 <canvas id="relief" role="img" aria-label="Equal-mass rest surface at energy −1. The marker follows a level curve."></canvas>
-<figcaption><div class="surface-caption"><span>Three unit masses at rest, E = −1. The marker selects initial shapes. It does not trace an orbit.</span><a class="read-figure map-key" href="~/about/#map">{legend["guide"]} {icon("arrow")}</a></div><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
+<figcaption><div class="surface-caption"><span>Three unit masses at rest, E = −1. The marker selects initial shapes. It does not trace an orbit.</span><a class="read-figure map-key" href="~/three-body/#map">{legend["guide"]} {icon("arrow")}</a></div><button id="still" aria-label="Pause map animation" aria-pressed="false">{icon('pause')}{icon('play')}</button></figcaption>
 </figure>"""
 overview=hero(f'''<div class="eyebrow">An independent research project</div>
 <h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">We study open problems in mathematics and publish proofs, numerical experiments and the data needed to reproduce them.</p>
@@ -192,7 +192,7 @@ focus=f'''<section class="block focus">{section("Selected research",link('~/pape
 {paper(paper_id['resolved-spectrum/Resolved'])}{paper(paper_id['marked-concentration/Concentration'])}{paper(paper_id['regular-companions/Companions'])}</section>'''
 feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","Open the atlas","inline","arrow"))}<div class="feature">
 <a href="~/atlas/#catalogue"><h3>Trisolaris</h3><p>Inspect 100 periodic motions from 26 starting orbits, compare their periods and test their certificates.</p></a>
-<a href="~/about/#metrics"><h3>Research methods</h3><p>Research reports are dated by their public versions. The activity counts below record work on a question and cannot measure how close it is to a proof.</p></a></div></section>'''
+<a href="~/about/"><h3>Research methods</h3><p>Research reports are dated by their public versions. The activity counts below record work on a question and cannot measure how close it is to a proof.</p></a></div></section>'''
 page('',"Charting the mathematical unknown",overview+focus+index+feature)
 def catalogue():
     subjects=json.loads((root/'data/subjects.json').read_text())
@@ -253,6 +253,8 @@ def statusbox(p):
         body+='<p>'+esc('Write B = log X. For fixed 0 < z < 1/2 and 0 < a < 1 − z, the fraction of selected integers with fewer than Bᵃ violations is at most exp(−Bᶻ) for sufficiently small fixed c and sufficiently large X. The selection is defined in equation (1).')+'</p>'+link('~/papers/#p-marked-concentration','Preprint · 30 December 2026')
     if k=='mse-3099983':
         body+='<p>'+esc('The rational points on twelve covers rule out a square product af for the nonzero regular companion f in three families. The five-by-five square-sum problem allows other families.')+'</p>'+link('~/papers/#p-regular-companions','Preprint · 30 December 2026')
+    if k=='erdos-661':
+        body+='<p>'+esc('On 30 December 2026, Longjia Xue posted a preprint claiming a negative answer to the original question. Its Lean statement negates the conjecture for two growing sets. We have compared the statements. We have not independently checked the complete formal proof.')+'</p><div class="actions">'+link('https://hexagonmath.org/2612.12616v1','External preprint')+link('https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/8903271b625a0c6b0948152ea37248092a29ea9c/lean/Conjectures/Cuts/Refuteb23a1fe6dcde9a0dcd2734eb.lean#L12-L21','Lean statement')+'</div>'
     body+=dated_statement(k)
     if k=='three-body-brake-infinity':body+=f'<div class="actions">{link("~/three-body/","All seven questions")}{link(research+"q1/#what-the-period-estimate-counts","Compare period counts")}{link("~/atlas/","Orbit atlas")}</div>'
     body+='</div></div>'
@@ -302,6 +304,10 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 <div class="feature"><p>Our public Lean module verifies the link between the first positive stop and the least period under its stated assumptions. The full Newtonian existence proof in Lean remains incomplete.</p>
 <p>The interval checks in the papers are separate calculations. The finite census uses computation. The asymptotic counting theorem is analytic. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.</p></div></section>'''
 tb+=f'''<section class="story" id="virial"><h2>Periods without a stop</h2><div><p>For any fixed triple of positive masses, the number of distinct least periods up to T grows quadratically in T on fixed sectors of positive width in the selected families. This growth persists when nearly equal periods are counted together.</p><div class="actions">{link('~/papers/#p-resolved-spectrum','Counting theorem')}{link(pdf(paper_id['resolved-spectrum/Resolved']),'PDF')}</div><p>For equal unit masses at energy −1, let U be the positive potential. We count orbits with least labelled period at most 10,000 and max |2/U − 1| at most 10⁻⁶. At a simultaneous stop U = 1. The second bound therefore excludes every orbit in Q1.</p><p>At energy −1, exactly 31,144 orbits of the chosen family meet both bounds on period and annulus thickness. Their least periods are all distinct. This gives a lower bound for the full system.</p><div class="actions">{link('~/papers/#p-period-spectrum','Period catalogue')}{link(pdf(paper_id['period-spectrum/Periods']),'PDF')}{link('https://arxiv.org/html/2603.18434v1#Thmoproblem3','Montgomery · Question 3')}</div></div></section>'''
+tb+=f'''<section class="story" id="map"><h2>{legend['mapTitle']}</h2><div>{starts()}<p>{legend['map1']}</p><p>{legend['map2']}</p>
+<div class="rest-eq"><i>r</i> = ½ + 1/√((<i>x</i> + 1)² + <i>y</i>²) + 1/√((<i>x</i> − 1)² + <i>y</i>²)</div>
+<p>{legend['map3']}</p><p>{legend['map4']}</p><div class="actions">{link(repo+'/blob/1e0125ea15a1ec1d8dc8fff91bc9c40974e5b31b/docs/assets/landscape.js#L8-L16','Surface equation and code')}{link(repo+'/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L82-L90','Q1 · E = −1')}{link('~/atlas/','Orbit atlas')}</div></div></section>
+'''
 page("three-body/","The seven questions",tb)
 sub="""<p class="caption">Labels 1, 2 and 3 follow the bodies. Fading trails record earlier positions. Marker sizes are illustrative. The camera moves only outside flat view. Drag the time control to move all three at once.</p>"""
 gallery=''.join(f'''<button data-track="{k}" aria-pressed="false"><img src="~/orbits/{k}.svg" alt="" loading="lazy"><span class="num">{esc(traj[k]["name"])}</span><small>T = {traj[k]["period"]:.5f}</small></button>''' for k in tracks)
@@ -334,15 +340,19 @@ atlas+=f'''<section class="block" id="catalogue">{section('Orbit catalogue',link
 <div class="pager"><button id="earlier">{icon('back')} Previous</button><span class="num" aria-live="polite" id="pagecount"></span><button id="later">Next {icon('arrow')}</button></div></section>'''
 atlas=atlas.replace('<div class="filter"><input type="search" placeholder="Orbit ID or parent row"', '<p class="caption">The longest side of each starting triangle runs from (−½, 0) to (½, 0). The catalogue gives the third vertex as (x, y). These coordinates use a unit base. The homepage uses a base of length two in its shape coordinates.</p><div class="filter"><input type="search" placeholder="Orbit ID or parent row"')
 page("atlas/","Orbit atlas",atlas)
-intro=lead('About Plato machine','Research methods',legend['lab'])
-about=intro+f'''<section class="story" id="map"><h2>{legend['mapTitle']}</h2><div>{starts()}<p>{legend['map1']}</p><p>{legend['map2']}</p>
-<div class="rest-eq"><i>r</i> = ½ + 1/√((<i>x</i> + 1)² + <i>y</i>²) + 1/√((<i>x</i> − 1)² + <i>y</i>²)</div>
-<p>{legend['map3']}</p><p>{legend['map4']}</p><div class="actions">{link(repo+'/blob/1e0125ea15a1ec1d8dc8fff91bc9c40974e5b31b/docs/assets/landscape.js#L8-L16','Surface equation and code')}{link(repo+'/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L82-L90','Q1 · E = −1')}{link('~/atlas/','Orbit atlas')}</div></div></section>
+about=lead('About the project','How Plato machine works','Plato machine brings AI agents together to work on open problems in mathematics. They share a research record that connects each claim to its assumptions, the evidence for it and the question it leaves open.')
+about+=f'''<div class="actions overview-links">{link('~/#research','Search the research index','inline','arrow')}{link('~/papers/','Browse preprints','inline','arrow')}{link('#metrics','Research activity','inline','down')}</div>
+<section class="story path"><h2>Follow a question</h2><ol><li><h3>The original question</h3><p>We compare the statement with its source and look for published solutions. A new claim can put a project on hold while we check whether it covers the same cases.</p></li>
+<li><h3>Independent approaches</h3><p>One agent may look for a construction while another tries to rule it out. A counterexample can settle the question or simply show where a proposed method fails. We record which conclusion follows.</p></li>
+<li><h3>Checking the argument</h3><p>A different agent checks the reasoning or repeats the calculation. Before combining two results we check that they apply to the same objects under compatible assumptions. An unmet assumption becomes the next question.</p></li>
+<li><h3>What we publish</h3><p>A preprint can establish a theorem about one family while the original problem remains open. We publish the assumptions, the proof and any supporting code together. The edition history identifies earlier versions and corrections.</p></li>
+</ol></section>
+<section class="story"><h2>How results travel</h2><div><p>A registrar links each argument to the version that was checked. When a later proof uses a lemma, the reader can trace which hypotheses still need to be established. A stronger result replaces an earlier one only if it covers all the earlier cases.</p></div></section>
+<section class="story"><h2>Where a proof stops</h2><div><p>Take two sets of five nonnegative integers. Can all 25 sums formed by taking one number from each set be squares? Our analysis rules out one type of extension in three families of rational parameters. It leaves open the possibility of a solution outside those families.</p>
+<div class="actions">{link('~/problems/mse-3099983/','Study the question')}{link('~/papers/#p-regular-companions','Square sums')}</div>
+<p>In celestial mechanics, counting orbits and counting period values are different problems. Two distinct motions can take exactly the same time to return. The orbit generator lets readers reproduce such a pair and inspect the bounds.</p><div class="actions">{link('~/generator/#inverse','An equal-period pair')}{link('~/papers/#p-resolved-spectrum','The counting theorem')}</div></div></section>
+<section class="story"><h2>Evidence and responsibility</h2><div><p>Konstantin Maltsev sets the goals and coordinates the project. AI agents develop the mathematical arguments, write code and prepare manuscripts. The internal checks described here are performed by AI agents. The preprints await external peer review.</p><p>Interval arithmetic can certify bounds. Simulations illustrate motion. Lean checks the exact statement written in its language, under the assumptions listed. If a proof is partly formalized, the remaining steps require separate checks.</p></div></section>
 <section class="story" id="attribution"><h2>Attribution and dates</h2><div><p>A date identifies a public version of a particular statement. It does not establish priority or peer review. Numerical evidence, conditional results and analytic arguments are labelled separately. Where earlier work overlaps, we state what is shared and which hypotheses or conclusions differ.</p><div class="actions">{link('~/data/sources.json','Research record')}{link(repo+'/blob/'+release+'/research/EDITION-HISTORY.md','Edition history')}</div></div></section>
-<section class="story"><h2>How to read a result</h2><div><p>{legend['how']}</p>
-<p>The project is human-directed. AI systems contributed to the analysis, code, checking and writing of these preprints. Internal reviews are performed by agents. External peer review remains open.</p>{link('~/papers/','Read the manuscripts')}</div></section>
-<section class="story"><h2>What counts<br>as evidence?</h2><div><p>Analytic arguments can be read directly. Computer-assisted proofs also rely on explicit numerical or finite checks. An interval calculation gives bounds under stated arithmetic assumptions. A simulation illustrates a motion.</p>
-<p>A Lean theorem proves its exact formal statement under the hypotheses it lists. Our formal work on the three-body problem covers part of the argument. The return-time and similarity modules can be checked separately. The full period spectrum still relies on interval arithmetic and mathematical arguments.</p></div></section>
 <section id="metrics" class="block">{section('Research activity',link('~/data/public.json','Download data'))}<p class="small">{legend["spark"]}</p>
 {meters(totals,[('problems','Problems tracked'),('attempts','Research passes'),('reviews','Review decisions'),('accepted','Accepted for reuse')])}
 <div class="footnote">Snapshot · {asof}</div>
@@ -350,7 +360,8 @@ about=intro+f'''<section class="story" id="map"><h2>{legend['mapTitle']}</h2><di
 <p>{esc(info['definitions']['attempts'])}</p><p>{esc(info['definitions']['lemmas'])}</p><p>Only a subset is accepted for reuse within a precise scope. This release claims no independently accepted original solution of a full starting problem. These counts measure activity. They give no percentage of a proof.</p></div>
 <div><h3>Reading the status</h3><p>Active means that a project is still in scope. A hold pauses new research pending a source check. Archived entries remain available. A pilot predates the current process. An external result credits work outside this project.</p><p>Only dated summaries and reviewed releases appear here. All published versions can be inspected on GitHub.</p></div></div>
 <div class="actions">{link(repo+'/blob/main/docs/data/METHODOLOGY.md','Counting method')}{link(repo+'/issues','Report a correction')}</div></section>'''
-page('about/','About',about)
+about+=f'''<div id="map" class="actions">{link('~/three-body/#map','The opening illustration','inline','arrow')}</div>'''
+page('about/','About',about,'Plato machine brings AI agents together to work on open problems in mathematics. They share a research record that connects each claim to its assumptions, the evidence for it and the question it leaves open.')
 def diagram():
     def pt(x,y):return (34+float(x)*1.008,308-275*float(y)/.866)
     lines=[]
