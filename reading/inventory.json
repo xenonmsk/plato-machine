@@ -1,0 +1,666 @@
+{
+  "dkp/Strong-fifth": {
+    "articleId": "strong-fifth",
+    "sha256": "ee307ce2931a6f0aac6763f0f0832ef31c145a372df2cdfc3d922c444b9d1b59",
+    "originalSha256": "64f7c939f0d3887c4248170d1a7aed98fc872de6d2726895db9e89a3fdc423f5",
+    "file": "strong-fifth.pdf",
+    "page": 8,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/dkp",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-strong-fifth",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/dkp"
+    }
+  },
+  "pins/ExceptionalPins": {
+    "articleId": "exceptionalpins",
+    "sha256": "6ece1ff1c643a5fd6682a3a2484358f4fa380f47c38da921207eb3e4d66a184c",
+    "originalSha256": "fceea79d20210eda66c02990a4748426139382004448e08711bdb0b61dc72fb3",
+    "file": "exceptionalpins.pdf",
+    "page": 20,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/pins",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-exceptionalpins",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/pins"
+    }
+  },
+  "q1/brake-key/BrakeKeys": {
+    "articleId": "brakekeys",
+    "sha256": "d572cb948449f1b8b9038cdccf12380e076df994a8c20651d465e7ff94c85e71",
+    "originalSha256": "33c3762547c5057de214974f3fcab96b9cb3be924301ac2b6307a617063628fd",
+    "file": "brakekeys.pdf",
+    "page": 4,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/brake-key",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-brakekeys",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/brake-key"
+    }
+  },
+  "q1/first/BrakeI": {
+    "articleId": "brakei",
+    "sha256": "fb188550bb6804df4fe2cf8922e753a87265c1923cc0daf388b07175eb3ae678",
+    "originalSha256": "7c8892dda7855c3144624853cd558947c61dc5f0023633af6f0bfcd784c9c1b6",
+    "file": "brakei.pdf",
+    "page": 26,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/first",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-brakei",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/first"
+    }
+  },
+  "q1/response/Response": {
+    "articleId": "response",
+    "sha256": "1a9cf6516d50f9ab1f1a5c60b4b78a798c0c172731c997757ba870e4efabc64d",
+    "originalSha256": "2943b5882b0a48fb3469fb2951723c76657f7e76531e53dc716d1a3df8db6cd6",
+    "file": "response.pdf",
+    "page": 14,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/response",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-response",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/response"
+    }
+  },
+  "q1/second/BrakeII": {
+    "articleId": "brakeii",
+    "sha256": "ba0742505cecdb8b6148c5edeee8efc772f793fb4cfdaf4a460d42657e76326c",
+    "originalSha256": "7bc91c6b1e5ecbb3b6ea9075a32cf550d7bf9b26cc900592ce9ac12292badc2f",
+    "file": "brakeii.pdf",
+    "page": 24,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/second",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-brakeii",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/second"
+    }
+  },
+  "q1/second/Ranges": {
+    "articleId": "ranges",
+    "sha256": "a6d71ef7ac7ca2e58ea6784193949f74d7a994bd8f76074a75595abd3498bd43",
+    "originalSha256": "c40bd20049a34ba3db89c27e8531c0d92c2c8dc33944afd97f7267ec5397ce89",
+    "file": "ranges.pdf",
+    "page": 7,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/second",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-ranges",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q1/second"
+    }
+  },
+  "q2-q5/BrakeAtlas": {
+    "articleId": "brakeatlas",
+    "sha256": "fd9e5f7b8785688b9865d9ff8eaf8f48213d761221ce49bab2116675e1b92811",
+    "originalSha256": "dc89a7511a362e50a61ae79f72ce78a9f89b193b45316ad011e1ba6c83e66ff2",
+    "file": "brakeatlas.pdf",
+    "page": 13,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-brakeatlas",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5"
+    }
+  },
+  "q2-q5/conic/Conic": {
+    "articleId": "conic",
+    "sha256": "63db562046e09395ecc5ab7b8cafddf6e5c3809fc7868cd9330aeb072f2135cd",
+    "originalSha256": "9b79cf8b8d8fb392076d4a093eb07d8fbe36f37e3861186d4caab25d7384e931",
+    "file": "conic.pdf",
+    "page": 10,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5/conic",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-conic",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5/conic"
+    }
+  },
+  "q2-q5/critical/Critical": {
+    "articleId": "critical",
+    "sha256": "4794b27c9884205d50bb78a2d6397a0057a627c7b58d3f8fd6bb6aad02c7e299",
+    "originalSha256": "b86812f0070d1d3c3edda0b67abe1c15262b8f44d5e2167adf55f5ccb5bc5099",
+    "file": "critical.pdf",
+    "page": 10,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5/critical",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-critical",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5/critical"
+    }
+  },
+  "q2-q5/separation/Separation": {
+    "articleId": "separation",
+    "sha256": "1edbc9ce511fd8511947e0cce923da798f72a297bf3c7a836732df3297aff26b",
+    "originalSha256": "72debd1d4d0267e0e428bc6a7456bc1d3a04de44fb738a21d04a81dc7e19631e",
+    "file": "separation.pdf",
+    "page": 7,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5/separation",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-separation",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q2-q5/separation"
+    }
+  },
+  "q6/Escape": {
+    "articleId": "escape",
+    "sha256": "575fe59113714f8ff00d4b7232586641f7a984f47c971f71017c2276824e704a",
+    "originalSha256": "a9595b339797f0405e179b37bdfc415fb018f83593e5dc1d334a1f062c0c72ab",
+    "file": "escape.pdf",
+    "page": 8,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q6",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-escape",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q6"
+    }
+  },
+  "q6/FirstSyzygy": {
+    "articleId": "firstsyzygy",
+    "sha256": "54b50bd858c521ca860b4fe58a7483754946319647d57249bfc3b98107af43ab",
+    "originalSha256": "a031d28ec4ac224b16ef873fa641e31de64a1555bc54febc3de333aa02b3982f",
+    "file": "firstsyzygy.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q6",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-firstsyzygy",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q6"
+    }
+  },
+  "q7/Q7": {
+    "articleId": "q7",
+    "sha256": "71b7b106b6f5eeebd464407d321ea5c1d918494d6be03a3f12e92be939e9d86e",
+    "originalSha256": "d94e462b689e8f198f50593660cd6558b9a130ea0b2794a094cb11f6a94a8ae0",
+    "file": "q7.pdf",
+    "page": 17,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-q7",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7"
+    }
+  },
+  "q7/clusters/CloseEvents": {
+    "articleId": "closeevents",
+    "sha256": "cc6f356e1a634a4614d2a61f778ac7743e5a7a7fca3dc5ff81e7815271c7ced9",
+    "originalSha256": "c7f4bf19577930b08dafbe440f9b4e1f5eb1df2fc31e71f395ac6236cbeb3ec0",
+    "file": "closeevents.pdf",
+    "page": 5,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/clusters",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-closeevents",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/clusters"
+    }
+  },
+  "q7/growing/Growing": {
+    "articleId": "growing",
+    "sha256": "1cd70672dd272e3f4c2cc37c15bba12180d0116a15e716e797f5f9b401d45e2a",
+    "originalSha256": "a80caa81e8cbcb10e026b3e4ef432ccbf259bf256e6fb018602520de76dee0e6",
+    "file": "growing.pdf",
+    "page": 13,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/growing",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-growing",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/growing"
+    }
+  },
+  "q7/register/Registers": {
+    "articleId": "registers",
+    "sha256": "aabf91a2fdfab7b12014835cfcfc3d75cf5937f58a29762da29fd1e56dbdedd8",
+    "originalSha256": "0fcfec061ea77b11b92f05734aec3e0512f31eb959daf0a15198394bcfb9148b",
+    "file": "registers.pdf",
+    "page": 5,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/register",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-registers",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/register"
+    }
+  },
+  "q7/times/Times": {
+    "articleId": "times",
+    "sha256": "cf0ed415bc863278b6a9ed426ad8faf72f3a11551f6e81ada465e005e5c8d20d",
+    "originalSha256": "129675d1306ee677a2e6ee54106d01d264e16172af4f7c7799ead1ae31cf3a84",
+    "file": "times.pdf",
+    "page": 8,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/times",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-times",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/q7/times"
+    }
+  },
+  "bare-edges/Bare": {
+    "articleId": "bare",
+    "sha256": "8644fe008886d12a61559798e1606f7574c38c319f39690ac824a93e5295f176",
+    "originalSha256": "5d2f01a8bb7b7d9513482be17021541a1da56227d46541352ca40d3167cc929b",
+    "file": "bare.pdf",
+    "page": 4,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/bare-edges",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-bare",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/bare-edges"
+    }
+  },
+  "thin-shores/Thin": {
+    "articleId": "thin",
+    "sha256": "f44529a5881c278d96af461b21ddd55076971c8ca0dc83fca498d9583ed0ee14",
+    "originalSha256": "24c5577eff546ffc807af754643d0c78134ade9a9269fae4b7de53bf3cb4169f",
+    "file": "thin.pdf",
+    "page": 3,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/thin-shores",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-thin",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/thin-shores"
+    }
+  },
+  "trisolaris/Trisolaris": {
+    "articleId": "trisolaris",
+    "sha256": "3c80841e45478cf06b55c9b1af07dab4f3a0c63cb5e93c2a5f349792a390ad62",
+    "originalSha256": "25b4aee45264e66385298a09e44950def4308176fb1dd75c795b703172940054",
+    "file": "trisolaris.pdf",
+    "page": 8,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/trisolaris",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-trisolaris",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/trisolaris"
+    }
+  },
+  "critical-primes/Critical": {
+    "articleId": "critical-primes",
+    "sha256": "9f054fb3e4c96019033662c97f2543c0e1732544cd88a68b993d6a77dfb881c3",
+    "originalSha256": "f9946d2b5cd193ba3e349292f2ecd111126fc31fb4afad6d33d8a001f3287c93",
+    "file": "critical-primes.pdf",
+    "page": 17,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/critical-primes",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-critical-primes",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/critical-primes"
+    }
+  },
+  "void-moments/Moments": {
+    "articleId": "moments",
+    "sha256": "74f3cd8b83c471e09dbcce008b2456c852f7ba86a97bf3220d93530b05b483b8",
+    "originalSha256": "632e4dc11b0ce02223786b9959d05a889405b250f8deb8c6a0cabd0be83a518e",
+    "file": "moments.pdf",
+    "page": 7,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/void-moments",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-moments",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/void-moments"
+    }
+  },
+  "triangle-transversals/Transversals": {
+    "articleId": "transversals",
+    "sha256": "ef027e9b2f18de775615b1ae55150619a7deb3b5abff661f00c9268e09fde027",
+    "originalSha256": "d987560cf78f20019212e10df1efbe79c09bb41c660f1e5b61fe966d177f618d",
+    "file": "transversals.pdf",
+    "page": 7,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/triangle-transversals",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-transversals",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/triangle-transversals"
+    }
+  },
+  "square-pencils/Pencils": {
+    "articleId": "pencils",
+    "sha256": "c401bde199e437b52aeba3f908c8264b7992e8f7e010d1a755d4e3643bfef9e4",
+    "originalSha256": "4decbbfecc28571611b7b639d241b50a70e4733d725bdbbdb046562ecdc510c2",
+    "file": "pencils.pdf",
+    "page": 8,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/square-pencils",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-pencils",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/square-pencils"
+    }
+  },
+  "rare-weights/Rarity": {
+    "articleId": "rarity",
+    "sha256": "b9665b32f2e2fc05138ab06b27868d4683fbd58705b555c837155f798eb01b5c",
+    "originalSha256": "950e161400b6f84995962b5c322c274e3f12880b2415e0e84a5d5553e103ff33",
+    "file": "rarity.pdf",
+    "page": 8,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/rare-weights",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-rarity",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/rare-weights",
+      "scope": "https://github.com/xenonmsk/plato-machine/blob/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/rare-weights/README.md"
+    },
+    "qualification": "The arithmetic conclusion is provisional. Section 3, step 3 needs a uniform lower bound on the remaining allowance after excluding prescribed residues. The transfer of that bound is still under examination.",
+    "noticePage": 1
+  },
+  "strong-palettes/Palettes": {
+    "articleId": "palettes",
+    "sha256": "a277a695affdc2ad34f4def018ce0dd086fc07d3abd4c018265f0dbb368ca308",
+    "originalSha256": "471bcf73adc409432f1fb4fe1087fc43fe47c72b0bd490662f3489e43f4922af",
+    "file": "palettes.pdf",
+    "page": 5,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/strong-palettes",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-palettes",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/strong-palettes"
+    }
+  },
+  "safe-progressions/Progressions": {
+    "articleId": "progressions",
+    "sha256": "0ec0d33dc90cb87ef327b1daafc961ccb9440a752ed98943652aa12145f293e9",
+    "originalSha256": "32f725297e42987491fdebde4993b640720e0ba3ceb09ab40428e0efa2e719ab",
+    "file": "progressions.pdf",
+    "page": 5,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/safe-progressions",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-progressions",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/safe-progressions",
+      "scope": "https://github.com/xenonmsk/plato-machine/blob/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/safe-progressions/README.md"
+    },
+    "qualification": "The rarity estimate in Section 4 and its consequences for signed weights are conditional. Section 3 of Rarity requires a uniform estimate after prescribed residues are excluded. That step remains under examination.",
+    "noticePage": 1
+  },
+  "reciprocal-grids/Grids": {
+    "articleId": "grids",
+    "sha256": "2c43e4641bd12173cad8d5f6475bcd30117135e729f749ca28a06fdc38c0dda0",
+    "originalSha256": "b5b48bd61e1644365d085955279f213925dc3656e4f7ef6936c3c6a4eae4ade4",
+    "file": "grids.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/reciprocal-grids",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-grids",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/reciprocal-grids"
+    }
+  },
+  "row-moments/Moments": {
+    "articleId": "row-moments",
+    "sha256": "b7ba96634f86a15cc66e4d5cd53a4665159910364645699d6c97773ebe3b3566",
+    "originalSha256": "b210893274101133e4f29f759a9c74217764c72ce135e2e11db35386676a234a",
+    "file": "row-moments.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/row-moments",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-row-moments",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/row-moments"
+    }
+  },
+  "local-grid-obstruction/Local": {
+    "articleId": "local",
+    "sha256": "e3789a32bcd70f8059c071a634b3e4582b207d4e64cb8d5e108063cc4c3f24ad",
+    "originalSha256": "aefbd384d61746781afccb034838193c12b741068466181acae4db9e2a12a6b9",
+    "file": "local.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/local-grid-obstruction",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-local",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/local-grid-obstruction"
+    }
+  },
+  "ternary-portals/Portals": {
+    "articleId": "portals",
+    "sha256": "2706bf3c436c89803f23e6a33507e543adecab79c6232ffc5befe98aac1de812",
+    "originalSha256": "656445d98802b0c088a4824582959b2acd2aad67294816c4f8984079bed9e3aa",
+    "file": "portals.pdf",
+    "page": 4,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/ternary-portals",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-portals",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/ternary-portals"
+    }
+  },
+  "eight-high-vertices/High": {
+    "articleId": "high",
+    "sha256": "2e33b962bd5bef46c2ddbcaba9ac52f698f5dd844472010cbfab0011977a3750",
+    "originalSha256": "cdc718fb40bd672e1c4d9f8e90a49a94ec955521feb667acff5bb58209fde7f9",
+    "file": "high.pdf",
+    "page": 9,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/eight-high-vertices",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-high",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/eight-high-vertices"
+    }
+  },
+  "sparse-portal-gates/Gates": {
+    "articleId": "gates",
+    "sha256": "8483fdade4c20b6a6e1286d57b173e7c4be509056964383c01a5de1db8294466",
+    "originalSha256": "b875340bb2064d9f7f310ed0383d9e4aa758e3b1503d42c548d1d3c31842ba77",
+    "file": "gates.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/sparse-portal-gates",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-gates",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/sparse-portal-gates"
+    }
+  },
+  "grid-rank/Rank": {
+    "articleId": "rank",
+    "sha256": "7983e98154f6da88ff642b7bf79f114987db820ba9ba5a7a086c222dd00e3de9",
+    "originalSha256": "128deefedaa1cb840f558fa1dbe67228311bd767c647a7cfc5b8d013a729d3ef",
+    "file": "rank.pdf",
+    "page": 9,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/grid-rank",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-rank",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/grid-rank"
+    }
+  },
+  "narrow-factor-rigidity/Rigidity": {
+    "articleId": "rigidity",
+    "sha256": "bc01305df73ff816f63ef95d6039018c51f8b5b04732d1339af0475ce0d016a5",
+    "originalSha256": "c20b0f00c5fee050d313dcefac8cafd3ee1cbd676eb08da3682a3a9ffe5236ec",
+    "file": "rigidity.pdf",
+    "page": 5,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/narrow-factor-rigidity",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-rigidity",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/narrow-factor-rigidity"
+    }
+  },
+  "least-calendar/Skeleton": {
+    "articleId": "skeleton",
+    "sha256": "912b42a138dc6cf96d982190d89c31195d0a2923451b5591fef325af6eb7ed26",
+    "originalSha256": "e8bc89a31b364d617d43dcc14a4b33a14a4bbd74834e956f7c88537ffeed7514",
+    "file": "skeleton.pdf",
+    "page": 7,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/least-calendar",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-skeleton",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/least-calendar"
+    }
+  },
+  "unbounded-high-cover/Cover": {
+    "articleId": "cover",
+    "sha256": "09735763bdb7c03ad8c95d55cd9e800e8800023115a9eb01d56500238aac30c3",
+    "originalSha256": "283733c3a26ce3503e06b9496c6b997b2d47cb21224b3ec104bdc3900e8a812c",
+    "file": "cover.pdf",
+    "page": 7,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/unbounded-high-cover",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-cover",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/unbounded-high-cover"
+    }
+  },
+  "least-calendar-rank/Rank": {
+    "articleId": "least-calendar-rank",
+    "sha256": "413dfc964b88437080f9912403125be0a2fada9ad551d3db5a6cb81c7daf3cb2",
+    "originalSha256": "469f44075a7765541398d2327badd0624784daa28c908b8917dcd8ea0bf9b626",
+    "file": "least-calendar-rank.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/least-calendar-rank",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-least-calendar-rank",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/least-calendar-rank"
+    }
+  },
+  "edge-ratio-covers/Covers": {
+    "articleId": "covers",
+    "sha256": "68b287e73e519aa26a35d2c01376b46cc7646fee398cc524159f42c52691dd51",
+    "originalSha256": "c99821a4685dcf8e84543dee20482b317f999fe9941db493cc20f5c56ab17535",
+    "file": "covers.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/edge-ratio-covers",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-covers",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/edge-ratio-covers"
+    }
+  },
+  "finite-defect-cutset/Cutset": {
+    "articleId": "cutset",
+    "sha256": "b1b878d1f80dd67dbbc8507115148268c0bd2c58a5224db32374931e43ef7400",
+    "originalSha256": "7c0cd7e0459176d2a61a9f8ee638a8754f8e4721ec3f65391cc0ae642b9f0a50",
+    "file": "cutset.pdf",
+    "page": 6,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/finite-defect-cutset",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-cutset",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/finite-defect-cutset"
+    }
+  },
+  "affine-periods/AffinePeriods": {
+    "articleId": "affineperiods",
+    "sha256": "e9aebcddc0b14061d49f2d98d5db0d30a5728b1c343ea1606c48777afa33a6b2",
+    "originalSha256": "cee2d3242659f55cbb640ec6d8bfb27c9e8ebf5af0067fdaf166c0769425127e",
+    "file": "affineperiods.pdf",
+    "page": 13,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/affine-periods",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-affineperiods",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/affine-periods"
+    }
+  },
+  "mandatory-prime-spectrum/Spectrum": {
+    "articleId": "spectrum",
+    "sha256": "4ce70d38c8a0d8700d51e2df52087c7d7c10461f28152b8edd5db38790822240",
+    "originalSha256": "420fee3d9dd065d6add0d68a05670eb52766b584a05a0eb3ff72efedc0266b23",
+    "file": "spectrum.pdf",
+    "page": 4,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/mandatory-prime-spectrum",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-spectrum",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/mandatory-prime-spectrum"
+    }
+  },
+  "period-spectrum/Periods": {
+    "articleId": "period-spectrum",
+    "sha256": "e3cafd1dc8e2d64adf15d87dc00a9c724cf374098ddb8b631e46f4c1b652a382",
+    "originalSha256": "313d2ea83bbcb3790800644e80d975904f76c727fbbf0d79866b15b0a483882a",
+    "file": "period-spectrum.pdf",
+    "page": 12,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/period-spectrum",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-period-spectrum",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/period-spectrum"
+    }
+  },
+  "marked-concentration/Concentration": {
+    "articleId": "marked-concentration",
+    "sha256": "db560aef815b34c3a48060621c2412703637d391bd9cdfef74e96ead441bc84c",
+    "originalSha256": "a2a42ed1819a9358cf5603ccfe9aded0ae98f8700713aea2dce322cf45bb0f15",
+    "file": "marked-concentration.pdf",
+    "page": 15,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/marked-concentration",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-marked-concentration",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/marked-concentration"
+    }
+  },
+  "regular-companions/Companions": {
+    "articleId": "regular-companions",
+    "sha256": "2aff1d7bc68486068b719edbe992fbc168ab565954d2778606adcc32b5e230e0",
+    "originalSha256": "08b47e7760dd949bb201d201be03ed04337b3f08945e08c426cc0ec1d1cdbb33",
+    "file": "regular-companions.pdf",
+    "page": 8,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/regular-companions",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-regular-companions",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/regular-companions"
+    }
+  },
+  "resolved-spectrum/Resolved": {
+    "articleId": "resolved-spectrum",
+    "sha256": "cf183856101893c5a0ddc89a1e3ba160bec9e9b2d109a2ebf80cdd61bad584e0",
+    "originalSha256": "4c852bdc86369135723627f13012adb6a1e46bf823fd3f624d7d5f4bc1ec649f",
+    "file": "resolved-spectrum.pdf",
+    "page": 12,
+    "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/resolved-spectrum",
+    "urls": {
+      "site": "https://platomachine.ru/",
+      "paper": "https://platomachine.ru/papers/#p-resolved-spectrum",
+      "github": "https://github.com/xenonmsk/plato-machine",
+      "source": "https://github.com/xenonmsk/plato-machine/tree/610d01b209c09b9e7d9e67389af8397f338d3d7c/research/resolved-spectrum"
+    }
+  }
+}
