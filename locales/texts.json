@@ -3583,5 +3583,37 @@
   "Lean statement": {
     "ru": "Формулировка в Lean",
     "zh-hans": "Lean 命题"
+  },
+  "One orbit, 68 alignments": {
+    "ru": "Одна орбита, 68 сизигий",
+    "zh-hans": "一条轨道，68 次共线"
+  },
+  "Three bodies start at rest. They line up 34 times before stopping together again. They then retrace their paths. In the least period of the labelled motion there are 68 syzygies.": {
+    "ru": "Три тела начинают движение из состояния покоя. До следующей общей остановки они 34 раза оказываются на одной прямой. Затем тела проходят те же пути в обратном направлении. За наименьший период движения с учётом меток происходит 68 сизигий.",
+    "zh-hans": "三个天体从静止出发，在再次同时静止之前共线 34 次。随后它们沿原路返回。在保持天体标号的最小周期内，共发生 68 次共线。"
+  },
+  "The masses are 1, 0.7886 and 0.4065. At energy −1 the least period is approximately 44.55705277. The orbit is linearly unstable. Its period interval excludes a double traversal of the parent orbit S2.": {
+    "ru": "Массы равны 1, 0,7886 и 0,4065. При энергии −1 наименьший период составляет примерно 44,55705277. Орбита линейно неустойчива. Интервальная оценка периода исключает двойной обход исходной орбиты S2.",
+    "zh-hans": "质量分别为 1、0.7886 和 0.4065。能量为 −1 时，最小周期约为 44.55705277。该轨道线性不稳定。周期区间排除了将母轨道 S2 运行两遍的可能。"
+  },
+  "Numerical paths in the centre-of-mass frame. Filled circles mark the initial positions and diamonds the next stop. The cross marks the centre of mass.": {
+    "ru": "Численно рассчитанные траектории в системе центра масс. Кружки отмечают начальные положения, ромбы — следующую остановку. Крестик обозначает центр масс.",
+    "zh-hans": "质心系中的数值轨迹。实心圆标出起点，菱形标出再次静止的位置，十字标出质心。"
+  },
+  "This orbit extends the Trisolaris 1.9.0rc1 catalogue. No claim of priority is made.": {
+    "ru": "Орбита дополняет каталог Trisolaris 1.9.0rc1. Мировое первенство не установлено.",
+    "zh-hans": "该轨道补充了 Trisolaris 1.9.0rc1 目录。我们不主张发现优先权。"
+  },
+  "Data and checks": {
+    "ru": "Данные и проверки",
+    "zh-hans": "数据与验证"
+  },
+  "Full figure": {
+    "ru": "Полный рисунок",
+    "zh-hans": "完整图示"
+  },
+  "S2 · q = 4": {
+    "ru": "S2 · q = 4",
+    "zh-hans": "S2 · q = 4"
   }
 }

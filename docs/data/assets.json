@@ -5,7 +5,8 @@
     "assets/figures.css": "assets/figures-aeb9b8797d8a.css",
     "assets/landscape.js": "assets/landscape-72ef94669691.js",
     "assets/mark.svg": "assets/mark-5d3d4f6bf923.svg",
-    "assets/pages.css": "assets/pages-25092fe64e83.css",
+    "assets/pages.css": "assets/pages-e70cce83e9f5.css",
+    "assets/s2q4.svg": "assets/s2q4-387c7bbff6c1.svg",
     "assets/scenery.png": "assets/scenery-71a758eedd52.png",
     "assets/strip.css": "assets/strip-ddcb6622a657.css",
     "assets/strip.js": "assets/strip-19e0aac40850.js",
@@ -34,9 +35,7 @@
     "orbits/s1367_5_2_1.svg": "orbits/s1367_5_2_1-42cef8461197.svg"
   },
   "previous": [
-    "assets/app-3849aeacede7.js",
-    "assets/landscape-25356435473a.js",
-    "assets/pages-a5892598f972.css"
+    "assets/pages-25092fe64e83.css"
   ],
-  "revision": 45
+  "revision": 46
 }
