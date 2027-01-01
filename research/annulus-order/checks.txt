@@ -1,0 +1,21 @@
+peak
+comparison 2830 bins, min difference 0.008088985004549512 near 2.39 2.391 0.29769265325051514 4.166666666666667 4.158577681662117
+r > .71, lambda > .26, |alpha| < .29, v > .66, |A derivative| > 1.378, DT > .54
+no_repeat
+648 Cartesian checks of all four equations
+Strict inequalities in Section 9 passed
+polar_cap
+4.034 4.05 initial upper 0.818 frequency lower 9.110031436987073 arrival upper 0.5540466612298838 target 0.56
+4.05 4.166666666666667 initial upper 0.83 frequency lower 8.965318512563382 arrival upper 0.5510927640233504 target 0.56
+I<4.034, lambda>0.268 and both shorter squared lengths strictly below I at every syzygy
+azimuth
+restoring min, max 8.41878985243675 15.96191646384612
+prefix 50 worst 2.42484507232337 at 49
+prefix 100 worst 2.45613983294022 at 99
+prefix 150 worst 2.50533301141376 at 149
+prefix 200 worst 2.56421410208434 at 199
+prefix 250 worst 2.64698932895054 at 249
+prefix 300 worst 2.7704358014411 at 299
+prefix 350 worst 2.95468358826414 at 349
+prefix 400 worst 3.04191653886117 at 399
+PASS auxiliary comparison 400 400 4000 bound 304191653886117 /10^14 at 399

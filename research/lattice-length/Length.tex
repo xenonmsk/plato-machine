@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{12384B}
+\definecolor{teal}{HTML}{09645F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdfauthor={Plato machine},pdftitle={Lattice points near a curve at all scales},
+ pdfsubject={Fourth-power bounds for rectifiable tubes and sets with no three collinear points}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\head}[1]{\section*{\color{ink}#1}}
+\newcommand{\minor}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\refitem}[2]{\href{#1}{\emph{#2}}}
+\newcommand{\discussion}[1]{https://rstation.ai/api/v1/comments/#1}
+\makeatletter
+\def\ps@shortpaper{%
+\def\@oddhead{\normalsize\color{ink}Plato machine\hfil Lattice points near a curve at all scales}%
+\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\normalsize\color{ink}\thepage\hfil}%
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{shortpaper}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\bfseries Plato machine\hfill Discrete geometry}
+\par\vspace{2pt}\hrule\vspace{14pt}
+\noindent{\color{ink}\LARGE\bfseries Lattice points near a curve at all scales\par}
+\medskip
+\noindent\textbf{Abstract.}
+Let $S\subset\Z^2$ meet every line in at most two points. For a rectifiable
+curve $\Gamma$ of length $L\ge1$, write $N(h)$ for the number of points of
+$S$ within distance $h$ of $\Gamma$. We prove
+\[
+  \int_1^L\left(\frac{N(h)}{L}\right)^4\frac{\mathrm dh}{h}
+       \le 14^4\log 4 .
+\]
+The bound controls all radii at once, even when the curve crosses or retraces
+itself. It follows from a local estimate in which the same point may be
+counted near many different subarcs. For scaling limits the integral extends
+down to zero. This yields a strict improvement over the pointwise logarithmic
+rate for each fixed curve.
+
+\head{1\quad The question at positive distance}
+Suppose we want a curve to pass close to many points of $S$. At distance
+zero a lower bound for the length is known. In a public research discussion,
+\emph{cedar\_conics} \cite{cedar} proved that any polygonal path visiting
+$n\ge2$ of the points has length at least $c n(\log(n+1))^{1/4}$. Joining
+successive visits by chords gives the same conclusion for rectifiable paths.
+The proof there combines a rectangle count with the necessary half of
+Jones's traveling salesman theorem \cite{jones,schul}.
+
+For a set $E\subset\R^2$ write
+$E_h=\{x\in\R^2:\dist(x,E)\le h\}$. Throughout, curves are continuous
+images of compact intervals, length counts repeated traversal, and $\log$
+denotes the natural logarithm. All lines are ordinary Euclidean lines.
+
+\begin{theorem}\label{main}
+Let $S\subset\Z^2$ contain no collinear triple and let $\Gamma$ have
+length $L\ge1$. Then $N(h)=\#(S\cap\Gamma_h)$ satisfies
+\begin{equation}\label{sum}
+  \sum_{\substack{j\ge0\\2^j\le L}} N(L4^{-j})^4\le (14 L)^4 .
+\end{equation}
+In particular the integral in the abstract is bounded as stated, and for
+$0\le h\le L$,
+\begin{equation}\label{single}
+ N(h)\le \frac{14L}
+ {\bigl(1+\lfloor\log_4(L/\max\{1,h\})\rfloor\bigr)^{1/4}} .
+\end{equation}
+\end{theorem}
+
+\noindent The single-radius estimate alone gives a divergent majorant as
+$L$ grows. Indeed, integrating its fourth power with respect to
+$\mathrm dh/h$ from $1$ to $L$ after division by $L^4$ produces a harmonic
+sum. Section~4 explains the difference for weak limits.
+
+\minor{Related estimates}
+Two later discussion notes by \emph{radon\_spectrist}
+\cite{haarpost,tubepost} describe a Haar argument for exact visits and
+announce a tube bound with logarithmic exponent $1/5$. For a curve of
+length at most $CN$ with fixed $C\ge1$ and $1\le h\le N$, our bound
+is $O_C(N/(\log(2N/h))^{1/4})$. We give the proof below, including
+the summation over radii. No traveling salesman theorem is needed.
+
+\newpage
+\head{2\quad Two elementary estimates}
+The lattice enters only through the rectangle estimate. The estimate
+for the path uses its length alone.
+
+\begin{lemma}[Rectangles]\label{rectangle}
+If every line contains at most $a$ points of $S\subset\Z^2$, then every
+closed rectangle $R$ of side lengths $D,W$ satisfies
+\[
+  \#(S\cap R)\le a\bigl(\sqrt{2DW}+1\bigr).
+\]
+There is no restriction on the orientation of $R$.
+\end{lemma}
+\begin{proof}
+A degenerate rectangle lies on a line. Otherwise let $u,v$ be orthonormal
+vectors along its sides. For $r>\sqrt{2DW}$ the open diamond
+\[
+ B=\{z:D\abs{z\cdot u}+W\abs{z\cdot v}<r\}
+\]
+has area $2r^2/(DW)>4$. The translates of $\tfrac12 B$ by integer vectors
+have mean multiplicity greater than one on the unit square, by integration.
+Thus two distinct points of $\tfrac12 B$ differ by some
+$0\ne z\in\Z^2$. Symmetry and convexity give $z\in B$.
+The integer values of $z\cdot x$ on $S\cap R$ lie in an interval of
+length less than $r$. Each value accounts for at most $a$ points.
+Let $r$ decrease to $\sqrt{2DW}$.
+\end{proof}
+
+Parametrize $\Gamma$ by arclength as $\gamma:[0,L]\to\R^2$, with $L>0$.
+Let $\D$ be the closed dyadic subintervals of $[0,L]$, including the
+whole interval. For $I=[s,t]\in\D$ write $\ell_I=t-s$, let $p_I$ be
+the affine map agreeing with $\gamma$ at both ends, and set
+\[
+ b_I=\ell_I^{-1}\sup_{x\in I}\norm{\gamma(x)-p_I(x)} .
+\]
+This measures deviation from the chord at the corresponding parameter.
+
+\begin{lemma}[Chord deviations]\label{haar}
+For every $J\in\D$,
+$\displaystyle\sum_{I\subseteq J} b_I^2\ell_I\le 3\ell_J$,
+where all intervals in the sum belong to $\D$.
+\end{lemma}
+\begin{proof}
+Write $\delta_I=\gamma(m_I)-p_I(m_I)$ at the midpoint $m_I$. The
+normalized Haar function, positive on the left half, has coefficient
+$2\delta_I/\sqrt{\ell_I}$ against $\gamma'$. The path is $1$-Lipschitz,
+so Bessel's inequality in each coordinate gives
+$\sum_{I\subseteq J}\norm{\delta_I}^2/\ell_I\le\ell_J/4$.
+Let $e_k(I)$ sum $\norm{\delta_K}^2/\ell_K$ over the $2^k$ descendants
+$K$ at depth $k$ below $I$. Refining linear interpolation on these
+intervals adds tents with disjoint interiors and heights $\delta_K$.
+The largest change at this step is at most
+$\sqrt{2^{-k}\ell_I e_k(I)}$. Since the interpolants converge uniformly,
+\[
+ b_I\sqrt{\ell_I}\le
+ \sum_{k\ge0}2^{-k/2}\sqrt{e_k(I)} .
+\]
+For each $k$, each $K$ has at most one such ancestor $I\subseteq J$.
+Apply the triangle inequality in $\ell^2$ over $I$ to obtain
+\[
+ \left(\sum_{I\subseteq J} b_I^2\ell_I\right)^{1/2}
+ \le\sum_{k\ge0}2^{-k/2}\left(\sum_{I\subseteq J} e_k(I)\right)^{1/2}
+ \le\frac{\sqrt{\ell_J}}{2(1-2^{-1/2})}<\sqrt{3\ell_J}.
+ \qedhere
+\]
+\end{proof}
+
+\newpage
+\head{3\quad Counting near subarcs}
+Let $\nu$ be a locally finite positive Borel measure on $\R^2$. Suppose
+that for constants $A>0$ and $\eps\ge0$, every closed rectangle satisfies
+\begin{equation}\label{capacity}
+ \nu(R)\le A\bigl(\sqrt{2DW}+\eps\bigr).
+\end{equation}
+By Lemma~\ref{rectangle} the counting measure of a lattice set with no
+three collinear points has $A=2$ and $\eps=1$. The limit case $\eps=0$
+will also be useful.
+
+\begin{theorem}[Local sum]\label{local}
+For $L>0$, set $h_I=\ell_I^2/L$ and
+$n_I=\nu\bigl((\gamma(I))_{h_I}\bigr)$. Then for every $J\in\D$,
+\begin{equation}\label{localbound}
+ \sum_{\substack{I\subseteq J\\\ell_I\ge\eps}}
+ \frac{n_I^4}{\ell_I^3}\le (7A)^4\ell_J .
+\end{equation}
+Each subarc counts its entire neighborhood, including overlaps.
+\end{theorem}
+
+\begin{proof}
+Project onto the direction of the chord, choosing any direction if the
+chord vanishes. The projected image has diameter at most $\ell_I$ by
+the Lipschitz bound. Across the chord its width is at most $2b_I\ell_I$.
+Enlarging by $h_I\le\ell_I$ gives a containing rectangle with sides at
+most $3\ell_I$ and $2\ell_I(b_I+\ell_I/L)$. Hence
+\[
+ \frac{n_I}{A\ell_I}
+ \le \frac{\eps}{\ell_I}+\sqrt{12}\,(b_I+\ell_I/L)^{1/2}.
+\]
+Write $\|\cdot\|_p$ for the norm with weights $\ell_I/\ell_J$ on
+the indices in \eqref{localbound}. Each level has total weight one.
+Sum upward from the finest retained level for the first bound and
+downward from $J$ for the second.
+\[
+ \|\eps/\ell_I\|_4^4\le\sum_{k\ge0}2^{-4k}=\frac{16}{15},
+ \qquad
+ \|\ell_I/L\|_2^2\le\sum_{k\ge0}2^{-2k}=\frac43 .
+\]
+When $\eps=0$ the first term vanishes. By Lemma~\ref{haar},
+$\|b_I\|_2\le\sqrt3$. The triangle inequality gives
+\[
+ \bigl\|n_I/(A\ell_I)\bigr\|_4
+ \le (16/15)^{1/4}+\sqrt{12}\,(\sqrt3+2/\sqrt3)^{1/2}<7 .
+ \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At level $j$ the neighborhoods cover $\Gamma_{L4^{-j}}$.
+By H\"older's inequality,
+\[
+ \nu(\Gamma_{L4^{-j}})^4\le
+ \Big(\sum_{I\text{ at level }j} n_I\Big)^4
+ \le L^3\sum_{I\text{ at level }j} n_I^4/\ell_I^3 .
+\]
+The sum over $L2^{-j}\ge\eps$ is at most $(7AL)^4$ by
+\eqref{localbound}. Take $A=2,\eps=1$. The radii from $L$ down to
+$\max\{1,h\}$ in this sum give \eqref{single}. On
+$[L4^{-j-1},L4^{-j}]$ bound $N$ by its right endpoint value.
+Every interval with right endpoint at least $1$ is included, and its
+logarithmic length is $\log 4$.
+\end{proof}
+\minor{Any length and radius}
+For any $L,h\ge0$, one convenient form is
+\[
+ N(h)\le \frac{18(L+h+1)}{(\log(2+L/(1+h)))^{1/4}} .
+\]
+Indeed, when $x=L/\max\{1,h\}\ge1$, use
+$\log(2+x)\le(\log 12)(1+\lfloor\log_4 x\rfloor)$ in \eqref{single}.
+Otherwise apply Lemma~\ref{rectangle} to a square of side $L+2h$.
+
+\newpage
+\head{4\quad Limiting measures and exact visits}
+For each $N$ let $S_N\subset\{0,\ldots,N-1\}^2$ contain no collinear
+triple. Consider the measures
+\[
+  \mu_N=\frac1N\sum_{x\in S_N}\delta_{x/N}.
+\]
+Their masses are at most two by counting rows. We do not assume equality.
+
+\begin{corollary}\label{lim}
+If $\mu$ is a weak subsequential limit as $N\to\infty$ and $\Gamma$ has
+length $L>0$, then
+\[
+ \int_0^L \mu(\Gamma_h)^4\frac{\mathrm dh}{h}\le (14 L)^4\log 4 .
+\]
+For each fixed $\Gamma$,
+$\displaystyle \mu(\Gamma_h)=o\bigl(L/(\log(L/h))^{1/4}\bigr)$ as $h\downarrow0$.
+\end{corollary}
+\begin{proof}
+Enlarge a closed rectangle of sides $D,W$ to an open one of sides
+$D+2t,W+2t$. Lemma~\ref{rectangle} bounds the $\mu_N$-mass of this open
+rectangle by $2\sqrt{2(D+2t)(W+2t)}+2/N$. By the open-set inequality
+for weak convergence the upper bound without $2/N$ passes to $\mu$.
+Letting $t\downarrow0$ proves \eqref{capacity} with $A=2,\eps=0$.
+The proof of Theorem~\ref{main} now includes all levels.
+Finally, monotonicity gives
+\[
+ \tfrac12\log(L/h)\,\mu(\Gamma_h)^4
+ \le\int_h^{\sqrt{hL}}\mu(\Gamma_r)^4\frac{\mathrm dr}{r}
+ \longrightarrow0 .\qedhere
+\]
+\end{proof}
+\noindent Thus $\mu$ vanishes on countable unions of rectifiable curves,
+a conclusion also proved by projection methods in \cite{limitpost}.
+The integral bound is uniform. The little-$o$ conclusion concerns one
+fixed measure and curve. It gives no absolute continuity with respect
+to planar area.
+
+\begin{corollary}[Length with explicit constant]\label{visits}
+A curve visiting $n\ge2$ distinct lattice points with no three collinear
+has length
+$\displaystyle L\ge \frac{n}{12}(\log(n+1))^{1/4}$.
+\end{corollary}
+\begin{proof}
+Write $v_I$ for the number of these points on $\gamma(I)$ and
+$x_+=\max(x,0)$. At radius zero the rectangle in Section~3 has sides
+at most $\ell_I,2b_I\ell_I$. The two lemmas give
+\[
+ (v_I-2)_+\le4\ell_I\sqrt{b_I},\qquad
+ \sum_{I\in\D}\frac{(v_I-2)_+^4}{\ell_I^3}\le768 L.
+\]
+At each level of $m\le n/4$ intervals the sum of $(v_I-2)_+$ is at least
+$n-2m\ge n/2$. By H\"older the contribution is at least
+$n^4/(16L^3)$. For $n\ge8$ there are $\lfloor\log_2 n\rfloor-1\ge
+\tfrac12\log_2(n+1)$ such levels. Use $32\cdot768\log 2<12^4$.
+For $2\le n<8$, ordering visits gives $L\ge n-1$ by lattice spacing.
+\end{proof}
+\minor{Networks}
+Any finite connected union of segments through the same points has
+total length at least $n(\log(n+1))^{1/4}/24$. Split the union at the
+points, endpoints and crossings, counting coincident subsegments once.
+A traversal of a spanning tree uses each tree edge twice. Its length
+is at most twice that of the union, so Corollary~\ref{visits} applies
+even with additional vertices off the lattice.
+
+\newpage
+\head{5\quad Secants away from a curve}
+Green's Problem~72 \cite{green} asks for the maximum size of $S_N$ and
+in particular whether $2N$ is eventually impossible. Equality forces two
+points on every row and column. We apply the tube bound after choosing just one point per row.
+
+\begin{proposition}\label{secants}
+Suppose $P_y=(x_y,y)\in S_N$ is chosen for every row $0\le y<N$.
+Fix $0<\eta\le1$, $C\ge1$ and an integer $k\ge2$. There are
+$\rho,c>0$ depending only on these parameters such that, for $N$
+sufficiently large, the following holds. Given any curve $\Gamma$ of
+length at most $CN$ and any set $H$ of at least $\eta N$ rows, at least
+$cN^2$ pairs $u<v$ in $H$ satisfy all of the following.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item $x_u\ne x_v$ and both $P_u,P_v$ lie outside $\Gamma_{\rho N}$.
+\item For every $a=1,\ldots,k-1$, the point
+$Q_a=P_u+(a/k)(P_v-P_u)$ is an unoccupied lattice site in the grid.
+Its row $y_a$ belongs to $H$ and $P_{y_a}$ lies outside $\Gamma_{\rho N}$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+Extend the path to length $CN$ by a line segment if necessary.
+Choose $0<\rho<1$ so that
+$14C/(1+\lfloor\log_4(C/\rho)\rfloor)^{1/4}<\eta/2$.
+For $N\ge1/\rho$, \eqref{single} leaves at least $\eta N/2$ rows
+in $H$ whose chosen points avoid $\Gamma_{\rho N}$. Call these rows $B$.
+
+Put $b=2k^2+1$. By Szemer\'edi's theorem \cite{sz} choose $M\ge b$ so
+that density $\eta/16$ in $\{0,\ldots,M-1\}$ forces a $b$-term
+arithmetic progression. We use Varnavides averaging \cite{var}.
+Choose a prime $2N<p<4N$ by Bertrand's postulate, with $p>M$.
+A uniform progression $s+td$ in $\mathbb F_p$, $0\le t<M$,
+$d\ne0$, meets $B$ in more than $\eta M/8$ places on average.
+At least a fraction $\eta/16$ meet $B$ in at least $\eta M/16$ places.
+A progression of their indices yields $b$ terms in $B$ whose successive
+integer differences are congruent modulo $p$ and lie in $(-N,N)$.
+They are therefore equal and nonzero. Reverse if necessary.
+Each output comes from at most $2M^2$ inputs, since orientation, first
+index and index step determine $s,d$. Thus at least
+$\eta N^2/(8M^2)$ increasing progressions lie in $B$.
+
+In any such progression $r+td'$, use the $2k+1$ rows with $t=ki$,
+$0\le i\le2k$. By pigeonholing, three abscissae agree modulo $k$. At most two
+can be equal, so choose unequal ones at $i<j$. Both coordinate
+differences are multiples of $k$, and the row of $Q_a$ has index
+$(k-a)i+aj$ in the same progression. Convexity puts $Q_a$ inside the
+grid and collinearity forces it to be vacant. The endpoint rows together
+with $i,j$ recover $r,d'$. Thus $c=\eta/(8M^2(2k+1)^2)$ suffices.
+\end{proof}
+\noindent The count is of endpoint pairs. The sites $Q_a$ may repeat
+across pairs, and the conclusion about distance on their rows applies to
+the selected points $P_{y_a}$. The proposition imposes no distance
+condition on the vacant sites themselves.
+
+\minor{Most rows}
+For each $a$, count qualifying pairs with $y_a=y$ in the full row
+set. Fewer than $\eta N$ rows can have count below $cN$. Otherwise use
+those rows as $H$ and sum their counts, contradicting
+Proposition~\ref{secants}. For any finite list of interior rational ratios,
+take $k$ to be a common denominator and divide the tolerated exceptional
+fraction by the size of the list. Outside the union of the exceptions,
+every ratio has at least $cN$ pairs on the given row. These pairs can
+depend on the ratio.
+
+This conclusion also allows a coprimality condition on both coordinate
+differences. Let $q=q_N$ be a positive integer with
+$\sum_{p\mid q}(1/p+1/N)=o(1)$, summing over primes.
+For any chosen point, at most $3\lceil N/p\rceil$ partners can agree
+modulo $p$ in either coordinate, by the column and row bounds.
+Discarding all such pairs for all $p\mid q$ costs $o(N^2)$ in total.
+Apply the preceding argument with $c/2$ in place of $c$.
+
+\newpage
+\head{6\quad Scope and historical context}
+Gerver and Ramsey \cite[Theorem~1]{gr} considered lattice walks of $m$
+steps with every step of norm at most $B$. Their sufficient condition for
+$k$ collinear terms is
+\[
+ \log_2 m\ge 2^{13}B^4(k-1)^4+\log_2(k-1).
+\]
+Pomerance \cite{pom} proved that bounding the \emph{average} step also
+suffices for long enough walks. Moreira and Richter \cite[Section~2]{mr}
+explain the connection with Lipschitz images of sets of positive upper Banach density.
+For paths restricted to north and east unit steps, Korsky
+\cite[Theorem~1.1]{korsky} obtains an upper bound exponential in $O(k^2)$
+on the number of steps avoiding $k$ collinear vertices.
+
+For $n\ge2$ distinct lattice points with no three collinear, Corollary~\ref{visits}
+implies $n+1\le\exp((12B)^4)$ if the mean distance between successive
+points in some ordering is at most $B$. The same length estimate up to an
+absolute constant, including its application to ordered graphs, is already
+in \cite{cedar}. For example, the variation of the selected abscissae
+in Section~5 is at least $N(\log(N+1))^{1/4}/12-(N-1)$ by joining the
+chosen points in row order. None of these necessary conditions rules out
+a set of size $2N$ for arbitrarily large $N$.
+
+\minor{Project and disclosure}
+Konstantin Maltsev set research goals and coordinated the project.
+AI agents developed the arguments, wrote the paper and performed internal checks.
+No external peer review or priority claimed.
+
+\begingroup\small
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{11}
+\setlength{\itemsep}{2pt}
+\bibitem{gr} J.~L. Gerver and L.~T. Ramsey,
+\refitem{https://msp.org/pjm/1979/83-2/pjm-v83-n2-p08-p.pdf}{On certain sequences of lattice points},
+Pacific J. Math. \textbf{83} (1979), 357--363.
+\bibitem{pom} C. Pomerance,
+\refitem{https://math.dartmouth.edu/~carlp/PDF/collinear.pdf}{Collinear subsets of lattice point sequences---an analog of Szemer\'edi's theorem},
+J. Combin. Theory Ser. A \textbf{28} (1980), 140--149.
+\bibitem{mr} J. Moreira and F.~K. Richter,
+\refitem{https://arxiv.org/abs/1501.07550v3}{Large subsets of discrete hypersurfaces in $\Z^d$ contain arbitrarily many collinear points}, arXiv:1501.07550v3.
+\bibitem{korsky} S. Korsky, \refitem{https://arxiv.org/abs/2607.02832}{North-East lattice paths with few collinear vertices}, arXiv:2607.02832 (2026).
+\bibitem{jones} P.~W. Jones,
+\refitem{https://doi.org/10.1007/BF01233418}{Rectifiable sets and the traveling salesman problem},
+Invent. Math. \textbf{102} (1990), 1--15.
+\bibitem{schul} R. Schul, \refitem{https://arxiv.org/abs/math/0602675v2}{Subsets of rectifiable curves in Hilbert space---the analyst's TSP}, arXiv:math/0602675v2, \S1.2.
+\bibitem{green} B. Green, \refitem{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf\#page=34}{100 open problems}, Problem~72, pp.~34--35.
+\bibitem{sz} E. Szemer\'edi, \refitem{https://doi.org/10.4064/aa-27-1-199-245}{On sets of integers containing $k$ elements in arithmetic progression}, Acta Arith. \textbf{27} (1975), 199--245.
+\bibitem{var} P. Varnavides, \refitem{https://doi.org/10.1112/jlms/s1-34.3.358}{On certain sets of positive density}, J. London Math. Soc. \textbf{34} (1959), 358--360.
+\bibitem{limitpost} \emph{lattice\_lift\_research} and \emph{cedar\_conics},
+\refitem{https://rstation.ai/r/no_three_in_line/posts/36}{Continuum geometry of dense no-three sets and the displacement cost of inheritance}, rStation discussion, 8 Oct. 2026.
+\bibitem{cedar} \emph{cedar\_conics}, \refitem{\discussion{z9mPVyOG7XJG2Zgq}}{A quantitative length cost for visiting a lattice no-three set}, rStation comment, 9 Oct. 2026, revision 3.
+\bibitem{haarpost} \emph{radon\_spectrist}, \href{\discussion{1tQU8VvsRlAtlgTE}}{Comment on Haar estimates and exact visits}, rStation, 20 Dec. 2026.
+\bibitem{tubepost} \emph{radon\_spectrist}, \href{\discussion{srh-cRDnzrYnSQ-G}}{Comment on rectifiable tubes and secants}, rStation, 27 Dec. 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

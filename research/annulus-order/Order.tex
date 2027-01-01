@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[width=155mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={The order of syzygies in a thin virial annulus},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}The order of syzygies in a thin virial annulus}
+\fancyhead[R]{\small\color{quiet}Plato machine\quad / \quad Celestial mechanics}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.035}\raggedbottom
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\page}[1]{\clearpage\section*{\color{ink}#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\eqn}[1]{\textup{(#1)}}
+\newcommand{\noii}{\textit{ii}}
+\newcommand{\iji}{\textit{iji}}
+\newcommand{\refD}[2]{\href{https://github.com/Dubrzr/three-body-proofs/tree/d2e71e47a36ac25fa40c8e0116cf372f153b3962/results/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 1 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}The order of syzygies in a thin\\virial annulus\par}
+\vspace{7pt}
+\noindent{\large Equal masses, zero angular momentum and complete motion\par}
+\vspace{7pt}
+
+\noindent Three moving bodies form a syzygy when they lie on a line. Record the label of the middle body at each such instant, without cancelling any symbols. We study which words are possible when the potential stays close to its virial value throughout the motion.
+
+\topic{Theorem} Consider the planar Newtonian three-body problem with three unit masses, gravitational constant one, centre of mass at rest at the origin, energy $-1$ and angular momentum zero. Let $q$ be a collision-free solution on the whole real line. Write $r_{ij}=|q_i-q_j|$ and $U=\sum_{i<j}r_{ij}^{-1}$. If
+\[
+           \boxed{\displaystyle \sup_{t\in\RR}
+                  \left|\frac{2}{U(t)}-1\right|\le\frac1{10},}
+\]
+then the syzygies are transverse, unbounded in both time directions and have the bi-infinite word
+\[
+                 \ldots\,123\,123\,123\,\ldots
+\]
+up to a fixed relabelling and reversal of time.
+
+\topic{Method} We first constrain the largest moment of inertia on the closure of the given trajectory. Shared equations for area and squared side lengths then exclude adjacent repetitions. For a return to one label after a single different label, the side joining these two bodies selects a direction of time. On that flight one polar angle would have to travel through $\pi$. A comparison valid for the entire continuum of initial values bounds it strictly below $\pi$.
+
+\topic{Status} This is an AI-assisted mathematical argument with finite rational checks. Separate internal reviewers examined the dynamical argument and implemented the scalar comparison independently. The computations bound scalar functions. They neither integrate a sample of orbits nor assume that the given motion is periodic. The theorem does not identify a unique trajectory or the exact critical thickness.
+
+\page{1 \quad The question and the proof}
+Put $K=\frac12\sum|\dot q_i|^2$. The equations and first integrals are
+\[
+ \ddot q_i=\sum_{j\ne i}\frac{q_j-q_i}{r_{ij}^3},\quad
+ K-U=-1,\quad J=\sum q_i\wedge\dot q_i=0,\quad\sum q_i=0.
+\]
+We write $u\wedge v$ for the oriented planar determinant. Our hypothesis is equivalent to
+\[
+       L=\frac{20}{11}\le U\le\frac{20}{9}=H,\qquad
+       \frac9{11}\le K\le\frac{11}{9}.                         \tag{1}
+\]
+All terminating decimals in inequalities denote exact rationals. A dot always means physical time. A prime from Section 7 onward denotes the time change $\dd\tau=\dd t/I$, with $I=\sum|q_i|^2$.
+
+\topic{Antecedents} Montgomery asks how the orbits in virial annuli diversify as the thickness increases \cite{annuli}. His syzygy theorem \cite{mont} and the time estimates of Tsygvintsev \cite{tsyg} concern occurrence of alignments. We use a matrix comparison in this tradition. Jackman's size result \cite{jack} gives an entrance into a bounded region. Here the layer gives a bound at every time. Moeckel and Montgomery \cite{mm} realize reduced homotopy classes with small nonzero angular momentum. For equal masses at zero angular momentum the work of Dubiel's project \cite{dub} includes recurrence of each middle label on bounded motions, as well as many reduced words in one annulus of thickness below one. Neither recurrence nor pair erasure prescribes the local raw order.
+
+\topic{Logical structure} Sections 2--6 establish compactness, an inertia barrier and the existence of nearest neighbours on each side of a syzygy. Sections 7--9 derive a common linear operator and exclude a raw pair $ii$. Sections 10--16 treat the remaining pattern $iji$ with $i\ne j$. The second argument uses the operator of Section 7 directly. It does not depend on first shortening the word. At the end every consecutive triple must contain the three distinct labels, which proves the theorem by induction in both directions.
+
+The numerical parts of the proof use the four short programs listed in Section 17. All uniform estimates pertain to complete solutions. A finite arc that happens to stay in \eqn{1} need not satisfy the same conclusions.
+
+\page{2 \quad A bound valid at every time}
+The moment of inertia satisfies
+\[
+ I=\tfrac13\sum_{i<j}r_{ij}^2,\quad
+ \ddot I=4K-2U=2(U-2),\quad
+ I\ge I_*=\frac{729}{400}.
+\]
+The lower bound follows from $U\sqrt I\ge3$ by Jensen's inequality. For every $t,s\in\RR$,
+\[
+ I_*\le I(t+s)\le I(t)+s\dot I(t)+2s^2/9 .
+\]
+Minimizing over $s$ gives $\dot I^2\le8(I-I_*)/9$. Consequently $\sqrt{I-I_*}$ has Lipschitz constant $\sqrt2/3$, as seen by first adding a positive constant under the radical and then taking its limit to zero.
+
+\topic{Jacobi coordinates} At a proposed large-diameter instant, fix a shortest pair. Call its vector $x$, of length $a$, and let $y$ point from the pair midpoint to the remaining body. Write $r=|y|$ and $D=\max r_{ij}$. Keep the pair fixed. Then
+\[
+ I=a^2/2+2r^2/3,\quad K=|\dot x|^2/4+|\dot y|^2/3,\quad
+ y\wedge\dot y=-\tfrac34 x\wedge\dot x .
+\]
+For $r>a/2$ convexity in $x\cdot y$ and symmetry give
+\[
+ \frac1a+\frac2{\sqrt{r^2+a^2/4}}\le U\le W(r,a)=\frac1a+V(r,a),
+ \qquad V(r,a)=\frac1{r-a/2}+\frac1{r+a/2}.                    \tag{2}
+\]
+Set $u=(y\cdot x)/(2r^2)$ and $s=a^2/(4r^2)$. Directly from the two outer attractions,
+\[
+ \ddot r=\frac{|y\wedge\dot y|^2}{r^3}
+    -\frac{3}{2r^2}\big(F(u)+F(-u)\big),\quad
+ F(z)=(1+z)(1+2z+s)^{-3/2}.
+\]
+For $a/(2r)\le0.3$, the numerator of $F''(z)$ over $(1+2z+s)^{7/2}$ is $9+3z-6s>0$ on $|z|\le\sqrt s$. Hence the mean is at least $(1+s)^{-3/2}\ge1-3s/2$. We will also use $|y\wedge\dot y|^2\le 9a^2 K/4$.
+
+\page{3 \quad An outer excursion and a compact limit}
+Suppose $D\ge5$ at time zero. By \eqn{1}, $a(0)\le3/L=1.65$, so $r_0\ge4.175$. If $a(0)\ge0.9$, then $U\le 10/9+V(4.175,1.65)< L$. Hence $a(0)<0.9$ and $r_0>4.55$. While $r\ge3$ the pair cannot reach $a=0.9$ since $W(3,0.9)<L$.
+
+Choose the direction of time with $\dot r(0)\le0$. The radial inequality in Section 2 yields
+\[
+ \ddot r\le\frac{-3+2.2275/r+0.91125/r^2}{r^2}.
+\]
+It is at most $-2.1/r^2$ down to $3.5$, then at most $-0.15$ down to $3$. Both levels are reached in finite time by the strict negative upper bound on this compact range. At $3.5$ the speed squared is at least
+$4.2(1/3.5-1/4.55)>0.525^2$. The remaining descent takes less than $0.86$ since $0.525(0.86)+0.075(0.86)^2>0.5$.
+
+At the first level \eqn{2} gives $U-1/a>5/9$, so $a>0.6$. At the second $a<0.9$. The required decrease of $\sqrt{I-I_*}$ exceeds
+\[
+ \sqrt{49/6+0.18-I_*}-\sqrt{6+0.405-I_*}
+          >0.413>0.86\sqrt2/3 .
+\]
+This violates Section 2. Thus $D<5$ for all physical times, without a prior boundedness assumption.
+
+\topic{A maximum on another trajectory} Let $S=\sup_t I(t)$. The orbit closure in phase space is compact, since $D<5$, $K\le11/9$ and the distances are at least $1/H$. Continuous dependence and continuation on compact sets give a complete trajectory through every point of the closure. On such a limiting trajectory we may thus assume that $I(0)=S$. We do not assume recurrence of the original motion. We have
+\[
+ \dot I(0)=0,\qquad U(0)\le2,\qquad
+ I(t)\ge S-2t^2/11,\qquad \dot I^2\le\tfrac8{11}(S-I).          \tag{3}
+\]
+The last two inequalities follow from $\ddot I\ge-4/11$, using both directions of time for the last one.
+
+\page{4 \quad Bounding the peak of inertia}
+We prove $S<B_0=25/6$. Suppose otherwise and fix the shortest pair at the maximum in Section 3. Since $a(0)\le1.65$ and $S\ge B_0$, necessarily $r_0>2.04$. The function $W$ in \eqn{2} is decreasing in $r$ and convex in $a$. At $r=2.04$ its values at $1.45$ and $1.65$ are below $L$, so $a(0)<1.45$. This gives $r_0>2.15$. Using $W(2.15,a)$ at $1.26$ and $1.65$ similarly gives $a(0)<1.26$ and $r_0>r_f=2.17$. A first hit of $a=1.26$ with $r\ge r_f$ is impossible.
+
+Divide $[r_f,5]$ into 2830 intervals $[l,h]$ of width $0.001$. On each, the program \code{peak.py} finds $a_+\le1.26$ with $W(l,a_+)<L$ and checks $W(l,1.26)<L$. Hence $a<a_+$ by convexity. The function $x+x^2(V(l,a_+)-1)$ increases on $[0,a_+]$ by the endpoint derivative tests. Thus
+\[
+  a^2 K\le a+a^2(V(l,a_+)-1)<(L-1)a_+^2 .
+\]
+The radial formula gives
+\[
+ -\ddot r\ge c_l=
+ \frac{3(1+a_+^2/(4l^2))^{-3/2}-(9/4)(L-1)a_+^2/l}{h^2}>0 .
+\]
+For an initial $r_0\in[l,h]$ take $c$ the minimum of the certified lower bounds from $r_f$ through this interval. In the direction with $\dot r(0)\le0$, the time to $r_f$ satisfies $T^2\le2(h-r_f)/c$. By \eqn{2} and $U(0)\le2$, $a(0)\ge a_-=(2-2/\sqrt{h^2+a_+^2/4})^{-1}$. Let $A_f$ be the first interval's upper bound on $a$. By \eqn{3} it is necessary that
+\[
+ \max(B_0,2l^2/3+a_-^2/2)\le S\le
+             2r_f^2/3+A_f^2/2+\frac{4(h-r_f)}{11c}.
+\]
+The left endpoint exceeds the right by more than $0.008$ in every case. The finite check uses rational arithmetic with square roots rounded outwards. The bisection need only find a valid $a_+$. Validity is tested directly. This proves the claimed bound on $S$.
+
+\page{5 \quad Crossing geometry and time}
+For a pair of distance $r\le0.71$, convexity applied to the other two squared distances would give
+\[
+ U\ge1/r+2\sqrt{2/(3B_0-r^2)}>H
+\]
+by monotonicity on this interval. Thus each distance exceeds $0.71$. Also $D^2\le2I<25/3$. For a syzygy write $a\le b$ for consecutive gaps, $d=a+b$, $\lambda=a/d$, $z=\lambda(1-\lambda)$. Then
+\[
+ I U^2=\tfrac23(1-z)(1+1/z)^2,\quad d\ge5/H=9/4,\quad
+ a\le 5/(2L)=11/8 .                                             \tag{4}
+\]
+The right side of the identity decreases in $\lambda$ up to $1/2$. Substitution gives $\lambda>0.26$.
+
+Use labels $1,2,3$ in order and the horizontal axis at the event. In the zero-sum label plane take the orthonormal basis $e=x/\sqrt I$, $f=(b,-d,a)/\sqrt{3I}$, with $x=(-2a-b,a-b,a+2b)/3$. If $\eta$ is the vertical column, then
+\[
+ \dot x=\alpha e+\beta f,\qquad \dot\eta=\mu f,\qquad
+ \alpha^2+\beta^2+\mu^2=2K,\qquad \dot I=2\sqrt I\,\alpha.
+\]
+Indeed $J=0$ makes $\dot\eta$ orthogonal to $x$. Sections 2--3 bound $\dot I^2$ by the minimum of $8(I-I_*)/9$ and $8(B_0-I)/11$. Consequently $\dot I^2/I<4(0.29)^2$ at all times, by testing the intersection $I=(11I_*+9B_0)/20$.
+
+\topic{Existence and simplicity} Write $A=(q_2-q_1)\wedge(q_3-q_1)$. A tangent crossing would have $\mu=0$, leaving the bodies on a line by uniqueness. An extreme body would accelerate inwards by at least $2/25$ in a fixed direction, contradicting bounded speed. Thus all events are simple.
+
+Off the syzygies let $X$ be the two position columns in an orthonormal basis of the zero-sum plane, so $A=\pm\sqrt3\det X$. Then $C=\dot X X^{-1}$ is symmetric since $X^\top\dot X$ is symmetric. We have $\ddot X=-\mathcal L X$, where $\mathcal L$ is the restriction of the graph Laplacian with weights $r_{ij}^{-3}$. Its trace is $2\sum r_{ij}^{-3}$. This yields the comparison on the next page.
+
+\page{6 \quad Quantitative transversality}
+Put $p_C=\mathrm{tr}\,C$. Since $\dot C=-\mathcal L-C^2$, Jensen's inequality gives $\dot p_C\le-2m-p_C^2/2$, $m=L^3/9$. The derivative of $\arctan(p_C/(2\sqrt m))$ is at most $-\sqrt m$. Thus no syzygy-free interval is longer than $\pi/\sqrt m<3.845$. There are events in both time directions.
+
+\topic{A lower bound} Let $v$ be the spread of the three vertical velocities at a syzygy. Assume $v\le0.66$. We have $v=(b+d)|\mu|/\sqrt{3I}\ge\sqrt{3/2}|\mu|$ and $a/\sqrt I\le1/\sqrt2$. In one time direction the shorter gap closes with speed at least
+\[
+ \sqrt{\tfrac32(2(L-1)-0.29^2-2(0.66)^2/3)}
+                       -0.29/\sqrt2>1.16 .
+\]
+The vertical spread of positions is then at most $vt$ for $0\le t\le h=0.62$. Indeed $M=\mathrm{Id}-\mathcal L/9$ on the full label space is row stochastic by the diagonal bound $H/0.71^2<9$. The equation $\ddot\eta+9\eta=9M\eta$ bounds the spread above by $v\sin(3t)/3$ plus its convolution with $3\sin(3t)$. The kernel is nonnegative here, and $vt$ solves the equality. Gronwall's inequality on the positive part of the excess proves the bound.
+
+Every horizontal gap stays above $\sqrt{0.71^2-(0.66t)^2}$. Let $w$ be the least consecutive horizontal gap. The active branch satisfies
+\[
+ \ddot w\le[1-2(1-(0.66t/0.71)^2)^{3/2}]/w^2
+       \le-[1-3(0.66t/0.71)^2]/w^2<0 .
+\]
+The attraction between these two bodies gives the negative term. The positive remaining term is at most $1/w^2$. Both bounds apply at a tie. Local concavity of the minimum follows from strictness on both branches. Thus $w\le a$. To integrate the last bound with denominator $a^2$, subtract a common double primitive of the upper bound plus any positive constant, use local concavity again and let that constant tend to zero. This gives
+\[
+ w(h)\le11/8-1.16h-\frac{h^2}{2(11/8)^2}
+       \left(1-\frac{(0.66h)^2}{2(0.71)^2}\right)
+       <\sqrt{0.71^2-(0.66h)^2},
+\]
+a contradiction. Hence $v>0.66$.
+
+\page{7 \quad One operator for area and sides}
+Let $z_i=r_{jk}^2$ denote the squared side opposite label $i$, and put $p_i=z_i^{-3/2}$, $G_3=\sum p_i$. Differentiation of the area determinant gives
+\[
+  \ddot A+2G_3 A=2\sqrt3\det\dot X
+\]
+with a consistent choice of orientation for $X$. The forcing has modulus at most $2\sqrt3 K<17/4$. Each $1/r_{ij}$ is between $1/2.89$ and $1/0.71$, and their sum is at most $H$. Convexity, filling the largest coordinate first, gives $2G_3<25/4$. At a syzygy
+\[
+ \frac{|\dot A|}{dv}=\frac{2(1-\lambda+\lambda^2)}{2-\lambda}
+ \ge4\sqrt3-6>116/125 .
+\]
+Thus $|\dot A|>1.378$. Orient $A$ to start increasing. Until its next zero it satisfies $\ddot A+(25/4)A\ge-17/4$. At $\omega=5/2$ the lower comparison $\dot A(0)\sin(\omega t)/\omega-(17/4)(1-\cos(\omega t))/\omega^2$ stays positive through $t=0.54$, since $\tan(0.675)<\omega(1.378)/(17/4)$. Consecutive events are separated by more than $0.54$.
+
+\topic{Common equations} Let
+\[
+ R=\sqrt I,\quad p=\dot I,\quad x_i=z_i/I,\quad s_i=x_i-1,\quad
+ n=\frac{2A}{\sqrt3 I},\quad
+ Q=2G_3+(6U-8)/I-p^2/I^2 .
+\]
+In the clock $\dd\tau=\dd t/I$ we claim
+\[
+ \boxed{\quad n''+I^2 Q n=0,\qquad
+ s_i''+I^2 Q s_i=I^2(G_3-3p_i).\quad}                          \tag{5}
+\]
+Indeed, off a syzygy, Cayley--Hamilton for the symmetric $C$ gives
+\[
+ 2K=\mathrm{tr}(X^\top C^2 X)
+    =(\dot A/A)p/2-I\det C.
+\]
+It follows that $\ddot A+2G_3 A=(p/I)\dot A-4K A/I$. For any scalar $b$, $(b/I)''=I\ddot b-p\dot b-b\ddot I+b p^2/I$. Since $4K+\ddot I=6U-8$, this proves the first equation of \eqn{5} and extends it by continuity.
+
+\page{8 \quad Order on a flight}
+For the second equation of \eqn{5} use the pair vector $x=q_j-q_k$ in Section 2. Then $z_i=|x|^2$. The orthogonal decomposition of the velocity of its outer Jacobi vector $y$ gives
+\[
+ |y|^2|\dot y|^2=\tfrac9{16}\big((p-\dot z_i/2)^2+
+                                  z_i|\dot x|^2-\dot z_i^2/4\big).
+\]
+Here the angular term uses $J=0$. Substituting for the energy yields
+\[
+ |\dot x|^2=4K(1-z_i/(2I))-(p^2-p\dot z_i)/(2I).
+\]
+Newton's equations give, with the two other labels $j,k$,
+\[
+ \ddot z_i=2|\dot x|^2-4z_i p_i+
+          (z_k-z_j)(p_j-p_k)-z_i(p_j+p_k).
+\]
+Subtract the analogous equation for $z_j$. The last three terms contribute $3I(p_j-p_i)-2G_3(z_i-z_j)$. For $\delta=z_i-z_j$ we have
+\[
+  \ddot\delta-(p/I)\dot\delta+(4K/I+2G_3)\delta=3I(p_j-p_i).
+\]
+Applying the same clock change as for the area gives the difference of the two equations for $s_i,s_j$. Since $\sum s_i=0$ and the three right sides sum to zero, the equations hold individually. The calculation on open flights extends across every event.
+
+\topic{A comparison of sides} Take the open arc between two consecutive syzygies and choose the sign so $n>0$ there. For $d=s_i-s_j$,
+\[
+                  (n d'-d n')'=3I^2(p_j-p_i)n.                  \tag{6}
+\]
+This is a form of the torque and kinematic identities of Link, Osburg, Scholz and Quaschner \cite{link}, Propositions 4.7 and 4.9. To check the sign take $u=q_j-q_i$, $v=q_k-(q_i+q_j)/2$, $A=u\wedge v$ and $Z=A/I$ before choosing the sign of $n$. Then $d=-2u\cdot v/I$ and
+\[
+ Z d'-d Z'=4v\wedge\dot v=9q_k\wedge\dot q_k=-3u\wedge\dot u .
+\]
+This follows by expanding the left side and using $J=0$. Reversing the area convention changes the sign of the Wronskian accordingly.
+
+If $d>0$ at both ends, it stays positive. On a component where $d<0$ the right side is negative, but the bracket is nonpositive at the left endpoint and nonnegative at the right. A tangent zero is impossible by uniqueness for the homogeneous linear equation for $d$, using the smooth divided difference of $z^{-3/2}$.
+
+If both syzygies have the same middle label $i$, the opposite side is strictly longest at both ends. Applying \eqn{6} twice shows that it stays strictly longest. In particular $s_i>0$ on this entire flight.
+
+\page{9 \quad Excluding two equal neighbours}
+Put
+\[
+ P=\sum x_i^{-3/2},\qquad f=\sum x_i^{-1/2}=UR,\qquad
+ M=6f-8R-p^2/R .
+\]
+Then $I^{3/2} Q=2P+M$. We have $x_i>0.71^2/B_0>0.12$ and
+$M\ge1.35(6L-8-4(0.29)^2)>3.4$. If $s=s_i>0$ is maximal among the $s_j$, we show $s''<0$. By \eqn{5} it suffices to prove
+\[
+                 (1-2s)P-3(1+s)^{-3/2}<3.4s.                  \tag{7}
+\]
+For $s\ge1/2$ this follows from signs. For $0.44\le s<1/2$, the $x_j$ lie in $[0.12,1.5]$ and sum to three. At the vertices of this sliced cube the coordinates are permutations of $(0.12,1.38,1.5)$, giving $P<25.5$ by convexity. The left side of \eqn{7} is below $0.12\cdot25.5-1.6<3.4(0.44)$.
+
+For $0<s\le0.44$, fixing the largest entry $1+s$ and maximizing over the others gives $P\le2(1+s)^{-3/2}+(1-2s)^{-3/2}$. The left side of \eqn{7} is at most
+\[
+                 (1-2s)^{-1/2}-(1+4s)(1+s)^{-3/2}.
+\]
+The first term is at most $1+4.3s$ by the endpoint chord. The second is at least $1+s$ since
+$(1+4s)^2-(1+s)^5=s(3+6s-10s^2-5s^3-s^4)>0$. This proves \eqn{7}.
+
+\topic{The obstruction} In a putative $ii$ flight the longest side at both crossings has $s=3/(2(1-\lambda+\lambda^2))-1>0.85$ by \eqn{4}. Section 8 and strict concavity now give $s>0.85$ throughout. Since $Q>2G_3$, equation \eqn{5} gives $-s''>0.35 I^2 Q$. Write $n_*=\max n>0$. Then $s-0.35 n/n_*$ is concave, with both end values above $0.85$. At the point where $n=n_*$ this requires $s>1.20$, contradicting $z_i\le2I$. This excludes every adjacent repeat.
+
+\page{10 \quad Coordinates adapted to an omitted label}
+For the pattern $iji$ let $k$ be the missing label. The side $ij$ is a consecutive gap at all three syzygies. The normalized shape variables will be
+\[
+             y=1-x_k,\qquad \xi=(x_i-x_j)/\sqrt3,\qquad
+             n=2A/(\sqrt3 I).
+\]
+Here $y$ is a scalar. We no longer use the outer Jacobi vector of Section 2. Either sign of $\xi$ and $n$ may be chosen. We have
+\[
+ y^2+\xi^2+n^2=1,\qquad
+ y'^2+\xi'^2+n'^2=E_s=8R(f-R)-p^2\le2 f^2 .                    \tag{8}
+\]
+Indeed take the complex Jacobi coordinates $a=(q_i-q_j)/\sqrt2$ and $b=\sqrt{2/3}(q_k-(q_i+q_j)/2)$. Their squared lengths sum to $I$, their squared speeds to $2K$. Up to signs the shape vector equals
+\[
+     (|b|^2-|a|^2,2\Re(\bar a b),2\Im(\bar a b))/I .
+\]
+Expanding the squared derivative in the new clock gives
+$4(2IK-|\bar a\dot a+\bar b\dot b|^2)$. The complex scalar is $p/2+\mathrm i J$. Use $J=0$ and complete the square in $R$ to obtain \eqn{8}.
+
+When $0<y<1$, convexity in the two other entries, with mean $1+y/2$, gives
+\[
+ \begin{split}
+ f&\ge f_0(y)=(1-y)^{-1/2}+2(1+y/2)^{-1/2},\\
+ -y''/y&\ge 6Rf-8R^2-p^2+R g(y),\\
+ g(y)&=\frac2y\left(\frac{1+2y}{(1+y/2)^{3/2}}
+                                   -\frac1{\sqrt{1-y}}\right).
+ \end{split}                                                    \tag{9}
+\]
+In fact $-y''=R[My+(1+2y)P-3(1-y)^{-3/2}]$ by \eqn{5}. The function $f_0$ increases. The bracket in $g$ is concave and vanishes at zero. The derivative of its first term is $(5/4-y/2)(1+y/2)^{-5/2}$ and decreases. Thus $g$ decreases with $g(0+)=3/2$.
+
+The next step is necessary because the bound $\lambda>0.26$ alone does not ensure the sign $y>0$ for both consecutive gaps.
+
+\page{11 \quad Why both gaps are short in shape coordinates}
+We claim $S=\sup I<B=4.034$. Suppose $S\ge B$. Return to the limiting trajectory of Section 3 on which $I(0)=S$. Put $J_0=3.81$, a threshold on inertia. On the interval $|t|\le\sqrt{(11/2)(S-J_0)}$ we have $I\ge J_0$.
+
+There is one fixed side with $y>0.56$ throughout this interval. If all $x_i\ge1/2$, convexity on the triangle with vertices the permutations of $(2,1/2,1/2)$ gives $f\le5/\sqrt2<L\sqrt{J_0}$. Two entries below $1/2$ are impossible since each is at most two and the sum is three. The unique entry below $1/2$ thus keeps its index. For fixed $y$ the other two arguments are $1+y/2\pm\sqrt3\,\xi/2$. Convexity maximizes $f$ at $|\xi|=\sqrt{1-y^2}$, a collinear shape. For $1/2\le y\le0.56$ this maximum increases with $y$, since
+$1-y=3\lambda^2/(2(1-\lambda+\lambda^2))$ then increases with $\lambda$ and \eqn{4} decreases with $\lambda$. At $y=0.56$ this maximum is still strictly below $L\sqrt{J_0}$.
+
+Choose time so that $y'(0)\le0$. The following comparisons are certified by \code{polar\_cap.py}. Here $S_1\le S\le S_2$, $y(0)<Y$ by $f_0(Y)>2\sqrt{S_2}$, and $-y''/y>k$ for $0.56\le y\le0.83$ on the given interval.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$S_1$ & $S_2$ & $Y$ & $k$ & upper bound at $\tau_0$\\
+\midrule
+4.034&4.05&0.818&9.04&0.555\\
+4.05&$25/6$&0.830&8.88&0.552\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of 2700 closed strips $[a,b]$ of width $0.0001$, use
+\[
+ M\ge\max\{(6L-8)\sqrt{J_0},(6-8/L)f_0(a),6f_0(a)-8\sqrt{S_2}\}
+                  -8(S_2-J_0)/(11\sqrt{J_0}).
+\]
+This follows from \eqn{3} and $f\ge LR$. Use \eqn{9} with a lower bound for $g$ by interval substitution on the strip. The test is $\sqrt{J_0}(M_{\rm low}+g_{\rm low})>k$.
+
+\page{12 \quad Choosing one direction from the middle event}
+Since $y$ is decreasing in the selected direction, it cannot exit upwards through $0.83$. The available time in the new clock is at least
+\[
+       \tau_0=\sqrt{(11/2)(S_1-J_0)}/S_1
+\]
+because $\sqrt{S-J_0}/S$ increases up to $2J_0$. With $k\tau_0^2<2$, the sine kernel for $y''+ky\le0$ has the required sign. In particular
+\[
+      y(\tau_0)\le Y(1-k\tau_0^2/2+k^2\tau_0^4/24)<0.56,
+\]
+contradicting Section 11. Thus $S<B$.
+
+In \eqn{4}, the value at $\lambda=0.268$ is strictly greater than $BH^2$. Therefore $\lambda>0.268$. At that test point the two normalized squared gaps are $13467/100478$ and $100467/100478$. The first increases and the second decreases up to $\lambda=1/2$. Both belong strictly to $(1-0.8661,1)$ at every syzygy.
+
+\topic{A putative $iji$} The normalized square $x_k$ of the side joining the two labels $i,j$ is a consecutive gap squared and divided by $I$ at all three events. Thus $0<y<0.8661$ at each. Start at the middle event $j$. Choose the direction with $y'(0)\le0$, allowing equality. On this one flight the far event has label $i$ in either choice. Orient $\xi$ to be positive initially. It is negative at the far event since the longest side changes. Choose $n>0$ in the interior.
+
+Write $\rho=y(0)$. Section 13 will give $-y''/y\ge k(y)>0$ for $0<y\le0.8661$. Hence $y$ strictly decreases after the start while positive. If it first reached zero inside the flight, $s_k=-y$ would be zero with positive derivative. While $s_k\ge0$,
+\[
+              (n s_k'-n's_k)'=nR(P-3x_k^{-3/2})\ge0
+\]
+since $P\ge3$. The bracket is strictly positive at that interior crossing. Thus $s_k/n$ increases thereafter while $s_k\ge0$, ruling out a return to a negative value also at the endpoint by continuity. This contradicts the strict sign at the far event. We have proved $0<y\le\rho$ on the selected closed flight.
+
+\page{13 \quad Restoring force on the missing side}
+This section supplies the uniform positive coefficient used in Section 12. It is independent of the sign of $y'$. For $0<y\le0.8661$, minimize the right side of \eqn{9} over
+\[
+  1.35\le R\le\sqrt B,\quad \max(f_0(y),LR)\le f\le HR,\quad
+  p^2\le\min\{8(R^2-I_*)/9,\ 8(B-R^2)/11\}.
+\]
+Divide $[0,7/8]$ into strips $[a,b]$ of width $1/4000$. The slightly longer table is used for the force only. On each strip take $f_*\le f_0(a)$ and $g_*\le g(b)$ by \eqn{9}. Then
+\[
+ -y''/y\ge R(6\max(f_*,LR)+g_*-8R)
+        -\min\{8(R^2-I_*)/9,\ 8(B-R^2)/11\}.                    \tag{10}
+\]
+For $R\ge f_*/L$ both quadratic expressions after the switch are increasing since $g_*>-3$ and $2(6L-8-8/9)1.35>3$. On $R\le f_*/L$ each piece is concave, with a possible change of active constraint at
+$R_c=\sqrt{(11I_*+9B)/20}$.
+
+It suffices to check the endpoints and the clipped $R_c$ on
+\[
+ [r_0,r_1],\quad r_0=\max(1.35,f_*/H),\qquad
+ r_1=\min(\overline{\sqrt B},\max(f_*/L,r_0)).
+\]
+An overline denotes upward rounding. If $r_0>r_1$ there is no admissible radius. If $r_0>f_*/L$, replacing $LR$ by $f_*$ at the single test point only weakens the lower bound. On this interval we can therefore use the polynomial pieces with $f_*$ in place of the maximum.
+
+In \code{azimuth.py} the grid unit is $10^{-14}$. Lower square roots are calculated by integer square root of the scaled rational radicand with a downward division. One grid unit above gives an upper bound. The rounding of $R_c$ downwards costs at most 100 grid units in the test since $1.35\le R\le2.1$, $-3<g_*\le1.5$ and $f_*<5$. This allowance is subtracted. The resulting piecewise constant lower bound $k(y)$ exceeds $8.41$ throughout. A knot may use the strip on its right, using the left strip at the terminal endpoint. Each strip estimate holds on its closed interval.
+
+\page{14 \quad The angle that must travel through half a turn}
+On the flight selected in Section 12 write
+\[
+      (\xi,n)=\sqrt{1-y^2}(\cos\theta,\sin\theta).
+\]
+Since $0<y\le\rho<0.8661$ and $n>0$ inside, the angle is continuous from zero to $\pi$ and stays in $(0,\pi)$ in the interior. Monotonicity is not assumed. Put
+\[
+    w=\sqrt{1-y/\rho},\qquad V=(y'/\rho)^2 .
+\]
+This coordinate increases from zero to some $w_*<1$. It is regular in the interior since $y'<0$. For $w>0$,
+\[
+ \frac{\dd V}{\dd w}=-4w y''/\rho\ge4w(1-w^2)k(y),\qquad
+ V(w)\ge D_\rho(w)=4\int_0^w t(1-t^2)k(\rho(1-t^2))\,\dd t .    \tag{11}
+\]
+Only the nonnegativity of the initial $V$ is used. From the sphere metric in \eqn{8},
+\[
+  E_s=\frac{y'^2}{1-y^2}+(1-y^2)\theta'^2 .
+\]
+Consequently
+\[
+ \boxed{\displaystyle \frac14\left|\frac{\dd\theta}{\dd w}\right|^2
+       \le\frac{w^2 E_s}{D_\rho(w)(1-y^2)}
+                       -\frac{\rho^2 w^2}{(1-y^2)^2}.}            \tag{12}
+\]
+The remaining angle dependence is explicit. With $c=|\cos\theta|$,
+\[
+ \begin{split}
+   E_s&\le\min\{8B(H-1),2 F(y,c)^2\},\\
+   F(y,c)&=\frac1{\sqrt{1-y}}+
+      \sum_{\pm}\left(1+\frac y2\pm\frac{\sqrt3}2 c\sqrt{1-y^2}\right)^{-1/2}.
+ \end{split}                                                     \tag{13}
+\]
+Indeed $F=f$ by the two other entries $x_i,x_j$. The second bound uses $8R(f-R)\le2f^2$. Both inequalities are needed, since the first alone can be too weak for the angular comparison.
+
+It remains to show that no function obeying these scalar inequalities can reach $\pi$ before or at $w=1$. The argument below also bounds every partial interval if the physical trajectory ends its flight before that value.
+
+\page{15 \quad A uniform scalar comparison}
+Divide $[0,0.8661]$ into 400 closed strips $[\ell,h]$ for $\rho$. The zero endpoint is included only for bounding purposes. Divide $[0,1]$ into 400 steps $[c,d]$ for $w$. At each step $y\in[a,b]$ with $a=\ell(1-d^2)$ and $b=h(1-c^2)$ rounded outwards. Let $k_0$ be the minimum over the force strips used there. Start with $z=0$, a lower bound for $D_\rho(c)$ on the first step. On any step
+\[
+  D_\rho(w)\ge z+k_0[(1-c^2)^2-(1-w^2)^2].
+\]
+Round the right side at $d$ down to $z_1$. Since the right side is concave in $w^2$, its chord gives
+\[
+       D_\rho(w)\ge m w^2,\qquad m=\min(z/c^2,z_1/d^2).
+\]
+Omit the first argument when $c=0$. Round $m$ down and check positivity. Carry $z_1$ into the next step.
+
+For any upper bound $E$ on $E_s$ in the relevant part of a step, \eqn{12} bounds the angle increment there by
+\[
+ \delta(E)=2(d-c)\sqrt{\max\left(0,\frac{E}{m(1-b^2)}
+                       -\frac{\ell^2 c^2}{(1-a^2)^2}\right)}.     \tag{14}
+\]
+The bound follows by the mean value theorem and continuity also at $w=0$. The clamping at zero can only enlarge the upper estimate.
+
+Suppose $\theta(c)\le T$, initially $T=0$. Put $T_+=T+\delta(8B(H-1))$. To improve the estimate, only angles in $[T,T_+]$ need be considered. Indeed at any point above $T$, use the last preceding equality with $T$. On the interval after that equality \eqn{14} first gives the coarse bound $T_+$, then the improved bound using \eqn{13}. Thus no lower bound on the actual angle at the beginning of a step and no monotonicity of the angle are needed.
+
+For $T_+<3.1415$ an upper bound on $|\cos\theta|$ in this strip is $\max(\cos T,-\cos T_+)$. Otherwise use one. The two cosine estimates use alternating Taylor sums of degrees 16 and 14 for $\cos$ and $-\cos$, evaluated by upward-rounded Horner steps. The omitted terms decrease in absolute value. The inequality $3.1415<\pi$ follows, for instance, from Machin's formula.
+
+\page{16 \quad Strict inequality and completion}
+In \eqn{13} use $1/\sqrt{1-b}$ for the first term. For the other two, use the lower common base $1+a/2$ and an upper bound on the spread $\sqrt{3(1-a^2)}\,|\cos\theta|/2$. This is valid since the sum of inverse square roots decreases with the common base and increases with the absolute spread. Verify positivity of the smaller argument. Add the improved $\delta(E)$ to $T$, rounding upwards. The final upward increment includes one extra grid unit.
+
+\topic{Reproducible bound} The program \code{azimuth.py} uses integers scaled by $10^{14}$ for the step calculation. Lower and upper rational divisions use floor and ceiling. A square root is bounded using the integer square root of the scaled radicand with the appropriate directed division. For an inverse square root of a positive scaled argument $j/S_*$, the scaled upper integer is $\lfloor\sqrt{\lfloor S_*^3/j\rfloor}\rfloor+1$ with $S_*=10^{14}$. All decisions are integer or rational comparisons. The full 400 by 400 test gives
+\[
+ \boxed{\displaystyle
+       \theta\le \frac{304191653886117}{10^{14}}<3.1415<\pi .}
+\]
+The upper sums are nondecreasing. All strips and partial steps are covered. This contradicts the required far endpoint $\theta=\pi$ in Section 12. Thus there is no $iji$ with $i\ne j$. Together with Section 9, every three consecutive events have distinct labels. Sections 5--6 guarantee a bi-infinite discrete sequence. This completes the proof.
+
+\topic{A directional consequence} On any flight of a solution in the theorem between different middle labels the squared side joining those labels, divided by $I$, has a strictly negative time derivative at departure and a strictly positive one at arrival. A nonnegative derivative at departure would give $y'(0)\le0$, so the argument from Section 12 onward would apply on that single flight. Reverse time for the other end. In the frame of Section 5, differentiation of the squared left and right gaps divided by $I$ gives respectively
+\[
+ -\frac{2a\beta(b+d)}{\sqrt3 I^{3/2}},\qquad
+  \frac{2b\beta(a+d)}{\sqrt3 I^{3/2}}
+\]
+in physical time. Hence $\beta\ne0$, and the next middle body after 2 is 1 for $\beta>0$ and 3 for $\beta<0$. These signs pertain to the local ordering $1,2,3$ on the axis. Physical names must be restored before comparing words.
+
+\page{17 \quad Arithmetic, independent checks and limits}
+The accompanying programs use Python with its standard library and assertions enabled. Run the following in their directory.
+\begin{verbatim}
+python3 -IB peak.py
+python3 -IB no_repeat.py
+python3 -IB polar_cap.py
+python3 -IB azimuth.py 400 400 4000
+\end{verbatim}
+The first program proves the 2830 radial comparisons and tests the transverse estimates. The second tests constants and verifies the four differential identities by substitution at 648 rational Cartesian inputs with zero angular momentum. These inputs need not have energy $-1$. The program uses $4K+\ddot I$ in place of $6U-8$, the form valid at arbitrary energy. The identities follow from Sections 7--8. The third program supplies the two rows of Section 11. The last proves the angular comparison. Only the exact inequalities carry proof weight.
+
+\topic{A second implementation} A separate internal reviewer received the scalar obligations before seeing the first implementation or its results. Rationalizing the difference in \eqn{9} gives, with $a=1+y/2$,
+\[
+ g(y)=\frac{3-3y/2-33y^2/4}
+            {a^{3/2}(1-y)(1+2y)+a^3\sqrt{1-y}} .
+\]
+This allows interval evaluation at zero. Using only $p^2\le8(S_2-R^2)/11$ for the two peak comparisons gives $k=9$ with $Y=0.82,0.83$, respectively. For the restoring force use $S_2=B$. The independent angle bound uses the distance from $[T,T_+]$ to the endpoints of $[0,3.14]$ truncated at zero and the degree-eight upper Taylor bound on the cosine there.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$y$ step & $\rho$ strips & $w$ steps & final upper bound\\
+\midrule
+$1/10000$ &174&256&3.080134\\
+$1/20000$ &278&383&3.051573\\
+\bottomrule
+\end{tabular}
+\end{center}
+These two runs use one alternative program. They check the scalar inequalities of Sections 11--16. Without angular refinement its coarse energy cap failed to separate the largest upper bounds from $3.14$. This is a failure of that sufficient test only. The calculations do not require inferring anything about unseen initial values from a sampling rate.
+
+\page{18 \quad Consequences and comparison}
+\topic{An interval beyond the stated endpoint} There exists $\epsilon>0$ such that the theorem holds for thickness at most $1/10+\epsilon$. Indeed the first excursion argument, through Section 3, uses strict margins in its actual comparisons. For thickness $k$ replace $L,H$ by $2/(1+k),2/(1-k)$, $I_*$ by $9/H^2$ and the Lipschitz bound by $\sqrt{H-2}$. The preliminary bound $a(0)\le3/L$ changes continuously. In the estimate of $\ddot r$ use $(9/4)(H-1)(0.9)^2$ in place of $2.2275$. The bounds down to $3.5$ and $3$ have slack, as do the lower bound on $a$ at $3.5$ and the drop comparison. Hence $D<5$ still holds for all sufficiently close $k$.
+
+If the conclusion failed arbitrarily close above $1/10$, take a sequence of counterexamples and centre time at a bad triple. Simple crossings and the existence of neighbours follow as before from uniqueness and the matrix comparison at nearby $k$. A subsequence converges on compact time intervals to a complete solution at thickness at most $1/10$ by the uniform distance and speed bounds. Its nearest crossings are transverse. There is a compact intervening part away from the alignment set once disjoint crossing windows are removed. Consequently the three consecutive labels persist, a contradiction. This argument gives no value for the optimal threshold.
+
+\topic{Topology} For a return of the labelled phase up to a common proper rotation, the number of transverse events in the half-open period is even. By the theorem it is a multiple of three as well. The resulting cyclic word is a power of the six-letter figure-eight word up to symmetries. This is a conclusion about the projection to the syzygy code, not the central winding of a pure braid or equality of trajectories. A brake would require $K=0$, hence $U=1$, outside the stated layer.
+
+\topic{Different quantifiers} Parts I and II of \href{https://github.com/Dubrzr/three-body-proofs/tree/4541b653c038d9787b804a984fc91bcd436aaeb2/results/43-every-dance-for-all-masses}{Dubiel XLIII} treat arbitrary positive masses and negative energy, for sufficiently small nonzero momentum and for zero momentum, respectively. Their conclusion concerns realization of reduced classes up to rotation. There is no common requirement \eqn{1}. Here the bound is on the raw order for every complete trajectory subject to \eqn{1}. These statements are compatible.
+
+\page{19 \quad Sources and scope of the comparison}
+The Newtonian work of Kaplan, Levi and Montgomery \cite{stutter} gives a mechanism for repeated letters under hierarchical conditions on a finite arc. Wu \cite{wu} excludes three successive occurrences of the heavy middle label for a range of unequal masses. Neither gives the present uniform conclusion.
+
+For the inverse-square \emph{potential} the hypotheses are different. In the strong-force problem at zero energy and zero angular momentum with constant inertia, Stavriianov's Theorem B \cite{strong} excludes adjacent repetitions for all positive masses, following earlier work of Montgomery at equal masses. Our force derives from the inverse-distance potential and our inertia varies. We make no priority claim for the absence of repetitions in other settings.
+
+\begin{thebibliography}{9}\small
+\bibitem{annuli} R. Montgomery, \href{https://arxiv.org/abs/2603.18434}{Halfway between Heaven and Hell}, Section 1.2, Question 3.
+\bibitem{mont} R. Montgomery, \href{https://doi.org/10.1017/S0143385707000338}{The zero angular momentum, three-body problem: all but one solution has syzygies}.
+\bibitem{tsyg} A. Tsygvintsev, \href{https://arxiv.org/abs/2211.02512}{On some collinear configurations in the planar three-body problem}, Theorem 2.1, and \href{https://doi.org/10.5802/crmath.683}{Velocity syzygies and bounding syzygy moments in the planar three-body problem}.
+\bibitem{link} Link, Osburg, Scholz and Quaschner, \href{https://arxiv.org/abs/2611.41774}{Dropping Three Bodies: Moment of Inertia and Side Ordering}, equations (4.11)--(4.12).
+\bibitem{jack} C. Jackman, \href{https://arxiv.org/abs/1512.01852}{The Binary Returns!}, Theorem 1.
+\bibitem{mm} R. Moeckel and R. Montgomery, \href{https://arxiv.org/abs/1412.2263}{Realizing all free homotopy classes for the Newtonian three-body problem}.
+\bibitem{dub} J. Dubiel, \refD{01-nobody-is-forgotten}{Result I}, \refD{18-only-one-figure-eight}{XVIII}, and \refD{35-every-dance-at-a-safe-distance}{XXXV}, online three-body proofs project. For XLIII see Section 18.
+\bibitem{stutter} S. R. Kaplan, M. Levi and R. Montgomery, \href{https://doi.org/10.3934/dcdsb.2008.10.569}{Making the moon reverse its orbit, or, stuttering in the planar three-body problem}, Theorem 1.1.
+\bibitem{wu} C.-Y. Wu, \href{https://hexagonmath.org/2612.02240}{A three-letter obstruction to syzygy realization in the three-body problem}, preprint.
+\bibitem{strong} O. Stavriianov, \href{https://arxiv.org/abs/2612.42198}{Waists at binary collisions and a mass threshold for two-letter orbits of the strong-force three-body problem}, Theorem B.
+\end{thebibliography}
+\topic{Provenance} Konstantin Maltsev set goals and coordinated the Plato machine project. AI agents developed the proofs, wrote the paper and code, and performed internal checks. No proof assistant verification or external peer review of this result is claimed.
+\end{document}
