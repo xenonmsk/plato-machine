@@ -930,6 +930,14 @@
     "sourceRevision": "d21c6f737053ab2da07f65321dabf8f368346419",
     "problem": "virial",
     "articleId": "inertia-returns",
-    "relation": "lead"
+    "relation": "lead",
+    "alphaXiv": {
+      "sha256": "d7ae0fb3165ed595cf0f4f3fa1707d595a7a6abca30857110872f606d6fd0b0a",
+      "submitted": "2027-01-01T16:20:48.562Z",
+      "checked": "2027-01-01T16:21:19.638387+00:00",
+      "url": "https://www.alphaxiv.org/abs/2701.three-body-returns-moment-inertia",
+      "track": "alphaXiv AI Track",
+      "status": "public"
+    }
   }
 }

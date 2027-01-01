@@ -6,6 +6,8 @@ The index covers 51 manuscripts. The linked collection contains the earlier 47. 
 
 ## Order of alignments · 2027-01-01
 
+[Cyclic order through 11/50](https://github.com/xenonmsk/plato-machine/tree/acac14316eae9321b4b6fee20ecd0646fa0b7232/supplements/logarithmic-peak) · The logarithmic change in inertia gives a stronger bound on the same physical flight. This supersedes 1/5 for the lower bound. The exact cost of the first change remains unknown.
+
 [Global order through one fifth](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/supplements/first-fifth) · A two-sided radial estimate and a stronger angular comparison raise the lower bound for a first defect to strictly above 1/5.
 
 [Reading three-body returns from the moment of inertia](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/research/inertia-returns) · Four observables recover the state at a known alignment up to symmetry. Theorems 2 and 3 give separate tests for complete motions and closed chains on the same section.
