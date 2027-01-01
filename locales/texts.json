@@ -3764,9 +3764,9 @@
     "ru": "Где искать другое движение?",
     "zh-hans": "还能在哪里找到竞争轨道？"
   },
-  "The fourteen-event orbit has a different order of alignments. Any complete motion that improves its thickness must avoid a whole neighbourhood of that orbit. Nor can a body escape to infinity. For thickness at most 0.501 the largest distance between bodies stays below 501 in the same normalization. The possibility of a different motion in the remaining region is open.": {
-    "ru": "У орбиты с четырнадцатью сизигиями порядок уже другой. Чтобы получить меньшую толщину, полное движение должно обходить целую окрестность этой орбиты. Уход на бесконечность тоже исключён. При толщине не более 0,501 в той же нормировке расстояние между любыми двумя телами всегда меньше 501. Остаётся выяснить, возможно ли другое движение в оставшейся области.",
-    "zh-hans": "有十四次共线的轨道已经呈现不同的次序。若某个完整运动的厚度更小，它就必须避开这条轨道的整个邻域。天体也不可能逃向无穷远。在同样的归一化下，若厚度不超过 0.501，则任意两天体的距离始终小于 501。在剩余区域内能否找到别的运动仍是开放问题。"
+  "The fourteen-event orbit has a different order of alignments. A complete motion with smaller thickness must avoid a whole neighbourhood of that orbit. Nor can a body escape to infinity. For thickness at most 0.501 the largest distance between bodies stays below 501 in the same normalization. Throughout this layer the same body cannot be in the middle twice in a row. The first change must therefore be a return to the same middle body after exactly one intervening alignment. Its threshold is unknown.": {
+    "ru": "У орбиты с четырнадцатью сизигиями порядок уже другой. Чтобы получить меньшую толщину, полное движение должно обходить целую окрестность этой орбиты. Уход на бесконечность тоже исключён. При толщине не более 0,501 в той же нормировке расстояние между любыми двумя телами всегда меньше 501. Во всём этом диапазоне одно и то же тело не может оказаться в середине дважды подряд. Значит, впервые порядок нарушается при повторе через одну сизигию. Точный порог неизвестен.",
+    "zh-hans": "有十四次共线的轨道已经呈现不同的次序。若某个完整运动的厚度更小，它就必须避开这条轨道的整个邻域。天体也不可能逃向无穷远。在同样的归一化下，若厚度不超过 0.501，则任意两天体的距离始终小于 501。在这一范围内，同一天体不可能连续两次居中。因此，次序的首次改变只能是隔一次共线后同一天体再次居中。确切的临界值仍未知。"
   },
   "Bounds and proofs": {
     "ru": "Оценки и доказательства",
