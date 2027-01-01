@@ -334,3 +334,58 @@ if(scatter&&typeof HTMLDialogElement!=="undefined"&&HTMLDialogElement.prototype.
    });
  }
 }
+
+// One native slider per chart. The static day titles also work without scripts.
+const charts=all(".spark");
+if(charts.length){
+  const tip=document.createElement("div");
+  tip.className="day-tip";
+  tip.setAttribute("aria-hidden","true");
+  tip.hidden=true;
+  document.body.append(tip);
+  let selected;
+  function dismiss(){
+    tip.hidden=true;
+    selected?.classList.remove("selected");
+    selected=null;
+  }
+  document.addEventListener("pointerdown",dismiss,true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")dismiss()});
+  window.addEventListener("resize",dismiss);
+  window.addEventListener("scroll",dismiss,{passive:true});
+  charts.forEach(chart=>{
+    const days=[...chart.querySelectorAll("i")], control=document.createElement("input");
+    const name=chart.closest(".entry")?.querySelector(".micro")?.textContent;
+    control.type="range";
+    control.min=1;
+    control.max=control.value=days.length;
+    control.style.setProperty("--day",100/days.length+"%");
+    control.setAttribute("aria-label",(name?name+" · ":"")+chart.getAttribute("aria-label"));
+    control.setAttribute("aria-valuetext",days.at(-1).title);
+    chart.removeAttribute("role");
+    chart.removeAttribute("aria-label");
+    chart.querySelector(".bars").setAttribute("aria-hidden","true");
+    chart.append(control);
+    function show(){
+      dismiss();
+      selected=days[control.value-1];
+      selected.classList.add("selected");
+      control.setAttribute("aria-valuetext",selected.title);
+      tip.textContent=selected.title.replace(" · ","\n");
+      tip.hidden=false;
+      const r=selected.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+      tip.style.left=Math.max(12,Math.min(document.documentElement.clientWidth-w-12,r.left+(r.width-w)/2))+"px";
+      const below=r.bottom+h+20<innerHeight&&(innerWidth<=640||r.top<h+20);
+      tip.style.top=(below?r.bottom+16:Math.max(4,r.top-h-16))+"px";
+    }
+    control.addEventListener("pointermove",e=>{
+      if(e.pointerType!=="mouse"||e.buttons)return;
+      const r=control.getBoundingClientRect();
+      control.value=1+Math.floor(days.length*(e.clientX-r.left)/r.width);
+      show();
+    });
+    control.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")dismiss()});
+    ["input","focus","click"].forEach(event=>control.addEventListener(event,show));
+    control.addEventListener("blur",dismiss);
+  });
+}

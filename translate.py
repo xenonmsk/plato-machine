@@ -12,6 +12,13 @@ def unique(pairs):
         raise ValueError('Duplicate editorial key')
     return data
 
+def short_date(lang,d):
+    month,day=map(int,d[5:].split('-'))
+    if lang=='zh-hans':return f'{month}月{day}日'
+    names=('янв. февр. мар. апр. мая июня июля авг. сент. окт. нояб. дек.' if lang=='ru'
+           else 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split()
+    return f'{day} {names[month-1]}'
+
 def tr(lang, value, catalogue):
     if value in catalogue:
         return catalogue[value].get(lang,value)
@@ -21,23 +28,32 @@ def tr(lang, value, catalogue):
         return value
     if unchanged.fullmatch(value):
         return value
-    if re.fullmatch(r'Snapshot · \d{4}-\d\d-\d\d \d\d:\d\d UTC',value):
-        return {'en':'Snapshot','ru':'Данные на','zh-hans':'数据快照'}[lang]+value[8:]
+    m=re.fullmatch(r'Snapshot · (\d{4}-\d\d-\d\d) (\d\d:\d\d UTC)',value)
+    if m:
+        day,clock=m.groups()
+        date=short_date(lang,day)
+        year=day[:4]
+        return {'en':f'Snapshot · {date} {year}, {clock}', 'ru':f'Данные на {date} {year}, {clock}',
+                'zh-hans':f'数据快照 · {year}年{date} {clock}'}[lang]
     m=re.fullmatch(r'First logged (\d{4}-\d\d-\d\d) · Last activity (\d{4}-\d\d-\d\d)',value)
     if m:
         a,b=m.groups()
         return {'ru':f'Первая запись {a} · Последняя запись {b}',
                 'zh-hans':f'首次记录 {a} · 最近记录 {b}','en':value}[lang]
-    m=re.fullmatch(r'(\d+) research passes',value)
+    m=re.fullmatch(r'Daily passes · (\d+) days · (\d{4}-\d\d-\d\d) – (\d{4}-\d\d-\d\d)',value)
     if m:
-        n=m[1]
-        return {'en':'1 research pass' if n=='1' else value,'ru':'Завершённые попытки · '+n,
-                'zh-hans':'研究次数 · '+n}[lang]
-    m=re.fullmatch(r'(?:Research passes by day · |Passes over the last )(\d+) days,? ending (\d{4}-\d\d-\d\d)',value)
+        n,a,b=m.groups()
+        title={'en':f'Daily passes · {n} days','ru':f'Проходы · {n} дней','zh-hans':f'每日研究次数 · {n} 天'}[lang]
+        return f'{title} · {short_date(lang,a)} – {short_date(lang,b)}'
+    m=re.fullmatch(r'(\d{4}-\d\d-\d\d UTC)( \(partial day\))? · (?:No data|Passes (\d+) · Reviews (\d+))',value)
     if m:
-        n,end=m.groups()
-        return {'en':value, 'ru':f'Число завершённых попыток по дням за {n} дней по {end} включительно',
-                'zh-hans':f'截至 {end} 的 {n} 天内每日研究次数'}[lang]
+        day,partial,p,r=m.groups()
+        if partial:
+            day+={'en':partial,'ru':' (неполный день)','zh-hans':'（当日部分数据）'}[lang]
+        counts=({'en':f'Passes {p} · Reviews {r}', 'ru':f'Проходы {p} · Проверки {r}',
+                 'zh-hans':f'研究 {p} 次 · 评审 {r} 次'} if p is not None else
+                {'en':'No data','ru':'Нет данных','zh-hans':'暂无数据'})
+        return day+' · '+counts[lang]
     if re.fullmatch(r'Launch \(x, y\) = \([-0-9.]+, [-0-9.]+\)',value):
         return {'ru':'Начальная точка','zh-hans':'初始坐标','en':'Launch'}[lang]+value[6:]
     m=re.fullmatch(r'Fig\. (\d+)',value)

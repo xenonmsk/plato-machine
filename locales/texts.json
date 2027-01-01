@@ -166,7 +166,7 @@
     "zh-hans": "跟踪问题数"
   },
   "Research passes": {
-    "ru": "Завершённые попытки",
+    "ru": "Завершённые проходы",
     "zh-hans": "研究次数"
   },
   "Review decisions": {
@@ -943,16 +943,12 @@
     "zh-hans": "状态"
   },
   "Passes": {
-    "ru": "Исследования",
+    "ru": "Проходы",
     "zh-hans": "研究次数"
   },
   "Lemmas¹": {
     "ru": "Леммы¹",
     "zh-hans": "引理报告¹"
-  },
-  "18 days": {
-    "ru": "18 дней",
-    "zh-hans": "近 18 天"
   },
   "Trisolaris · Q1": {
     "ru": "Trisolaris · Q1",
@@ -3615,5 +3611,29 @@
   "S2 · q = 4": {
     "ru": "S2 · q = 4",
     "zh-hans": "S2 · q = 4"
+  },
+  "Daily passes": {
+    "ru": "По дням",
+    "zh-hans": "每日研究次数"
+  },
+  "Bars count completed passes per UTC day, including unsuccessful ones.": {
+    "ru": "Столбцы — завершённые за сутки (UTC) проходы, включая неудачные.",
+    "zh-hans": "柱高表示每天（UTC）完成的研究次数，包括未成功的尝试。"
+  },
+  "Each row has its own scale.": {
+    "ru": "Масштаб свой для каждой строки.",
+    "zh-hans": "各行的比例尺不同。"
+  },
+  "Heights are relative to the peak in this period.": {
+    "ru": "Масштаб задан максимумом за период.",
+    "zh-hans": "柱高以这段时间内的单日最大值为基准。"
+  },
+  "Dots mean no data, dashes mean zero. The last day is partial.": {
+    "ru": "Точка — нет данных, штрих — ноль. Последний день неполный.",
+    "zh-hans": "圆点表示没有数据，短横线表示零。最后一天的数据尚不完整。"
+  },
+  "Totals cover the full log.": {
+    "ru": "Счётчики за всё время.",
+    "zh-hans": "数字为全部记录的累计值。"
   }
 }

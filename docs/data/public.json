@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "asOf": "2027-01-01T08:57:48Z",
+  "asOf": "2027-01-01T09:17:31Z",
   "totals": {
     "problems": 13,
-    "attempts": 5961,
+    "attempts": 5964,
     "lemmas": 4963,
     "reviews": 5264,
     "accepted": 38
@@ -241,13 +241,13 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 8,
+          "attempts": 9,
           "lemmas": 7,
           "reviews": 7,
           "accepted": 0
         }
       ],
-      "attempts": 408,
+      "attempts": 409,
       "lemmas": 317,
       "reviews": 331,
       "accepted": 3
@@ -881,13 +881,13 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 7,
+          "attempts": 8,
           "lemmas": 7,
           "reviews": 16,
           "accepted": 0
         }
       ],
-      "attempts": 592,
+      "attempts": 593,
       "lemmas": 507,
       "reviews": 567,
       "accepted": 1
@@ -1194,13 +1194,13 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 7,
+          "attempts": 8,
           "lemmas": 6,
           "reviews": 13,
           "accepted": 0
         }
       ],
-      "attempts": 664,
+      "attempts": 665,
       "lemmas": 599,
       "reviews": 611,
       "accepted": 3

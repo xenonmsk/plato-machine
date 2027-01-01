@@ -168,7 +168,6 @@ a{-webkit-tap-highlight-color:#0000000a}
 #search{display:inline-flex;align-items:center;justify-content:center;padding-inline:10px}
 #search[aria-expanded=true]{background:#ecefeb}
 #empty{padding:2em 0;border-bottom:1px solid var(--line)}
-#research .footnote span:last-child{flex-shrink:0}
 #research .grid .spark{align-self:center}
 #research .grid .arrow{justify-self:end}
 @media(max-width:950px){
@@ -217,3 +216,32 @@ a{-webkit-tap-highlight-color:#0000000a}
 @media (scripting:none){
  .ctrl button,.ctrl input,#research .tabs{display:none}
 }
+
+/* The row link and the daily readout have separate touch and keyboard targets. */
+#research .entry{position:relative}
+#research .entry a::after{content:"";position:absolute;inset:0}
+.daily-key{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.daily-key>div{display:flex;gap:3px 22px;flex-wrap:wrap;color:var(--ink);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.daily-key b{font-weight:550}
+.spark{position:relative}
+.spark .bars{height:100%;display:flex}
+.spark i{flex:1;display:flex;align-items:flex-end;justify-content:center}
+.spark i::before{content:"";width:64%;background:#8194be;height:max(2px,var(--height))}
+[data-status=active] .spark i.positive::before{background:#609786}
+.spark i.zero::before{height:1px;background:#828985}
+.spark i.unknown::before{height:2px;width:2px;border-radius:50%;background:#b1b6b3;margin-bottom:5px}
+.spark i:last-child{background:#f0f2ef}
+.spark i.selected{background:#d9e6ef}
+.spark i.selected::before{background:#284b6f}
+.history .daily-key{border-bottom:0}
+.history .spark{margin:0 0 12px}
+.spark:focus-within{outline:2px solid #597dca;outline-offset:3px}
+.spark input{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;height:max(100%,40px);padding:0;margin:0;appearance:none;opacity:0;cursor:crosshair;touch-action:pan-y}
+.spark input::-webkit-slider-thumb{appearance:none;width:var(--day);height:40px}
+.spark input::-moz-range-thumb{width:var(--day);height:40px;border:0}
+.day-tip{position:fixed;width:232px;transition-property:none;z-index:30;pointer-events:none;max-width:calc(100vw - 24px);border-radius:5px;padding:7px 8px;background:#192320;color:white;font:13px/1.45 DM,Arial,sans-serif;white-space:pre-line;font-variant-numeric:tabular-nums;text-align:center}
+@media(min-width:641px) and (max-width:820px){
+ #research .grid{grid-template-columns:minmax(0,2.3fr) 1.05fr 1fr .7fr .72fr .95fr 17px;gap:7px}
+ #research .grid>:nth-child(6){display:block}
+}
+@media(max-width:820px){.daily-key{font-size:13px}}

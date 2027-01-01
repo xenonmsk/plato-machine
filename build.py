@@ -77,23 +77,43 @@ def section(title,rest='',sub=''):
     return f'<div class="row sectionhead"><h2>{title}{f"<sup>{sub}</sup>" if sub else ""}</h2>{rest}</div>'
 def meters(p,metrics):
     return '<div class="numbers">'+''.join(f'<div class="stat"><strong>{fmt(p[k])}</strong><div>{l}</div></div>' for k,l in metrics)+'</div>'
+def window(n):
+    end=datetime.date.fromisoformat(info['asOf'][:10])
+    return [(end-datetime.timedelta(days=i)).isoformat() for i in reversed(range(n))]
+def caption(n):
+    days=window(n)
+    return f'Daily passes · {n} days · {days[0]} – {days[-1]}'
+def activity(n):
+    scale='Each row has its own scale.' if n==18 else 'Heights are relative to the peak in this period.'
+    return f'''<div class="daily-key small"><div><time datetime="{info['asOf']}">Snapshot · {asof}</time><b>{caption(n)}</b></div>
+    <span>Bars count completed passes per UTC day, including unsuccessful ones.</span> <span>{scale}</span>
+    <span>Dots mean no data, dashes mean zero. The last day is partial.</span> <span>Totals cover the full log.</span></div>'''
 def spark(p,long=False):
-    days={v['date']:v['attempts'] for v in p['daily']}
-    n=28 if long else 18
-    end=datetime.date.fromisoformat(asof[:10])
-    vals=[days.get((end-datetime.timedelta(days=i)).isoformat(),0) for i in reversed(range(n))]
-    return f'<svg class="spark" viewBox="0 0 {n*8} 38" preserveAspectRatio="none" role="img" aria-label="Passes over the last {n} days, ending {asof[:10]}">'+''.join(f'<rect x="{8*i}" y="{38-max(1,y*37/max(max(vals),1))}" width="5" height="{max(1,y*37/max(max(vals),1))}" fill="{("#88afa4" if p["status"]=="active" else "#a0aed2") if y else "#ccc"}"><title>{y} research passes</title></rect>' for i,y in enumerate(vals))+'</svg>'
+    daily={v['date']:v for v in p['daily']}
+    dates=window(28 if long else 18)
+    peak=max(daily.get(d,{}).get('attempts',0) for d in dates) or 1
+    bars=[]
+    for d in dates:
+        row=daily.get(d,{})
+        y=row.get('attempts',0)
+        known=p['first'] and d>=p['first']
+        label=f"Passes {y} · Reviews {row.get('reviews',0)}" if known else 'No data'
+        day=d+' UTC'+(' (partial day)' if d==dates[-1] else '')
+        state='positive' if y else 'zero' if known else 'unknown'
+        bars.append(f'<i class="{state}" style="--height:{100*y/peak:.2f}%" title="{day} · {label}"></i>')
+    return f'<span class="spark" role="img" aria-label="{caption(len(dates))}"><span class="bars">{"".join(bars)}</span></span>'
 def row(p):
-    return f'''<a class="grid entry" data-status="{p["status"]}" href="~/problems/{p["id"]}/">
-<span><span class="micro">{esc(p["short"])}</span><strong>{esc(p["title"])}</strong></span>
+    return f'''<div class="grid entry" data-status="{p["status"]}">
+<a href="~/problems/{p["id"]}/"><span class="micro">{esc(p["short"])}</span><strong>{esc(p["title"])}</strong></a>
 <span class="small">{esc(p["field"])}</span>{badge(p)}<span class="nums">{fmt(p["attempts"])}</span>
-<span class="nums">{fmt(p["lemmas"])}</span>{spark(p)}{icon("arrow")}</a>'''
+<span class="nums">{fmt(p["lemmas"])}</span>{spark(p)}{icon("arrow")}</div>'''
 filters='<div class="tabs" aria-label="Filter research">' + ''.join(f'<button data-filter="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in [('all','All'),('active','Active'),('on_hold','On hold'),('audit','Under review'),('past','Past')] if k!='audit' or any(p['status']=='audit' for p in problems)) +'<button id="search" aria-label="Search research" aria-expanded="false">'+icon("find")+'</button></div>'
 index=f'''<section class="block" id="research">{section("Research index",filters,len(problems))}
+{activity(18)}
 <div class="filter" hidden><input id="find" type="search" placeholder="Find a problem or field" aria-label="Search the index"></div>
-<div class="grid head"><span>Problem</span><span>Field</span><span>Status</span><span>Passes</span><span>Lemmas¹</span><span>18 days</span></div>
+<div class="grid head"><span>Problem</span><span>Field</span><span>Status</span><span>Passes</span><span>Lemmas¹</span><span>Daily passes</span></div>
 {''.join(map(row,problems))}<p id="empty" hidden>No matching problems.</p>
-<div class="footnote"><span>¹ Reports on lemmas that passed internal review. Several can concern the same statement. <a href="~/about/#metrics">How to read the counts</a></span><span>Snapshot · {asof}</span></div></section>'''
+<div class="footnote"><span>¹ Reports on lemmas that passed internal review. Several can concern the same statement. <a href="~/about/#metrics">How to read the counts</a></span></div></section>'''
 papers=[
  ('q7/Q7', 'Q7', 'When a binary collision counts once', 'At a release with two binary collisions followed by total collapse, the fourth syzygy is missing. Counting a binary once gives two different limits along nearby releases. The result holds for (1, 1, μ) with any μ > 0.', 'Analytic preprint'),
  ('q1/second/BrakeII', 'Q1 · Part II', 'Exponential growth of the least-period spectrum', 'With exactly 7d syzygies between stops, the number of distinct least periods within one shrinking interval grows at least exponentially with d. The orbits even agree on the counts of short words.', 'Computer-assisted'),
@@ -267,9 +287,9 @@ def statusbox(p):
     body+=f'<div class="story"><h2>Related work and sources</h2><div class="refs" id="ref-{k}" data-record="{bibliography[k]['id']}">{references(k)}</div></div>'
     if related:body+=section('Related work')+''.join(map(paper,related))
     body+=f'''<details class="activity"><summary>Research statistics</summary>{link('~/about/#metrics','Counting rules')}
-    <div class="history">{spark(p,True)}<span class="small">Research passes by day · 28 days ending {esc(asof[:10])}</span></div>
+    <div class="history" data-status="{p["status"]}">{activity(28)}{spark(p,True)}</div>
     {meters(p,[('attempts','Research passes'),('lemmas','Reviewed lemma reports'),('accepted','Accepted for reuse'),('reviews','Review decisions')])}
-    <div class="footnote">{"First logged "+p["first"]+" · Last activity "+p["last"] if p['first'] else "No dated entries in the research log"}<span>Snapshot · {asof}</span></div></details>'''
+    <div class="footnote">{"First logged "+p["first"]+" · Last activity "+p["last"] if p['first'] else "No dated entries in the research log"}</div></details>'''
     page("problems/"+k+"/",p["short"],body,p["summary"])
 for p in problems:statusbox(p)
 def report(ident, qs):

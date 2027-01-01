@@ -25,5 +25,8 @@
   "q1/response/Response": "https://www.alphaxiv.org/abs/2612.three-endings-brake-periods-scale",
   "q7/times/Times": "https://www.alphaxiv.org/abs/2612.syzygies-rounded-times-plato-machine",
   "triangle-transversals/Transversals": "https://www.alphaxiv.org/abs/2612.small-triangle-covers-maximal-cliques",
-  "void-moments/Moments": "https://www.alphaxiv.org/abs/2612.zero-event-sparse-boolean-moments"
+  "void-moments/Moments": "https://www.alphaxiv.org/abs/2612.zero-event-sparse-boolean-moments",
+  "resolved-spectrum/Resolved": "https://www.alphaxiv.org/abs/2701.hierarchical-three-body-periods",
+  "period-spectrum/Periods": "https://www.alphaxiv.org/abs/2701.least-periods-newtonian-annulus",
+  "marked-concentration/Concentration": "https://www.alphaxiv.org/abs/2701.shifted-divisor-counts-prime-restrictions"
 }

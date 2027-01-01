@@ -811,7 +811,15 @@
     "firstSha256": "313d2ea83bbcb3790800644e80d975904f76c727fbbf0d79866b15b0a483882a",
     "problem": "virial",
     "articleId": "period-spectrum",
-    "relation": "lead"
+    "relation": "lead",
+    "alphaXiv": {
+      "sha256": "313d2ea83bbcb3790800644e80d975904f76c727fbbf0d79866b15b0a483882a",
+      "submitted": "2027-01-01T09:16:06.444Z",
+      "checked": "2027-01-01T09:16:41.164809+00:00",
+      "url": "https://www.alphaxiv.org/abs/2701.least-periods-newtonian-annulus",
+      "track": "alphaXiv AI Track",
+      "status": "public"
+    }
   },
   "marked-concentration/Concentration": {
     "commit": "4dee139efcaec4dd4ad7e45f52d713392e15ddbd",
@@ -820,7 +828,15 @@
     "firstSha256": "a2a42ed1819a9358cf5603ccfe9aded0ae98f8700713aea2dce322cf45bb0f15",
     "problem": "erdos-647",
     "articleId": "marked-concentration",
-    "relation": "lead"
+    "relation": "lead",
+    "alphaXiv": {
+      "sha256": "a2a42ed1819a9358cf5603ccfe9aded0ae98f8700713aea2dce322cf45bb0f15",
+      "submitted": "2027-01-01T09:16:38.617Z",
+      "checked": "2027-01-01T09:17:17.202067+00:00",
+      "url": "https://www.alphaxiv.org/abs/2701.shifted-divisor-counts-prime-restrictions",
+      "track": "alphaXiv AI Track",
+      "status": "public"
+    }
   },
   "regular-companions/Companions": {
     "commit": "4dee139efcaec4dd4ad7e45f52d713392e15ddbd",
@@ -838,6 +854,14 @@
     "firstSha256": "4c852bdc86369135723627f13012adb6a1e46bf823fd3f624d7d5f4bc1ec649f",
     "problem": "virial",
     "articleId": "resolved-spectrum",
-    "relation": "lead"
+    "relation": "lead",
+    "alphaXiv": {
+      "sha256": "4c852bdc86369135723627f13012adb6a1e46bf823fd3f624d7d5f4bc1ec649f",
+      "submitted": "2027-01-01T09:15:39.914Z",
+      "checked": "2027-01-01T09:16:34.394756+00:00",
+      "url": "https://www.alphaxiv.org/abs/2701.hierarchical-three-body-periods",
+      "track": "alphaXiv AI Track",
+      "status": "public"
+    }
   }
 }
