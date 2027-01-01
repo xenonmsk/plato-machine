@@ -6,6 +6,8 @@ The index covers 49 manuscripts. The linked collection contains the earlier 47. 
 
 ## Order of alignments · 2027-01-01
 
+[Where to search for the first change of order](https://github.com/xenonmsk/plato-machine/tree/982ebd48371789261decd02b978fd8fb45cff2b2/supplements/onset) · A uniform diameter bound confines the search. An explicit two-sided estimate isolates the fourteen-event solution. [Twenty-two certified returns](https://github.com/xenonmsk/plato-machine/tree/982ebd48371789261decd02b978fd8fb45cff2b2/supplements/onset/catalogue) from an external list all exceed its thickness. The sharp threshold remains open.
+
 [Threshold supplement](https://github.com/xenonmsk/plato-machine/blob/6eb28d3c6e1e184484246b581c06562839e771b8/research/annulus-order/Thresholds.md) · The first raw defect is attained. Equal consecutive labels are excluded up to thickness 1/3. The sharp threshold remains open.
 
 [The order of syzygies in a thin virial annulus](https://github.com/xenonmsk/plato-machine/blob/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/annulus-order/Order.pdf) · [Source and files](https://github.com/xenonmsk/plato-machine/tree/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/annulus-order)

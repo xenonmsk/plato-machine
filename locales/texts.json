@@ -3755,5 +3755,45 @@
   "The first defect": {
     "ru": "Первое нарушение порядка",
     "zh-hans": "首次偏离循环次序"
+  },
+  "The first change of order": {
+    "ru": "Первое изменение порядка",
+    "zh-hans": "次序的首次改变"
+  },
+  "Where can a competing motion go?": {
+    "ru": "Где искать другое движение?",
+    "zh-hans": "还能在哪里找到竞争轨道？"
+  },
+  "The fourteen-event orbit has a different order of alignments. Any complete motion that improves its thickness must avoid a whole neighbourhood of that orbit. Nor can a body escape to infinity. For thickness at most 0.501 the largest distance between bodies stays below 501 in the same normalization. The possibility of a different motion in the remaining region is open.": {
+    "ru": "У орбиты с четырнадцатью сизигиями порядок уже другой. Чтобы получить меньшую толщину, полное движение должно обходить целую окрестность этой орбиты. Уход на бесконечность тоже исключён. При толщине не более 0,501 в той же нормировке расстояние между любыми двумя телами всегда меньше 501. Остаётся выяснить, возможно ли другое движение в оставшейся области.",
+    "zh-hans": "有十四次共线的轨道已经呈现不同的次序。若某个完整运动的厚度更小，它就必须避开这条轨道的整个邻域。天体也不可能逃向无穷远。在同样的归一化下，若厚度不超过 0.501，则任意两天体的距离始终小于 501。在剩余区域内能否找到别的运动仍是开放问题。"
+  },
+  "Bounds and proofs": {
+    "ru": "Оценки и доказательства",
+    "zh-hans": "界限与证明"
+  },
+  "External catalogue": {
+    "ru": "Внешний каталог",
+    "zh-hans": "外部轨道目录"
+  },
+  "Which motions really close?": {
+    "ru": "Замыкаются ли орбиты из каталога?",
+    "zh-hans": "取整后的初值附近确有周期轨道吗？"
+  },
+  "Near each of 22 starts selected from Šuvakov’s catalogue we verified a periodic orbit. After one period every body returns to its original position and velocity in an inertial frame. Each of these orbits exceeds a thickness of 0.5061748259. This rules them out as improvements on the fourteen-event orbit. The conclusion applies to these specific solutions.": {
+    "ru": "Вблизи каждого из 22 стартов, отобранных из каталога Шувакова, мы доказали существование периодической орбиты. За период каждое тело возвращается в исходную точку с исходной скоростью в инерциальной системе. У всех этих орбит толщина превышает 0,5061748259. По этому критерию ни одна из них не улучшает результат орбиты с четырнадцатью сизигиями. Вывод относится только к проверенным решениям.",
+    "zh-hans": "在 Šuvakov 目录中选出的 22 组初值附近，我们分别验证了一条周期轨道。经过一个周期，每个天体在惯性系中的位置和速度都回到初始值。这些轨道的厚度均超过 0.5061748259，因此都未能改善十四次共线轨道给出的上界。这个结论仅适用于所验证的解。"
+  },
+  "Verified motions": {
+    "ru": "Проверенные орбиты",
+    "zh-hans": "已验证的轨道"
+  },
+  "Orbital data and code": {
+    "ru": "Данные орбит и код",
+    "zh-hans": "轨道数据与代码"
+  },
+  "Threshold problem": {
+    "ru": "Задача о пороге",
+    "zh-hans": "临界值问题"
   }
 }
