@@ -911,6 +911,14 @@
     "sourceRevision": "11c79f580dfe3c4150ae2887da13ef8445d868cb",
     "problem": "virial",
     "articleId": "itineraries",
-    "relation": "lead"
+    "relation": "lead",
+    "alphaXiv": {
+      "sha256": "2e91df6447c20e6cd48d8e992e62ce11651ce06334a3875475c469cbc3f98231",
+      "submitted": "2027-01-01T15:41:44.535Z",
+      "checked": "2027-01-01T15:42:10.928921+00:00",
+      "url": "https://www.alphaxiv.org/abs/2701.syzygy-word-short-blocks-cost",
+      "track": "alphaXiv AI Track",
+      "status": "public"
+    }
   }
 }
