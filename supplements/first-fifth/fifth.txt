@@ -1,0 +1,4 @@
+endpoint projection boxes 173 maxdepth 9
+barrier 0 8991 steps 2667 knots
+barrier 1 8991 steps 2522 knots
+bound 0.075028035200 at 0.49615 exact 164988394224 / 2^41 evaluations 200653835

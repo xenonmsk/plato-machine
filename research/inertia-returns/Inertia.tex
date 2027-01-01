@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,booktabs,microtype}
+\usepackage[width=156mm,top=24mm,bottom=23mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Reading three-body returns from the moment of inertia},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}Inertia and three-body returns}
+\fancyhead[R]{\small\color{quiet}Plato machine\quad / \quad Celestial mechanics}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\parthead}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\minor}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\refD}[2]{\href{https://github.com/Dubrzr/three-body-proofs/tree/07b929bbfec9252e0aea8bb8d87207e82b9ccc6c/results/#1}{#2}}
+\newcommand{\refP}[2]{\href{https://github.com/xenonmsk/plato-machine/tree/c2cc886336bd342f73005ad0136559910e13db45/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 1 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{23}{28}\selectfont\bfseries\color{ink}Reading three-body returns from\\the moment of inertia\par}
+\medskip
+\noindent
+At an alignment of three equal masses, how much of the motion is determined by the instantaneous change in size? Four polynomial combinations of the moment of inertia and its derivatives through order four recover the entire state up to rigid orthogonal transformations and relabelling. The fourth derivative resolves the angle of motion at equal spacing. The same information is retained by five sufficiently close readings of the moment of inertia centred at the alignment. On a fixed compact section we obtain two different polynomial tests, one for the onset of a change of order and one for the onset of closed chains carrying such a change. Neither test assumes periodic closing.
+
+\parthead{1\quad The physical section}
+Let three labelled unit masses move under planar Newtonian gravity with $G=1$, centre of mass at rest at zero, energy $-1$ and angular momentum zero. Write
+\[
+ I=\sum |q_i|^2,\quad U=\sum_{i<j}|q_i-q_j|^{-1},\quad
+ \kappa=\sup_{t\in\mathbb R}|2/U(t)-1|.
+\]
+For $0\le s\le s_0=0.501$ let $K_s$ be the section of alignments on complete collision-free motions with $\kappa\le s$, modulo common proper rotation. Keep the labels and the sign of crossing. Write $T$ for the next alignment, $\mathcal R$ for velocity reversal and $G_0$ for the finite action of permutations and reflection on the section. We use three physical inputs from \cite{order,fall}: the diameter is bounded by $501$, alignments are transverse and occur in both time directions, and consecutive middle labels are distinct. These facts apply also to motions without a period.
+
+These sections are compact. The diameter bound, energy and distance floor give precompactness. Limits satisfy the same inequalities at all finite times by continuous dependence. The zero defining the next alignment persists smoothly, and absence of earlier crossings persists by transversality at the two ends and compactness in between. The same holds for the preceding alignment. Thus $T$ is a homeomorphism with smooth local extensions and $\mathcal RT\mathcal R=T^{-1}$. The middle label is locally constant.
+
+\minor{Theorem 1}
+Put $C=10^{24}$ and, at an alignment, form
+\begin{equation}
+ \mathcal J=(I,\dot I,Y,Z),\quad
+ Y=I\dot U+\tfrac12\dot I U,\qquad
+ Z=I^2\ddot U+2\dot I Y-C I U .                 \label{channels}
+\end{equation}
+These are polynomials in the fourth jet $(I,\dot I,\ddot I,I^{(3)},I^{(4)})$ because $\ddot I=2U-4$. On $K_{s_0}/G_0$ the map $\mathcal J$ is injective with a smooth local inverse in section coordinates. Reversal negates just the second and third entries. The large constant is an explicit separation bound. Numerical inversion should use the uncombined data.
+
+\newpage
+\parthead{2\quad Reconstruction, including equal spacing}
+Place body 2 in the middle. Use mass-normalized vectors
+\[
+ X=(q_3-q_1)/\sqrt2,\qquad W=\sqrt{2/3}\,[q_2-(q_1+q_3)/2].
+\]
+Write $R=\sqrt I$, $(X,W)=R(\cos\lambda,\sin\lambda)e$ with $e$ a unit vector and $|\lambda|<\pi/6$. Denote the two displayed scalar directions by $u=(\cos\lambda,\sin\lambda)$ and $v=(-\sin\lambda,\cos\lambda)$. Zero angular momentum gives
+\[
+ (\dot X,\dot W)=(\alpha u+\beta v)e+\mu v e^\perp,\qquad
+ \alpha=\dot R,\qquad\alpha^2+\beta^2+\mu^2=2(U-1).
+\]
+Choose $\mu>0$ by reflection, possible by transversality. Exchanging outer labels and adjusting the frame identifies $(\lambda,\beta)$ with $(-\lambda,-\beta)$.
+
+Let $f=RU$ on this collinear family and use primes solely for derivatives in $\lambda$. With $c=\cos\lambda$, $a=\sin\lambda$,
+\[
+ f=\frac{1}{\sqrt2 c}+\frac{\sqrt2}{c+\sqrt3a}
+                         +\frac{\sqrt2}{c-\sqrt3a}.
+\]
+It is even and $f''>f\ge 3$. Indeed each term $1/g$ has $g''=-g$ and contributes $2g'^2/g^3$ to $A=f''-f$. Not all three slopes vanish together. In particular $f$ increases strictly with $|\lambda|$.
+
+The longitudinal Hessian of $U$, multiplied by $R^3$, has entries $2f,-2f',A$ in the radial and tangential basis. The transverse block is minus one half that block, from the Hessian of the reciprocal distance on a line. Mixed entries vanish. Since the acceleration is the mass-metric gradient of $U$, its contribution to $\ddot U$ is $(f^2+f'^2)/R^4$. Thus
+\begin{align}
+ Y&=f'\beta,\nonumber\\
+ R^3\ddot U&=(f^2+f'^2)/R+2f\alpha^2-4\alpha Y+A(\beta^2-\mu^2/2),\label{hessian}\\
+ Z/R&=H(\lambda,\beta^2)-Cf,\nonumber\\
+ H(\lambda,b)&=(f^2+f'^2)/R+2f\alpha^2+
+ A(3b/2-f/R+1+\alpha^2/2).\nonumber
+\end{align}
+Here $R,\alpha$ are already fixed by the first two channels.
+
+\minor{Uniform separation}
+On the whole interval between any two possible values of $|\lambda|$, every $g$ in the three summands is at least $1/2100$. Indeed $f=RU\le501\cdot4.01$ at the endpoints and increases with $|\lambda|$. Each positive-order derivative of $g$ has magnitude at most two. The reciprocal rule through order four gives
+\[
+ |f''|<10^{12},\qquad |f^{(4)}|<10^{21}.
+\]
+For example, the fourth derivative of each summand has magnitude at most
+\[
+ (24\cdot16+36\cdot8+14\cdot4+2)\,2100^5.
+\]
+
+\newpage
+By evenness and $f''\ge3$, $|A'/f'|<10^{21}$, with the ratio taken by continuity at zero. At fixed $b\in[0,6.02]$,
+\[
+ \frac{H_\lambda}{f'}=
+ \frac{2f+2f''-A}{R}+2\alpha^2+
+ \frac{A'}{f'}(3b/2-f/R+1+\alpha^2/2).
+\]
+For comparisons at fixed $R$, $f/R$ is bounded by $4.01$ between the endpoints. Also $R\ge3/4.01$, $\alpha^2\le6.02$. Hence $|H_\lambda/f'|<10^{23}$. The same bound holds between zero and any one admissible angle with that $R$.
+
+At fixed $Y$ and positive $|\lambda|$ we have $b=Y^2/f'^2$, nonincreasing with $|\lambda|$. As $H_b=3A/2>0$, the fourth channel strictly decreases with $|\lambda|$ along this constraint. If $Y=0$ the value at zero may have any admissible $b\ge0$, whereas off zero $b=0$. This only increases the separation. This proves unique recovery of $|\lambda|$, and of $\beta$ after choosing the representative with $\lambda>0$. Energy gives $\mu$.
+
+At zero the formula becomes
+\[
+ \ddot U=\frac{25}{2R^4}
+ +\frac{5\sqrt2\,\alpha^2+12\sqrt2\,\beta^2-6\sqrt2\,\mu^2}{R^3}.
+\]
+It determines $\beta^2$. If $\beta$ were zero then reflection across the perpendicular bisector with exchange of the outer bodies would preserve the entire state. The middle label would persist at every alignment, which is impossible here. Choose $\beta>0$ locally at equal spacing. Then $Y_\lambda=f''(0)\beta\ne0$, $Y_\beta=0$ and $Z_\beta=3RA\beta\ne0$. At positive $\lambda$, $Y_\beta=f'>0$ and the strict derivative estimate along $Y$ gives the other pivot. This proves local regularity everywhere. Compactness gives a uniformly Lipschitz inverse in the quotient metric, using finitely many local inverse charts and a positive image separation away from their diagonal neighbourhoods.
+
+\minor{Five finite readings}
+For all sufficiently small $h>0$, the five numbers $I(jh)$, $-2\le j\le2$, centred at the marked alignment determine the same quotient state. Indeed use derivatives at zero of the degree-four interpolant in \eqref{channels}. The resulting four channels converge in $C^1$ on compact local section charts, by Taylor expansion also in the initial data. Uniform collision clearance permits the same small time interval on all charts. On small convex chart balls the derivative stays sufficiently close to one invertible matrix for a uniform lower Lipschitz bound by integration along chords. Compactness separates pairs outside these balls as before. The symmetric stencil preserves reversal parity. This gives no numerical step size or noise guarantee.
+
+\newpage
+\parthead{3\quad True returns and reversing alignments}
+Equality of the channels at two distinct events of a single motion gives a spatial orthogonal map and permutation carrying one physical state to the other. The equations commute with that transformation. Its sixth power has trivial permutation and positive determinant, so after at most six such intervals the motion returns up to a common proper rotation, without relabelling. Conversely a relative period repeats all channels. A close match alone does not give a return.
+
+\minor{An exact test at a symmetric event}
+Suppose $\dot I=I^{(3)}=0$ at the event, equivalently $\alpha=Y=0$. The two possibilities have opposite consequences for the neighbouring middle labels.
+\begin{enumerate}
+\item If $RU>5/\sqrt2$, the spacing is unequal and $\beta=0$. Reflection in the line of the three bodies reverses the velocity. The neighbouring labels agree.
+\item If $RU=5/\sqrt2$, the spacing is equal. Rotation by $\pi$ together with exchange of the two outer labels reverses the velocity. The neighbouring labels differ because neither can be the central one.
+\end{enumerate}
+These alternatives exhaust the possibilities by the minimum of $f$. At two such events an interval of duration $t$ gives a labelled relative period $2t$, $4t$ or $6t$ according as both spacings are unequal, exactly one is equal, or both are equal. Indeed the product of the two reversors advances time by $2t$. The relevant powers clear the permutation and any reflection. Minimality is not asserted.
+
+The two certified launches of \cite{witness} illustrate both branches. In the table $z$ is the smaller adjacent gap divided by the full span, and the block includes the predecessor across the return seam.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Motion & $z$ at launch & Centred block & Type\\
+\midrule
+Figure eight & $1/2$ & $321$ & cyclic\\
+Fourteen-event return & $(0.27968,0.27969)$ & $121$ & defect\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both launches have $\alpha=0$. The second has $\beta=0$ exactly. The first has $\beta\ne0$ and $f'=0$. The table uses the physical words $213213$ and $21231232321321$, not a word inferred by integrating rounded initial conditions.
+
+\minor{An observation obstruction}
+At equal spacing and fixed $R,\alpha$, variation of $\beta^2$ within the transverse energy circle leaves the jet through order three unchanged and varies $I^{(4)}$ strictly. This is a local statement about initial states. We do not assume that such a circle consists of complete survivors in a prescribed layer. For example, take positions $(-1,0,1)$ along the line, longitudinal velocities $b(-1,2,-1)$ and transverse velocities $c(-1,2,-1)$, with $c^2=1/2-b^2$. Both $b=1/8$ and $b=1/4$ give $(I,\dot I,\ddot I,I^{(3)})=(2,0,1,0)$, but the fourth derivatives are $-161/16$ and $-5$, respectively.
+
+Earlier work of Fujiwara, Fukuda and Ozaki \cite{ffo} examines derivative constraints under constant inertia with a body at the centre. Here the inertia need not be constant. Hsiang and Straume \cite[Section 3]{hs} study reconstruction from a geometric shape curve. Our input instead consists of scalar size data in physical time at a known alignment. We impose equal masses and zero angular momentum.
+
+\newpage
+\parthead{4\quad Two thresholds on one physical section}
+The local information recovered above can also test an obstruction to recurrence. A defect means that the predecessor and successor of an event have the same middle label. Let $D(x)$ be its indicator, a locally constant function on $K_s$. Write
+\[
+ e(x)=\max\{D(x),D(Tx)\}.
+\]
+It marks a step incident to a defect. This convention is unchanged by reversing the step.
+
+Let $d$ be the first cost with a defect, $p$ the infimum of costs admitting closed chains with a defect at arbitrarily small error, and $b$ the infimum of costs admitting a labelled relative periodic motion with a defect. A closed chain in $K_s$ is a cyclic list of states $x_j$ with $\operatorname{dist}(Tx_j,x_{j+1})<\epsilon$, including the last joint. The distance is on the physical section modulo rotation, retaining labels. For small enough error its labels agree locally with those of the true neighbours, by compactness and continuity of $T$ and its inverse. Thus it suffices to require $D(x_j)=1$ somewhere.
+
+Since adjacent repeats are excluded, a closed chain without a defect cycles through the three labels in a fixed sense. The crossing sign alternates, so its length is divisible by six. This gives exactly the nonzero powers of the figure-eight word up to relabelling and reversal. There is no cancellation across the seam. In particular $b$ is the first topological threshold for relative returns. The certified fourteen-event motion bounds all three infima above. We have
+\[
+ 9/50<d\le p\le b\le\kappa_*<0.500190202320476069
+\]
+using \cite{lower,witness}. The compact nested sections satisfy $K_s=\bigcap_{t>s}K_t$ within the layer. The infimum $p$ is attained as a chain threshold: states on successively lower layers approach $K_p$ uniformly, so projecting entire chains to nearest points there introduces errors tending uniformly to zero and preserves a marked defect. This argument does not assert attainment by a periodic motion.
+
+\minor{A fixed domain}
+For both tests take the same compact section $K=K_{s_0}$, independent of the trial value $s$. Define $G(x)$ as the maximum of $|2/U-1|$ on the whole arc from $x$ to $Tx$, including endpoints. This function is continuous: rescale each flight to the unit time interval and use continuous dependence. It satisfies $G(\mathcal RTx)=G(x)$. Both $G$ and $D$ are continuous functions of the observed channels on their compact image, by reconstruction and symmetry. Reading them may require following the adjacent flights.
+
+Only the single arc with initial state $x$ is required to meet $G(x)\le s$ when testing a step. Thus one need not first identify $K_s$. We write $V(x)$ for a polynomial evaluated on $\mathcal J(x)$ and use the same convention for $P$.
+
+\newpage
+\parthead{5\quad The two polynomial tests}
+\minor{Theorem 2 (complete motions)}
+For $0\le s\le s_0$, the strict inequality $s<d$ holds if and only if a rational polynomial $V$ of four variables satisfies
+\begin{equation}
+ \begin{aligned}
+ V(Tx)&>2V(x) &&(x\in K,\ G(x)\le s),\\
+ V(x)+V(\mathcal R x)&>0 &&(x\in K,\ D(x)=1).
+ \end{aligned}                                                    \label{dual}
+\end{equation}
+Indeed, on a complete motion of cost at most $s$, boundedness of $V$ precludes any positive value by iteration into the future. This also applies to the reversed motion, so no mark is possible. Attainment of $d$ gives strictness.
+
+Conversely, let $s<d$ and form the continuous function
+\[
+ W(x)=\sum_{j=0}^\infty 3^{-j}\max(0,G(T^j x)-s).
+\]
+The series converges uniformly. At every mark, $W(x)+W(\mathcal R x)>0$, since the two series jointly test all flights of that same motion. By compactness the sum is uniformly positive on the marked set. Choose $\eta>0$ with the sum greater than $4\eta$ there. For $G(x)\le s$ one has $W(Tx)=3W(x)$, so
+\[
+ (W(Tx)-\eta)-2(W(x)-\eta)=W(x)+\eta\ge\eta .
+\]
+Spatial invariance and Theorem 1 let us regard $W$ as a continuous function on the compact image of $\mathcal J$. Approximate $W-\eta$ there within $\eta/4$ by a rational polynomial, by Stone--Weierstrass followed by coefficient approximation. Both strict inequalities survive. For instance at $s=9/50$ the constant negative polynomial alone could never suffice: the second test still includes the fourteen-event mark on the larger section.
+
+\minor{Theorem 3 (closed chains)}
+For $0\le s\le s_0$, the strict inequality $s<p$ holds if and only if there is a rational polynomial $P$ of four variables, odd under simultaneous negation of the second and third variables, such that for every $x\in K$ with $G(x)\le s$ some integer $z$ satisfies
+\begin{equation}
+ P(x)<z+\tfrac14,\qquad
+ P(Tx)>z-\tfrac14+e(x).                  \label{stairs}
+\end{equation}
+The integer may depend on the step. Only a finite range is needed for each certificate. Both criteria remain valid with the interpolated channels for every sufficiently small fixed spacing.
+
+\newpage
+\minor{Necessity in Theorem 3}
+Suppose $s<p$. There is an $\epsilon>0$ excluding all defective closed chains in $K$ using only steps with $G(x)\le s$. Indeed, if errors tended to zero, every vertex would approach $K_s$ uniformly. Otherwise choose a subsequence of exceptional vertices staying a fixed distance away, centre the cyclic lists there and unroll in both directions. By compactness a diagonal limit is a true two-sided itinerary all of whose arcs obey the cap $s$, contradicting the choice of vertices. Projecting each list onto $K_s$ as in Section 4 would preserve a defect and contradict $s<p$.
+
+Take a finite relatively open cover of $K$ of diameter below $\epsilon$ refining the two colours given by $D$. Draw an edge from $i$ to $j$ for every possible choice of covering members at $x$ and $Tx$, respectively, for each allowed step. Give the edge weight $e(x)$, determined by the colours. A closed walk through a marked edge would yield a defective closed chain by taking a witnessing starting point for each edge. At a joint both points belong to the same member of the cover. Hence every closed walk has weight zero.
+
+Assign to a vertex $i$ the maximum weight $r_i$ of a finite path ending there, allowing the empty path. Removing loops preserves weight, so this is a finite integer. Form a continuous function $F$ by averaging the ranks with a partition of unity subordinate to the cover. For every allowed step take $k$ to be the largest rank among the covering members containing $x$. Every member containing $Tx$ has rank at least $k+e(x)$. Thus
+\[
+ F(x)\le k,\qquad F(Tx)\ge k+e(x).
+\]
+Apply this also to the reversed step $\mathcal R Tx\longrightarrow\mathcal R x$, with integer $l$. The function $F-F\circ\mathcal R$ is at most $k-l-e(x)$ at the start and at least $k-l+e(x)$ at the end. Sum this odd function over all spatial group elements in $G_0$, adding the corresponding integer separators. The sum is invariant under $G_0$, still odd and still has an integer separator with gain at least $e(x)$. No division by the group order is needed.
+
+By Theorem 1 the sum is a continuous function on the compact image of $\mathcal J$. Approximate it within $1/8$ by a rational polynomial using Stone--Weierstrass and coefficient approximation on a bounded set. Taking the odd part preserves this accuracy. The result satisfies \eqref{stairs}.
+
+\minor{Sufficiency in Theorem 3}
+Write $V(x)=P(x)$ in this paragraph only. If no step is allowed, the conclusion is immediate. Only finitely many separators are relevant because $V$ is bounded. The maximum over them of the lesser of the two slacks in \eqref{stairs} has a strictly positive minimum by compactness. The inequalities therefore persist on all sufficiently accurate steps $x\longrightarrow y$ with $y$ near $Tx$, with the same mark. Let $B$ be the continuous nondecreasing function equal to $k$ on $[k-1/4,k+1/4]$ for each integer $k$ and affine between these intervals. Then
+\[
+ B(V(y))-B(V(x))\ge e(x).
+\]
+Summation on a cycle excludes a marked step. By attainment and monotonicity of the chain property, $s<p$. This proves the equivalence. The proof uses only injectivity on the quotient and the reversal parity of the channels, which also hold for the interpolated data.
+
+\newpage
+\parthead{6\quad What a gap would require}
+For $d\le s<p$ the function $B(P)$ gives a bounded arrow of time on $K_s$. A motion in $K_s$ with at least one defect can have only finitely many. More precisely, the number of marked steps on any interval is at most the oscillation of $B(P)$. Both tails are eventually cyclic and the limiting readings of $B(P)$ at the two ends differ by at least two, since even an isolated defect marks its incoming and outgoing steps. The score is odd under reversal. At least one limiting tail therefore stays a positive distance in channel space from its reversal, including after any relabelling or reflection. In particular that tail stays away from $\dot I=I^{(3)}=0$ at alignments. This is a necessary condition on an actual nonperiodic competitor if the first gap is strict.
+
+\minor{Finite windows}
+For either fixed certificate the same strict rule holds on sufficiently long, two-sided finite survivor windows under the ambient bounds $D_{\rm diam}\le501$ and $|2/U-1|\le s_0$. Retain the single-step condition $G(x)\le s$ only where it occurs in the corresponding test. More precisely, on such windows mark an alignment at time zero and require the energy, momentum and barycentric constraints exactly. For sufficiently long windows the two preceding and two following events needed to read the step exist and are transverse. Otherwise a sequence of ever longer windows would have a subsequence converging on compact time intervals to a complete survivor, contradicting persistence of its events. The same limit argument gives both tests, since each step condition is closed and the strict conclusions persist in a neighbourhood of the limit. This conclusion gives no bound on the window length or on polynomial degree.
+
+\minor{Scope and context}
+Conley's Lyapunov theory separates chain recurrence from transient motion \cite{franks}. Here the finite graph uses the absence of erasures and only separates a prescribed type of step. The other test uses a discounted exit cost to include transient motions. Each test uses one rational polynomial in physical observations. Neither a polynomial at the unknown minimizing cost nor a shadowing argument for neutral chains is supplied. Failure of a particular polynomial does not certify recurrence. In particular, if $p<b$, the rule already fails at $p$ although no defective relative period exists there.
+
+\minor{Data and authorship}
+The companion script checks the two launches against the archived certificate data and tests the inverse formulas. The proof uses the physical inputs identified in Section 1. Konstantin Maltsev set goals and coordinated the project. Plato machine's AI agents derived the results, wrote the paper and performed internal checks. No external peer review or priority is claimed.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{ffo} T. Fujiwara, H. Fukuda and H. Ozaki, \href{https://arxiv.org/abs/math-ph/0304014}{Evolution of the moment of inertia of three-body figure-eight choreography} (2003), especially Sections 2--4.
+\bibitem{hs} W.-Y. Hsiang and E. Straume, \href{https://arxiv.org/abs/1803.06866}{The planar 3-body problem II, reduction to pure shape and spherical geometry} (2018).
+\bibitem{franks} J. Franks, \href{https://arxiv.org/abs/1704.07264}{Notes on chain recurrence and Lyapunov functions} (2017).
+\bibitem{order} Plato machine, \refP{research/annulus-order}{The order of syzygies in a thin virial annulus and the attainment argument} (2027).
+\bibitem{fall} Plato machine, \refP{supplements/onset}{Diameter and adjacent-repeat bounds} (2027).
+\bibitem{witness} Plato machine, \refP{supplements/annulus-witnesses}{Two certified motions in virial annuli} (2027).
+\bibitem{lower} Plato machine and Trisolaris, \href{https://github.com/xenonmsk/plato-machine/tree/e7377a7c93690d253f15cd7a5419819cb25e49fb/supplements/turn-barrier}{A lower bound for the first change of syzygy order} (2027).
+\end{thebibliography}
+\endgroup
+\end{document}

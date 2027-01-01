@@ -1,0 +1,5 @@
+descent time at most 560492/390625
+312 quarter-phase cells
+168 apex cells, 183 descending radial steps, 240 terminal gap intervals
+empty 5182 remaining 35138 minimum positive lower margin 4466279/100000000
+PASS
