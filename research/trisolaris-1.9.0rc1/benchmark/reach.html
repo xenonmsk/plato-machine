@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Euler velocity coverage | Trisolaris</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1080px,94%);background:#f4f6f5;color:#112f3d;font:16px/1.5 system-ui,sans-serif}
+main{padding:40px 0 18px}h1,h2{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,5vw,51px);line-height:1.2;margin:.25em 0}h2{font-size:27px;margin:0}
+header{max-width:830px}small{letter-spacing:2px;font-size:12px;font-weight:bold;color:#44616e}
+nav{margin:1.5em 0 1em;display:flex;gap:.75em;align-items:center;flex-wrap:wrap}button,select{background:white;border:1px solid #b7cbd4;border-radius:5px;cursor:pointer;color:#112f3d;font:inherit;padding:.45em .8em}
+button[aria-pressed=true]{color:white;background:#17475b;border-color:#17475b}select{margin-left:auto}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:1em}article{padding:1.3em;background:#fff;border-top:3px solid #112f3d}
+article b{font-weight:600;color:#44616e;font-size:14px}
+svg{width:100%;height:auto;display:block;margin-top:14px}svg text{font-family:system-ui,sans-serif;font-size:14px;fill:#456371}
+.note,footer{color:#44616e;font-size:14px}p{max-width:880px}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin:0 0 1em}
+table{border-collapse:collapse;width:100%;margin:15px 0}td,th{text-align:right;border-bottom:1px solid #cdd9df;padding:.55em .4em;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}
+section{border-top:1px solid #cdd9df;padding:1.3em 0;margin-top:1.5em}
+footer{padding:18px 0}output{display:block;min-height:54px;font-size:14px;color:#44616e}
+@media(max-width:760px){.plots{grid-template-columns:1fr 1fr;gap:5px}select{margin-left:0}article{padding:6px}article h2{font-size:19px}article b{font-size:11px}main{padding-top:18px}}
+</style>
+<main>
+<header>
+<small>TRISOLARIS &nbsp; / &nbsp; SEARCH COVERAGE</small>
+<h1>Which orbits could the search reach?</h1>
+<p>Each guess fixes the velocity of the outer bodies. The third body balances their momentum. The quarter disk contains positive components with negative energy. Both methods see the same ordered grid but can finish different amounts of work.</p>
+</header>
+<nav>
+<button type="button" id="full" aria-pressed="true">Equal time</button>
+<button type="button" id="common" aria-pressed="false">Same finished tiles</button>
+<select id="layers" aria-label="Visible points">
+<option value="all">All scanned sites</option>
+<option value="proposed">Proposed starts</option>
+<option value="unresolved">Failed scans</option>
+<option value="roots">Confirmed returns</option>
+</select>
+</nav>
+<div class="legend"><span style="color:#577884">● Scanned</span><span style="color:#b74918">× Scan failed</span><span style="color:#215eaf">◆ Proposed</span><span style="color:#007057">◎ Confirmed return</span></div>
+<div class="plots">
+<article><h2>Sofia-style reconstruction</h2><b id="a0"></b><svg viewBox="0 0 460 460" id="g0" role="img" aria-label="Sofia-style grid in vx and vy"></svg><output id="s0"></output></article>
+<article><h2>Trisolaris</h2><b id="a1"></b><svg viewBox="0 0 460 460" id="g1" role="img" aria-label="Trisolaris grid in vx and vy"></svg><output id="s1"></output></article>
+</div>
+<p class="note">Select a point to inspect it. Blank areas have no recorded sample. A green ring marks the corrected velocity with its radius drawn for visibility. The counts below include every site, regardless of the visible layer.</p>
+<section>
+<h2>Coverage of the reference catalogue</h2>
+<p id="cut"></p>
+<div class="scroll"><table><thead><tr><th>Printed reference rows</th><th>Sofia-style</th><th>Trisolaris</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>Each row is counted once in the first applicable category. The search refuses corrections moving farther than 0.06 in the velocity plane. A reference inside that radius can still be inaccessible because the iteration can fail, approach another orbit or follow another maximum.</p>
+<p class="note">Reference alignment was performed after the timed run. The classification uses distances to printed numbers with outward slack. It cannot establish absence of solutions, completeness, basin boundaries or the cause of an individual miss. Confirmation here is numerical. The comparison uses the same time budget or only the tiles completed by both methods, as selected above.</p>
+</section>
+<footer>Plato machine (by Konstantin Maltsev) · AI assistance · Astra 6.2 / Astra 6.3 / Sol 6.2</footer>
+</main>
+<script>
+const d=/*EXPOSURE*/null;
+const $=id=>document.getElementById(id), S=410, L=43, B=414, R=S*Math.sqrt(5/6);
+let cut='full';
+const rows=[['recovered','Recovered and matched numerically'],['near_completed_trial','Near a completed proposal, unmatched'],['near_pending_trial_only','Near a proposal still pending at cutoff'],['near_scanned_site_only','Near a successful scan, no nearby proposal'],['near_failed_site_only','Near failed scans only'],['outside_logged_sites','Beyond all recorded scan sites']];
+const plot=(a,i)=>{
+ const x=v=>L+S*v,y=v=>B-S*v,layer=$('layers').value;
+ let html='<path d="M43 414H'+(L+R)+'A'+R+' '+R+' 0 0 0 43 '+(B-R)+'Z" fill="#f1f5f6" stroke="#9db6c2"/>';
+ for(let k=0;k<=9;k++){
+   let t=k/10,len=Math.sqrt(5/6-t*t);
+   html+='<path d="M'+x(t)+' '+B+'V'+y(len)+'M'+L+' '+y(t)+'H'+x(len)+'" stroke="#dce6e8"/>';
+   if(k%2==0)html+='<text x="'+x(t)+'" y="437" text-anchor="middle">'+t+'</text><text x="31" y="'+(y(t)+5)+'" text-anchor="end">'+t+'</text>';
+ }
+ html+='<text x="419" y="437">vₓ</text><text x="28" y="28">vᵧ</text>';
+ const descriptions=[];
+ function add(u,v,mark,detail){
+   let j=descriptions.length;
+   descriptions.push('('+u.toFixed(6)+', '+v.toFixed(6)+') · '+detail);
+   html+='<g transform="translate('+x(u)+' '+y(v)+')" data-key="'+j+'" style="cursor:pointer">'+mark+'<title>'+descriptions[j]+'</title></g>';
+ }
+ for(const [u,v,ok,n,nDone,passed] of a.sites){
+   if(layer=='roots'||(layer=='proposed'&&!n)||(layer=='unresolved'&&ok))continue;
+   let mark=!ok?'<path stroke="#b74918" stroke-width="2" d="M-3 -3L3 3M3 -3L-3 3"/>':n?'<path d="M0 -4L4 0L0 4L-4 0Z" fill="#215eaf"/>':'<circle r="2.3" fill="#6c8891"/>';
+   add(u,v,mark,ok?n+' proposed · '+nDone+' logged · '+passed+' passing attempts':'scan failed');
+ }
+ if(layer==='all'||layer==='roots')for(const [u,v,t,ids] of a.roots){
+   add(u,v,'<circle r="7" fill="none" stroke="#007057" stroke-width="2.5"/><circle r="2.8" fill="#007057"/>','T⋆ '+t.toFixed(8)+' · reference '+(ids.join(', ')||'unmatched'));
+ }
+ $('g'+i).innerHTML=html;
+ $('a'+i).textContent=a.sites.length+' sites · '+a.sites.reduce((v,q)=>v+q[4],0)+' completed trials · '+a.roots.length+' confirmed';
+ $('s'+i).textContent='Select a point for its coordinates.';
+ $('g'+i).onclick=e=>{let el=e.target.closest('g[data-key]');if(el)$('s'+i).textContent=descriptions[Number(el.dataset.key)];};
+};
+function render(){
+ let view=d.views[cut],a=view.sofia,b=view.trisolaris;
+ $('cut').textContent=d.info.rows.toLocaleString('en-US')+' printed Euler rows, compared after '+(cut==='full'?d.info.seconds+' seconds per method.':d.info.common_tiles+' complete grid tiles per method.');
+ for(let id of ['full','common'])$(id).setAttribute('aria-pressed',String(cut===id));
+ plot(a,0);plot(b,1);$('results').replaceChildren();
+ for(const [k,label] of rows){
+  let tr=$('results').insertRow();
+  for(let labelOrNumber of [label,a.counts[k]||0,b.counts[k]||0])tr.insertCell().textContent=labelOrNumber;
+ }
+}
+$('full').onclick=()=>{cut='full';render();};
+$('common').onclick=()=>{cut='common';render();};
+$('layers').onchange=render;
+render();
+</script></html>

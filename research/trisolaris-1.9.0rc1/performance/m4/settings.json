@@ -1,0 +1,60 @@
+{
+  "executables": {
+    "original": "f76ec05ac4549151daa45ac58ea43ac011b5d99c4a141cf3d8277ad531a972bb",
+    "diagonals": "3c0dea614ae5f12a613771b66e206b20863fd9fb8428acce6e62d28b8a95de4b",
+    "rust": "6b1774f90160e95b15b28edd1c73c951c56af67e47432414996eba84e038c390"
+  },
+  "machine": "arm64",
+  "platform": "macOS-15.8.3-arm64-arm-64bit",
+  "python": "3.12.16",
+  "orders": [
+    [
+      "original",
+      "diagonals",
+      "rust"
+    ],
+    [
+      "original",
+      "rust",
+      "diagonals"
+    ],
+    [
+      "diagonals",
+      "original",
+      "rust"
+    ],
+    [
+      "diagonals",
+      "rust",
+      "original"
+    ],
+    [
+      "rust",
+      "original",
+      "diagonals"
+    ],
+    [
+      "rust",
+      "diagonals",
+      "original"
+    ]
+  ],
+  "cases": [
+    [
+      "S0068_7_3_1",
+      0
+    ],
+    [
+      "S0028_41_30_-1",
+      39
+    ],
+    [
+      "S0003_28_15_1",
+      11
+    ],
+    [
+      "S1367_34_13_1",
+      67
+    ]
+  ]
+}

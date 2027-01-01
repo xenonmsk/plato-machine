@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trisolaris · Three search strategies</title>
+<style>
+:root{color-scheme:light;--ink:#152d38;--muted:#46606b;--line:#cad8d9;--paper:#f5f8f6;--a:#375ca4;--b:#00796c;--c:#a74a17}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1090px;margin:0 auto;padding:38px 30px 48px}header{border-top:4px solid var(--ink);padding:18px 0 14px}
+small,.kicker{letter-spacing:.11em;text-transform:uppercase;font-weight:650;font-size:12px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;margin:.18em 0}h1{font-size:clamp(36px,5vw,52px);line-height:1.13}
+h2{font-size:27px}p{color:var(--muted);margin:7px 0;max-width:85ch}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}a{color:#174c77;text-underline-offset:3px}
+section{border-top:1px solid var(--line);margin-top:25px;padding-top:12px}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.card{background:white;border-top:4px solid;padding:14px 17px;box-shadow:0 1px 3px #10253b09}
+.card strong{display:block;font:48px/1.2 Georgia,serif;font-variant-numeric:lining-nums}
+.card span{font-size:14px;color:var(--muted)}.card b{display:block;font-weight:650}
+#timeline{display:block;width:100%;background:#fff;border:1px solid var(--line)}
+#timeline text{font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;fill:var(--muted)}
+.slider{display:flex;gap:12px;align-items:center;margin:12px 0;font-size:14px;flex-wrap:wrap}
+input{min-width:110px;flex:1;accent-color:var(--ink)}output{font-weight:650;min-width:68px}
+button,select{font:inherit;color:var(--ink);background:white;border:1px solid #92aaad;border-radius:4px;padding:5px 9px;cursor:pointer}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+td,th{text-align:right;padding:10px;border-bottom:1px solid var(--line)}th{font-size:13px;font-weight:600}td:first-child,th:first-child{text-align:left}
+td:first-child{font-weight:590}tbody tr:hover{background:#eaf1f0}footer{color:var(--muted);margin-top:30px;font-size:13px}
+#selection{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:640px){main{padding:20px 13px}#summary{gap:6px}.card{padding:9px}.card strong{font-size:38px}.card b,.card span{font-size:12px}.card b{min-height:37px}p{font-size:14px}}
+</style>
+<main>
+<header><div class="kicker">Trisolaris &nbsp; / &nbsp; Protocol 03 &nbsp; / &nbsp; Euler velocities</div>
+<h1>Three ways to find a return</h1>
+<p>One velocity strip, two workers and 900 seconds per strategy. The hybrid records speed minima and inertia maxima on the same trajectory. Sofia-style uses a local reconstruction of the published algorithm.</p>
+<nav><a href="solutions.csv">Numerical solutions · CSV</a><a href="budgets.csv">Resource cuts · CSV</a><a href="https://arxiv.org/pdf/2503.00432#page=7">Reference method</a></nav></header>
+<div id="summary"></div>
+<svg id="timeline" role="img" aria-label="Cumulative number of distinct numerical solutions per strategy" viewBox="0 0 920 285"></svg>
+<div class="slider"><label for="cut">Time per method</label><input type="range" min="0" max="900" step="1" value="900" id="cut"><output id="elapsed" for="cut"></output><button id="end">Full run</button></div>
+<p id="seen" aria-live="polite"></p>
+<section><div id="selection"><h2>Work and yield</h2><select id="scope" aria-label="Resource limit">
+<option value="time">900 elapsed seconds</option><option value="cpu">Equal CPU allowance</option><option value="tiles">Common completed tiles</option>
+</select></div>
+<p id="meaning"></p>
+<div class="table"><table><thead><tr><th>Search</th><th>Sites</th><th>Scan failures</th><th>Finished proposals</th><th>Passes</th><th>Distinct</th><th>Pending</th></tr></thead><tbody id="work"></tbody></table></div>
+<p id="fallback"></p></section>
+<section><h2>Distinct solutions at the selected time</h2>
+<p>Times below are seconds to the first completed record in each search. Group numbers are local to this trial. The reference row and Cartesian checks were determined after the clocks stopped.</p>
+<div class="table"><table><thead><tr><th>Group</th><th>Sofia-style</th><th>Trisolaris</th><th>Hybrid</th><th>Hybrid route</th><th>T⋆</th><th>Sofia row</th><th>Audit</th></tr></thead><tbody id="groups"></tbody></table></div>
+<p id="empty">No numerical results yet.</p></section>
+<section><h2>Interpretation</h2>
+<p>Open strip 150/256 &lt; vx &lt; 156/256 and 54/256 &lt; vy &lt; 171/256. Both the starting site and the final root must lie inside. Both velocity components and time can change during correction. All methods require T⋆ &lt; 120, quarter-period speed norm below 10⁻³² and labelled full-return norm below 10⁻¹⁸.</p>
+<p>Each process runs alone during its slots. CPU samples sum the threads. The same trial underlies all cuts. These data do not establish a general speed ratio, minimum period, interval existence or priority.</p>
+</section>
+<footer>Plato machine (by Konstantin Maltsev) · AI assistance by Astra 6.2 / Astra 6.3 / Sol 6.2</footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const get=id=>document.getElementById(id);
+const {solutions:results,arms,control:control}=data;
+const names=["Sofia-style","Trisolaris","Hybrid"];
+const colors=["#375ca4","#00796c","#a74a17"];
+const rows=arms.map(a=>results.filter(r=>r.arm===a));
+const row=(body,values)=>{const tr=body.insertRow();for(const value of values)tr.insertCell().textContent=value};
+const cap=Math.max(2,...rows.map(r=>r.length));
+const x=s=>56+s*840/900,y=n=>241-214*n/cap;
+function update(){
+ const limit=Number(get("cut").value);
+ const visible=results.filter(r=>r.elapsed_s<=limit);
+ get("elapsed").textContent=limit+" s";
+ get("summary").innerHTML=rows.map((log,i)=>{
+ const active=log.filter(r=>r.elapsed_s<=limit);
+ const verified=active.filter(r=>r.audit===true).length;
+ return '<div class="card" style="border-color:'+colors[i]+'"><b style="color:'+colors[i]+'">'+names[i]+'</b><strong>'+active.length+'</strong><span>'+verified+' passed audit</span></div>';
+ }).join("");
+ let svg="";
+ for(let n=0;n<=cap;n+=Math.ceil(cap/6)){
+   svg+='<path d="M56 '+y(n)+'H896" stroke="#dae4e5"/><text x="40" text-anchor="end" y="'+(y(n)+5)+'">'+n+'</text>';
+ }
+ for(let t=0;t<=900;t+=150)svg+='<text x="'+x(t)+'" y="268" text-anchor="middle">'+t+'s</text>';
+ rows.forEach((log,i)=>{
+  let n=0,path='M56 '+y(0),markers='';
+  for(const r of log){
+   path+='H'+x(r.elapsed_s)+'V'+y(++n);
+   markers+='<circle cx="'+x(r.elapsed_s)+'" cy="'+y(n)+'" r="4.4" stroke="white" fill="'+colors[i]+'"><title>'+names[i]+' · '+r.elapsed_s.toFixed(3)+' s</title></circle>';
+  }
+  svg+='<path d="'+path+'H896" fill="none" stroke-width="'+(4-i*0.6)+'" stroke="'+colors[i]+'" stroke-dasharray="'+["none","9 3","2 4"][i]+'"/>'+markers;
+ });
+ svg+='<rect x="'+x(limit)+'" y="10" width="'+(896-x(limit))+'" height="234" fill="#fff" opacity=".75"/><path d="M'+x(limit)+' 10V244" stroke="#1b3241" stroke-width="1.5"/>';
+ get("timeline").innerHTML=svg;
+ const ids=[...new Set(visible.map(r=>r.group))].sort((a,b)=>a-b);
+ const groups=get("groups");groups.replaceChildren();
+ let all=0,extra=0;
+ for(const k of ids){
+   const list=visible.filter(r=>r.group===k);
+   if(list.length===3)all++;
+   const times=arms.map(a=>list.find(r=>r.arm===a));
+   const h=times[2];
+   if(h&&list.length===1)extra++;
+   const ref=[...new Set(list.map(r=>r.sofia_row).filter(Boolean))];
+   row(groups,[k,...times.map(v=>v?v.elapsed_s.toFixed(2):"—"),h?(h.fallback?"fallback":h.route):"—",Number(list[0].T_star).toFixed(6),ref.join(", ")||"—",list.some(r=>r.audit===false)?"failed":list.every(r=>r.audit)?"passed":"unverified"]);
+ }
+ get("empty").hidden=ids.length>0;
+ get("seen").textContent="Distinct across methods "+ids.length+" · Shared by all three "+all+" · Exclusive to the hybrid "+extra+".";
+}
+function budget(){
+ let mode=get("scope").value;
+ let cut=control.by_elapsed_s.at(-1);
+ let note="All complete logged records through 900 seconds per arm.";
+ if(mode==="cpu"){
+  cut=control.by_cpu_s.find(v=>v.cut_s===control.cpu_through_common_stop_s);
+  note="The smallest stopped-process budget was "+cut.cut_s.toFixed(2)+" CPU seconds. Counts use CPU timestamps of completed records.";
+ }
+ if(mode==="tiles"){
+  cut=control.matched_tiles;
+  note="First "+control.common_completed_tiles+" fully completed tiles. Elapsed times differ across methods.";
+ }
+ get("meaning").textContent=note;
+ const body=get("work");body.replaceChildren();
+ arms.forEach((a,i)=>{const q=cut[a];row(body,[names[i],q.sites,q.grid_failures,q.attempts,q.passes,q.distinct,q.pending])});
+ const m=control.corrections.hybrid;
+ const hit=rows[2].filter(r=>r.fallback).length;
+ get("fallback").textContent="Over the full run the hybrid triggered "+m.triggered_fallbacks+" fallback corrections. These produced "+hit+" first occurrences within that search. A paired proposal can require two solver calls.";
+}
+get("cut").oninput=update;
+get("end").onclick=()=>{get("cut").value=900;update()};
+get("scope").onchange=budget;
+update();budget();
+</script>
+</html>

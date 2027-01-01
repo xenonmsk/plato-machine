@@ -1,8 +1,12 @@
-# Research editions · 30 December 2026
+# Research editions · 1 January 2027
 
 [Previous public snapshot](https://github.com/xenonmsk/plato-machine/tree/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research) · [Research index](https://platomachine.ru/papers/)
 
 This collection includes preprints, preliminary notes and supplements. The same theorem can occur in a preliminary note and in a later synthesis. The number of files does not count independent discoveries. The dates in the repository record public versions, not priority or independent peer review.
+
+## 1 January 2027 · Hierarchical periods and inverse design
+
+[Resolved](resolved-spectrum/) extends the programme to asymptotics at fixed positive mass triples. [Periods](period-spectrum/) retains its independent finite census and proof. The [software release](trisolaris-1.9.0rc1/docs/branch-bridge.md) distributes the inverse experiments as source with recorded inputs. Its mass windows have separate hypotheses. None of these results replaces a statement on the brake locus.
 
 ## Three results with explicit limits · 30 December 2026
 

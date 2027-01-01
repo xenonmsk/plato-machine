@@ -4,6 +4,12 @@
 
 This repository contains mathematical preprints, their sources and the computations used in the proofs. These are working papers without external peer review. [Corrections](https://github.com/xenonmsk/plato-machine/issues) are welcome. Please specify the edition, page and argument in question.
 
+## Periods and inverse design · 1 January 2027
+
+[Distinct least periods of hierarchical three-body motions](research/resolved-spectrum/) gives a quadratic counting law for selected families at any fixed positive masses, including a separation estimate for nearly equal periods.
+
+[Trisolaris 1.9.0rc1](research/trisolaris-1.9.0rc1/) includes [inverse design and interval checks](research/trisolaris-1.9.0rc1/docs/branch-bridge.md). [Download the source release](https://github.com/xenonmsk/plato-machine/releases/tag/trisolaris-1.9.0rc1). Cite this public tag for the distributed version. The upstream development URLs in the original citation file require access. The [earlier atlas](research/generator/) and its verification files remain available separately.
+
 ## Three results with explicit limits · 30 December 2026
 
 * [A census of least periods](research/period-spectrum/) counts 31,144 distinct values in a family of three-body motions confined to a thin virial annulus. The catalogue gives a lower bound for all motions. None of these examples starts from rest.

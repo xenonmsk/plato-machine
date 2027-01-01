@@ -1,0 +1,12 @@
+{
+  "arm": "ordinary",
+  "budget": 92,
+  "selected": 2,
+  "status": "included",
+  "setup": 0.0007459999999999967,
+  "search": 3.323959,
+  "refine_and_check": 27.220363000000003,
+  "cpu": 30.545068,
+  "eligible": true,
+  "wall": 30.596432958998776
+}

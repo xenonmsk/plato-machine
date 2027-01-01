@@ -1,0 +1,14 @@
+{
+  "q": 10,
+  "arm": "axis",
+  "selected": 3,
+  "budget": 105,
+  "setup": 0.372626,
+  "search": 5.106694000000001,
+  "refinement": 12.695388000000001,
+  "inclusion": 10.106102999999997,
+  "cpu": 28.280969,
+  "eligible": true,
+  "status": "included",
+  "wall": 28.330327416995715
+}

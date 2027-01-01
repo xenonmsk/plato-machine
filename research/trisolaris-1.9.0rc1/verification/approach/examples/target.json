@@ -1,0 +1,158 @@
+{
+  "format": "trisolaris.full-period-minima.v1",
+  "credit": "Plato machine (by Konstantin Maltsev). AI assistance by Astra 6.2 / Astra 6.3 / Sol 6.2.",
+  "receipt_sha256": "673151d456393c5a8bfacf2bc855367718d6edf1dd5497d46aced3cdfba8ffb7",
+  "launch_sha256": "d21385bed17d1aaf23ac44c2c67e33a553aabf14af42b6f2e1911e0078df87dd",
+  "worker_sha256": "2913693c90143033ed863d7016747eaef23cadfad82ddd10648452d32d3ad218",
+  "flow_sha256": "ac4a8974a8463c821a1faab13de0178d2c07eccaaf1d314473855a95c9692772",
+  "approach_log": "approach_cover 301 4096 ebcd3850ec0303d56e19af3b3c7aecc45aebe726deea4fb8be8a194b -e0 20000001 -4a ebcd3850ec0303d56e19af3b3c7aecc45aebe726deea4fb8be8a194b -e0 0 0 7ea34c41d190ac38a0f -49 212d1bd -43\napproach_block 0 128 8264c7c7b97af8692bd14e15160d33fc568f395ea1f1b1ca5f0302e1 -ef 0 0 8a5abb0876467229b37453a3477f1662b05bdf03cefc58d34004a58b -e7 0 0 bc7ff73f9e730b4b -48 0 0\napproach_block 1 128 a156f3e40dbf2a071aee133ab26f03b6ea86d3eccded9c8e24730599 -ef 0 0 60b61df64d81399dbf262ca2b0698f0c61c4240b6f5344cbad46cb8b -e8 0 0 ad2d8d1 -24 0 0\napproach_block 2 45 a7692ddbd2e4f65ca13c4df9a60c5cd844d117f39fffe25fe9122777 -e6 0 0 37431dbf5b38e391eb88bf271f8e406f97b3147642fd3c4af0439621 -e3 0 0 f0daea2f22319f1 -41 0 0\napproach_node 0 0 0 0 0 a470359e7d94617269 -48 548d8a1 -46 0 0 0 0\napproach_node 1 75362a3c01bda9f97 -44 0 0 bc7ff73fb474253d -48 b008cf9 -47 -2913557686478bb -3c 2e8cef83 -3f\napproach_node 2 3e240bf378c733549 -43 0 0 1e1b5d45e9a00247 -42 559ce65 -42 6541d9441327f9f5 -3f 2b239759 -40\napproach_node 3 ebcd3850ec0303d56e19af3b3c7aecc45aebe726deea4fb8be8a194b -e0 20000001 -4a 52b6641e0032d1f -3b 74843a3 -3b 0 0 768f3c9 -3a\napproach_terminal e202cf6ef5560228ed2b201295b5bb1079d7e32b43acb321aced36bb -e1 0 0 3be9f389313ef040956da689838fc04bc41ddf2860e939787e6deee5 -df 0 0 14ad990762eba5f -39 0 0\napproach_witness 0 3a98e3a821576ef6d -43 0 0 99329ddb0cca77645f7e983931b1284097cdff303f4f3e3da0da408b -e7 946c66b -46 93fc555772fde93032f715381cdce31132d7fab1ca6344f877baa7af -e7 323b75c9 -49 11796cf90f93ff1ac23ffe391ef88b01d5bce5ca0e20159b7f508dc9 -ec 485d775 -48\napproach_witness 1 3ae501548ad1f3279 -43 0 0 68bda05bb6a1fd6c62dea9e96821da434b3dd8aad0295e0d63a9f521 -e8 16120cad -49 ab49953058a78d408dee25696bad5ecf2b1194229de8899a35ce71db -e7 2b56c6eb -49 5f23d9506da49a522917adb923cb338e6c632b65d1ef7f48e6acf2c5 -e8 2a8e36df -49\napproach_witness 2 3aca69bdb4b8f4055 -43 0 0 257d271632d851be7900ca29f44c14129bc47e58ee81f2365a8fc80d -e6 3a2aa81 -46 ad0b0427794d6ae84d16bdf8397f35ff8e30b0904e4976f24e1d184d -e7 3285b891 -49 bfafa70499d752cc855f500a51f27c5c23d54089dd257f843ad038d3 -ea 37e3cb55 -4a\n",
+  "summary": {
+    "chart": "labelled 13,23 relative Cartesian vectors, G=1, centre of mass at rest",
+    "energy": -1,
+    "angular_momentum": 0,
+    "initial_binding": [
+      "3.957433823158071929",
+      "3.957433823158418322"
+    ],
+    "mass_center": [
+      "1.0",
+      "1.1",
+      "0.9"
+    ],
+    "mass_radius_bits": 70,
+    "period": [
+      "14.502983222291760359",
+      "14.502983222294559535"
+    ],
+    "forward_steps": 301,
+    "refinements": 4096,
+    "minimum": {
+      "shortest": [
+        "0.015602599875123983",
+        "0.016155255659960814"
+      ],
+      "second": [
+        "0.152024127336534492",
+        "0.158209111032941713"
+      ],
+      "inertia": [
+        "0.041384712771817883",
+        "0.042242228787723406"
+      ]
+    },
+    "witness_time": {
+      "shortest": [
+        "3.604023072612079487",
+        "3.604023072612552675"
+      ],
+      "second": [
+        "3.622310221994964755",
+        "3.622310221995440345"
+      ],
+      "inertia": [
+        "3.615921353741741172",
+        "3.615921353742215923"
+      ]
+    },
+    "geometric_factors": [
+      "0.629999999999999999",
+      "2.096666666666666667"
+    ],
+    "path": "forward to terminal rest, reverse with t -> P-t and D -> -D",
+    "forward_blocks": [
+      {
+        "first_step": 0,
+        "steps": 128,
+        "start": [
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "node_I": [
+          "10.059824018594723499",
+          "10.059824018598836827"
+        ],
+        "node_D": [
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "I": [
+          "0.045046228839551153",
+          "5410.280245820376110718"
+        ],
+        "second": [
+          "0.257149217529015127",
+          "92.670094539377183792"
+        ],
+        "shortest_lower": "0.015602599875123983"
+      },
+      {
+        "first_step": 128,
+        "steps": 128,
+        "start": [
+          "3.604549998765500357",
+          "3.604549998765973614"
+        ],
+        "node_I": [
+          "0.045046228839551153",
+          "0.045046228842007681"
+        ],
+        "node_D": [
+          "-0.319190506141922356",
+          "-0.319190505805015669"
+        ],
+        "I": [
+          "0.041384712771817883",
+          "17.946587055595413109"
+        ],
+        "second": [
+          "0.152024127336534492",
+          "5.337288274020124466"
+        ],
+        "shortest_lower": "0.017355585860798698"
+      },
+      {
+        "first_step": 256,
+        "steps": 45,
+        "start": [
+          "3.821971231336557289",
+          "3.821971231337059093"
+        ],
+        "node_I": [
+          "0.460461464339055438",
+          "0.460461464377244092"
+        ],
+        "node_D": [
+          "1.573703341495710782",
+          "1.573703341651881257"
+        ],
+        "I": [
+          "0.460461464339055438",
+          "169.507377413317839554"
+        ],
+        "second": [
+          "0.650073799765336809",
+          "16.403028050560927887"
+        ],
+        "shortest_lower": "0.400032706139557042"
+      }
+    ],
+    "terminal": {
+      "time": [
+        "7.251491611145880179",
+        "7.251491611147279768"
+      ],
+      "correction": [
+        "-0.000000000000223754",
+        "0.000000000000223754"
+      ],
+      "node_I": [
+        "10.120181874270237204",
+        "10.120181880910585358"
+      ],
+      "node_D": [
+        "-0.000000000858031872",
+        "0.000000000858031872"
+      ]
+    }
+  }
+}

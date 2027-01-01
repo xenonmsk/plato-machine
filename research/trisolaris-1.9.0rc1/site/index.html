@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore planar three-body brake orbits, compare shooting candidates and inspect the scope of interval verification in Trisolaris.">
+  <title>Trisolaris · Periodic three-body orbits</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="atlas.js"></script>
+  <script defer src="paths.js"></script>
+  <script defer src="trajectory.js"></script>
+  <script defer src="explorer.js"></script>
+</head>
+<body>
+  <a href="#atlas" class="skip">Skip to data</a>
+  <header class="wrap masthead" id="top">
+    <a class="brand" href="#top" aria-label="Plato machine · Trisolaris home">
+      <svg width="35" height="31" viewBox="0 0 35 31" aria-hidden="true">
+        <path d="M5 22L18 5L30 24Z" stroke="currentColor" fill="none"/>
+        <circle cx="5" cy="22" r="4.5" fill="#156395"/>
+        <circle cx="18" cy="5" r="4.5" fill="#007a69"/>
+        <circle cx="30" cy="24" r="4.5" fill="#b84c13"/>
+      </svg>
+      Plato machine
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#atlas">Atlas</a><a href="#reference">Reference sets</a>
+      <a href="#masses">Masses</a><a href="#methods">Methods</a><a href="#verification">Verification</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Celestial mechanics <span>·</span> <b>1.9.0rc1</b></p>
+        <h1 id="title">Trisolaris</h1>
+        <p class="lede">Periodic orbits of three bodies</p>
+        <p>Explore the atlas of motions from rest or use the research tools to design two orbits with the same period.</p>
+        <div class="actions">
+          <a class="primary" href="#atlas">Explore the atlas <span aria-hidden="true">↓</span></a>
+          <a class="under" href="../README.md#run-the-generator">Run the solver</a>
+        </div>
+      </div>
+      <figure class="orbit">
+        <div id="paths" role="img" aria-label="Three labelled paths from release to the next simultaneous stop, for A01 orbit 9_5_1. Filled circles show release. Open circles show the next stop.">
+          <img src="../docs/orbit.svg" alt="">
+          <img src="../docs/orbit.svg" alt="">
+          <img src="../docs/orbit.svg" alt="">
+        </div>
+        <figcaption>
+          <div><a href="../docs/data.md#trajectories">A01 · 9_5_1</a><span class="key">● Start &nbsp; ○ Next stop</span></div>
+          <div class="toggle" role="group" aria-label="Highlight a body" id="bodies">
+            <button aria-pressed="true" data-body="0">All</button>
+            <button aria-pressed="false" data-body="1">1</button>
+            <button aria-pressed="false" data-body="2">2</button>
+            <button aria-pressed="false" data-body="3">3</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="atlas" aria-labelledby="atlas-title">
+      <div class="headline">
+        <h2 id="atlas-title">Orbit atlas</h2>
+        <a class="under" href="../atlas/orbits.csv" download>Download atlas CSV <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="intro">The 100 orbits have distinct least periods and are linearly unstable. Each was computed from a <a href="../atlas/parents/README.md">Sofia Euler parent</a>. Inspect both rest phases in the <a href="../atlas/phases.csv">phase table</a> or read the <a href="../atlas/README.md">data guide</a> before comparing orbits.</p>
+      <noscript>The interactive view needs JavaScript. The atlas CSV and reference tables remain available.</noscript>
+      <p id="issue" role="status" hidden></p>
+      <div id="explorer" hidden>
+        <div class="summary" aria-label="Complete atlas">
+          <span><strong id="count"></strong> records</span>
+          <span><strong id="parentCount"></strong> parents</span>
+          <span><strong id="certCount"></strong> with interval inclusion</span>
+          <span><strong id="blockCount"></strong> sampled blocks</span>
+        </div>
+        <div class="filters">
+          <label>Search records
+            <input type="search" id="pattern" placeholder="Identifier or syzygy block" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Parent
+            <select id="parent"><option value="">All rows</option></select>
+          </label>
+          <label>Period T⋆
+            <select id="band">
+              <option value="">All periods</option>
+              <option value="0">Below 1,000</option>
+              <option value="1">1,000 to below 2,000</option>
+              <option value="2">2,000 to below 3,000</option>
+              <option value="3">3,000 or longer</option>
+            </select>
+          </label>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <p id="empty" role="status" hidden>No records match these filters. Try a different parent or reset the search.</p>
+        <div id="results">
+          <div class="plots">
+            <div class="plot">
+              <div class="plot-title">
+                <h3>Scale-invariant period <i>T</i>⋆</h3>
+                <div class="toggle" role="group" aria-label="Plot grouping" id="groups">
+                  <button aria-pressed="true" data-field="parent">By parent</button>
+                  <button aria-pressed="false" data-field="m">By nodes</button>
+                </div>
+              </div>
+              <div id="plane">
+                <svg id="chart" role="img" aria-label="Periods for the filtered records. Select any plotted record from the table below."></svg>
+                <div id="tooltip" hidden></div>
+              </div>
+              <div class="legend">
+                <span class="certified">Interval inclusion</span>
+              </div>
+              <p class="note">Select a mark or a table row to inspect a release. Repeated clicks cycle through overlapping points.</p>
+            </div>
+            <aside aria-label="Selected record">
+              <div class="selected">
+                <h3 id="identifier"></h3><span id="status"></span>
+              </div>
+              <svg id="triangle" role="img" viewBox="0 0 300 153" aria-label="Release triangle with a fixed horizontal base of length one."></svg>
+              <dl id="values">
+                <dt>Third vertex</dt><dd id="xy"></dd>
+                <dt>Period <i>T</i>⋆</dt><dd id="period"></dd>
+                <dt>Parent</dt><dd id="source"></dd>
+                <dt>m / ℓ / sign</dt><dd id="phase"></dd>
+                <dt>Linear stability</dt><dd id="stability"></dd>
+              </dl>
+              <div class="proof-links" id="proof-links" hidden>
+                <a id="proof" download>Proof · JSON.gz ↓</a>
+                <a href="../verification/arb_chain/README.md">Replay guide</a>
+              </div>
+              <details>
+                <summary>Stored values and syzygy block</summary>
+                <dl id="raw"></dl>
+              </details>
+            </aside>
+          </div>
+          <section id="trajectory" aria-labelledby="traceTitle" hidden>
+            <div class="plot">
+              <div class="plot-title">
+                <h3 id="traceTitle">Half-period paths</h3>
+                <div class="toggle" role="group" aria-label="Highlight a path" id="track">
+                  <button aria-pressed="true" data-body="0">All</button>
+                  <button aria-pressed="false" data-body="1">1</button>
+                  <button aria-pressed="false" data-body="2">2</button>
+                  <button aria-pressed="false" data-body="3">3</button>
+                </div>
+              </div>
+              <canvas id="tracks" role="img" aria-label="Sampled positions in the release frame"></canvas>
+              <div class="trace-key">
+                <span><span class="first">●</span> Body 1</span>
+                <span><span class="second">●</span> Body 2</span>
+                <span><span class="third">●</span> Body 3</span>
+                <span>● Start &nbsp; ○ End</span>
+              </div>
+            </div>
+            <div class="path-info">
+              <div class="selected">
+                <h3 id="trajectory-id"></h3>
+                <span class="diagram-label">Numerical preview</span>
+              </div>
+              <div class="path-jump" role="group" aria-label="Browse filtered paths">
+                <button id="prev-path" aria-label="Previous filtered path">←</button>
+                <span id="path-index"></span>
+                <button id="next-path" aria-label="Next filtered path">→</button>
+              </div>
+              <div class="segment-head">
+                <label for="segment">Shooting node</label>
+                <output id="range-text" for="segment"></output>
+              </div>
+              <input type="range" id="segment" value="0" min="0" max="1" step="1">
+              <p class="note">Move the slider to isolate the two flights at one node. Return to the left edge for the entire half-period.</p>
+              <p class="note">The scale bar uses the initial base length. Each flight uses unequal time steps. Even for enclosed orbits, these numerical drawings can miss a close approach.</p>
+              <details>
+                <summary>Sampling and joint checks</summary>
+                <dl id="path-checks"></dl>
+                <p class="note">Bodies follow the normalized release labels. Residuals use the original shooting units. <a href="../atlas/reproduction/paths.md">Reconstruct the figure</a></p>
+              </details>
+            </div>
+          </section>
+          <p id="no-path" role="status" class="note" hidden>Path preview unavailable for this record.</p>
+          <div class="table-head">
+            <p id="matches" role="status" aria-live="polite"></p>
+            <label>Sort by
+              <select id="sort">
+                <option value="short">Shortest period</option>
+                <option value="long">Longest period</option>
+                <option value="parent">Parent row</option>
+                <option value="m">Node count</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Filtered records">
+            <table>
+              <thead><tr>
+                <th scope="col">Record</th><th scope="col">Parent</th>
+                <th scope="col">Nodes <i>m</i></th><th scope="col">Numerator ℓ</th>
+                <th scope="col">Sign</th><th scope="col"><i>T</i>⋆</th><th scope="col">Evidence</th>
+              </tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button id="previous">← Previous</button>
+            <span id="page"></span>
+            <button id="next">Next →</button>
+          </div>
+          <p class="note">At release the bodies are at (−½, 0), (½, 0) and (<i>x</i>, <i>y</i>). <i>T</i>⋆ = <i>T</i> |<i>E</i>|<sup>3/2</sup> removes length scaling for fixed masses. Plots and previews round the stored numbers. Expand the selected record for all supplied digits. The syzygy block records which body lies in the middle at successive collinearities. Different record IDs alone cannot establish distinctness.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pair-study" id="pair" aria-labelledby="pair-title">
+      <div>
+        <p class="eyebrow">Case study &nbsp; · &nbsp; Parent 28</p>
+        <h2 id="pair-title">Two orbits, nearly one period</h2>
+        <p>These two solutions share the same sequence of 1,394 sampled collinearities. Their normalized triangles differ at rest. Tighter enclosures also separate their least periods by about 2.15409 × 10<sup>−47</sup>.</p>
+        <div class="actions">
+          <button class="primary" id="pair-filter" type="button">Explore both records</button>
+          <a class="under" href="../atlas/controls/period-pair/README.md">Inspect the bounds</a>
+        </div>
+      </div>
+      <div class="pair-data">
+        <div class="eyebrow">Scale-invariant least period</div>
+        <div class="pair-number"><span>Negative sign</span><code>2103.9578887231701671761109583980233460248759079903<mark>801989938880503</mark></code></div>
+        <div class="pair-number"><span>Positive sign</span><code>2103.9578887231701671761109583980233460248759079903<mark>586580668454778</mark></code></div>
+        <p class="note">The highlighted digits begin at the first differing decimal. These values use the additional refinement.</p>
+      </div>
+    </section>
+
+    <section class="section pair-study" id="crossing" aria-labelledby="crossing-title">
+      <div>
+        <p class="eyebrow">First syzygy &nbsp; · &nbsp; An interval experiment</p>
+        <h2 id="crossing-title">Same triangle, different middle body</h2>
+        <p>Release three bodies at rest. The longest side lies opposite body 1. For equal masses, body 1 must be in the middle at the first alignment. Changing only the masses can put body 2 there instead.</p>
+        <div class="actions">
+          <a class="under" href="../verification/itineraries/README.md#first-middle-body">Check the two cells</a>
+          <a class="under" href="../docs/first-syzygy.md">Read the general argument</a>
+        </div>
+      </div>
+      <div class="pair-data first-study">
+        <div class="eyebrow">Masses &nbsp; · &nbsp; Order at first alignment</div>
+        <div class="first-row">
+          <a href="../verification/itineraries/equal-first.json">(1, 1, 1)</a>
+          <div class="ordering"><span>2</span><b>1</b><span>3</span></div>
+        </div>
+        <div class="first-row">
+          <a href="../verification/itineraries/unequal-first.json">(3, 2, 4)</a>
+          <div class="ordering"><span>1</span><b>2</b><span>3</span></div>
+        </div>
+        <p class="note">Body labels are shown up to reversal. Spacing is schematic. The third vertex is centred at (−1/256, 1) above a unit base. Each coordinate of that vertex and each mass may vary by ±2<sup>−36</sup>.</p>
+      </div>
+    </section>
+
+
+    <section class="section" id="masses" aria-labelledby="mass-title">
+      <div class="headline">
+        <h2 id="mass-title">Elliptic returns at unequal masses</h2>
+        <a class="under" href="../verification/arb_mass/examples/README.md">Inspect the enclosures</a>
+      </div>
+      <p class="intro">For each of these seven examples from Guéorgui Maissouradze, two disjoint intervals inside (−2, 2) place all four reduced multipliers on the unit circle. The inequalities persist in small, explicitly bounded mass boxes. This test addresses linear stability in the reduced planar problem.</p>
+      <figure class="index-chart" aria-label="Reciprocal indices for the verified elliptic returns">
+        <div class="index-row">
+          <span>Proof</span>
+          <span>Masses in body order</span>
+          <span class="index-axis" aria-hidden="true"><span>−2</span><span>0</span><span>2</span></span>
+          <span class="indices">Index midpoints</span>
+        </div>
+        <!-- begin elliptic data -->
+        <div class="index-row">
+          <a href="../verification/arb_mass/examples/proofs/S1.json">S1</a>
+          <span class="mass-list">1, 0.4201, 0.266</span>
+          <span class="index-track" aria-hidden="true" style="--first:28.1431%;--second:73.8424%"></span>
+          <span class="indices">−0.8743 &nbsp; +0.9537</span>
+        </div>
+        <div class="index-row">
+          <a href="../verification/arb_mass/examples/proofs/S2.json">S2</a>
+          <span class="mass-list">1, 0.7886, 0.4065</span>
+          <span class="index-track" aria-hidden="true" style="--first:21.5889%;--second:78.3414%"></span>
+          <span class="indices">−1.1364 &nbsp; +1.1337</span>
+        </div>
+        <div class="index-row">
+          <a href="../verification/arb_mass/examples/proofs/S3.json">S3</a>
+          <span class="mass-list">1, 0.8406, 0.6322</span>
+          <span class="index-track" aria-hidden="true" style="--first:33.2405%;--second:77.9436%"></span>
+          <span class="indices">−0.6704 &nbsp; +1.1177</span>
+        </div>
+        <div class="index-row">
+          <a href="../verification/arb_mass/examples/proofs/S4.json">S4</a>
+          <span class="mass-list">1, 1.4641, 1.668</span>
+          <span class="index-track" aria-hidden="true" style="--first:10.9378%;--second:95.6438%"></span>
+          <span class="indices">−1.5625 &nbsp; +1.8258</span>
+        </div>
+        <div class="index-row">
+          <a href="../verification/arb_mass/examples/proofs/S5.json">S5</a>
+          <span class="mass-list">1, 0.842794, 0.931607</span>
+          <span class="index-track" aria-hidden="true" style="--first:8.9654%;--second:34.4203%"></span>
+          <span class="indices">−1.6414 &nbsp; −0.6232</span>
+        </div>
+        <div class="index-row">
+          <a href="../verification/arb_mass/examples/proofs/S6.json">S6</a>
+          <span class="mass-list">1, 0.751335, 0.698158</span>
+          <span class="index-track" aria-hidden="true" style="--first:24.9134%;--second:85.8088%"></span>
+          <span class="indices">−1.0035 &nbsp; +1.4324</span>
+        </div>
+        <div class="index-row">
+          <a href="../verification/arb_mass/examples/proofs/S7.json">S7</a>
+          <span class="mass-list">1, 1.629698, 1.811153</span>
+          <span class="index-track" aria-hidden="true" style="--first:22.4977%;--second:58.7047%"></span>
+          <span class="indices">−1.1001 &nbsp; +0.3482</span>
+        </div>
+        <!-- end elliptic data -->
+      </figure>
+      <p class="note">Each marker denotes an approximate midpoint of <i>z</i> = λ + 1/λ. Select a case to read its exact bounds. The <a href="../verification/arb_mass/README.md">spectral test</a> also excludes resonances through order four. For S2 the <a href="../verification/normal_form/README.md">cubic return calculation</a> bounds the twist determinant strictly below zero.</p>
+    </section>
+
+    <section class="section guide" id="questions" aria-labelledby="questions-title">
+      <div>
+        <h2 id="questions-title">Research questions</h2>
+        <p>From mass tolerances to the order of physical periods.</p>
+        <a class="under" href="../docs/questions.md">Evidence and open problems</a>
+      </div>
+      <div class="list">
+        <article><h3><a href="../docs/branch-bridge.md">Can two different winding types have the same period?</a></h3>
+          <p>Choose the inner masses and the turn counts. In three specified regions a unique outer mass gives equal periods. Read the bounds, test a prediction or regenerate a pair.</p>
+        </article>
+        <article><h3><a href="../verification/j_replay/README.md">What can be excluded at an exact mass?</a></h3>
+          <p>On a zero-momentum family the third mass 1/8 excludes labelled periods through 10²⁵. Allowing an absolute mass tolerance of 10⁻⁶ gives a shortest period near 3707.35.</p>
+        </article>
+        <article><h3><a href="../analysis/sofia/README.md">How many starts describe the same motion?</a></h3>
+          <p>The Sofia tables contain 971 starts and 685 groups by printed invariant period. Six selected starts yield five interval-verified periodic motions. The equivalence of rows 6 and 7 follows from local uniqueness.</p>
+        </article>
+        <article><h3><a href="../verification/mass_path/README.md">Can the release shape determine the masses?</a></h3>
+          <p>On three small branches, independent changes in two mass ratios move the release over a region of positive area. Try the inverse calculation on an exact rational triangle.</p>
+        </article>
+        <article><h3><a href="../analysis/families/README.md">Which periods move together?</a></h3>
+          <p>In 5,254 comparisons within parent families, the larger geometric displacement always accompanied the larger absolute period shift. Most comparisons come from a single family. The first <a href="../analysis/families/model.md#a-prospective-test">prospective trial</a> failed to converge.</p>
+        </article>
+        <article><h3><a href="../verification/syzygies/README.md">Which body passes through the middle?</a></h3>
+          <p>Explore 223 consecutive crossing events across 73 cells of initial conditions. Inspect the <a href="../verification/syzygies/branches.csv">branch table</a> and the <a href="../verification/syzygies/rays.csv">approaches to the equilateral shape</a>.</p>
+        </article>
+        <article><h3><a href="../verification/arb_jet/README.md">How does a small perturbation change a flight?</a></h3>
+          <p>Enclose the response through third order in four variables at a fixed time. Event timing requires an additional calculation.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section" id="reference" aria-labelledby="ref-title">
+      <h2 id="ref-title">Reference sets</h2>
+      <p class="intro">The catalogue and worked examples have their own counting conventions. Report them separately from the atlas.</p>
+      <div class="columns">
+        <article>
+          <h3>A01 catalogue</h3>
+          <p>One continuation series contains 100 orbits with separated least periods. The two rest phases give 165 distinct normalized starts. All share one primitive syzygy block.</p>
+          <div class="links">
+            <a href="../data/orbits.csv" download>100 orbits</a>
+            <a href="../data/starts.csv" download>165 starts</a>
+            <a href="../data/intervals.json">Interval bounds</a>
+            <a href="../docs/data.md">Data guide</a>
+          </div>
+        </article>
+        <article>
+          <h3>Five worked examples</h3>
+          <p>Two close encounters, a pair with nearly equal periods and a case requiring a narrower box illustrate where shooting and interval tests need special care.</p>
+          <div class="links">
+            <a href="../examples/encounters/README.md">Encounters</a>
+            <a href="../examples/validation/README.md">Close periods</a>
+            <a href="../examples/narrow/README.md">Narrow box</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section guide" id="methods" aria-labelledby="method-title">
+      <div><h2 id="method-title">Methods</h2>
+        <p>The main catalogue concerns three equal masses in the plane. The rest-triangle solver also accepts positive unequal masses.</p>
+      </div>
+      <div class="list">
+        <article><h3><a href="../docs/rest.md">Start from a triangle</a></h3>
+          <p>Fix two vertices, adjust the third and search for another simultaneous stop without a period estimate.</p>
+        </article>
+        <article><h3><a href="../benchmark/joint-search.md">Scan initial velocities</a></h3>
+          <p>Detect speed minima and maxima of the moment of inertia on one trajectory. Resume a grid search after each tile.</p>
+        </article>
+        <article><h3><a href="../docs/discovery.md">Continue a parent orbit</a></h3>
+          <p>From a compatible symmetric seed, choose a phase increment πℓ/<i>m</i> and correct the shooting nodes. Inspect the <a href="../verification/twist.md">local rotation estimate</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section guide" id="verification" aria-labelledby="verify-title">
+      <div><h2 id="verify-title">Verification</h2>
+        <p>A certificate has a specific scope. These counts alone establish no claim of priority, global uniqueness or stability.</p>
+        <a class="under" href="../verification/README.md">Reproduction guide</a>
+      </div>
+      <div class="list">
+        <article><h3><a href="../docs/diagnostics.md">Numerical return</a></h3>
+          <p>Measure the return of labelled bodies and the drift of conserved quantities. Small residuals alone cannot establish existence.</p>
+        </article>
+        <article><h3><a href="../verification/arb_chain/README.md">Interval inclusion for shooting chains</a></h3>
+          <p>Enclose a solution in a specified neighbourhood. Check the individual witness for the precise claims, including any least-period test.</p>
+        </article>
+        <article><h3><a href="../verification/arb_euler/README.md">Independent Arb verification</a></h3>
+          <p>For symmetric Euler starts, enclose a return and test for linear instability. A separate <a href="../verification/arb_euler/README.md#uniform-exclusion-on-a-velocity-cell">cell test</a> can exclude simultaneous rest over a specified time interval.</p>
+        </article>
+        <article><h3><a href="../verification/lean/README.md">Machine-checked implications</a></h3>
+          <p>Lean checks selected steps of the side-order argument, the resonance inequalities and the sign of the S2 twist determinant. The flow enclosures are external inputs.</p>
+        </article>
+        <article><h3><a href="../docs/identity.md">Root identity</a></h3>
+          <p>Test whether two compatible enclosures describe the same solution. Replaying stored arithmetic assumes the supplied flow bounds.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>
+      <strong>Plato machine (by Konstantin Maltsev)</strong>
+      <p><a href="../docs/references.md#ai-assistance">AI assistance</a> · Astra 6.2 / Astra 6.3 / Sol 6.2</p>
+    </div>
+    <div class="links">
+      <a href="../CITATION.cff">Citation</a>
+      <a href="../docs/references.md">References</a>
+      <a href="../LICENSE">Code licence</a>
+      <a href="../data/LICENSE.md">Data licence</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+[
+  {
+    "orbit": "S0068_7_3_1",
+    "leg": 0,
+    "mode": "proof",
+    "steps": 590,
+    "point_ns": 599737120,
+    "variations_ns": 833321216,
+    "step_ns": 1712692433
+  },
+  {
+    "orbit": "S0068_7_3_1",
+    "leg": 0,
+    "mode": "shoot",
+    "steps": 495,
+    "point_ns": 307432126,
+    "variations_ns": 0,
+    "step_ns": 320214251
+  },
+  {
+    "orbit": "S0068_7_3_1",
+    "leg": 0,
+    "mode": "linear",
+    "steps": 454,
+    "point_ns": 95265245,
+    "variations_ns": 191392168,
+    "step_ns": 323295261
+  },
+  {
+    "orbit": "S0028_41_30_-1",
+    "leg": 39,
+    "mode": "proof",
+    "steps": 641,
+    "point_ns": 895063720,
+    "variations_ns": 1514362790,
+    "step_ns": 2828420960
+  },
+  {
+    "orbit": "S0028_41_30_-1",
+    "leg": 39,
+    "mode": "shoot",
+    "steps": 524,
+    "point_ns": 323877648,
+    "variations_ns": 0,
+    "step_ns": 337740406
+  },
+  {
+    "orbit": "S0028_41_30_-1",
+    "leg": 39,
+    "mode": "linear",
+    "steps": 481,
+    "point_ns": 74819763,
+    "variations_ns": 160467385,
+    "step_ns": 266411745
+  },
+  {
+    "orbit": "S0003_28_15_1",
+    "leg": 11,
+    "mode": "proof",
+    "steps": 342,
+    "point_ns": 603886410,
+    "variations_ns": 680219046,
+    "step_ns": 1437810129
+  },
+  {
+    "orbit": "S0003_28_15_1",
+    "leg": 11,
+    "mode": "shoot",
+    "steps": 259,
+    "point_ns": 182220989,
+    "variations_ns": 0,
+    "step_ns": 190491040
+  },
+  {
+    "orbit": "S0003_28_15_1",
+    "leg": 11,
+    "mode": "linear",
+    "steps": 238,
+    "point_ns": 46080750,
+    "variations_ns": 94968289,
+    "step_ns": 158954879
+  },
+  {
+    "orbit": "S1367_34_13_1",
+    "leg": 67,
+    "mode": "proof",
+    "steps": 980,
+    "point_ns": 3331965672,
+    "variations_ns": 5679498988,
+    "step_ns": 9643313880
+  },
+  {
+    "orbit": "S1367_34_13_1",
+    "leg": 67,
+    "mode": "shoot",
+    "steps": 802,
+    "point_ns": 745400554,
+    "variations_ns": 0,
+    "step_ns": 780489206
+  },
+  {
+    "orbit": "S1367_34_13_1",
+    "leg": 67,
+    "mode": "linear",
+    "steps": 735,
+    "point_ns": 191776052,
+    "variations_ns": 412910049,
+    "step_ns": 674495486
+  }
+]

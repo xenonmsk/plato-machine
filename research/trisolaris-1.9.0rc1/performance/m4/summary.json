@@ -1,0 +1,106 @@
+{
+  "all": {
+    "cpu": {
+      "seconds": {
+        "original": 19.5075635,
+        "diagonals": 15.4436195,
+        "rust": 16.668635
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.2631471204014058,
+        "rust": 1.1703155957281446
+      }
+    },
+    "elapsed": {
+      "seconds": {
+        "original": 22.0256467695,
+        "diagonals": 17.65568648,
+        "rust": 19.1127380225
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.2475100752638648,
+        "rust": 1.152406669498156
+      }
+    }
+  },
+  "proof": {
+    "cpu": {
+      "seconds": {
+        "original": 16.3774575,
+        "diagonals": 12.609525,
+        "rust": 13.63583
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.2988163709576688,
+        "rust": 1.2010605515029154
+      }
+    },
+    "elapsed": {
+      "seconds": {
+        "original": 18.485274771,
+        "diagonals": 14.438472333,
+        "rust": 15.6874279595
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.2802791281977104,
+        "rust": 1.1783496197543128
+      }
+    }
+  },
+  "shoot": {
+    "cpu": {
+      "seconds": {
+        "original": 1.552086,
+        "diagonals": 1.2959095,
+        "rust": 1.27728
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.1976808565721604,
+        "rust": 1.2151493799323563
+      }
+    },
+    "elapsed": {
+      "seconds": {
+        "original": 1.771627812,
+        "diagonals": 1.451249063,
+        "rust": 1.4531648545
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.2207606930940702,
+        "rust": 1.219151293477694
+      }
+    }
+  },
+  "linear": {
+    "cpu": {
+      "seconds": {
+        "original": 1.57802,
+        "diagonals": 1.538185,
+        "rust": 1.755525
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.0258974050585594,
+        "rust": 0.8988877970977343
+      }
+    },
+    "elapsed": {
+      "seconds": {
+        "original": 1.7687441865,
+        "diagonals": 1.765965084,
+        "rust": 1.9721452085
+      },
+      "relative_speed": {
+        "original": 1.0,
+        "diagonals": 1.0015737018388298,
+        "rust": 0.896863060020461
+      }
+    }
+  }
+}

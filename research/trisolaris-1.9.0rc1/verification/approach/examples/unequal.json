@@ -1,0 +1,158 @@
+{
+  "format": "trisolaris.full-period-minima.v1",
+  "credit": "Plato machine (by Konstantin Maltsev). AI assistance by Astra 6.2 / Astra 6.3 / Sol 6.2.",
+  "receipt_sha256": "126abd83c07a6c6bcb9c942d767d7278b6e2abab4db0618d2962c591b8ff10d4",
+  "launch_sha256": "5955c6120c0bede5c4285bb1f1f3e6f38c70b47098c7d45a8e39c1861ec5fe3b",
+  "worker_sha256": "2913693c90143033ed863d7016747eaef23cadfad82ddd10648452d32d3ad218",
+  "flow_sha256": "f904b1bba62ef63d43eb3505d7d44383f94b47d387fcc971fec1bd1acc56c993",
+  "approach_log": "approach_cover 279 198 7207e21154cc49e244788f2dd87fc1e6c997b154cfd96e3a5cff282b -df 20000001 -72 7207e21154cc49e244788f2dd87fc1e6c997b154cfd96e3a5cff282b -df 0 0 81d2ffb5d8148197e8e951a0d2ca1 -71 225ddebf -6f\napproach_block 0 128 c54a2c078c8e1bed9834667aaa0ed5f217fcaf32867d9fb4dbd4b461 -ed 0 0 97331fa929bc561822987611f79e8db0857beddfeb77be382869b403 -e8 0 0 4f5967e5f480073b5acd665c51 -6f 0 0\napproach_block 1 128 642611c51c77b42a2584b376bc7ea7612748ab70635fc4837fefc1b -e8 0 0 9a1b19865002e174212b451c868c1114642e37772fa5c35747425369 -e9 0 0 2680fb1af5a790cd -46 0 0\napproach_block 2 23 d91faf3d9e10e29241292724698ac99e10df450468506c6bb030a34f -e4 0 0 fa87bfb9f6fa4e3f1d5b19b68564e628648511cc6612baa9d6a1599d -e4 0 0 399113f1267f2f95ac8f4a5d393 -6d 0 0\napproach_node 0 0 0 0 0 9e3de84641e6167192a65a5b0c97 -70 147db0f1 -70 0 0 0 0\napproach_node 1 e383b1e347ab0e29 -41 0 0 4f5967e5f480073b5adb4d062f -6f 6f354ef -6e -487bb194a1c41315e950ea92b -66 357ff845 -69\napproach_node 2 20e22abf9120c0bb9 -42 0 0 399113f1267f2f95ac914b339f -69 200d665d -6d 86445fd5e7297a2bc21592a707 -67 3d17d561 -69\napproach_node 3 7207e21154cc49e244788f2dd87fc1e6c997b154cfd96e3a5cff282b -df 20000001 -72 13c82f90316a8f25b2616de869 -65 1623fef7 -66 0 0 b34980b -64\napproach_terminal d9497480953764b3dd6e9cce511e925f91db78e1c5e9efd8f6b89a7 -dd 0 0 dc404c84f165de8b90e75cad78808f57caf0cbae473d385fc3fcbcd -dd 0 0 27905f2062d51e4b64acb7d1db -66 0 0\napproach_witness 0 38bab33b52d4f0ae3dac22b7 -5f 0 0 45433f0c9132740967c32c313f4bc3d9ba805a55569c456988f49865 -e6 3a8cedd3 -71 7d214262963cbb0f634a278cece74ad9e841a8285a93870cadaae8a7 -e7 e053961 -6f c54a2c084d3580cda4135446d390d282adc682bb745cab7fc37b1109 -ed 118d3007 -71\napproach_witness 1 e40dd8862bde3bd9e3370b3 -5d 0 0 9a1b19865002e1742142738f120c1114642e37772fa5c35747425369 -e9 2e5ce517 -72 4d0b403e92fd10bb2d6e66d8e8f83ac3409ead8610aee9be577f1bef -e6 31b2eea5 -70 9a1b198666a7cf0d2dcd3bbd4533bf4101453c82ec25f9161bcc53b9 -e9 123be38f -6f\napproach_witness 2 e40b913d705a1da22a0bfb1 -5d 0 0 9c1c666754a46bc4fc9308ea5585ba93d91304784ddafc381672374b -e9 17387415 -71 4d0b546afd7ddea1906585a757db8b9969e952f78827604ff45fb14b -e6 18cb5455 -6f 9818bdd227970484abadd7359c711d321291034a42bcf8697b3e1043 -e9 241cc6f5 -70\n",
+  "summary": {
+    "chart": "labelled 13,23 relative Cartesian vectors, G=1, centre of mass at rest",
+    "energy": -1,
+    "angular_momentum": 0,
+    "initial_binding": [
+      "4.057006697811303474",
+      "4.057006697811303475"
+    ],
+    "mass_center": [
+      "1.0",
+      "1.001",
+      "0.998"
+    ],
+    "mass_radius_bits": 0,
+    "period": [
+      "14.559644083902764824",
+      "14.559644083902764825"
+    ],
+    "forward_steps": 279,
+    "refinements": 198,
+    "minimum": {
+      "shortest": [
+        "0.039349843932742891",
+        "0.039349843937216176"
+      ],
+      "second": [
+        "0.139110635869427129",
+        "0.139110635871806759"
+      ],
+      "inertia": [
+        "0.038680801005953225",
+        "0.038680801008693104"
+      ]
+    },
+    "witness_time": {
+      "shortest": [
+        "3.621646201867949376",
+        "3.621646201867949377"
+      ],
+      "second": [
+        "3.639791297160873624",
+        "3.639791297160873625"
+      ],
+      "inertia": [
+        "3.639649247944646968",
+        "3.639649247944646969"
+      ]
+    },
+    "geometric_factors": [
+      "0.665887962654218072",
+      "2.000999666555518507"
+    ],
+    "path": "forward to terminal rest, reverse with t -> P-t and D -> -D",
+    "forward_blocks": [
+      {
+        "first_step": 0,
+        "steps": 128,
+        "start": [
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "node_I": [
+          "10.174024248280774595",
+          "10.174024248280774596"
+        ],
+        "node_D": [
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "I": [
+          "0.039856971373542281",
+          "2277.020909618072452712"
+        ],
+        "second": [
+          "0.194868313606274064",
+          "58.476709567490392586"
+        ],
+        "shortest_lower": "0.039349843932742891"
+      },
+      {
+        "first_step": 128,
+        "steps": 128,
+        "start": [
+          "3.631178336737024683",
+          "3.631178336737024684"
+        ],
+        "node_I": [
+          "0.039856971373542281",
+          "0.039856971373542282"
+        ],
+        "node_D": [
+          "-0.142573934539564848",
+          "-0.142573934539564847"
+        ],
+        "I": [
+          "0.038680801005953225",
+          "50.856975552526513935"
+        ],
+        "second": [
+          "0.139110635869427129",
+          "8.739260450720359479"
+        ],
+        "shortest_lower": "0.039648653682431719"
+      },
+      {
+        "first_step": 256,
+        "steps": 23,
+        "start": [
+          "4.198616266918843943",
+          "4.198616266918843944"
+        ],
+        "node_I": [
+          "1.850601467627500780",
+          "1.850601467627500781"
+        ],
+        "node_D": [
+          "2.112819811615155471",
+          "2.112819811615155472"
+        ],
+        "I": [
+          "1.850601467627500780",
+          "61.428864379607331502"
+        ],
+        "second": [
+          "1.003357851087165173",
+          "9.604741067031387555"
+        ],
+        "shortest_lower": "0.934070021872505513"
+      }
+    ],
+    "terminal": {
+      "time": [
+        "7.279822041951382412",
+        "7.279822041951382413"
+      ],
+      "correction": [
+        "-0.000000000000000001",
+        "0.000000000000000001"
+      ],
+      "node_I": [
+        "10.174923118132736706",
+        "10.174923118132736707"
+      ],
+      "node_D": [
+        "-0.000000000000000001",
+        "0.000000000000000001"
+      ]
+    }
+  }
+}

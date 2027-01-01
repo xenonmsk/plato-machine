@@ -1,0 +1,19 @@
+{
+  "title": "Trisolaris: 100 equal-mass three-body brake orbits",
+  "version": "1.0.0",
+  "author": "Konstantin Maltsev",
+  "project": "Plato Machine",
+  "repository": "https://github.com/xenonmsk/trisolaris",
+  "data_license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "ai_assistance": {
+    "models": [
+      "Astra 6.2",
+      "Astra 6.3",
+      "Sol 6.2"
+    ],
+    "statement": "AI tools assisted with mathematical exploration, software development, analysis of results and preparation of the documentation."
+  },
+  "computation": "Numerical multiple shooting and interval verification run locally without an AI service.",
+  "review": "No independent peer review is claimed."
+}

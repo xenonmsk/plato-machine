@@ -1,0 +1,862 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1248" height="624" viewBox="0 0 1248 624" role="img" aria-labelledby="heading summary">
+  <title id="heading">Normalized starts and periods of 100 equal-mass brake orbits</title>
+  <desc id="summary">The 100 phase-zero starts and 65 distinct half-period starts occupy two narrow bands. Some markers overlap. The right panel plots scale-invariant period against the phase-zero x coordinate on a narrower scale. Circles mark 65 orbits with different brake shapes, diamonds 35 with congruent shapes. All belong to one continuation family.</desc>
+  <rect width="1248" height="624" fill="white" />
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="111" y="40" fill="#172e43" text-anchor="start" font-size="27" font-weight="bold">165 normalized starts</text>
+    <text x="111" y="71" fill="#405467" text-anchor="start" font-size="20">Third-body position at rest, longest side = 1</text>
+    <text x="111.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.001</text>
+    <path d="M232.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="232.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.002</text>
+    <path d="M353.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="353.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.003</text>
+    <path d="M474.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="474.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.004</text>
+    <path d="M595.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="595.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.005</text>
+    <text x="98" y="444.0" fill="#405467" text-anchor="end" font-size="19">0.30</text>
+    <path d="M111 372.0H595" stroke="#dce4ea" fill="none" />
+    <text x="98" y="378.0" fill="#405467" text-anchor="end" font-size="19">0.35</text>
+    <path d="M111 306.0H595" stroke="#dce4ea" fill="none" />
+    <text x="98" y="312.0" fill="#405467" text-anchor="end" font-size="19">0.40</text>
+    <path d="M111 240.0H595" stroke="#dce4ea" fill="none" />
+    <text x="98" y="246.0" fill="#405467" text-anchor="end" font-size="19">0.45</text>
+    <path d="M111 174.0H595" stroke="#dce4ea" fill="none" />
+    <text x="98" y="180.0" fill="#405467" text-anchor="end" font-size="19">0.50</text>
+    <path d="M111 108.0H595" stroke="#dce4ea" fill="none" />
+    <text x="98" y="114.0" fill="#405467" text-anchor="end" font-size="19">0.55</text>
+    <path d="M111 108V438H595" stroke="#718496" fill="none" />
+    <text x="353.0" y="504" fill="#172e43" text-anchor="middle" font-size="21">x</text>
+    <text x="29" y="280" fill="#172e43" text-anchor="middle" font-size="22" font-style="italic">y</text>
+    <text x="716" y="40" fill="#172e43" text-anchor="start" font-size="27" font-weight="bold">100 orbits in one family</text>
+    <text x="716" y="71" fill="#405467" text-anchor="start" font-size="20">Scale-invariant period, one point per orbit</text>
+    <text x="716.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.0012</text>
+    <path d="M837.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="837.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.0016</text>
+    <path d="M958.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="958.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.0020</text>
+    <path d="M1079.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="1079.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.0024</text>
+    <path d="M1200.0 108V438" stroke="#dce4ea" fill="none" />
+    <text x="1200.0" y="466" fill="#405467" text-anchor="middle" font-size="19">0.0028</text>
+    <text x="703" y="444.0" fill="#405467" text-anchor="end" font-size="19">0</text>
+    <path d="M716 355.5H1200" stroke="#dce4ea" fill="none" />
+    <text x="703" y="361.5" fill="#405467" text-anchor="end" font-size="19">1000</text>
+    <path d="M716 273.0H1200" stroke="#dce4ea" fill="none" />
+    <text x="703" y="279.0" fill="#405467" text-anchor="end" font-size="19">2000</text>
+    <path d="M716 190.5H1200" stroke="#dce4ea" fill="none" />
+    <text x="703" y="196.5" fill="#405467" text-anchor="end" font-size="19">3000</text>
+    <path d="M716 108.0H1200" stroke="#dce4ea" fill="none" />
+    <text x="703" y="114.0" fill="#405467" text-anchor="end" font-size="19">4000</text>
+    <path d="M716 108V438H1200" stroke="#718496" fill="none" />
+    <text x="958.0" y="504" fill="#172e43" text-anchor="middle" font-size="21">x at phase 0</text>
+    <text x="634" y="280" fill="#172e43" text-anchor="middle" font-size="22" font-style="italic">T*</text>
+    <g id="y" stroke="white" stroke-width="0.8">
+      <circle cx="149.200" cy="401.490" r="3.5" fill="#156395">
+        <title>Row 1 · 9_5_1 · phase 0</title>
+      </circle>
+      <circle cx="551.258" cy="127.818" r="3.5" fill="#156395">
+        <title>Row 1 · 9_5_1 · phase 1/2</title>
+      </circle>
+      <circle cx="226.956" cy="340.791" r="3.5" fill="#156395">
+        <title>Row 2 · 34_19_1 · phase 0</title>
+      </circle>
+      <circle cx="420.698" cy="210.549" r="3.5" fill="#156395">
+        <title>Row 2 · 34_19_1 · phase 1/2</title>
+      </circle>
+      <path d="M203.891 353.568 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 3 · 43_24_1 · phase 0</title>
+      </path>
+      <circle cx="191.808" cy="367.410" r="3.5" fill="#156395">
+        <title>Row 4 · 52_29_1 · phase 0</title>
+      </circle>
+      <circle cx="475.003" cy="176.487" r="3.5" fill="#156395">
+        <title>Row 4 · 52_29_1 · phase 1/2</title>
+      </circle>
+      <circle cx="250.767" cy="323.428" r="3.5" fill="#156395">
+        <title>Row 5 · 59_33_1 · phase 0</title>
+      </circle>
+      <circle cx="388.155" cy="231.147" r="3.5" fill="#156395">
+        <title>Row 5 · 59_33_1 · phase 1/2</title>
+      </circle>
+      <path d="M184.206 368.786 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 6 · 61_34_1 · phase 0</title>
+      </path>
+      <circle cx="178.946" cy="377.473" r="3.5" fill="#156395">
+        <title>Row 7 · 70_39_1 · phase 0</title>
+      </circle>
+      <circle cx="496.837" cy="162.749" r="3.5" fill="#156395">
+        <title>Row 7 · 70_39_1 · phase 1/2</title>
+      </circle>
+      <circle cx="213.209" cy="351.055" r="3.5" fill="#156395">
+        <title>Row 8 · 77_43_1 · phase 0</title>
+      </circle>
+      <circle cx="441.015" cy="197.789" r="3.5" fill="#156395">
+        <title>Row 8 · 77_43_1 · phase 1/2</title>
+      </circle>
+      <path d="M175.078 375.986 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 9 · 79_44_1 · phase 0</title>
+      </path>
+      <circle cx="264.398" cy="313.710" r="3.5" fill="#156395">
+        <title>Row 10 · 84_47_1 · phase 0</title>
+      </circle>
+      <circle cx="370.939" cy="242.168" r="3.5" fill="#156395">
+        <title>Row 10 · 84_47_1 · phase 1/2</title>
+      </circle>
+      <circle cx="172.108" cy="382.899" r="3.5" fill="#156395">
+        <title>Row 11 · 88_49_1 · phase 0</title>
+      </circle>
+      <circle cx="508.874" cy="155.130" r="3.5" fill="#156395">
+        <title>Row 11 · 88_49_1 · phase 1/2</title>
+      </circle>
+      <path d="M240.932 325.988 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 12 · 93_52_1 · phase 0</title>
+      </path>
+      <circle cx="197.062" cy="363.351" r="3.5" fill="#156395">
+        <title>Row 13 · 95_53_1 · phase 0</title>
+      </circle>
+      <circle cx="466.387" cy="181.890" r="3.5" fill="#156395">
+        <title>Row 13 · 95_53_1 · phase 1/2</title>
+      </circle>
+      <path d="M169.755 380.229 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 14 · 97_54_1 · phase 0</title>
+      </path>
+      <circle cx="167.842" cy="386.312" r="3.5" fill="#156395">
+        <title>Row 15 · 106_59_1 · phase 0</title>
+      </circle>
+      <circle cx="516.531" cy="150.259" r="3.5" fill="#156395">
+        <title>Row 15 · 106_59_1 · phase 1/2</title>
+      </circle>
+      <circle cx="274.016" cy="306.944" r="3.5" fill="#156395">
+        <title>Row 16 · 109_61_1 · phase 0</title>
+      </circle>
+      <circle cx="359.368" cy="249.638" r="3.5" fill="#156395">
+        <title>Row 16 · 109_61_1 · phase 1/2</title>
+      </circle>
+      <path d="M217.149 343.545 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 17 · 111_62_1 · phase 0</title>
+      </path>
+      <circle cx="187.624" cy="370.664" r="3.5" fill="#156395">
+        <title>Row 18 · 113_63_1 · phase 0</title>
+      </circle>
+      <circle cx="481.989" cy="172.100" r="3.5" fill="#156395">
+        <title>Row 18 · 113_63_1 · phase 1/2</title>
+      </circle>
+      <path d="M166.257 383.035 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 19 · 115_64_1 · phase 0</title>
+      </path>
+      <circle cx="209.741" cy="353.674" r="3.5" fill="#156395">
+        <title>Row 20 · 120_67_1 · phase 0</title>
+      </circle>
+      <circle cx="446.327" cy="194.459" r="3.5" fill="#156395">
+        <title>Row 20 · 120_67_1 · phase 1/2</title>
+      </circle>
+      <circle cx="164.922" cy="388.661" r="3.5" fill="#156395">
+        <title>Row 21 · 124_69_1 · phase 0</title>
+      </circle>
+      <circle cx="521.837" cy="146.869" r="3.5" fill="#156395">
+        <title>Row 21 · 124_69_1 · phase 1/2</title>
+      </circle>
+      <circle cx="236.876" cy="333.495" r="3.5" fill="#156395">
+        <title>Row 22 · 127_71_1 · phase 0</title>
+      </circle>
+      <circle cx="406.743" cy="219.350" r="3.5" fill="#156395">
+        <title>Row 22 · 127_71_1 · phase 1/2</title>
+      </circle>
+      <circle cx="181.358" cy="375.572" r="3.5" fill="#156395">
+        <title>Row 23 · 131_73_1 · phase 0</title>
+      </circle>
+      <circle cx="492.661" cy="165.384" r="3.5" fill="#156395">
+        <title>Row 23 · 131_73_1 · phase 1/2</title>
+      </circle>
+      <path d="M163.781 385.031 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 24 · 133_74_1 · phase 0</title>
+      </path>
+      <circle cx="281.659" cy="301.619" r="3.5" fill="#156395">
+        <title>Row 25 · 134_75_1 · phase 0</title>
+      </circle>
+      <circle cx="350.497" cy="255.404" r="3.5" fill="#156395">
+        <title>Row 25 · 134_75_1 · phase 1/2</title>
+      </circle>
+      <circle cx="199.130" cy="361.761" r="3.5" fill="#156395">
+        <title>Row 26 · 138_77_1 · phase 0</title>
+      </circle>
+      <circle cx="463.046" cy="183.985" r="3.5" fill="#156395">
+        <title>Row 26 · 138_77_1 · phase 1/2</title>
+      </circle>
+      <circle cx="162.795" cy="390.378" r="3.5" fill="#156395">
+        <title>Row 27 · 142_79_1 · phase 0</title>
+      </circle>
+      <circle cx="525.734" cy="144.373" r="3.5" fill="#156395">
+        <title>Row 27 · 142_79_1 · phase 1/2</title>
+      </circle>
+      <path d="M258.299 313.490 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 28 · 143_80_1 · phase 0</title>
+      </path>
+      <circle cx="219.330" cy="346.463" r="3.5" fill="#156395">
+        <title>Row 29 · 145_81_1 · phase 0</title>
+      </circle>
+      <circle cx="431.827" cy="203.553" r="3.5" fill="#156395">
+        <title>Row 29 · 145_81_1 · phase 1/2</title>
+      </circle>
+      <path d="M195.166 360.262 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 30 · 147_82_1 · phase 0</title>
+      </path>
+      <circle cx="176.875" cy="379.111" r="3.5" fill="#156395">
+        <title>Row 31 · 149_83_1 · phase 0</title>
+      </circle>
+      <circle cx="500.451" cy="160.466" r="3.5" fill="#156395">
+        <title>Row 31 · 149_83_1 · phase 1/2</title>
+      </circle>
+      <path d="M161.934 386.524 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 32 · 151_84_1 · phase 0</title>
+      </path>
+      <circle cx="244.549" cy="327.914" r="3.5" fill="#156395">
+        <title>Row 33 · 152_85_1 · phase 0</title>
+      </circle>
+      <circle cx="396.342" cy="225.940" r="3.5" fill="#156395">
+        <title>Row 33 · 152_85_1 · phase 1/2</title>
+      </circle>
+      <circle cx="288.295" cy="297.031" r="3.5" fill="#156395">
+        <title>Row 34 · 159_89_1 · phase 0</title>
+      </circle>
+      <circle cx="343.017" cy="260.294" r="3.5" fill="#156395">
+        <title>Row 34 · 159_89_1 · phase 1/2</title>
+      </circle>
+      <circle cx="161.176" cy="391.688" r="3.5" fill="#156395">
+        <title>Row 35 · 160_89_1 · phase 0</title>
+      </circle>
+      <circle cx="528.717" cy="142.457" r="3.5" fill="#156395">
+        <title>Row 35 · 160_89_1 · phase 1/2</title>
+      </circle>
+      <path d="M234.650 330.575 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 36 · 161_90_1 · phase 0</title>
+      </path>
+      <circle cx="208.155" cy="354.876" r="3.5" fill="#156395">
+        <title>Row 37 · 163_91_1 · phase 0</title>
+      </circle>
+      <circle cx="448.780" cy="192.922" r="3.5" fill="#156395">
+        <title>Row 37 · 163_91_1 · phase 1/2</title>
+      </circle>
+      <path d="M188.921 365.103 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 38 · 165_92_1 · phase 0</title>
+      </path>
+      <circle cx="173.501" cy="381.789" r="3.5" fill="#156395">
+        <title>Row 39 · 167_93_1 · phase 0</title>
+      </circle>
+      <circle cx="506.397" cy="156.701" r="3.5" fill="#156395">
+        <title>Row 39 · 167_93_1 · phase 1/2</title>
+      </circle>
+      <path d="M160.504 387.684 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 40 · 169_94_1 · phase 0</title>
+      </path>
+      <circle cx="186.411" cy="371.611" r="3.5" fill="#156395">
+        <title>Row 41 · 174_97_1 · phase 0</title>
+      </circle>
+      <circle cx="484.035" cy="170.814" r="3.5" fill="#156395">
+        <title>Row 41 · 174_97_1 · phase 1/2</title>
+      </circle>
+      <circle cx="159.903" cy="392.722" r="3.5" fill="#156395">
+        <title>Row 42 · 178_99_1 · phase 0</title>
+      </circle>
+      <circle cx="531.076" cy="140.939" r="3.5" fill="#156395">
+        <title>Row 42 · 178_99_1 · phase 1/2</title>
+      </circle>
+      <path d="M220.716 340.877 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 43 · 179_100_1 · phase 0</title>
+      </path>
+      <circle cx="200.236" cy="360.913" r="3.5" fill="#156395">
+        <title>Row 44 · 181_101_1 · phase 0</title>
+      </circle>
+      <circle cx="461.269" cy="185.098" r="3.5" fill="#156395">
+        <title>Row 44 · 181_101_1 · phase 1/2</title>
+      </circle>
+      <circle cx="294.583" cy="292.712" r="3.5" fill="#156395">
+        <title>Row 45 · 184_103_1 · phase 0</title>
+      </circle>
+      <circle cx="336.113" cy="264.833" r="3.5" fill="#156395">
+        <title>Row 45 · 184_103_1 · phase 1/2</title>
+      </circle>
+      <circle cx="170.867" cy="383.890" r="3.5" fill="#156395">
+        <title>Row 46 · 185_103_1 · phase 0</title>
+      </circle>
+      <circle cx="511.090" cy="153.722" r="3.5" fill="#156395">
+        <title>Row 46 · 185_103_1 · phase 1/2</title>
+      </circle>
+      <path d="M159.363 388.611 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 47 · 187_104_1 · phase 0</title>
+      </path>
+      <circle cx="215.510" cy="349.324" r="3.5" fill="#156395">
+        <title>Row 48 · 188_105_1 · phase 0</title>
+      </circle>
+      <circle cx="437.534" cy="199.972" r="3.5" fill="#156395">
+        <title>Row 48 · 188_105_1 · phase 1/2</title>
+      </circle>
+      <circle cx="182.254" cy="374.868" r="3.5" fill="#156395">
+        <title>Row 49 · 192_107_1 · phase 0</title>
+      </circle>
+      <circle cx="491.121" cy="166.354" r="3.5" fill="#156395">
+        <title>Row 49 · 192_107_1 · phase 1/2</title>
+      </circle>
+      <path d="M269.542 305.533 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 50 · 193_108_1 · phase 0</title>
+      </path>
+      <circle cx="233.241" cy="336.158" r="3.5" fill="#156395">
+        <title>Row 51 · 195_109_1 · phase 0</title>
+      </circle>
+      <circle cx="411.790" cy="216.163" r="3.5" fill="#156395">
+        <title>Row 51 · 195_109_1 · phase 1/2</title>
+      </circle>
+      <circle cx="158.875" cy="393.558" r="3.5" fill="#156395">
+        <title>Row 52 · 196_109_1 · phase 0</title>
+      </circle>
+      <circle cx="532.987" cy="139.707" r="3.5" fill="#156395">
+        <title>Row 52 · 196_109_1 · phase 1/2</title>
+      </circle>
+      <path d="M211.078 348.113 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 53 · 197_110_1 · phase 0</title>
+      </path>
+      <circle cx="194.276" cy="365.500" r="3.5" fill="#156395">
+        <title>Row 54 · 199_111_1 · phase 0</title>
+      </circle>
+      <circle cx="470.934" cy="179.040" r="3.5" fill="#156395">
+        <title>Row 54 · 199_111_1 · phase 1/2</title>
+      </circle>
+      <path d="M180.511 371.689 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 55 · 201_112_1 · phase 0</title>
+      </path>
+      <circle cx="255.979" cy="319.694" r="3.5" fill="#156395">
+        <title>Row 56 · 202_113_1 · phase 0</title>
+      </circle>
+      <circle cx="381.456" cy="235.423" r="3.5" fill="#156395">
+        <title>Row 56 · 202_113_1 · phase 1/2</title>
+      </circle>
+      <circle cx="168.752" cy="385.583" r="3.5" fill="#156395">
+        <title>Row 57 · 203_113_1 · phase 0</title>
+      </circle>
+      <circle cx="514.889" cy="151.304" r="3.5" fill="#156395">
+        <title>Row 57 · 203_113_1 · phase 1/2</title>
+      </circle>
+      <path d="M158.431 389.369 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 58 · 205_114_1 · phase 0</title>
+      </path>
+      <circle cx="207.246" cy="355.565" r="3.5" fill="#156395">
+        <title>Row 59 · 206_115_1 · phase 0</title>
+      </circle>
+      <circle cx="450.194" cy="192.036" r="3.5" fill="#156395">
+        <title>Row 59 · 206_115_1 · phase 1/2</title>
+      </circle>
+      <circle cx="301.338" cy="288.104" r="3.5" fill="#156395">
+        <title>Row 60 · 209_117_1 · phase 0</title>
+      </circle>
+      <circle cx="328.890" cy="269.608" r="3.5" fill="#156395">
+        <title>Row 60 · 209_117_1 · phase 1/2</title>
+      </circle>
+      <path d="M246.218 322.156 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 61 · 211_118_1 · phase 0</title>
+      </path>
+      <circle cx="221.675" cy="344.712" r="3.5" fill="#156395">
+        <title>Row 62 · 213_119_1 · phase 0</title>
+      </circle>
+      <circle cx="428.366" cy="205.727" r="3.5" fill="#156395">
+        <title>Row 62 · 213_119_1 · phase 1/2</title>
+      </circle>
+      <circle cx="158.027" cy="394.248" r="3.5" fill="#156395">
+        <title>Row 63 · 214_119_1 · phase 0</title>
+      </circle>
+      <circle cx="534.567" cy="138.686" r="3.5" fill="#156395">
+        <title>Row 63 · 214_119_1 · phase 1/2</title>
+      </circle>
+      <circle cx="189.604" cy="369.122" r="3.5" fill="#156395">
+        <title>Row 64 · 217_121_1 · phase 0</title>
+      </circle>
+      <circle cx="478.668" cy="174.186" r="3.5" fill="#156395">
+        <title>Row 64 · 217_121_1 · phase 1/2</title>
+      </circle>
+      <path d="M177.532 374.041 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 65 · 219_122_1 · phase 0</title>
+      </path>
+      <circle cx="238.558" cy="332.267" r="3.5" fill="#156395">
+        <title>Row 66 · 220_123_1 · phase 0</title>
+      </circle>
+      <circle cx="404.435" cy="220.810" r="3.5" fill="#156395">
+        <title>Row 66 · 220_123_1 · phase 1/2</title>
+      </circle>
+      <circle cx="167.014" cy="386.977" r="3.5" fill="#156395">
+        <title>Row 67 · 221_123_1 · phase 0</title>
+      </circle>
+      <circle cx="518.030" cy="149.302" r="3.5" fill="#156395">
+        <title>Row 67 · 221_123_1 · phase 1/2</title>
+      </circle>
+      <path d="M157.656 390.000 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 68 · 223_124_1 · phase 0</title>
+      </path>
+      <circle cx="200.925" cy="360.385" r="3.5" fill="#156395">
+        <title>Row 69 · 224_125_1 · phase 0</title>
+      </circle>
+      <circle cx="460.166" cy="185.789" r="3.5" fill="#156395">
+        <title>Row 69 · 224_125_1 · phase 1/2</title>
+      </circle>
+      <circle cx="260.462" cy="316.500" r="3.5" fill="#156395">
+        <title>Row 70 · 227_127_1 · phase 0</title>
+      </circle>
+      <circle cx="375.809" cy="239.039" r="3.5" fill="#156395">
+        <title>Row 70 · 227_127_1 · phase 1/2</title>
+      </circle>
+      <circle cx="176.249" cy="379.607" r="3.5" fill="#156395">
+        <title>Row 71 · 228_127_1 · phase 0</title>
+      </circle>
+      <circle cx="501.550" cy="159.771" r="3.5" fill="#156395">
+        <title>Row 71 · 228_127_1 · phase 1/2</title>
+      </circle>
+      <path d="M232.269 332.322 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 72 · 229_128_1 · phase 0</title>
+      </path>
+      <circle cx="157.316" cy="394.828" r="3.5" fill="#156395">
+        <title>Row 73 · 232_129_1 · phase 0</title>
+      </circle>
+      <circle cx="535.895" cy="137.828" r="3.5" fill="#156395">
+        <title>Row 73 · 232_129_1 · phase 1/2</title>
+      </circle>
+      <path d="M198.281 357.864 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 74 · 233_130_1 · phase 0</title>
+      </path>
+      <circle cx="185.833" cy="372.062" r="3.5" fill="#156395">
+        <title>Row 75 · 235_131_1 · phase 0</title>
+      </circle>
+      <circle cx="485.013" cy="170.199" r="3.5" fill="#156395">
+        <title>Row 75 · 235_131_1 · phase 1/2</title>
+      </circle>
+      <circle cx="165.562" cy="388.145" r="3.5" fill="#156395">
+        <title>Row 76 · 239_133_1 · phase 0</title>
+      </circle>
+      <circle cx="520.669" cy="147.616" r="3.5" fill="#156395">
+        <title>Row 76 · 239_133_1 · phase 1/2</title>
+      </circle>
+      <path d="M157.002 390.534 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 77 · 241_134_1 · phase 0</title>
+      </path>
+      <circle cx="195.906" cy="364.242" r="3.5" fill="#156395">
+        <title>Row 78 · 242_135_1 · phase 0</title>
+      </circle>
+      <circle cx="468.269" cy="180.711" r="3.5" fill="#156395">
+        <title>Row 78 · 242_135_1 · phase 1/2</title>
+      </circle>
+      <path d="M278.011 299.605 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 79 · 243_136_1 · phase 0</title>
+      </path>
+      <circle cx="243.149" cy="328.928" r="3.5" fill="#156395">
+        <title>Row 80 · 245_137_1 · phase 0</title>
+      </circle>
+      <circle cx="398.214" cy="224.752" r="3.5" fill="#156395">
+        <title>Row 80 · 245_137_1 · phase 1/2</title>
+      </circle>
+      <circle cx="174.005" cy="381.389" r="3.5" fill="#156395">
+        <title>Row 81 · 246_137_1 · phase 0</title>
+      </circle>
+      <circle cx="505.506" cy="157.266" r="3.5" fill="#156395">
+        <title>Row 81 · 246_137_1 · phase 1/2</title>
+      </circle>
+      <path d="M222.379 339.638 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 82 · 247_138_1 · phase 0</title>
+      </path>
+      <circle cx="206.656" cy="356.013" r="3.5" fill="#156395">
+        <title>Row 83 · 249_139_1 · phase 0</title>
+      </circle>
+      <circle cx="451.113" cy="191.460" r="3.5" fill="#156395">
+        <title>Row 83 · 249_139_1 · phase 1/2</title>
+      </circle>
+      <circle cx="156.711" cy="395.321" r="3.5" fill="#156395">
+        <title>Row 84 · 250_139_1 · phase 0</title>
+      </circle>
+      <circle cx="537.028" cy="137.095" r="3.5" fill="#156395">
+        <title>Row 84 · 250_139_1 · phase 1/2</title>
+      </circle>
+      <path d="M193.759 361.350 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 85 · 251_140_1 · phase 0</title>
+      </path>
+      <circle cx="182.721" cy="374.501" r="3.5" fill="#156395">
+        <title>Row 86 · 253_141_1 · phase 0</title>
+      </circle>
+      <circle cx="490.319" cy="166.859" r="3.5" fill="#156395">
+        <title>Row 86 · 253_141_1 · phase 1/2</title>
+      </circle>
+      <path d="M173.018 377.624 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 87 · 255_142_1 · phase 0</title>
+      </path>
+      <circle cx="218.376" cy="347.176" r="3.5" fill="#156395">
+        <title>Row 88 · 256_143_1 · phase 0</title>
+      </circle>
+      <circle cx="433.243" cy="202.664" r="3.5" fill="#156395">
+        <title>Row 88 · 256_143_1 · phase 1/2</title>
+      </circle>
+      <circle cx="164.330" cy="389.138" r="3.5" fill="#156395">
+        <title>Row 89 · 257_143_1 · phase 0</title>
+      </circle>
+      <circle cx="522.919" cy="146.177" r="3.5" fill="#156395">
+        <title>Row 89 · 257_143_1 · phase 1/2</title>
+      </circle>
+      <path d="M156.441 390.992 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 90 · 259_144_1 · phase 0</title>
+      </path>
+      <path d="M254.753 316.020 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 91 · 261_146_1 · phase 0</title>
+      </path>
+      <circle cx="231.557" cy="337.396" r="3.5" fill="#156395">
+        <title>Row 92 · 263_147_1 · phase 0</title>
+      </circle>
+      <circle cx="414.153" cy="214.672" r="3.5" fill="#156395">
+        <title>Row 92 · 263_147_1 · phase 1/2</title>
+      </circle>
+      <path d="M214.834 345.282 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 93 · 265_148_1 · phase 0</title>
+      </path>
+      <circle cx="201.396" cy="360.025" r="3.5" fill="#156395">
+        <title>Row 94 · 267_149_1 · phase 0</title>
+      </circle>
+      <circle cx="459.415" cy="186.259" r="3.5" fill="#156395">
+        <title>Row 94 · 267_149_1 · phase 1/2</title>
+      </circle>
+      <circle cx="156.190" cy="395.747" r="3.5" fill="#156395">
+        <title>Row 95 · 268_149_1 · phase 0</title>
+      </circle>
+      <circle cx="538.005" cy="136.462" r="3.5" fill="#156395">
+        <title>Row 95 · 268_149_1 · phase 1/2</title>
+      </circle>
+      <path d="M190.026 364.244 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 96 · 269_150_1 · phase 0</title>
+      </path>
+      <circle cx="247.180" cy="326.011" r="3.5" fill="#156395">
+        <title>Row 97 · 270_151_1 · phase 0</title>
+      </circle>
+      <circle cx="392.851" cy="228.157" r="3.5" fill="#156395">
+        <title>Row 97 · 270_151_1 · phase 1/2</title>
+      </circle>
+      <circle cx="180.104" cy="376.560" r="3.5" fill="#156395">
+        <title>Row 98 · 271_151_1 · phase 0</title>
+      </circle>
+      <circle cx="494.827" cy="164.018" r="3.5" fill="#156395">
+        <title>Row 98 · 271_151_1 · phase 1/2</title>
+      </circle>
+      <path d="M171.265 379.022 l4.55 4.55 -4.55 4.55 -4.55 -4.55 Z" fill="#b84c13">
+        <title>Row 99 · 273_152_1 · phase 0</title>
+      </path>
+      <circle cx="211.671" cy="352.215" r="3.5" fill="#156395">
+        <title>Row 100 · 274_153_1 · phase 0</title>
+      </circle>
+      <circle cx="443.362" cy="196.317" r="3.5" fill="#156395">
+        <title>Row 100 · 274_153_1 · phase 1/2</title>
+      </circle>
+    </g>
+    <g id="T_star" stroke="white" stroke-width="0.8">
+      <circle cx="750.999" cy="427.180" r="5" fill="#156395">
+        <title>Row 1 · 9_5_1 · phase 0</title>
+      </circle>
+      <circle cx="945.391" cy="397.126" r="5" fill="#156395">
+        <title>Row 2 · 34_19_1 · phase 0</title>
+      </circle>
+      <path d="M887.728 379.807 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 3 · 43_24_1 · phase 0</title>
+      </path>
+      <circle cx="857.519" cy="375.487" r="5" fill="#156395">
+        <title>Row 4 · 52_29_1 · phase 0</title>
+      </circle>
+      <circle cx="1004.917" cy="367.072" r="5" fill="#156395">
+        <title>Row 5 · 59_33_1 · phase 0</title>
+      </circle>
+      <path d="M838.516 358.167 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 6 · 61_34_1 · phase 0</title>
+      </path>
+      <circle cx="825.365" cy="353.848" r="5" fill="#156395">
+        <title>Row 7 · 70_39_1 · phase 0</title>
+      </circle>
+      <circle cx="911.024" cy="345.433" r="5" fill="#156395">
+        <title>Row 8 · 77_43_1 · phase 0</title>
+      </circle>
+      <path d="M815.694 336.528 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 9 · 79_44_1 · phase 0</title>
+      </path>
+      <circle cx="1038.996" cy="337.018" r="5" fill="#156395">
+        <title>Row 10 · 84_47_1 · phase 0</title>
+      </circle>
+      <circle cx="808.270" cy="332.209" r="5" fill="#156395">
+        <title>Row 11 · 88_49_1 · phase 0</title>
+      </circle>
+      <path d="M980.331 319.698 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 12 · 93_52_1 · phase 0</title>
+      </path>
+      <circle cx="870.656" cy="323.794" r="5" fill="#156395">
+        <title>Row 13 · 95_53_1 · phase 0</title>
+      </circle>
+      <path d="M802.386 314.889 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 14 · 97_54_1 · phase 0</title>
+      </path>
+      <circle cx="797.606" cy="310.569" r="5" fill="#156395">
+        <title>Row 15 · 106_59_1 · phase 0</title>
+      </circle>
+      <circle cx="1063.041" cy="306.964" r="5" fill="#156395">
+        <title>Row 16 · 109_61_1 · phase 0</title>
+      </circle>
+      <path d="M920.872 298.059 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 17 · 111_62_1 · phase 0</title>
+      </path>
+      <circle cx="847.060" cy="302.154" r="5" fill="#156395">
+        <title>Row 18 · 113_63_1 · phase 0</title>
+      </circle>
+      <path d="M793.643 293.250 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 19 · 115_64_1 · phase 0</title>
+      </path>
+      <circle cx="902.351" cy="293.740" r="5" fill="#156395">
+        <title>Row 20 · 120_67_1 · phase 0</title>
+      </circle>
+      <circle cx="790.305" cy="288.930" r="5" fill="#156395">
+        <title>Row 21 · 124_69_1 · phase 0</title>
+      </circle>
+      <circle cx="970.190" cy="285.325" r="5" fill="#156395">
+        <title>Row 22 · 127_71_1 · phase 0</title>
+      </circle>
+      <circle cx="831.396" cy="280.515" r="5" fill="#156395">
+        <title>Row 23 · 131_73_1 · phase 0</title>
+      </circle>
+      <path d="M787.453 271.610 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 24 · 133_74_1 · phase 0</title>
+      </path>
+      <circle cx="1082.147" cy="276.909" r="5" fill="#156395">
+        <title>Row 25 · 134_75_1 · phase 0</title>
+      </circle>
+      <circle cx="875.825" cy="272.100" r="5" fill="#156395">
+        <title>Row 26 · 138_77_1 · phase 0</title>
+      </circle>
+      <circle cx="784.988" cy="267.291" r="5" fill="#156395">
+        <title>Row 27 · 142_79_1 · phase 0</title>
+      </circle>
+      <path d="M1023.747 259.590 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 28 · 143_80_1 · phase 0</title>
+      </path>
+      <circle cx="926.324" cy="263.685" r="5" fill="#156395">
+        <title>Row 29 · 145_81_1 · phase 0</title>
+      </circle>
+      <path d="M865.916 254.781 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 30 · 147_82_1 · phase 0</title>
+      </path>
+      <circle cx="820.188" cy="258.876" r="5" fill="#156395">
+        <title>Row 31 · 149_83_1 · phase 0</title>
+      </circle>
+      <path d="M782.836 249.971 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 32 · 151_84_1 · phase 0</title>
+      </path>
+      <circle cx="989.372" cy="255.270" r="5" fill="#156395">
+        <title>Row 33 · 152_85_1 · phase 0</title>
+      </circle>
+      <circle cx="1098.739" cy="246.855" r="5" fill="#156395">
+        <title>Row 34 · 159_89_1 · phase 0</title>
+      </circle>
+      <circle cx="780.941" cy="245.651" r="5" fill="#156395">
+        <title>Row 35 · 160_89_1 · phase 0</title>
+      </circle>
+      <path d="M964.624 237.951 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 36 · 161_90_1 · phase 0</title>
+      </path>
+      <circle cx="898.387" cy="242.046" r="5" fill="#156395">
+        <title>Row 37 · 163_91_1 · phase 0</title>
+      </circle>
+      <path d="M850.303 233.142 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 38 · 165_92_1 · phase 0</title>
+      </path>
+      <circle cx="811.754" cy="237.237" r="5" fill="#156395">
+        <title>Row 39 · 167_93_1 · phase 0</title>
+      </circle>
+      <path d="M779.259 228.332 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 40 · 169_94_1 · phase 0</title>
+      </path>
+      <circle cx="844.027" cy="228.822" r="5" fill="#156395">
+        <title>Row 41 · 174_97_1 · phase 0</title>
+      </circle>
+      <circle cx="777.757" cy="224.012" r="5" fill="#156395">
+        <title>Row 42 · 178_99_1 · phase 0</title>
+      </circle>
+      <path d="M929.790 216.312 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 43 · 179_100_1 · phase 0</title>
+      </path>
+      <circle cx="878.591" cy="220.407" r="5" fill="#156395">
+        <title>Row 44 · 181_101_1 · phase 0</title>
+      </circle>
+      <circle cx="1114.459" cy="216.801" r="5" fill="#156395">
+        <title>Row 45 · 184_103_1 · phase 0</title>
+      </circle>
+      <circle cx="805.168" cy="215.597" r="5" fill="#156395">
+        <title>Row 46 · 185_103_1 · phase 0</title>
+      </circle>
+      <path d="M776.407 206.692 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 47 · 187_104_1 · phase 0</title>
+      </path>
+      <circle cx="916.775" cy="211.992" r="5" fill="#156395">
+        <title>Row 48 · 188_105_1 · phase 0</title>
+      </circle>
+      <circle cx="833.634" cy="207.183" r="5" fill="#156395">
+        <title>Row 49 · 192_107_1 · phase 0</title>
+      </circle>
+      <path d="M1051.854 199.482 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 50 · 193_108_1 · phase 0</title>
+      </path>
+      <circle cx="961.102" cy="203.577" r="5" fill="#156395">
+        <title>Row 51 · 195_109_1 · phase 0</title>
+      </circle>
+      <circle cx="775.186" cy="202.373" r="5" fill="#156395">
+        <title>Row 52 · 196_109_1 · phase 0</title>
+      </circle>
+      <path d="M905.694 194.673 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 53 · 197_110_1 · phase 0</title>
+      </path>
+      <circle cx="863.690" cy="198.768" r="5" fill="#156395">
+        <title>Row 54 · 199_111_1 · phase 0</title>
+      </circle>
+      <path d="M829.278 189.863 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 55 · 201_112_1 · phase 0</title>
+      </path>
+      <circle cx="1017.947" cy="195.162" r="5" fill="#156395">
+        <title>Row 56 · 202_113_1 · phase 0</title>
+      </circle>
+      <circle cx="799.879" cy="193.958" r="5" fill="#156395">
+        <title>Row 57 · 203_113_1 · phase 0</title>
+      </circle>
+      <path d="M774.078 185.053 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 58 · 205_114_1 · phase 0</title>
+      </path>
+      <circle cx="896.114" cy="190.353" r="5" fill="#156395">
+        <title>Row 59 · 206_115_1 · phase 0</title>
+      </circle>
+      <circle cx="1131.344" cy="186.747" r="5" fill="#156395">
+        <title>Row 60 · 209_117_1 · phase 0</title>
+      </circle>
+      <path d="M993.545 177.842 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 61 · 211_118_1 · phase 0</title>
+      </path>
+      <circle cx="932.189" cy="181.938" r="5" fill="#156395">
+        <title>Row 62 · 213_119_1 · phase 0</title>
+      </circle>
+      <circle cx="773.067" cy="180.734" r="5" fill="#156395">
+        <title>Row 63 · 214_119_1 · phase 0</title>
+      </circle>
+      <circle cx="852.010" cy="177.129" r="5" fill="#156395">
+        <title>Row 64 · 217_121_1 · phase 0</title>
+      </circle>
+      <path d="M821.831 168.224 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 65 · 219_122_1 · phase 0</title>
+      </path>
+      <circle cx="974.394" cy="173.523" r="5" fill="#156395">
+        <title>Row 66 · 220_123_1 · phase 0</title>
+      </circle>
+      <circle cx="795.536" cy="172.319" r="5" fill="#156395">
+        <title>Row 67 · 221_123_1 · phase 0</title>
+      </circle>
+      <path d="M772.141 163.414 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 68 · 223_124_1 · phase 0</title>
+      </path>
+      <circle cx="880.314" cy="168.714" r="5" fill="#156395">
+        <title>Row 69 · 224_125_1 · phase 0</title>
+      </circle>
+      <circle cx="1029.155" cy="165.108" r="5" fill="#156395">
+        <title>Row 70 · 227_127_1 · phase 0</title>
+      </circle>
+      <circle cx="818.622" cy="163.904" r="5" fill="#156395">
+        <title>Row 71 · 228_127_1 · phase 0</title>
+      </circle>
+      <path d="M958.671 156.203 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 72 · 229_128_1 · phase 0</title>
+      </path>
+      <circle cx="771.289" cy="159.094" r="5" fill="#156395">
+        <title>Row 73 · 232_129_1 · phase 0</title>
+      </circle>
+      <path d="M873.702 151.394 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 74 · 233_130_1 · phase 0</title>
+      </path>
+      <circle cx="842.584" cy="155.489" r="5" fill="#156395">
+        <title>Row 75 · 235_131_1 · phase 0</title>
+      </circle>
+      <circle cx="791.906" cy="150.680" r="5" fill="#156395">
+        <title>Row 76 · 239_133_1 · phase 0</title>
+      </circle>
+      <path d="M770.504 141.775 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 77 · 241_134_1 · phase 0</title>
+      </path>
+      <circle cx="867.764" cy="147.075" r="5" fill="#156395">
+        <title>Row 78 · 242_135_1 · phase 0</title>
+      </circle>
+      <path d="M1073.028 139.373 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 79 · 243_136_1 · phase 0</title>
+      </path>
+      <circle cx="985.873" cy="143.469" r="5" fill="#156395">
+        <title>Row 80 · 245_137_1 · phase 0</title>
+      </circle>
+      <circle cx="813.012" cy="142.265" r="5" fill="#156395">
+        <title>Row 81 · 246_137_1 · phase 0</title>
+      </circle>
+      <path d="M933.948 134.564 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 82 · 247_138_1 · phase 0</title>
+      </path>
+      <circle cx="894.640" cy="138.660" r="5" fill="#156395">
+        <title>Row 83 · 249_139_1 · phase 0</title>
+      </circle>
+      <circle cx="769.777" cy="137.455" r="5" fill="#156395">
+        <title>Row 84 · 250_139_1 · phase 0</title>
+      </circle>
+      <path d="M862.397 129.755 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 85 · 251_140_1 · phase 0</title>
+      </path>
+      <circle cx="834.802" cy="133.850" r="5" fill="#156395">
+        <title>Row 86 · 253_141_1 · phase 0</title>
+      </circle>
+      <path d="M810.546 124.945 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 87 · 255_142_1 · phase 0</title>
+      </path>
+      <circle cx="923.940" cy="130.245" r="5" fill="#156395">
+        <title>Row 88 · 256_143_1 · phase 0</title>
+      </circle>
+      <circle cx="788.825" cy="129.040" r="5" fill="#156395">
+        <title>Row 89 · 257_143_1 · phase 0</title>
+      </circle>
+      <path d="M769.102 120.135 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 90 · 259_144_1 · phase 0</title>
+      </path>
+      <path d="M1014.882 117.734 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 91 · 261_146_1 · phase 0</title>
+      </path>
+      <circle cx="956.893" cy="121.830" r="5" fill="#156395">
+        <title>Row 92 · 263_147_1 · phase 0</title>
+      </circle>
+      <path d="M915.085 112.925 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 93 · 265_148_1 · phase 0</title>
+      </path>
+      <circle cx="881.490" cy="117.020" r="5" fill="#156395">
+        <title>Row 94 · 267_149_1 · phase 0</title>
+      </circle>
+      <circle cx="768.475" cy="115.816" r="5" fill="#156395">
+        <title>Row 95 · 268_149_1 · phase 0</title>
+      </circle>
+      <path d="M853.065 108.116 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 96 · 269_150_1 · phase 0</title>
+      </path>
+      <circle cx="995.950" cy="113.414" r="5" fill="#156395">
+        <title>Row 97 · 270_151_1 · phase 0</title>
+      </circle>
+      <circle cx="828.261" cy="112.211" r="5" fill="#156395">
+        <title>Row 98 · 271_151_1 · phase 0</title>
+      </circle>
+      <path d="M806.163 103.306 l6.5 6.5 -6.5 6.5 -6.5 -6.5 Z" fill="#b84c13">
+        <title>Row 99 · 273_152_1 · phase 0</title>
+      </path>
+      <circle cx="907.177" cy="108.605" r="5" fill="#156395">
+        <title>Row 100 · 274_153_1 · phase 0</title>
+      </circle>
+    </g>
+    <text x="144" y="298" fill="#405467" text-anchor="start" font-size="19">100 at phase 0</text>
+    <text x="398" y="263" fill="#405467" text-anchor="start" font-size="19">65 at phase 1/2</text>
+    <path d="M225 307V319L241 335 M484 239V206L469 187" stroke="#718496" stroke-width="1.3" fill="none" />
+    <circle cx="238.000" cy="552.000" r="6" fill="#156395" />
+    <text x="253" y="559" fill="#172e43" text-anchor="start" font-size="20">Distinct brake shapes (65 orbits)</text>
+    <path d="M651.000 544.200 l7.800000000000001 7.800000000000001 -7.800000000000001 7.800000000000001 -7.800000000000001 -7.800000000000001 Z" fill="#b84c13" />
+    <text x="666" y="559" fill="#172e43" text-anchor="start" font-size="20">Congruent brake shapes (35 orbits)</text>
+    <text x="624" y="603" fill="#405467" text-anchor="middle" font-size="16">Plato machine (by Konstantin Maltsev) · AI assistance · Astra 6.2 / Astra 6.3 / Sol 6.2</text>
+  </g>
+</svg>

@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,needspace}
+\usepackage[width=154mm,top=26mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{17364A}
+\definecolor{accent}{HTML}{08675E}
+\definecolor{quiet}{HTML}{4B626D}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Distinct least periods of hierarchical three-body motions},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}Distinct periods of hierarchical motions}
+\fancyhead[R]{\small\color{quiet}Plato machine\enspace / \enspace Three bodies}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}\raggedbottom
+\newcommand{\topic}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill RESEARCH PREPRINT \quad 30 DEC 2026}\par
+\noindent{\color{accent}\rule{\linewidth}{.9pt}}\par\vspace{9pt}
+
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\e}{\varepsilon}
+
+\noindent{\fontsize{22}{26}\selectfont\bfseries\color{ink}Distinct least periods of hierarchical\\three-body motions\par}
+\vspace{9pt}
+\noindent{\large Plato machine}\hfill{\small 30 December 2026}\par
+\begin{abstract}
+For every fixed triple of positive masses we construct families of planar Newtonian periodic motions with a fast inner pair. Their distinct least periods below a time bound $T$ have quadratic growth on each fixed sector of positive width. Counting representatives instead of time values changes the answer by at most $O_\e(T^{1+\e})$. The same leading term survives a sufficiently fine inverse-power resolution. The proof turns close pairs of periods into rational points near a surface. A resonant term in the three-body action controls both its algebraic degree and its straight segments. We also give a joint asymptotic for shrinking virial thickness and increasing lower bounds on the moment of inertia.
+\end{abstract}
+
+\section{Counting values rather than orbits}\label{intro}
+Consider the planar Newtonian three-body problem with gravitational constant one, centre of mass at rest at zero, positive masses $m_i$ and energy
+\[
+ K-U=\tfrac12\sum_i m_i|\dot q_i|^2-
+           \sum_{i<j}\frac{m_i m_j}{|q_i-q_j|}=-1.
+\]
+A period means a return of all labelled positions and velocities in the inertial frame. The two clocks of an inner binary and a distant body suggest using a pair of integers to describe the motion. Distinct winding pairs distinguish the underlying loops, but their physical times might agree. Our object is the number of different time values.
+
+Choose an ordered pair of inner masses $a,b$ and let $c$ be the outer mass. Write
+\[
+     r=n/p,\qquad p>0,\qquad n\ne0,\qquad \gcd(p,n)=1 .
+\]
+We orient time to make the inner winding positive. For each distinct value of the outer mass use one assignment of the labels, so equal outer masses contribute only once. All implied constants may depend on the fixed mass triple. Sections~\ref{mechanics}--\ref{signature} specify the local family and its period function $G_c$. The subscript selects a member of this fixed triple.
+
+\begin{theorem}\label{main}
+There exists $r_0>0$ such that every pair as above with $0<|r|\le r_0$ has a selected collision-free periodic representative. The windings of the inner pair and of the two remaining pairs over its least period are $(p,n,n)$. Its least period is $pG_c(r)$, where $G_c(z^3)$ is positive and real analytic in $z$ near zero.
+
+For each outer mass choose a finite union $D_c$ of intervals in this signed range, omitting zero. Let $N(T)$ count the distinct least periods at most $T$ with $r\in D_c$. For every $\e>0$,
+\[
+ \boxed{\displaystyle N(T)=
+ \frac{T^2}{2\zeta(2)}\sum_c\int_{D_c}\frac{\dd r}{G_c(r)^2}
+     +O_\e(T^{1+\e}).}
+\]
+For each $\e>0$ there is a finite positive integer $N$ such that the number of ordered pairs of different representatives of periods at most $T$ differing by at most $T^{-N}$ is $O_\e(T^{1+\e})$. The displayed estimate therefore holds also for the maximum size of a subset of periods separated by gaps greater than $T^{-N}$. For fixed $\e$ the same $N$ works for all sufficiently large $T$. All estimates are uniform over interval endpoints for a bounded number of intervals.
+\end{theorem}
+
+Neither the sector size nor the required resolution exponent is claimed effective. In particular $N$ may depend on the masses and on $\e$. Any one fixed sector of positive length gives a positive quadratic main term. This counts the selected family only and gives a lower bound for the full spectrum.
+
+\topic{Physical setting}
+Write $I=\sum_i m_i|q_i|^2$ and $k=\max|2/U-1|$. The latter is the thickness in Montgomery's virial annulus question \cite[Question 3]{mont}. By shrinking the sectors one may impose any fixed positive cap on $k$, any fixed finite lower bound on $I$, and a lower bound on every pair distance up to and including $ab/2$ for each choice of inner pair. All these cuts hold throughout the orbit. We treat moving cuts in Section~\ref{count}. At simultaneous rest $k\ge1$. Our branches do not supply motions released from rest as in Question~1 of Hristov and coauthors \cite{brakes}.
+
+\topic{Related problems}
+The equal-mass census in \cite{census} uses finite, quantitative Fourier estimates and a separate shooting calculation. The present argument is local for every fixed positive mass triple and allows arbitrarily large winding numbers. Dubiel's project reports results on braid realization \cite{braid} and on reduced syzygy words between two triple collisions \cite{bigbang}. Here we count physical periods on collision-free loops and retain all collinearities. The rigidity question for centred cocircular central configurations \cite{ring} concerns a different class of motions. None of those results enters the proof.
+
+\topic{Proof outline}
+An odd term of the physical period distinguishes both rotation senses. It also forces high algebraic degree if the comparison surface happens to be algebraic. In the absence of a polynomial relation we use determinants on small patches. In the algebraic case we interpolate all nearby rational points on one surface of the same degree defined over $\Q$, then use a uniform rational-point bound. Both arguments require a separate estimate on lines in the thin neighbourhood of the original surface.
+
+\section{Local dynamics and normalization}\label{mechanics}
+Put $M=a+b$, $H=M+c$, $f=(M/H)^{1/3}$, $\delta=(a-b)/M$, $r=z^3$, $d=fz^2$, $l=1-r$. The real cube root $z$ is signed. Work in auxiliary units $v=\sqrt M\,t$, $\theta=lv$. Write $q_2-q_1$ and $q_3-(a q_1+b q_2)/M$ as
+\[
+ \exp(\ii v)X(\theta),\qquad d^{-1}\exp(\ii rv)Y(\theta).
+\]
+Primes denote derivatives in $\theta$, and angle brackets denote means over a $2\pi$ interval. Take $2\pi$-periodic factors near one with reflection $X(-\theta)=\overline{X(\theta)}$ and likewise for $Y$. With $W=\exp(\ii\theta) X$, the mean action per unit time divided by $ab$ is
+\[
+\begin{split}
+ L={}&\av{\tfrac12|\ii X+lX'|^2+|X|^{-1}}
+   +\frac{cM^2}{2Hab d^2}\av{|\ii rY+lY'|^2}\\
+ &+\frac{cd}{ab}\left\langle
+ \frac{a}{|Y+(b/M)dW|}+\frac{b}{|Y-(a/M)dW|}\right\rangle .
+\end{split}
+\]
+The factors in the kinetic part follow from reduced masses $ab/M$ and $Mc/H$. Reflection is a symmetry, so the gradient at an invariant point lies in the same subspace. Boundary terms cancel after a relative turn by common rotation. Stationarity gives the two Jacobi equations. The scalar virial identity over that turn gives $L=3|E_{\rm aux}|/(ab)$, since inertia and its derivative return. Energy normalization multiplies lengths by $abL/3$ and time by $(abL/3)^{3/2}$. Write
+\[
+ B=2L/3,\quad G_c(r)=K_c B^{3/2},\qquad K_c=\frac{2\pi}{\sqrt M}(ab/2)^{3/2}.
+\]
+For primitive $(p,n)$ the state returns at $v=2\pi p$. Both factors lie in a disk about one avoiding zero. The outer offsets deform to zero without collision, giving windings $(p,n,n)$. If the return repeated a shorter orbit $j>1$ times, $j$ would divide all three windings. Hence the normalized least period is $pG_c(r)$.
+
+\topic{Events} The argument of the inner vector relative to the outer advances by $\theta+\arg X-\arg Y$. Its derivative in $\theta$ tends uniformly to one. The third body stays outside the pair. Hence on a half-open period interval there are $2(p-n)$ simple physical alignments, and the middle labels alternate. We always choose $p>0$ by reversal of time.
+
+\topic{Ordering and physical labels}
+The construction below fixes a local branch by a resonant normalization. Interchanging the inner labels replaces the two factors by their translates through $\pi$ in $\theta$. Indeed shift $v$ by $\pi/l$ and rotate back through $r\pi/l$. The inner vector acquires a minus sign, cancelled by the exchange. Translation preserves reflection symmetry and the mean action, and changes the sign of the resonant mode. Local uniqueness then identifies the corresponding solutions.
+
+\section{Resolving the first harmonic}\label{resonance}
+Work with the reflection-symmetric spaces $C^{2,\gamma}\to C^{0,\gamma}$ of periodic functions, $0<\gamma<1$, and the mean real scalar product. Write $\alpha=c/H$, $\eta=cMf/(ab)$. All operators below are real analytic near the circle after the indicated divisions. The gravitational terms have this property by their convergent expansions away from zero. The outer Euler derivative multiplied by $Habd^2/(cM^2)$ is
+\[
+ \begin{gathered}
+ -l^2Y''-2\ii rlY'+r^2(Y-\mathcal F),\qquad F(u)=u/|u|^3 ,\\
+ \mathcal F=\big(aF(Y+(b/M)dW)+bF(Y-(a/M)dW)\big)/M .
+ \end{gathered}
+\]
+Divide only the real mean row by $r^2$. It becomes $\av{Y-\mathcal F}=0$. The dipole cancels for every $X$. At $z=0,Y=1$ the derivative in $Y$ is 3 on the real mean and $-\partial_\theta^2$ on the mean-zero space. The analytic implicit function theorem solves for $Y(X,z)$, with
+\[
+ Y_m=\av Y=1+O(z^4),\qquad Y-Y_m=O(z^{10}).
+\]
+Indeed the perturbation of the monopole is $O(d^2)$ and the oscillatory forcing has the extra factor $r^2$. Substituting this solution into the inner equation leaves the inner partial gradient, by outer stationarity.
+
+The inner Hessian at the Kepler circle on real cosine and imaginary sine amplitudes of frequency $j\ge1$ is
+\[
+ K_j(r)=\begin{pmatrix}j^2l^2+3&2jl\\2jl&j^2l^2\end{pmatrix}.
+\]
+The mean eigenvalue is 3. The amplitude pairing on each nonconstant mode is half the ordinary dot product. With $K$ now denoting the inner Hessian and $K^\prime$ its derivative in $r$, at $r=0$ the only kernel is $\ell=\cos\theta-2\ii\sin\theta$, with $\av{\ell,K'(0)\ell}=-1$ (real pairing, derivative with respect to $r$). The complement is invertible by the Fourier blocks and periodic elliptic regularity. At $Y=1$ the second and third multipoles in the potential are
+\[
+ \alpha z^6(3u^2-|X|^2)/2,\qquad
+ \alpha f\delta z^8(5u^3-3u|X|^2)/2,\qquad u=\Re W.
+\]
+After stripping the prefactors $\alpha z^6$ and $\alpha f\delta z^8$, the first gradient at $X=1$ has mean $1/2$ and mode two $(3/2,-3/2)$. The second has mode one $(9/8,-3/8)$ plus mode three. The latter gradient pairs with $\ell$ to give $15/16$.
+
+Set $X=1+z^5 C\ell+z^6 V$, $V\perp\ell$. Project the inner gradient onto $\ell^\perp$ and pair it separately with $\ell$. Divide those two equations by $z^6$ and $z^8$, respectively. The lower terms vanish by the kernel and the missing first harmonic of the quadrupole. At zero we obtain
+\[
+ C=C_0=\tfrac{15}{16}\alpha f\delta,\qquad
+ V=\alpha V_0,\quad V_0=-1/6-\cos2\theta+\tfrac{11}{8}\ii\sin2\theta.
+\]
+
+The derivative of these divided equations at zero is block diagonal, with entries $K(0)|_{\ell^\perp}$ and $-1$ in the variables $V,C$. Indeed the complement contribution of $K(r)\ell$ starts with $z^3$ before multiplication by $z^5$. The term of degree one in the divided kernel equation is $\av{\ell,K'(0)V}$; it vanishes here because $V_0$ has only frequencies zero and two. There is no linear term in the divided complement equation. The analytic implicit function theorem gives
+\[
+ C=C_0+O(z^2),\qquad V=\alpha V_0+O(z^2).
+\]
+This is uniqueness of the bounded continuation in the rescaled variables close to the indicated base point. It is not global uniqueness among all orbits of a given winding. The argument requires only $|\delta|<1$.
+
+\section{Two signatures of the masses}\label{signature}
+The stationary action is analytic in $z$. The only apparent pole is removed by the estimates on $Y$. We need the following expansions, with odd part taken in $z$,
+\[
+ B=1+\eta z^2+\tfrac16\alpha z^6+O(z^{10}),\qquad
+ L_{\rm odd}=\tfrac12 C_0^2 z^{13}-\tfrac{97}{32}\alpha^2z^{15}+O(z^{17}).
+\]
+
+\topic{One expansion at the stationary solution}
+Replace the inner factor by $1+z^5C_0\ell+z^6\alpha V_0$. Replace the outer one by the constant $y_*$ solving the mean equation with $X=1$ and no oscillation. This reference mean is even in $z$ because the offset depends on $z^2$ and the velocity derivatives have zero mean. Its expansion starts at $1+\alpha z^4/(4\eta)+O(z^8)$, by differentiating the monopole and mean quadrupole in the scalar radius. The mean replacement costs $O(z^9)$ in position: the normalized mean force changes by $O(d^2z^5)$ from the inner perturbation and $O(z^{10})$ from the outer oscillation.
+
+The displacement orders in the kernel, inner complement, outer mean and outer oscillation are therefore $7,8,9,10$. Along the segment to these replacements the $XX$ Hessian with one kernel entry is $O(z^3)$, by degeneracy at zero and $r=z^3$. Other $XX$ entries are bounded. The $XY$ block is $O(z^6)$ by dipole cancellation. The $YY$ terms involving a constant variation are $O(z^2)$, since the outer kinetic cross term with a mean-zero variation integrates to zero. The remaining $YY$ block is $O(z^{-4})$. Stationarity and Taylor's formula now give $O(z^{16})$ for the entire action error, with odd part $O(z^{17})$ by analyticity.
+
+The monopole term $\eta z^2(y_*^2/2+1/y_*)$ is stationary at $y_*=1$. The quadrupole on the circle contributes $\alpha z^6/4$ and the octupole averages to zero, giving the displayed coefficients of $B$. Through degree 15 the only possible inner cubic is the cube of a first harmonic, with zero average. The fourth multipole and the change of the quadrupole with the reference mean have even frequencies at the circle and do not pair with $\ell$. Quadratic perturbations from the quadrupole start at order 16. At order 13 the kernel quadratic contributes $-C_0^2/2$ and the linear octupole contributes $C_0^2$. At order 15 the remaining term is $\alpha^2\av{V_0,K'(0)V_0}/2=-97\alpha^2/32$.
+
+For the period we must also expand the power $B^{3/2}$. This gives
+\[
+ \frac{G_c(z^3)-G_c(-z^3)}{2K_c}
+ =\frac{C_0^2}2 z^{13}+
+    \left(\frac{\eta C_0^2}4-\frac{97}{32}\alpha^2\right)z^{15}+O(z^{17}).
+\]
+The first odd order is exactly 13 for unequal inner masses and 15 for equal ones. Thus at fixed masses and sufficiently small $s>0$, the sign of $G_c(s)-G_c(-s)$ is positive in the former case and negative in the latter. This is not a uniform comparison as $a-b\to0$.
+
+\topic{Cuts} In normalized lengths one has, uniformly in phase,
+\[
+ I=(abB/2)^2\left(\frac{ab}{M}|X|^2+\frac{cf}{z^4}|Y|^2\right),\qquad
+ \frac2U-1=C_0 z^5\cos\theta-\tfrac74\alpha z^6\cos2\theta+O(|z|^7).
+\]
+Indeed $2/U$ is $B$ divided by the auxiliary potential per $ab$. The auxiliary potential per $ab$ has mean $B$, so its reciprocal expansion yields the stated constant term through order six. The inner distance is $(ab/2)(1+\eta z^2+O(|z|^5))$ and both exterior distances diverge. The second harmonic combines the radial displacement with $3/4$ from the quadrupole. Taking $\theta=0$ or $\pi$ to make $C_0z^5\cos\theta\le0$ gives
+$k=|C_0||z|^5+(7/4)\alpha z^6+O(|z|^7)$.
+
+\section{An obstruction to low degree}\label{cusp}
+Let $Z_c(r)=(1,r)/G_c(r)$. We first exclude every nonzero relation of total degree at most four on this plane arc. Rescale both coordinates by $K_c$ and put $x=K_c/G_c(z^3)$, $y=z^3 x$. Then $1-x$ has order two with positive leading coefficient and $y$ has order three. Since reciprocal expansion preserves the first nonzero odd order, the first odd term of $x$ has order $j=13$ or 15.
+
+Suppose an irreducible complex polynomial $P(x,y)$ of degree $d_0\le4$ vanishes. An irreducible factor can be taken by the identity principle. In coordinates $1-x,y$ the constant, both linear terms, the pure square of $1-x$ and the mixed quadratic vanish by comparing orders $0,2,3,4,5$. In particular $P_y$ along the branch is $O(z^3)$.
+
+Choose the analytic parameter $w=\sqrt{1-x}$ with positive derivative at zero. For the same $x$, the two parameter values in $z$ have sum of exact order $j-1$ in $w$. Indeed $x(z)-x(-z)$ has order $j$ and adjustment on the other side divides by a derivative of order one in $z$. Equivalently the first even term of $w(z)$ has degree $j-1$ and survives inversion. The corresponding $y_1,y_2$ have sum of exact order $j+1$ by factoring the sum of cubes, and unequal squares. If $P$ is proportional to $P^*(x,y)=P(x,-y)$ it must be even, since an odd irreducible polynomial would be proportional to $y$. It must then be quadratic in $y^2$ with constant leading coefficient. Its constant term in $y$ would vanish to order six in $1-x$ by $y_1^2y_2^2$, impossible.
+
+Thus $P,P^*$ are coprime. But $P^*$ on the original branch vanishes to order at least $j+4\ge17$ by comparison with the other value and the bound on $P_y$. For clarity, project to $u=1-x+\lambda y$ with generic $\lambda$ so both polynomials have nonzero constant top coefficients in $y$ of degree $d_0$. The resultant in $y$ is a nonzero polynomial in $u$ of degree at most $d_0^2$ by the Sylvester determinant. The two local parameters over $u$ are of order $\sqrt u$. They give distinct roots of $P$, since the leading terms of $y$ have opposite signs. Each gives a value of $P^*$ of size $O(|u|^{17/2})$. All other roots stay bounded. The product formula forces degree at least 17, a contradiction.
+
+\section{The comparison surface and its straight segments}\label{lines}
+Consider two choices $i,j$ of the outer mass, allowing equality. Form the compact surface of projective points $[Z_i(r):Z_j(t)]$ in the chart
+\[
+ S_{ij}=\{(r,h,ht): h=G_i(r)/G_j(t),\quad |r|,|t|\le r_0\}.
+\]
+It is analytically parametrized on a closed square in the two real cube roots, including zero. The parametrization extends analytically to a neighbourhood.
+
+\topic{Three sheets} Homogenize any nonzero relation in the chart. Restrict it to the plane $[X:Y:1:t]$ at generic small $t$. The restriction is nonzero since the planes sweep an open set. It vanishes on $G_j(t) Z_i(r)$. Analytic continuation in the cube root of $t$ gives three such arcs, with scale factors obtained by multiplying that root by the cube roots of unity. The ratios of these scales are nonconstant by the order-two coefficient. Here $G_j(t)$ is used via the complex analytic continuation of $G_j(z^3)$ in $z$. If the first arc has no relation, this is impossible. Otherwise its ideal is generated by one irreducible polynomial over $\mathbb C$ (infinitely many points and B\'ezout). The three scaled generators are distinct up to proportionality for generic $t$, since a nonhomogeneous polynomial admits only finitely many scalar symmetries and a homogeneous relation is impossible by varying direction. Their product divides the restriction. Section~\ref{cusp} gives degree at least $3\cdot5=15$.
+
+\topic{Lines} Any straight segment must project with rank two on both coordinate blocks. A fixed direction in one block would fix that block after projective normalization. The other block would then vary along an affine line on the scaled plane arc, contrary to Section~\ref{cusp}. Pass to a subsegment with fixed nonzero signs, absorb them into the respective second coordinates, and put $x=|r|$, $y=|t|$. A line is now a linear graph between the two blocks. For $F(x)=G_i(\pm x)$ and $D(y)=G_j(\pm y)$ this gives
+\[
+ F(x)=(A+Bx)D(y),\quad y=(C+Ex)/(A+Bx),\quad A+Bx>0 .
+\]
+Twice differentiating gives $F^3 F''=(AE-BC)^2 D^3 D''$. Each curvature expression tends to $-\infty$ and is strictly increasing for small positive arguments by its convergent expansion with leading term $-\mathrm{const}\,x^{-4/3}$. Hence $y$ increases. Continue left until one argument reaches zero. A pole is impossible since $y$ decreases to the left and stays bounded. The divergence of the two curvature expressions forces both arguments to reach zero together, so $C=0$. The constant term gives $A=K_i/K_j$, and the missing linear term gives $B=0$.
+
+Write $y=\lambda x$ with $\lambda>0$. Comparing $(F/K_i)^{2/3}$ and $(D/K_j)^{2/3}$ gives $\eta_i=\eta_j\lambda^{2/3}$ and $\alpha_i=\alpha_j\lambda^2$. Consequently
+\[
+ \frac{\eta^3}{\alpha}=\frac{c^5(H-c)^4}{(abc)^3}
+\]
+must agree. If $i>j$ and the remaining mass is $b_*$, the ratio is $(i/j)^5((j+b_*)/(i+b_*))^4> i/j$. Thus $i=j$, $\lambda=1$ and the signs agree by Section~\ref{signature}. The only possible segment is on the rational diagonal $\mathcal D=\{(r,1,r)\}$. For $i\ne j$ there are no segments at all.
+
+\section{The degree threshold}\label{degree}
+Suppose a nonzero homogeneous relation holds on $[Z_i(r):Z_j(t)]$. By generic sections both arcs are algebraic. Let $C_i,C_j$ be their irreducible complex affine closures. Write $u_i$ for the degree of the equation $P_i$ of $C_i$, $s_i$ for its order at the vector origin, and $m_i=u_i-s_i$. Use the same notation for the other curve. Let $h$ be the size of the common scalar symmetry group, finite by inhomogeneity. The relation extends to the product by successive restriction.
+
+In a generic direction $(1,t)$ the second curve has $m_j$ distinct nonzero points $\lambda(1,t)$ by substitution into $P_j$ and separability in characteristic zero. Indeed after the power of $\lambda$ is removed the polynomial is irreducible over $\mathbb C(t)$ by the invertible chart change on the set of nonzero first coordinate. At least $3h$ such points occur by the three local determinations in Section~\ref{lines} and their transforms with distinct limits. Likewise $m_i\ge3h$.
+
+Restrict the homogeneous relation to $(X,1,t)$ with two-vector $X$. It is divisible by each $P_i(\lambda X)$. Two factors are associates precisely when the ratio of the scales preserves $C_i$. For each such scalar not preserving $C_j$ this happens in only finitely many directions, by intersecting $C_j$ with its scaled copy. The common scalar group acts freely on nonzero scales. Thus $m_j/h$ distinct factors occur. The maximum degree in the first block is at least $u_i m_j/h$. Interchanging blocks, the minimum degree in the second block is at least $s_j m_i/h$ by additivity of order at zero. Generic specialization preserves these extremes. For a form of total degree $D$ the maximum degree in the first block plus the minimum degree in the second block equals $D$. By homogeneity the total degree is at least
+\[
+ (u_i u_j-s_i s_j)/h \ \ge\ 3(u_i+u_j)-9h .
+\]
+For $h=1$ this gives 21. For $h\ge3$ it gives at least $9h$. For $h=2$ both degrees are at least six, and the bound is at least 21 unless both are six. In that case each curve has central symmetry.
+
+Rescale again so that the cusp is at $(1,0)$. Such a sextic has $P(-x,-y)=P(x,y)$ by its top degree. If $P\ne P^*$, the polynomial $(P-P^*)/(xy)$ is nonzero of degree at most four. It has order at least $17-3=14$ along the cusp at $(1,0)$ by Section~\ref{cusp} and at its negative by symmetry. The local parametrization is primitive because the coordinate orders are coprime. Its order of vanishing therefore gives the branch intersection multiplicity. The two cusps contradict B\'ezout since $28>24$. If $P=P^*$, the four distinct roots $\pm y_1,\pm y_2$ over $x=1-w^2$ give order at least twelve in $w$ for $P(x,0)$ by monic factor division in $\mathbb C\{w\}[y]$. Thus $P(x,0)$ vanishes to order at least six at both $1$ and $-1$, impossible for an irreducible sextic.
+
+\section{Rational points in a thin neighbourhood}\label{tube}
+Take a fixed comparison surface $S=S_{ij}$ in the compact affine chart of Section~\ref{lines}. A rational triple has denominator at most $R$ when its three coordinates have a common denominator at most $R$. This denominator can vary from point to point. Since we stay in a bounded chart, the primitive projective height is then $O(R)$. Write $\tau=R^{-N_0}$. We claim that for any fixed $\e>0$, by choosing $N_0$ sufficiently large, the closed $\tau$-neighbourhood contains at most $O_\e(R^{1+\e})$ such triples, omitting the diagonal $\mathcal D$ only when $i=j$.
+
+We work in the polynomially bounded o-minimal structure $\R_{\rm an}$ of restricted analytic functions, allowing real parameters \cite{habegger,bvd}. The surface is the image of a compact square $Q$ by a map $\Phi$ extending analytically across its boundary. Only this finite parametrization is required to be definable. We use uniform finiteness of connected components of fibres, a consequence of cell decomposition. We also use the following observation. A nonnegative definable function tending to zero with $\tau$ is $O(\tau^\xi)$ for some $\xi>0$. Unless eventually zero, it is eventually strictly increasing. Polynomial boundedness applied to $1/g^{-1}(1/s)$ at infinity gives the assertion for $g$ by inversion.
+
+\topic{Lines} Every line meets the closed $\tau$-tube in boundedly many components by uniform finiteness. Over segments $[x,y]$ within that tube, the maximum of
+$\min(|x-y|,\max(\mathrm{dist}(x,\mathcal D),\mathrm{dist}(y,\mathcal D)))$
+tends to zero by compactness. Without an exceptional line use length alone. This definable maximum is $O(\tau^\xi)$ for some $\xi>0$. Take $N_0\xi>2$. Spacing is at least $R^{-2}$ and distance off the rational diagonal is $\gg R^{-1}$. Thus each component contributes at most one allowed point.
+
+Indeed, each such component of a line is an interval or a point. In the exceptional-line case a segment with two allowed rational endpoints has length at least $R^{-2}$ and at least one endpoint at distance $\gg R^{-1}$ from the diagonal. The bound on the definable maximum excludes this when $R$ is large. All constants here are independent of the line.
+
+\topic{No algebraic relation}
+Suppose first that no nonzero polynomial vanishes on $S$. Use all $H_m=\binom{m+3}3$ monomials of total degree at most $m$ in three variables. Their restrictions are independent. Let $L_*$ be least with $\binom{L_*+2}2\ge H_m$. The sum of the first $H_m$ degrees of bivariate monomials arranged by increasing degree is
+\[
+ A_m=L_*H_m-\binom{L_*+2}3.
+\]
+Thus $mH_m/A_m=O(m^{-1/2})$. Fix a rational $0<\beta<\min(3/2,3\e/4)$, then take $m$ large enough that $mH_m<\beta A_m$.
+Divide the parameter square into $O(h^{-2})$ squares of side at most $h=R^{-\beta}$. Assign each rational point to a square containing a nearest preimage. Within a square any evaluation determinant of size $H_m$ is $O_m(h^{A_m})$ if $\tau\le h^{L_*}$. Taylor expand the rows through degree $L_*-1$ in the two parameters with remainder $O(h^{L_*}+\tau)$. Repeated Taylor monomials cancel by alternation. Nonzero determinants have size at least $R^{-mH_m}$ by clearing each row. Hence all vanish for large $R$.
+
+In each occupied square there is thus a nonzero polynomial $P$ on the chosen basis with unit coefficient norm vanishing at all assigned rational points. Write $\Phi:Q\to S$ for the original compact parametrization. The nearest preimages lie in
+\[
+ E_{P,\tau}=\{u\in Q: |P(\Phi(u))|\le C\tau\}
+\]
+by a uniform gradient bound. The unit sphere of coefficients is part of the definable parameter family.
+
+\topic{Boundary} Uniformly over these coefficients, every such $u$ has distance $O(\tau^\nu)$ to the boundary of $E_{P,\tau}$ in the plane, for some $\nu>0$. To see this, first prove convergence to zero. Failure would give balls of fixed radius in such sets along $\tau\to0$. Compactness gives a limit polynomial vanishing on an open parameter disk, contrary to independence. The supremum distance is definable and tends to zero, hence decays by a power. Apply the preceding observation, setting the supremum to zero on empty fibres.
+
+Take $\tau^\nu=o(h)$. Intersect this boundary with the concentric square of side $3h$ and rescale by $1/h$ about its centre. The resulting bounded definable family has dimension at most one in each fibre. By Bhardwaj and van den Dries \cite[Corollaries 7.1--7.2]{bvd} after constant rescaling and splitting by fibre dimension, it has uniformly boundedly many $C^2$ charts on unit intervals with uniformly bounded first two derivatives, including constant charts for points. Restore the scale and compose with $\Phi$. Both derivatives are now $O(h)$, and each assigned rational point lies within $O(\tau+\tau^\nu)$ of one of these arcs.
+
+\topic{Three points} Divide each interval at length $\Delta=c_1 R^{-1}h^{-2/3}$. On one piece every affine three-row minor with columns one and any two coordinates is $O(h^2\Delta^3+\tau+\tau^\nu)$ by Taylor expansion along the curve. For small $c_1$ and $N_0\min(1,\nu)>3$ this is less than $R^{-3}$, so the rational points on that piece are collinear.
+
+Each piece now contains $O(1)$ allowed points by the line bound, applied to the original tube. Choosing $N_0$ after $m,\beta$ to meet all the preceding strict requirements, we obtain
+\[
+ O(h^{-2}(1+Rh^{2/3}))=O(R^{1+4\beta/3})=O_\e(R^{1+\e}).
+\]
+
+\section{Lines on the algebraic closure}\label{algebraic}
+Assume instead there is an algebraic relation. Both plane curves are algebraic by taking generic plane sections as in Section~\ref{lines}. Take their irreducible complex affine closures $C_i,C_j$. The projective surface $S^*$ is the closure of the image $[X:Y]$ of $C_i\times C_j$ with $X,Y$ two-vectors. Indeed the real arcs are Zariski dense in their curves and their product is dense by successive restriction. The image has dimension two by the two directions. It is irreducible, of degree $d\ge21$.
+
+\topic{Finitely many geometric lines} For either curve write its irreducible equation as $\sum_{k=s}^u P_k$ in homogeneous parts with nonzero extremes. On $S^*$ the two binary forms
+\[
+ Q_X(v,w)=\sum_{k=s}^u P_k(X)v^{k-s}w^{u-k},\qquad Q_Y(v,w)
+\]
+(using the respective equations) have a common projective root by vanishing of the resultant. For a generic direction in either block no root is zero or infinite. A nonzero finite common scale sends both blocks to their curves.
+
+If both projections of a line have rank two, it is a graph $Y=AX$ and thus $AC_i=C_j$ by infinitely many intersections. There are only finitely many such matrices. To see this, the automorphisms of $C_i$ induced by linear matrices permute its finitely many affine singular points and the finitely many local branches there. The cusp of Section~\ref{cusp} is singular since its local coordinate orders are two and three. Its parametrization is primitive for the same reason. In the finite-index subgroup fixing that point and branch, matrices in scaled coordinates have the form $(x,y)\mapsto(x+b y,e y)$. Along the branch $y^2/(1-x)^3$ tends to a nonzero constant, forcing $e^2=1$. For $e=1$ all powers act by shears at the same $y$. A generic horizontal fibre is finite, so $b=0$. The subgroup thus has at most two elements.
+
+If the ranks are two and one, the scaled point of the latter curve lies in a finite intersection with a fixed radial line. Its other block would consequently lie in finitely many affine lines, since the rank-one projection is a fixed linear functional times a vector. This contradicts infinitely many directions on the first irreducible curve. The opposite case is identical. If both ranks are one, the directions are fixed and the relative scale varies. Neither binary form is identically zero, since neither curve contains a radial line. Nonzero finite roots can match at only finitely many relative scales. Thus both directions annihilate their lowest homogeneous parts or both annihilate their highest ones. There are finitely many such choices. Rank zero in one block gives at most the coordinate line. This proves finiteness in all cases.
+
+Every geometric line therefore contributes only $O(1)$ points of our compact surface outside the permitted diagonal. Indeed its real intersection is definable, and a positive-dimensional intersection with a line would contain an interval. A nonreal line contains at most one real projective point.
+
+\Needspace{6\baselineskip}
+\section{Interpolation over the rationals}\label{interpolation}
+Suppose the projective closure is algebraic. Fix its degree $d\ge21$ and choose a real homogeneous defining form $F$ of coefficient norm one. This is possible by conjugation invariance. Let $K=S_{ij}$ in the affine chart. Let $E_R$ consist of all rational triples with common denominator at most $R$ within distance $R^{-N_0}$ of $K$. Put $M=\binom{d+3}{3}$ and choose $N_0>dM$.
+
+Evaluations of $F$ at $(1,x)$ for $x\in E_R$ are $O_{K,F}(R^{-N_0})$ by the mean value theorem. Let $A$ have rows the degree-$d$ monomials evaluated at these vectors. Its entries are uniformly bounded. If the matrix has rank $r$, choose $r$ independent rows and $r$ columns giving a nonsingular minor. If $r=0$ there is nothing to impose. Otherwise multiplying each chosen row by its denominator to power $d$ clears it, so the minor has modulus at least $R^{-dr}$. All cofactors are bounded in terms of $K,d$.
+
+Correct only the chosen coefficients, using this minor to cancel the evaluations on the basis rows. By Cramer's rule the correction is $O(R^{dr-N_0})=o(1)$. The resulting vector lies in $\ker A$ and is nonzero, which also rules out $r=M$. Since $A$ is rational, the kernel has a rational basis. Approximate within the kernel to error $R^{-1}$ by a rational vector. This gives a rational form $F_R$ vanishing on all of $E_R$ with $F_R\to F$. No bound on its denominators is needed.
+
+Geometric irreducibility persists near $F$, since the reducible locus is a finite union of compact images of products of projective spaces of complex forms under multiplication. In the Pl\"ucker embedding of the Grassmannian choose a complex hyperplane missing all lines on $F=0$. The incidence of a form and a line it contains is closed. Compactness therefore keeps that hyperplane disjoint from the set of lines for all nearby forms. A projective algebraic subset missing a hyperplane is finite. The finite cardinalities are uniformly bounded by semialgebraic uniform finiteness, viewing complex coordinates as pairs of real coordinates.
+
+Apply Salberger \cite[Theorem 6.1]{salberger} to $F_R=0$ over $\Q$ off its lines, at projective height $C_K R$. This suffices since our chart is bounded. The implied constant depends only on the degree, ambient dimension and $\epsilon$. The three exponents before adding $\epsilon$ are
+\[
+ 3/\sqrt d,\qquad 2/3+3/(2\sqrt d),\qquad 1.
+\]
+Their maximum is one for $d\ge21$. The exceptional quartic case does not arise.
+
+Each nonreal line contains at most one rational point, since it is distinct from its complex conjugate. For any real line the tube estimate of Section~\ref{tube} applies uniformly to that line, even if it moves with $R$. In applying it we use the tube around the \emph{original} compact surface, not the rational interpolant. With $N_0>\max(dM,2/\xi)$, all lines together contribute $O(1)$ allowed points. This proves the rational-point claim in both cases.
+
+\section{From primitive pairs to periods}\label{count}
+An ordered pair with periods at most $T$ differing by at most $T^{-N}$ gives
+\[
+ (n/p,p'/p,n'/p),\qquad
+ \left|p'/p-G_i(r)/G_j(t)\right|\le T^{-N}/(pG_j(t)).
+\]
+
+Here $t=n'/p'$ and $p\le R=C_2T$ by positivity. The third coordinate differs from the corresponding surface coordinate by $|t|$ times the same error. Take $N>N_0$ to absorb constants. For fixed mass choices, the first fraction recovers the reduced pair $(p,n)$ with $p>0$. Multiplication by $p$ then recovers $(p^\prime,n^\prime)$ from the last two coordinates. For $i=j$ the diagonal only records identical data. Deleting one endpoint of every close pair costs at most the proved error. The lattice count before deletion follows by integrating $p\,\dd p\,\dd r$ up to $p=T/G_c(r)$, then M\"obius inversion. The boundary has length $O(T)$ uniformly since $G_c$ has bounded variation. The primitive error is $O(T\log T)$ by the unit-square boundary estimate after each dilation, cutting the sum off at $O(T)$ and omitting the origin. For the area calculation a sector $D_c$ contributes $\tfrac12 T^2\int_{D_c}G_c^{-2}$ before the primitive restriction. The sum of the main terms after inversion has factor $1/\zeta(2)$, since the tail of the inverse-square series at a constant times $T$ costs only $O(T)$ here. Axis points, if included in boundary estimates, contribute at most $O(T)$. Choice of the maximum $N_0$ over the finitely many pairs and then any integer $N>N_0$ suffices, absorbing constant factors for large $T$. This proves Theorem~\ref{main}.
+
+\topic{Simultaneous limits} Let $\kappa\downarrow0$, $I_0\uparrow\infty$ and put
+\[
+ (A_c,b_c)=
+ \begin{cases}(|C_0|,5/3)&a\ne b,\\(7\alpha/4,2)&a=b,\end{cases}\quad
+ w_c=\min\left\{(\kappa/A_c)^{1/b_c},
+ \left(\frac{(ab)^2 cf}{4 I_0}\right)^{3/4}\right\}.
+\]
+
+Put $W=\sum_c w_c$ and assume $W\gg T^{-1+\rho}$ for some $\rho>0$. In addition to the time cap impose $k\le\kappa$ and $\min I\ge I_0$. If both full punctured sides of zero are retained in a fixed neighbourhood for every selected outer mass, the number of different periods is
+\[
+ \boxed{\displaystyle (1+o(1))\frac{T^2}{\zeta(2)}
+                         \sum_c\frac{w_c}{K_c^2}.}
+\]
+
+Indeed Section~\ref{signature} sandwiches the permitted slope sets between symmetric sectors of widths $(1\pm o(1))w_c$ on each side. If a fixed neighbourhood of zero on just one side is retained and the other side is omitted, its contribution is halved. If only one cut tends to its extreme, omit the other from the minimum provided it is fixed with positive thickness cap or finite inertia floor. Take $\e<\rho$ in Theorem~\ref{main}. The same conclusions hold with the corresponding separation requirement.
+
+For general choices of $D_c$ under the same width assumption the estimate is
+\[
+\frac{T^2}{2\zeta(2)}\sum_c \int_{D_c\cap[-w_c,w_c]}G_c(r)^{-2}\,\dd r+o(T^2 W).
+\]
+Indeed intersect both comparison intervals above with $D_c$. Their integrated difference is $o(W)$ by boundedness, uniformly in endpoints. A fixed sector separated from zero eventually contributes nothing.
+\topic{Numerical meaning} For three unit masses and full sectors on both sides of zero, the two signs together give the leading count
+\[
+ (1+o(1))\,\frac{24}{\pi^4}T^2
+ \min\left\{\sqrt{12\kappa/7},
+             \left(\frac{(2/3)^{1/3}}{4 I_0}\right)^{3/4}\right\}
+\]
+under the moving-cut hypotheses. The factor three from the choice of the inner pair counts labelled winding types, and would be wrong for period values.
+
+\topic{A reproducible specialization}
+For three unit masses let $\kappa=T^{-1}$ and $I_0=T^{2/3}/4$. The two candidate widths are $\sqrt{12/7}\,T^{-1/2}$ and $(2/3)^{1/4}T^{-1/2}$. The second is smaller. On both sides of zero we obtain
+\[
+ \left(\frac{24}{\pi^4}\left(\frac23\right)^{1/4}+o(1)\right)T^{3/2}
+\]
+distinct periods, with the same asymptotic after imposing the resolution for any fixed $0<\e<1/2$. The coefficient is a limiting one. It does not estimate the error at a specified finite time. The companion script \code{example.py} checks this specialization and a finite set of coefficients in Section~\ref{signature} by rational arithmetic.
+
+\section*{Scope and attribution}
+The theorem concerns a local selection of periodic motions for each fixed set of positive masses. It gives no nonlinear stability statement, no bound uniform in triples approaching equal masses or zero mass, and no count of all periodic solutions. It requires neither an orbit integrator nor a numerical catalogue. For a separate explicit finite example comparing Fourier enclosures and interval shooting see \cite[Theorem 1 and Sections 11--12]{census}.
+
+Plato machine is the project byline. Konstantin Maltsev set the research goals and coordinated AI agents. The agents, including OpenAI Codex, developed the mathematical arguments, wrote the manuscript and performed internal checks. The analytical proof has not been formally verified or externally peer reviewed. We make no priority claim.
+
+\Needspace{12\baselineskip}\begin{thebibliography}{9}\small
+\bibitem{mont}
+R. Montgomery,
+\href{https://arxiv.org/pdf/2603.18434\#page=6}{Halfway between Heaven and Hell: questions arising while crossing the virial hypersurface}, arXiv:2603.18434 (2026), definitions 1.9--1.10 and Question 3.
+\bibitem{brakes}
+I. Hristov, R. Hristova, R. Montgomery and S. Trettel,
+\href{https://arxiv.org/html/2612.31057v1\#Thmquestion1}{Surveying three-body brake orbits}, arXiv:2612.31057v1 (2026), Question 1.
+\bibitem{census}
+Plato machine,
+\href{https://github.com/xenonmsk/plato-machine/blob/c057d146511377081001000bacf935238dc1c227/research/period-spectrum/Periods.pdf}{A census of least periods in a thin Newtonian annulus}, preprint (2026).
+\bibitem{braid}
+J. Dubiel, project director,
+\href{https://github.com/Dubrzr/three-body-proofs/blob/578818ba6fdedfecec9235fcb2d343301549e9fa/results/11-every-braid/README.md}{Three-body proofs, Result XI: Every braid exists} (2026).
+\bibitem{bigbang}
+J. Dubiel, project director,
+\href{https://github.com/Dubrzr/three-body-proofs/blob/578818ba6fdedfecec9235fcb2d343301549e9fa/results/40-from-big-bang-to-big-crunch/README.md}{Three-body proofs, Result XL: From Big Bang to Big Crunch} (2026).
+\bibitem{ring}
+J. Dubiel, project director,
+\href{https://github.com/Dubrzr/three-body-proofs/blob/578818ba6fdedfecec9235fcb2d343301549e9fa/results/41-a-perfect-ring-or-none/README.md}{Three-body proofs, Result XLI: A perfect ring, or none} (2026), including the project's attribution to C.-Y. Wu.
+\bibitem{habegger}
+P. Habegger, \href{https://arxiv.org/pdf/1608.04547\#page=2}{Diophantine approximations on definable sets}, arXiv:1608.04547 (2016), Section 1.
+\bibitem{bvd}
+N. Bhardwaj and L. van den Dries,
+\href{https://arxiv.org/pdf/2010.14046v3\#page=21}{On the Pila--Wilkie theorem}, arXiv:2010.14046v3 (2022), Corollaries 7.1--7.2, Theorem A.1 and Proposition A.4.
+\bibitem{salberger}
+P. Salberger,
+\href{https://doi.org/10.1112/plms.12508}{Counting rational points on projective varieties},
+Proc. London Math. Soc. 126 (2023), 1092--1133, Theorem 6.1.
+\end{thebibliography}
+\end{document}
+

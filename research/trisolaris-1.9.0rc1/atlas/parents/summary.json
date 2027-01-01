@@ -1,0 +1,13 @@
+{
+  "parent_rows": 26,
+  "included": 26,
+  "distinct_pairs": 325,
+  "minimum_T_star_gap": "1990043532622466092704472752283129337432243643836995515563215559/421249166674228746791672110734681729275580381602196445017243910144",
+  "unresolved": [],
+  "unstable": 26,
+  "matches_printed_trace": 26,
+  "source_sha256": "e93d789a7c1dff2931ff2772754d4072d464704ec35cb9f466274bfc5d2977d3",
+  "reference_eigen_sha256": "bf453fbbdefe6d1503528c9c44ca6776d8628eb9edfa8904fd7322e4d47daa59",
+  "inventory_sha256": "5f7d6f3891e15e247fae68693d4f24c1e5d71039d76bf555b7a05d1bea00189c",
+  "scope": "Interval verification of the Euler parent rows. Each continuation has a separate record."
+}

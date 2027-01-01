@@ -1,0 +1,158 @@
+{
+  "format": "trisolaris.full-period-minima.v1",
+  "credit": "Plato machine (by Konstantin Maltsev). AI assistance by Astra 6.2 / Astra 6.3 / Sol 6.2.",
+  "receipt_sha256": "2974d2dc9accdcf9dde30f6d7a413d1105de9c4fba78baa2e480c6666ef8328e",
+  "launch_sha256": "f37c52ff7a528b11d2ebfd44c69b3230bc81151430d6e3385242d72c3d0a49cc",
+  "worker_sha256": "2913693c90143033ed863d7016747eaef23cadfad82ddd10648452d32d3ad218",
+  "flow_sha256": "76f39c55c18a08aaa367059beb52f435ae7085156161eb420e007cfdf203ee31",
+  "approach_log": "approach_cover 279 245 e3e3dea83752b46c5155711d81e4f4f595760630b8641af53aab8351 -e0 20000001 -72 e3e3dea83752b46c5155711d81e4f4f595760630b8641af53aab8351 -e0 0 0 40fb0a013291c3e530548f7d86f09 -70 11346d23 -6e\napproach_block 0 128 ce1aad45341617a95a00e01abeaa8796f84839eb4eb091e50b066bdb -ed 0 0 91b0fb510104f2102f4c13583cbd6ed983bd117a75a89523f3514323 -e8 0 0 4f0246746fa555130a1ba963dbc46395fc5644d8e0d7947646e5253 -e3 0 0\napproach_block 1 128 3386ab514ce522986f2a567cec87e90c3b9b1217a03e98cd4b04586d -eb 0 0 99c8838a844771a2b71a7f9837de05800c7b29b6f88814ff5ceecb47 -e9 0 0 99c8838a7444709f55fdd5414470fb12517def398744665c7c81558f -e8 0 0\napproach_block 2 23 6d223fb5bd37b99b9a2b18f0a0a453f912d882a904251acfb141c365 -e3 0 0 fab896da8c5bbaa74f7f149f29a346551d654bd00b8d7e5461af2119 -e4 0 0 39c6444057548e18e22ff98c9fb4dad0187177fada8092020d206833 -e1 0 0\napproach_node 0 0 0 0 0 9e2e38a5526498ef6707f61c9f644cd6e13c1de811caa3ef7534a89d -e0 28f89121 -71 0 0 0 0\napproach_node 1 71b13c4c134ed94db -44 0 0 4f0246746fa555130a29ad1fe1c46395fc5644d8e0d7947646e5253 -e3 701de03 -6e -448d2b830e315601bbad2fc389bf3c0671a283d93a277373e2661d65 -e2 34869d83 -69\napproach_node 2 41bed78c5633e8fad -43 0 0 39c6444057548e18e23212f72f04dad0187177fada8092020d206833 -e1 2196a8f5 -6d 865cbb048cc86095ee0ddf8fe6dc4d431f7d6f05284478730e539d8f -df 3c60637d -69\napproach_node 3 e3e3dea83752b46c5155711d81e4f4f595760630b8641af53aab8351 -e0 20000001 -72 9e2e38a5526498ef6707f61c9f644cd6e1b108b2a76ddf206028cd39 -e0 2abab647 -67 -5269e4ae6ec6e283bac35c7739ba95aaa845b4937aa04fe63abad595 -15f 2af72ea9 -66\napproach_terminal 364aac011672349479bdf1289a0ece890ddfe612f4f135099fa020a3 -df 0 0 6df551edca4961a5409cd41cfc0f49736386340b84a84042cea8b5c3 -e0 0 0 9e2e38a5526498ef66b280b011644cd6e1b108b2a76ddf206028cd39 -e0 0 0\napproach_witness 0 1c58124c7cd853e5de88a12b -5e 0 0 22a31d50cb72688bc8c3cc311b89f0cd9a82f70488ef8ce3a4dd5d9 -e1 1d0e25d1 -70 7cd14efa6b4a7c96474f7596fef1982bb1f668855b2b514b765f26d5 -e7 37d4fd6f -71 ce1aad45fafa9cd940352b83fe8f03d9606388e31807b3102eab7415 -ed 237d0d91 -72\napproach_witness 1 71f1ef541bbabed167b7459 -5c 0 0 99c8838a844771a2b7322d229c5e05800c7b29b6f88814ff5ceecb47 -e9 2f5b14c9 -72 99c8838aa2ec179e4cc0beb19e37e18bf2d2335199058d36f5c17065 -e7 3195d219 -70 4ce441c560c85eccf3105975cbbf8dc31f57096e1f1af9e22dfdf07b -e8 24a1ae3f -70\napproach_witness 2 71f1ef541bbabed167b7459 -5c 0 0 99c8838a844771a2b7322d229c5e05800c7b29b6f88814ff5ceecb47 -e9 2f5b14c9 -72 99c8838aa2ec179e4cc0beb19e37e18bf2d2335199058d36f5c17065 -e7 3195d219 -70 4ce441c560c85eccf3105975cbbf8dc31f57096e1f1af9e22dfdf07b -e8 24a1ae3f -70\n",
+  "summary": {
+    "chart": "labelled 13,23 relative Cartesian vectors, G=1, centre of mass at rest",
+    "energy": -1,
+    "angular_momentum": 0,
+    "initial_binding": [
+      "4.061288838079335915",
+      "4.061288838079335916"
+    ],
+    "mass_center": [
+      "1.0",
+      "1.0",
+      "1.0"
+    ],
+    "mass_radius_bits": 0,
+    "period": [
+      "14.571737413553345363",
+      "14.571737413553345364"
+    ],
+    "forward_steps": 279,
+    "refinements": 245,
+    "minimum": {
+      "shortest": [
+        "0.040261722461064224",
+        "0.040261722465598815"
+      ],
+      "second": [
+        "0.139111630823575317",
+        "0.139111630830029304"
+      ],
+      "inertia": [
+        "0.038704091659851154",
+        "0.038704091662585070"
+      ]
+    },
+    "witness_time": {
+      "shortest": [
+        "3.624744748323480241",
+        "3.624744748323480242"
+      ],
+      "second": [
+        "3.642934353388842084",
+        "3.642934353388842085"
+      ],
+      "inertia": [
+        "3.642934353388842084",
+        "3.642934353388842085"
+      ]
+    },
+    "geometric_factors": [
+      "0.666666666666666666",
+      "2.000000000000000000"
+    ],
+    "path": "forward to terminal rest, reverse with t -> P-t and D -> -D",
+    "forward_blocks": [
+      {
+        "first_step": 0,
+        "steps": 128,
+        "start": [
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "node_I": [
+          "10.191564939095891437",
+          "10.191564939095891438"
+        ],
+        "node_D": [
+          "0.000000000000000000",
+          "0.000000000000000000"
+        ],
+        "I": [
+          "0.039769832977668820",
+          "2234.114878128406469553"
+        ],
+        "second": [
+          "0.191487651738939008",
+          "57.889310906182064385"
+        ],
+        "shortest_lower": "0.040261722461075733"
+      },
+      {
+        "first_step": 128,
+        "steps": 128,
+        "start": [
+          "3.634854271820705496",
+          "3.634854271820705497"
+        ],
+        "node_I": [
+          "0.039769832977668820",
+          "0.039769832977668821"
+        ],
+        "node_D": [
+          "-0.134911383847218994",
+          "-0.134911383847218993"
+        ],
+        "I": [
+          "0.038704091659851154",
+          "50.399275666162539330"
+        ],
+        "second": [
+          "0.139111630823575317",
+          "8.694763567759839265"
+        ],
+        "shortest_lower": "0.040261722461064224"
+      },
+      {
+        "first_step": 256,
+        "steps": 23,
+        "start": [
+          "4.203893681785066793",
+          "4.203893681785066794"
+        ],
+        "node_I": [
+          "1.861203374854965293",
+          "1.861203374854965294"
+        ],
+        "node_D": [
+          "2.115432479168192357",
+          "2.115432479168192358"
+        ],
+        "I": [
+          "1.861203374854965293",
+          "61.293026850958873753"
+        ],
+        "second": [
+          "1.004799254335184670",
+          "9.588510847698839134"
+        ],
+        "shortest_lower": "0.937515614095036925"
+      }
+    ],
+    "terminal": {
+      "time": [
+        "7.285868706776672681",
+        "7.285868706776672682"
+      ],
+      "correction": [
+        "-0.000000000000000001",
+        "0.000000000000000001"
+      ],
+      "node_I": [
+        "10.191564939095891437",
+        "10.191564939095891438"
+      ],
+      "node_D": [
+        "-0.000000000000000001",
+        "0.000000000000000001"
+      ]
+    }
+  }
+}

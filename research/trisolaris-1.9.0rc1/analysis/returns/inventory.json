@@ -1,0 +1,1763 @@
+{
+  "rows": {
+    "parent": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "22.278528052131617676",
+        "22.278528052131617677"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.010724974365004770",
+          "0.010724974366496225"
+        ],
+        "second": [
+          "0.438916768027667997",
+          "0.438916768102311082"
+        ],
+        "inertia": [
+          "0.233025076842051325",
+          "0.233025076857133705"
+        ]
+      },
+      "q": 1,
+      "chi": 2,
+      "count": 34,
+      "raw": "3212121212121212332121212121212123",
+      "spectral": "simple_elliptic",
+      "receipt": "examples/parent/proof.json",
+      "sha256": "ffc4c2559f92ba77f77e2b3b583e41bcec6b308a0a86bd78a29227490a643355"
+    },
+    "14-positive-0": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "155.949696485974904453",
+        "155.949696485974904454"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.008153445726941135",
+          "0.008153445727212646"
+        ],
+        "second": [
+          "0.435880257294873677",
+          "0.435880257320441834"
+        ],
+        "inertia": [
+          "0.230583867500202312",
+          "0.230583867507310107"
+        ]
+      },
+      "q": 14,
+      "chi": 1,
+      "count": 238,
+      "raw": "3212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "examples/14-positive-0/proof.json",
+      "sha256": "d6b59b27c2e9b4c33f2bec1d6a69f6fc92a35567667350d4c5cd1e591515d846"
+    },
+    "14-negative-6": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "155.949696252152383459",
+        "155.949696252152383460"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.008200409216160436",
+          "0.008200409216352927"
+        ],
+        "second": [
+          "0.436011317243514748",
+          "0.436011317323311512"
+        ],
+        "inertia": [
+          "0.230575671265302754",
+          "0.230575671278786671"
+        ]
+      },
+      "q": 14,
+      "chi": 1,
+      "count": 238,
+      "raw": "3212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "examples/14-negative-6/proof.json",
+      "sha256": "f0613d75eedacecab18980351a1e33120eec6133579ecd40c49c3b56bb78b2cc"
+    },
+    "probe-223": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "155.949696448481315744",
+        "155.949696448481315745"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.007913296867954766",
+          "0.007913296868109509"
+        ],
+        "second": [
+          "0.435628825019733036",
+          "0.435628825102376237"
+        ],
+        "inertia": [
+          "0.230494981353960400",
+          "0.230494981360031717"
+        ]
+      },
+      "q": 14,
+      "chi": 1,
+      "count": 238,
+      "raw": "3212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "examples/probe-223/proof.json",
+      "sha256": "80c9f45f05da473a546c50c1beeac2c6344d5bfdd5856476040dc7254ab61594"
+    },
+    "22-control": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "245.063808435958483145",
+        "245.063808435958483146"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.008585614135767511",
+          "0.008585614136687717"
+        ],
+        "second": [
+          "0.436457799378630742",
+          "0.436457799428791454"
+        ],
+        "inertia": [
+          "0.231047296448328574",
+          "0.231047296460652122"
+        ]
+      },
+      "q": 22,
+      "chi": 1,
+      "count": 374,
+      "raw": "32121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "examples/22-control/proof.json",
+      "sha256": "1b83c824d1b11a01c4ec35f31952dd495b21ea7e80f1a7c1c35030775d4f9a24"
+    },
+    "22-counter": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "245.063808275480462045",
+        "245.063808275480462046"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.008303774993040954",
+          "0.008303774993256892"
+        ],
+        "second": [
+          "0.436271458480519604",
+          "0.436271458528764988"
+        ],
+        "inertia": [
+          "0.230483857719698805",
+          "0.230483857725955491"
+        ]
+      },
+      "q": 22,
+      "chi": 1,
+      "count": 374,
+      "raw": "32121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "examples/22-counter/proof.json",
+      "sha256": "7fd05fc4d484dc4c46f08bc6d4fc0fceb68d88e1d061f4e53f39cf20144b3ab8"
+    },
+    "26-positive-307": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "289.620864767365082491",
+        "289.620864767365082492"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.008197688165970181",
+          "0.008197688166187950"
+        ],
+        "second": [
+          "0.435949726688883838",
+          "0.435949726758608801"
+        ],
+        "inertia": [
+          "0.230659491743239983",
+          "0.230659491749438328"
+        ]
+      },
+      "q": 26,
+      "chi": 1,
+      "count": 442,
+      "raw": "3212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "examples/26-positive-307/proof.json",
+      "sha256": "662239de42fb28c598723c8170167ecbcf1d05de87ac1c0d1e071810e1129cee"
+    },
+    "26-negative-5": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "289.620864425713725581",
+        "289.620864425713725582"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.008412074884178285",
+          "0.008412074884351461"
+        ],
+        "second": [
+          "0.436238818429091729",
+          "0.436238818500202180"
+        ],
+        "inertia": [
+          "0.230846509690733728",
+          "0.230846509696580780"
+        ]
+      },
+      "q": 26,
+      "chi": 1,
+      "count": 442,
+      "raw": "3212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "examples/26-negative-5/proof.json",
+      "sha256": "6363fae1104ac8308619712fa7d6504339174a09093b524b04da662f3793701b"
+    },
+    "axis": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "133.671168311960782357",
+        "133.671168311960782358"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.010224561463853277",
+          "0.010224561464134617"
+        ],
+        "second": [
+          "0.438369541898811382",
+          "0.438369541900565182"
+        ],
+        "inertia": [
+          "0.232518456732783424",
+          "0.232518456741777724"
+        ]
+      },
+      "q": 12,
+      "chi": 1,
+      "count": 204,
+      "raw": "321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "holdout/axis/proof.json",
+      "sha256": "0fd8b93a0f02de2b61cb2319c292a57de7cb826fb1a3ef794da79a8ac21f8e04"
+    },
+    "two-mode": {
+      "energy": -1,
+      "angular_momentum": 0,
+      "mass_center": [
+        "1",
+        "0.7886",
+        "0.4065"
+      ],
+      "mass_radius_bits": 0,
+      "period": [
+        "133.671182811143804433",
+        "133.671182811143804434"
+      ],
+      "minimum": {
+        "shortest": [
+          "0.004448153664253152",
+          "0.004448153664362174"
+        ],
+        "second": [
+          "0.432348222740879350",
+          "0.432348222792364394"
+        ],
+        "inertia": [
+          "0.227101168601312957",
+          "0.227101168613891098"
+        ]
+      },
+      "q": 12,
+      "chi": 1,
+      "count": 204,
+      "raw": "321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123321212121212121233212121212121212332121212121212123",
+      "spectral": "unstable",
+      "receipt": "holdout/two-mode/proof.json",
+      "sha256": "c072d3a34471b8e314f5d160455486b9189f89865271d88796e06ac6d1c0d3d5"
+    }
+  },
+  "pairs": {
+    "credit": "Plato machine (by Konstantin Maltsev). AI assistance by Astra 6.2 / Astra 6.3 / Sol 6.2.",
+    "format": "trisolaris.approach-pairs.v1",
+    "energy": -1,
+    "mass_center": [
+      "1",
+      "3943/5000",
+      "813/2000"
+    ],
+    "common_mass_radius_bits": 0,
+    "sign_convention": "strict left minus right. Zero means unresolved.",
+    "comparisons": [
+      {
+        "left": "parent",
+        "right": "14-positive-0",
+        "left_minus_right": {
+          "shortest": [
+            "0.002571528637792124",
+            "0.002571528639555090"
+          ],
+          "second": [
+            "0.003036510707226163",
+            "0.003036510807437405"
+          ],
+          "inertia": [
+            "0.002441209334741218",
+            "0.002441209356931393"
+          ],
+          "period": [
+            "-133.671168433843286778",
+            "-133.671168433843286776"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "14-negative-6",
+        "left_minus_right": {
+          "shortest": [
+            "0.002524565148651843",
+            "0.002524565150335789"
+          ],
+          "second": [
+            "0.002905450704356485",
+            "0.002905450858796334"
+          ],
+          "inertia": [
+            "0.002449405563264654",
+            "0.002449405591830951"
+          ],
+          "period": [
+            "-133.671168200020765784",
+            "-133.671168200020765782"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "probe-223",
+        "left_minus_right": {
+          "shortest": [
+            "0.002811677496895261",
+            "0.002811677498541459"
+          ],
+          "second": [
+            "0.003287942925291760",
+            "0.003287943082578046"
+          ],
+          "inertia": [
+            "0.002530095482019608",
+            "0.002530095503173305"
+          ],
+          "period": [
+            "-133.671168396349698069",
+            "-133.671168396349698067"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "22-control",
+        "left_minus_right": {
+          "shortest": [
+            "0.002139360228317053",
+            "0.002139360230728714"
+          ],
+          "second": [
+            "0.002458968598876543",
+            "0.002458968723680340"
+          ],
+          "inertia": [
+            "0.001977780381399203",
+            "0.001977780408805131"
+          ],
+          "period": [
+            "-222.785280383826865470",
+            "-222.785280383826865468"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "22-counter",
+        "left_minus_right": {
+          "shortest": [
+            "0.002421199371747878",
+            "0.002421199373455271"
+          ],
+          "second": [
+            "0.002645309498903009",
+            "0.002645309621791478"
+          ],
+          "inertia": [
+            "0.002541219116095834",
+            "0.002541219137434900"
+          ],
+          "period": [
+            "-222.785280223348844370",
+            "-222.785280223348844368"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "26-positive-307",
+        "left_minus_right": {
+          "shortest": [
+            "0.002527286198816820",
+            "0.002527286200526044"
+          ],
+          "second": [
+            "0.002967041269059196",
+            "0.002967041413427244"
+          ],
+          "inertia": [
+            "0.002365585092612997",
+            "0.002365585113893722"
+          ],
+          "period": [
+            "-267.342336715233464816",
+            "-267.342336715233464814"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "26-negative-5",
+        "left_minus_right": {
+          "shortest": [
+            "0.002312899480653309",
+            "0.002312899482317940"
+          ],
+          "second": [
+            "0.002677949527465817",
+            "0.002677949673219353"
+          ],
+          "inertia": [
+            "0.002178567145470545",
+            "0.002178567166399977"
+          ],
+          "period": [
+            "-267.342336373582107906",
+            "-267.342336373582107904"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "0.000500412900870153",
+            "0.000500412902642948"
+          ],
+          "second": [
+            "0.000547226127102815",
+            "0.000547226203499700"
+          ],
+          "inertia": [
+            "0.000506620100273601",
+            "0.000506620124350281"
+          ],
+          "period": [
+            "-111.392640259829164682",
+            "-111.392640259829164680"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "parent",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.006276820700642596",
+            "0.006276820702243073"
+          ],
+          "second": [
+            "0.006568545235303603",
+            "0.006568545361431732"
+          ],
+          "inertia": [
+            "0.005923908228160227",
+            "0.005923908255820748"
+          ],
+          "period": [
+            "-111.392654759012186758",
+            "-111.392654759012186756"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-positive-0",
+        "right": "14-negative-6",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000046963489411792",
+            "-0.000046963488947790"
+          ],
+          "second": [
+            "-0.000131060028437835",
+            "-0.000131059923072914"
+          ],
+          "inertia": [
+            "0.000008196221415641",
+            "0.000008196242007353"
+          ],
+          "period": [
+            "0.000000233822520993",
+            "0.000000233822520995"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": true
+      },
+      {
+        "left": "14-positive-0",
+        "right": "probe-223",
+        "left_minus_right": {
+          "shortest": [
+            "0.000240148858831626",
+            "0.000240148859257880"
+          ],
+          "second": [
+            "0.000251432192497440",
+            "0.000251432300708798"
+          ],
+          "inertia": [
+            "0.000088886140170595",
+            "0.000088886153349707"
+          ],
+          "period": [
+            "0.000000037493588708",
+            "0.000000037493588710"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-positive-0",
+        "right": "22-control",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000432168409746582",
+            "-0.000432168408554865"
+          ],
+          "second": [
+            "-0.000577542133917777",
+            "-0.000577542058188908"
+          ],
+          "inertia": [
+            "-0.000463428960449810",
+            "-0.000463428941018467"
+          ],
+          "period": [
+            "-89.114111949983578693",
+            "-89.114111949983578691"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-positive-0",
+        "right": "22-counter",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000150329266315757",
+            "-0.000150329265828308"
+          ],
+          "second": [
+            "-0.000391201233891311",
+            "-0.000391201160077770"
+          ],
+          "inertia": [
+            "0.000100009774246821",
+            "0.000100009787611302"
+          ],
+          "period": [
+            "-89.114111789505557593",
+            "-89.114111789505557591"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": true
+      },
+      {
+        "left": "14-positive-0",
+        "right": "26-positive-307",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000044242439246815",
+            "-0.000044242438757535"
+          ],
+          "second": [
+            "-0.000069469463735124",
+            "-0.000069469368442004"
+          ],
+          "inertia": [
+            "-0.000075624249236016",
+            "-0.000075624235929876"
+          ],
+          "period": [
+            "-133.671168281390178039",
+            "-133.671168281390178037"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-positive-0",
+        "right": "26-negative-5",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000258629157410326",
+            "-0.000258629156965639"
+          ],
+          "second": [
+            "-0.000358561205328503",
+            "-0.000358561108649895"
+          ],
+          "inertia": [
+            "-0.000262642196378468",
+            "-0.000262642183423621"
+          ],
+          "period": [
+            "-133.671167939738821129",
+            "-133.671167939738821127"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-positive-0",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "-0.002071115737193482",
+            "-0.002071115736640631"
+          ],
+          "second": [
+            "-0.002489284605691505",
+            "-0.002489284578369548"
+          ],
+          "inertia": [
+            "-0.001934589241575412",
+            "-0.001934589225473317"
+          ],
+          "period": [
+            "22.278528174014122095",
+            "22.278528174014122097"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-positive-0",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.003705292062578961",
+            "0.003705292062959494"
+          ],
+          "second": [
+            "0.003532034502509283",
+            "0.003532034579562484"
+          ],
+          "inertia": [
+            "0.003482698886311214",
+            "0.003482698905997150"
+          ],
+          "period": [
+            "22.278513674831100019",
+            "22.278513674831100021"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-negative-6",
+        "right": "probe-223",
+        "left_minus_right": {
+          "shortest": [
+            "0.000287112348050927",
+            "0.000287112348398161"
+          ],
+          "second": [
+            "0.000382492141138511",
+            "0.000382492303578476"
+          ],
+          "inertia": [
+            "0.000080689905271037",
+            "0.000080689924826271"
+          ],
+          "period": [
+            "-0.000000196328932286",
+            "-0.000000196328932284"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-negative-6",
+        "right": "22-control",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000385204920527281",
+            "-0.000385204919414584"
+          ],
+          "second": [
+            "-0.000446482185276706",
+            "-0.000446482055319230"
+          ],
+          "inertia": [
+            "-0.000471625195349368",
+            "-0.000471625169541903"
+          ],
+          "period": [
+            "-89.114112183806099687",
+            "-89.114112183806099685"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-negative-6",
+        "right": "22-counter",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000103365777096456",
+            "-0.000103365776688027"
+          ],
+          "second": [
+            "-0.000260141285250240",
+            "-0.000260141157208092"
+          ],
+          "inertia": [
+            "0.000091813539347263",
+            "0.000091813559087866"
+          ],
+          "period": [
+            "-89.114112023328078587",
+            "-89.114112023328078585"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": true
+      },
+      {
+        "left": "14-negative-6",
+        "right": "26-positive-307",
+        "left_minus_right": {
+          "shortest": [
+            "0.000002721049972486",
+            "0.000002721050382746"
+          ],
+          "second": [
+            "0.000061590484905947",
+            "0.000061590634427674"
+          ],
+          "inertia": [
+            "-0.000083820484135574",
+            "-0.000083820464453312"
+          ],
+          "period": [
+            "-133.671168515212699033",
+            "-133.671168515212699031"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": true
+      },
+      {
+        "left": "14-negative-6",
+        "right": "26-negative-5",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000211665668191025",
+            "-0.000211665667825358"
+          ],
+          "second": [
+            "-0.000227501256687432",
+            "-0.000227501105780217"
+          ],
+          "inertia": [
+            "-0.000270838431278026",
+            "-0.000270838411947057"
+          ],
+          "period": [
+            "-133.671168173561342123",
+            "-133.671168173561342121"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-negative-6",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "-0.002024152247974181",
+            "-0.002024152247500350"
+          ],
+          "second": [
+            "-0.002358224657050434",
+            "-0.002358224575499870"
+          ],
+          "inertia": [
+            "-0.001942785476474970",
+            "-0.001942785453996753"
+          ],
+          "period": [
+            "22.278527940191601101",
+            "22.278527940191601103"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "14-negative-6",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.003752255551798262",
+            "0.003752255552099775"
+          ],
+          "second": [
+            "0.003663094451150354",
+            "0.003663094582432162"
+          ],
+          "inertia": [
+            "0.003474502651411656",
+            "0.003474502677473714"
+          ],
+          "period": [
+            "22.278513441008579025",
+            "22.278513441008579027"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "probe-223",
+        "right": "22-control",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000672317268732951",
+            "-0.000672317267658002"
+          ],
+          "second": [
+            "-0.000828974409058418",
+            "-0.000828974276254505"
+          ],
+          "inertia": [
+            "-0.000552315106691722",
+            "-0.000552315088296857"
+          ],
+          "period": [
+            "-89.114111987477167402",
+            "-89.114111987477167400"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "probe-223",
+        "right": "22-counter",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000390478125302126",
+            "-0.000390478124931445"
+          ],
+          "second": [
+            "-0.000642633509031952",
+            "-0.000642633378143367"
+          ],
+          "inertia": [
+            "0.000011123628004909",
+            "0.000011123640332912"
+          ],
+          "period": [
+            "-89.114111826999146302",
+            "-89.114111826999146300"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": true
+      },
+      {
+        "left": "probe-223",
+        "right": "26-positive-307",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000284391298233184",
+            "-0.000284391297860672"
+          ],
+          "second": [
+            "-0.000320901738875765",
+            "-0.000320901586507601"
+          ],
+          "inertia": [
+            "-0.000164510395477928",
+            "-0.000164510383208266"
+          ],
+          "period": [
+            "-133.671168318883766748",
+            "-133.671168318883766746"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "probe-223",
+        "right": "26-negative-5",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000498778016396695",
+            "-0.000498778016068776"
+          ],
+          "second": [
+            "-0.000609993480469144",
+            "-0.000609993326715492"
+          ],
+          "inertia": [
+            "-0.000351528342620380",
+            "-0.000351528330702011"
+          ],
+          "period": [
+            "-133.671167977232409838",
+            "-133.671167977232409836"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "probe-223",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "-0.002311264596179851",
+            "-0.002311264595743768"
+          ],
+          "second": [
+            "-0.002740716880832146",
+            "-0.002740716796435145"
+          ],
+          "inertia": [
+            "-0.002023475387817324",
+            "-0.002023475372751707"
+          ],
+          "period": [
+            "22.278528136520533386",
+            "22.278528136520533388"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "probe-223",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.003465143203592592",
+            "0.003465143203856357"
+          ],
+          "second": [
+            "0.003280602227368642",
+            "0.003280602361496887"
+          ],
+          "inertia": [
+            "0.003393812740069302",
+            "0.003393812758718760"
+          ],
+          "period": [
+            "22.278513637337511310",
+            "22.278513637337511312"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "22-control",
+        "right": "22-counter",
+        "left_minus_right": {
+          "shortest": [
+            "0.000281839142510619",
+            "0.000281839143646763"
+          ],
+          "second": [
+            "0.000186340849865754",
+            "0.000186340948271850"
+          ],
+          "inertia": [
+            "0.000563438722373083",
+            "0.000563438740953317"
+          ],
+          "period": [
+            "0.000000160478021099",
+            "0.000000160478021101"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "22-control",
+        "right": "26-positive-307",
+        "left_minus_right": {
+          "shortest": [
+            "0.000387925969579561",
+            "0.000387925970717536"
+          ],
+          "second": [
+            "0.000508072620021941",
+            "0.000508072739907616"
+          ],
+          "inertia": [
+            "0.000387804698890246",
+            "0.000387804717412139"
+          ],
+          "period": [
+            "-44.557056331406599347",
+            "-44.557056331406599345"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "22-control",
+        "right": "26-negative-5",
+        "left_minus_right": {
+          "shortest": [
+            "0.000173539251416050",
+            "0.000173539252509432"
+          ],
+          "second": [
+            "0.000218980878428562",
+            "0.000218980999699725"
+          ],
+          "inertia": [
+            "0.000200786751747794",
+            "0.000200786769918394"
+          ],
+          "period": [
+            "-44.557055989755242437",
+            "-44.557055989755242435"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "22-control",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "-0.001638947328367106",
+            "-0.001638947327165560"
+          ],
+          "second": [
+            "-0.001911742521934440",
+            "-0.001911742470019928"
+          ],
+          "inertia": [
+            "-0.001471160293449150",
+            "-0.001471160272131302"
+          ],
+          "period": [
+            "111.392640123997700787",
+            "111.392640123997700789"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "22-control",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.004137460471405337",
+            "0.004137460472434565"
+          ],
+          "second": [
+            "0.004109576586266348",
+            "0.004109576687912104"
+          ],
+          "inertia": [
+            "0.003946127834437476",
+            "0.003946127859339165"
+          ],
+          "period": [
+            "111.392625624814678711",
+            "111.392625624814678713"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "22-counter",
+        "right": "26-positive-307",
+        "left_minus_right": {
+          "shortest": [
+            "0.000106086826853004",
+            "0.000106086827286711"
+          ],
+          "second": [
+            "0.000321731721910803",
+            "0.000321731839881150"
+          ],
+          "inertia": [
+            "-0.000175634029739523",
+            "-0.000175634017284492"
+          ],
+          "period": [
+            "-44.557056491884620447",
+            "-44.557056491884620445"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": true
+      },
+      {
+        "left": "22-counter",
+        "right": "26-negative-5",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000108299891310507",
+            "-0.000108299890921393"
+          ],
+          "second": [
+            "0.000032639980317424",
+            "0.000032640099673259"
+          ],
+          "inertia": [
+            "-0.000362651976881975",
+            "-0.000362651964778237"
+          ],
+          "period": [
+            "-44.557056150233263537",
+            "-44.557056150233263535"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": 1,
+          "inertia": -1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": true
+      },
+      {
+        "left": "22-counter",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "-0.001920786471093663",
+            "-0.001920786470596385"
+          ],
+          "second": [
+            "-0.002098083420045578",
+            "-0.002098083370046394"
+          ],
+          "inertia": [
+            "-0.002034599022078919",
+            "-0.002034599006827933"
+          ],
+          "period": [
+            "111.392639963519679687",
+            "111.392639963519679689"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "22-counter",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.003855621328678780",
+            "0.003855621329003740"
+          ],
+          "second": [
+            "0.003923235688155210",
+            "0.003923235787885638"
+          ],
+          "inertia": [
+            "0.003382689105807707",
+            "0.003382689124642534"
+          ],
+          "period": [
+            "111.392625464336657611",
+            "111.392625464336657613"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "26-positive-307",
+        "right": "26-negative-5",
+        "left_minus_right": {
+          "shortest": [
+            "-0.000214386718381280",
+            "-0.000214386717990335"
+          ],
+          "second": [
+            "-0.000289091811318342",
+            "-0.000289091670482928"
+          ],
+          "inertia": [
+            "-0.000187017953340797",
+            "-0.000187017941295400"
+          ],
+          "period": [
+            "0.000000341651356909",
+            "0.000000341651356911"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "26-positive-307",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "-0.002026873298164436",
+            "-0.002026873297665327"
+          ],
+          "second": [
+            "-0.002419815211681344",
+            "-0.002419815140202581"
+          ],
+          "inertia": [
+            "-0.001858964998537741",
+            "-0.001858964983345096"
+          ],
+          "period": [
+            "155.949696455404300133",
+            "155.949696455404300135"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "26-positive-307",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.003749534501608007",
+            "0.003749534501934798"
+          ],
+          "second": [
+            "0.003601503896519444",
+            "0.003601504017729451"
+          ],
+          "inertia": [
+            "0.003558323129348885",
+            "0.003558323148125371"
+          ],
+          "period": [
+            "155.949681956221278057",
+            "155.949681956221278059"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "26-negative-5",
+        "right": "axis",
+        "left_minus_right": {
+          "shortest": [
+            "-0.001812486579956332",
+            "-0.001812486579501816"
+          ],
+          "second": [
+            "-0.002130723471473453",
+            "-0.002130723398609202"
+          ],
+          "inertia": [
+            "-0.001671947051043996",
+            "-0.001671947036202644"
+          ],
+          "period": [
+            "155.949696113752943223",
+            "155.949696113752943225"
+          ]
+        },
+        "strict_sign": {
+          "shortest": -1,
+          "second": -1,
+          "inertia": -1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "26-negative-5",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.003963921219816111",
+            "0.003963921220098309"
+          ],
+          "second": [
+            "0.003890595636727335",
+            "0.003890595759322830"
+          ],
+          "inertia": [
+            "0.003745341076842630",
+            "0.003745341095267823"
+          ],
+          "period": [
+            "155.949681614569921147",
+            "155.949681614569921149"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": 1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      },
+      {
+        "left": "axis",
+        "right": "two-mode",
+        "left_minus_right": {
+          "shortest": [
+            "0.005776407799491103",
+            "0.005776407799881465"
+          ],
+          "second": [
+            "0.006021319106446988",
+            "0.006021319159685832"
+          ],
+          "inertia": [
+            "0.005417288118892326",
+            "0.005417288140464767"
+          ],
+          "period": [
+            "-0.000014499183022077",
+            "-0.000014499183022075"
+          ]
+        },
+        "strict_sign": {
+          "shortest": 1,
+          "second": 1,
+          "inertia": 1,
+          "period": -1
+        },
+        "distinct_by_geometry": true,
+        "distinct_by_period": true,
+        "opposed_second_inertia": false
+      }
+    ]
+  }
+}

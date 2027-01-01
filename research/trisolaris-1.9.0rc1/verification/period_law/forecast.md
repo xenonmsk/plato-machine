@@ -1,0 +1,3 @@
+# Discriminating test for the new correction
+
+After inspecting the original six adjacent-integer comparisons I looked for a new input where successive truncations disagree. With G = 1, E = −1 and ordered masses (5,1,10), take p = 163 and compare n = ±1. Use 80 steps with radius 2⁻⁷⁰, both signs. If one inclusion fails report it. The leading root near 163.045 and the first correction to about 163.004 both suggest a positive sign of T₋ − T₊. The next correction puts the root near 162.992. I predict **negative** T₋ − T₊. This is an internal follow-up, without an external time stamp. A bracket near the integer does not establish root uniqueness there.

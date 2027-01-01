@@ -1,0 +1,12 @@
+{
+  "arm": "axis",
+  "budget": 92,
+  "selected": 0,
+  "status": "included",
+  "setup": 0.3693,
+  "search": 5.634806000000001,
+  "refine_and_check": 27.161377999999996,
+  "cpu": 33.165484,
+  "eligible": true,
+  "wall": 33.19727658299962
+}

@@ -1,0 +1,12 @@
+{
+  "arm": "two-mode",
+  "budget": 92,
+  "selected": 5,
+  "status": "included",
+  "setup": 0.380558,
+  "search": 5.885279,
+  "refine_and_check": 26.479246999999997,
+  "cpu": 32.745084,
+  "eligible": true,
+  "wall": 32.888972083004774
+}

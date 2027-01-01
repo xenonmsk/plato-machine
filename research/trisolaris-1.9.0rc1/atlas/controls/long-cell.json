@@ -1,0 +1,24 @@
+{
+  "credit": "Plato Machine (by Konstantin Maltsev). AI assistance \u00b7 Astra 6.2 / Astra 6.3 / Sol 6.2",
+  "distance_lower": "7824123031119170062398024565642267128779102821477/11692013098647223345629478661730264157247460343808",
+  "format": "trisolaris.arb-cell.v1",
+  "input": {
+    "T_star_limit": "120",
+    "radius_bits": 32,
+    "vx": "0.347111",
+    "vy": "0.532728"
+  },
+  "model": "planar Euler, three unit masses and G=1",
+  "native_sha256": "4ecf7b8bdd46acfeed9559d30fe1fba750d72cfa52b6ed05877c9d95ca7fcdcb",
+  "status": "no_simultaneous_rest",
+  "steps": 988,
+  "time_through": "185041896166409123/9007199254740992",
+  "vx": [
+    "23294224876279/67108864000000",
+    "23294224907529/67108864000000"
+  ],
+  "vy": [
+    "35750770885367/67108864000000",
+    "35750770916617/67108864000000"
+  ]
+}

@@ -1,0 +1,15 @@
+# Finite test of a reversal in the period difference
+
+The exploratory panel has p = 64, 512, 4096, 32768 and both n = ±1. For every inner pair it gave a longer counter-rotating period at 64 but a shorter one at 32768. Use the first two nonzero terms of the signed period expansion in the accompanying calculation. Write M = a+b, H = M+c, d = (a−b)/M. The predicted reversal is near
+
+$$
+p_* = (388/225)^{3/2}(H/M)|d|^{-3}.
+$$
+
+For each row the prediction is a *positive* difference of normalized periods T₋−T₊ at the smaller integer, and a *negative* difference at the larger integer. Thickness k₊−k₋ should remain positive at both. No assertion of an exact continuous threshold or monotonicity is tested. The table was written locally after the exploratory panel and before the adjacent-integer tests. It is an internal follow-up without external preregistration.
+
+| a | b | c | floor | ceil |
+|---:|---:|---:|---:|---:|
+|3|1|2|217|218|
+|3|2|1|2717|2718|
+|2|1|3|978|979|

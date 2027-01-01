@@ -1,0 +1,14 @@
+{
+  "q": 10,
+  "arm": "ordinary",
+  "selected": 6,
+  "budget": 105,
+  "setup": 0.36977400000000005,
+  "search": 4.605485999999999,
+  "refinement": 12.694550999999999,
+  "inclusion": 10.161051000000006,
+  "cpu": 27.831004000000004,
+  "eligible": true,
+  "status": "included",
+  "wall": 28.645670332996815
+}

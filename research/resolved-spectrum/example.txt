@@ -1,0 +1,8 @@
+verified (1, 1, Fraction(14, 1), Fraction(0, 1), 0, Fraction(-4753, 2048))
+verified (1, 2, Fraction(57, 8), Fraction(-95, 648), Fraction(9025, 839808), Fraction(-35017, 23328))
+verified (2, 1, Fraction(57, 8), Fraction(95, 648), Fraction(9025, 839808), Fraction(-35017, 23328))
+verified (10, 3, Fraction(2834, 125), Fraction(8175, 35672), Fraction(66830625, 2544983168), Fraction(-1152457, 941192))
+verified (1, 100, Fraction(134330, 1), Fraction(-89775, 1075448), Fraction(8059550625, 2313176801408), Fraction(-42895825, 14172488))
+verified (3, 3, Fraction(993, 500), Fraction(0, 1), 0, Fraction(-10627417, 56689952))
+Unit-mass leading coefficient is strictly between 27829086403/125000000000 and 8905307649/40000000000
+Decimal enclosure: 0.222632691224 0.222632691225

@@ -1,0 +1,92 @@
+{
+  "scale": 10000000000000000000000000000,
+  "per_arm_seconds": 92,
+  "results": {
+    "ordinary": {
+      "arm": "ordinary",
+      "cpu": 30.545068,
+      "first": 2,
+      "primitive_q": 12,
+      "raw_count": 204,
+      "winding": [
+        10,
+        1
+      ],
+      "period": [
+        1336711683119607823572409354440,
+        1336711683119607823572409354441
+      ],
+      "shift": [
+        -690769751654645467,
+        -690769751654645466
+      ],
+      "axis_target": true,
+      "axis_test": {
+        "both": true,
+        "sign": "negative",
+        "inside": true
+      },
+      "axis_relative_error_ceiling_ppm": 54237,
+      "own_forecast": null,
+      "spectrum": "unstable"
+    },
+    "two-mode": {
+      "arm": "two-mode",
+      "cpu": 32.745084,
+      "first": 5,
+      "primitive_q": 12,
+      "raw_count": 204,
+      "winding": [
+        8,
+        2
+      ],
+      "period": [
+        1336711828111438044337550647902,
+        1336711828111438044337550647903
+      ],
+      "shift": [
+        12081961748645440462321,
+        12081961748645440462322
+      ],
+      "axis_target": false,
+      "axis_test": {
+        "both": false,
+        "sign": "positive",
+        "inside": false
+      },
+      "axis_relative_error_ceiling_ppm": 1000055,
+      "own_forecast": false,
+      "spectrum": "unstable"
+    },
+    "axis": {
+      "arm": "axis",
+      "cpu": 33.165484,
+      "first": 0,
+      "primitive_q": 12,
+      "raw_count": 204,
+      "winding": [
+        10,
+        1
+      ],
+      "period": [
+        1336711683119607823572409354440,
+        1336711683119607823572409354441
+      ],
+      "shift": [
+        -690769751654645467,
+        -690769751654645466
+      ],
+      "axis_target": true,
+      "axis_test": {
+        "both": true,
+        "sign": "negative",
+        "inside": true
+      },
+      "axis_relative_error_ceiling_ppm": 54237,
+      "own_forecast": true,
+      "spectrum": "unstable"
+    }
+  },
+  "ordinary_and_axis_identical": true,
+  "alternate": true
+}

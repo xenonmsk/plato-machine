@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Cite the software version used and credit the dataset separately when reusing the catalogue."
+type: software
+abstract: >-
+  Trisolaris searches for planar three-body orbits and verifies local solutions for positive masses. The source tree includes inverse design and tests of period laws. Research direction and coordination by Konstantin Maltsev.
+  Developed with AI assistance from Astra 6.2, Astra 6.3 and Sol 6.2.
+title: "Trisolaris: planar three-body orbits, inverse design and interval verification"
+version: "1.9.0rc1"
+authors:
+  - family-names: "Maltsev"
+    given-names: "Konstantin"
+    affiliation: "Plato machine"
+    website: "https://github.com/xenonmsk"
+repository-code: "https://github.com/xenonmsk/trisolaris"
+license: MIT
+keywords:
+  - celestial mechanics
+  - three-body problem
+  - multiple shooting
+  - interval arithmetic
+references:
+  - type: data
+    abstract: >-
+      The catalogue contains 100 orbits and 165 normalized starts.
+      Developed with AI assistance from Astra 6.2, Astra 6.3 and Sol 6.2.
+    title: "Trisolaris: 100 equal-mass three-body brake orbits"
+    authors:
+      - family-names: "Maltsev"
+        given-names: "Konstantin"
+    version: "1.0.0"
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://github.com/xenonmsk/trisolaris"
+  - type: data
+    title: "Trisolaris orbit atlas: equal-mass continuations from multiple Euler starts"
+    authors:
+      - family-names: "Maltsev"
+        given-names: "Konstantin"
+    version: "1.6.0.dev0"
+    year: 2026
+    license: CC-BY-4.0
+    url: "https://github.com/xenonmsk/trisolaris"

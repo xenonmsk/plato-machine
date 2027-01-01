@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+*.dylib
+*.o
+.venv/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+.DS_Store
+/packets/
+/orbit.jsonl
+/candidates.jsonl

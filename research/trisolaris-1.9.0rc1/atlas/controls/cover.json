@@ -1,0 +1,132 @@
+{
+  "format": "trisolaris.euler-cover.v1",
+  "credit": "Plato Machine (by Konstantin Maltsev). AI assistance \u00b7 Astra 6.2 / Astra 6.3 / Sol 6.2",
+  "square": {
+    "vx": "0.347111",
+    "vy": "0.532728",
+    "bits": 12,
+    "period": "16",
+    "depth": 4
+  },
+  "leaves": [
+    {
+      "key": "0",
+      "proof": {
+        "format": "trisolaris.arb-cell.v1",
+        "status": "no_simultaneous_rest",
+        "model": "planar Euler, three unit masses and G=1",
+        "input": {
+          "vx": "0.3469889296875",
+          "vy": "0.5326059296875",
+          "radius_bits": 13,
+          "T_star_limit": "16"
+        },
+        "vx": [
+          "22199479/64000000",
+          "347111/1000000"
+        ],
+        "vy": [
+          "34078967/64000000",
+          "66591/125000"
+        ],
+        "time_through": "183822655/67108864",
+        "distance_lower": "118677787822940246330659017893192833361805100499/182687704666362864775460604089535377456991567872",
+        "steps": 133,
+        "native_sha256": "4ecf7b8bdd46acfeed9559d30fe1fba750d72cfa52b6ed05877c9d95ca7fcdcb",
+        "credit": "Plato Machine (by Konstantin Maltsev). AI assistance \u00b7 Astra 6.2 / Astra 6.3 / Sol 6.2"
+      },
+      "status": "excluded"
+    },
+    {
+      "key": "1",
+      "proof": {
+        "format": "trisolaris.arb-cell.v1",
+        "status": "no_simultaneous_rest",
+        "model": "planar Euler, three unit masses and G=1",
+        "input": {
+          "vx": "0.3469889296875",
+          "vy": "0.5328500703125",
+          "radius_bits": 13,
+          "T_star_limit": "16"
+        },
+        "vx": [
+          "22199479/64000000",
+          "347111/1000000"
+        ],
+        "vy": [
+          "66591/125000",
+          "34110217/64000000"
+        ],
+        "time_through": "183989991/67108864",
+        "distance_lower": "15248984503270073294832906107161686909256149766109/23384026197294446691258957323460528314494920687616",
+        "steps": 133,
+        "native_sha256": "4ecf7b8bdd46acfeed9559d30fe1fba750d72cfa52b6ed05877c9d95ca7fcdcb",
+        "credit": "Plato Machine (by Konstantin Maltsev). AI assistance \u00b7 Astra 6.2 / Astra 6.3 / Sol 6.2"
+      },
+      "status": "excluded"
+    },
+    {
+      "key": "2",
+      "proof": {
+        "format": "trisolaris.arb-cell.v1",
+        "status": "no_simultaneous_rest",
+        "model": "planar Euler, three unit masses and G=1",
+        "input": {
+          "vx": "0.3472330703125",
+          "vy": "0.5326059296875",
+          "radius_bits": 13,
+          "T_star_limit": "16"
+        },
+        "vx": [
+          "347111/1000000",
+          "22230729/64000000"
+        ],
+        "vy": [
+          "34078967/64000000",
+          "66591/125000"
+        ],
+        "time_through": "735726685/268435456",
+        "distance_lower": "3802639170627655623339203839152987331701083484497/5846006549323611672814739330865132078623730171904",
+        "steps": 133,
+        "native_sha256": "4ecf7b8bdd46acfeed9559d30fe1fba750d72cfa52b6ed05877c9d95ca7fcdcb",
+        "credit": "Plato Machine (by Konstantin Maltsev). AI assistance \u00b7 Astra 6.2 / Astra 6.3 / Sol 6.2"
+      },
+      "status": "excluded"
+    },
+    {
+      "key": "3",
+      "proof": {
+        "format": "trisolaris.arb-cell.v1",
+        "status": "no_simultaneous_rest",
+        "model": "planar Euler, three unit masses and G=1",
+        "input": {
+          "vx": "0.3472330703125",
+          "vy": "0.5328500703125",
+          "radius_bits": 13,
+          "T_star_limit": "16"
+        },
+        "vx": [
+          "347111/1000000",
+          "22230729/64000000"
+        ],
+        "vy": [
+          "66591/125000",
+          "34110217/64000000"
+        ],
+        "time_through": "736396691/268435456",
+        "distance_lower": "7634442311076449347954440799052176174750111856137/11692013098647223345629478661730264157247460343808",
+        "steps": 133,
+        "native_sha256": "4ecf7b8bdd46acfeed9559d30fe1fba750d72cfa52b6ed05877c9d95ca7fcdcb",
+        "credit": "Plato Machine (by Konstantin Maltsev). AI assistance \u00b7 Astra 6.2 / Astra 6.3 / Sol 6.2"
+      },
+      "status": "excluded"
+    }
+  ],
+  "summary": {
+    "excluded": 4,
+    "unresolved": 0,
+    "excluded_area": "1/4194304",
+    "area": "1/4194304",
+    "fraction": "1"
+  }
+}
