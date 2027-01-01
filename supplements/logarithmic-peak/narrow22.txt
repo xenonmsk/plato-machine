@@ -1,0 +1,4 @@
+descent upper time 1.4429013608700647 lower drop 1.123343193
+156 quarter strips, lower margins 0.005756197128466847 0.0013765949168205308
+half-turn and terminal tests: 126 peak brackets of 160 shells; 21225 feasible cells; minimum gap 0.030448508133333333 at (496, Fraction(103, 100))
+sup sqrt(I) < 2.94 for 100/61 <= U <= 100/39
