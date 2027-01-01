@@ -8,6 +8,10 @@ This repository contains the public preprints, their sources and the computation
 
 ## Order of alignments · 2027-01-01
 
+[Global order through one fifth](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/supplements/first-fifth) · A two-sided radial estimate and a stronger angular comparison raise the lower bound for a first defect to strictly above 1/5.
+
+[Reading three-body returns from the moment of inertia](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/research/inertia-returns) · Four observables recover the state at a known alignment up to symmetry. Theorems 2 and 3 give separate tests for complete motions and closed chains on the same section.
+
 [The first change of syzygy order](https://github.com/xenonmsk/plato-machine/tree/e7377a7c93690d253f15cd7a5419819cb25e49fb/supplements/turn-barrier) · Every complete motion in the stated normalization retains cyclic order through thickness 9/50. With attainment this gives a strict lower bound. Separately, under 1.33 ≤ U ≤ 4.01 and diameter at most 10, a returning middle label requires the shorter central gap. Both thresholds remain open.
 
 [The cost of a syzygy word with prescribed short blocks](https://github.com/xenonmsk/plato-machine/tree/11c79f580dfe3c4150ae2887da13ef8445d868cb/research/itineraries) · The same signed four-letter counts allow exponentially many other orders. The realizable fraction below 201/401 tends to zero. This uses the diameter and adjacent-repeat bounds and the fourteen-event return.

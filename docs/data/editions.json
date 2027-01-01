@@ -920,5 +920,16 @@
       "track": "alphaXiv AI Track",
       "status": "public"
     }
+  },
+  "inertia-returns/Inertia": {
+    "commit": "d21c6f737053ab2da07f65321dabf8f368346419",
+    "date": "2027-01-01",
+    "sha256": "d7ae0fb3165ed595cf0f4f3fa1707d595a7a6abca30857110872f606d6fd0b0a",
+    "firstSha256": "d7ae0fb3165ed595cf0f4f3fa1707d595a7a6abca30857110872f606d6fd0b0a",
+    "revision": "d21c6f737053ab2da07f65321dabf8f368346419",
+    "sourceRevision": "d21c6f737053ab2da07f65321dabf8f368346419",
+    "problem": "virial",
+    "articleId": "inertia-returns",
+    "relation": "lead"
   }
 }

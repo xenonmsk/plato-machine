@@ -265,3 +265,5 @@ details.explain>summary,.read-figure{min-height:40px}
 .footer .founder a{font-size:13px;justify-self:end;max-width:100%;overflow-wrap:anywhere}
 .footer{flex-wrap:wrap;row-gap:24px}
 @media(max-width:860px){.footer .founder{width:100%;text-align:left}.footer .founder a{justify-self:start}}
+
+.story .actions+h3{margin-top:clamp(26px,3vw,42px)}

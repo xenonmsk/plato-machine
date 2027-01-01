@@ -5,7 +5,7 @@
     "assets/figures.css": "assets/figures-aeb9b8797d8a.css",
     "assets/landscape.js": "assets/landscape-72ef94669691.js",
     "assets/mark.svg": "assets/mark-5d3d4f6bf923.svg",
-    "assets/pages.css": "assets/pages-eea5ac1e5d3d.css",
+    "assets/pages.css": "assets/pages-3d854e65b178.css",
     "assets/s2q4.svg": "assets/s2q4-387c7bbff6c1.svg",
     "assets/scenery.png": "assets/scenery-71a758eedd52.png",
     "assets/strip.css": "assets/strip-ddcb6622a657.css",
@@ -37,5 +37,5 @@
     "orbits/s1367_5_2_1.svg": "orbits/s1367_5_2_1-42cef8461197.svg"
   },
   "previous": [],
-  "revision": 59
+  "revision": 60
 }

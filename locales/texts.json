@@ -3812,10 +3812,6 @@
     "ru": "Толщина κ — точная верхняя грань |2/U − 1| за всё время движения. Здесь U — сумма обратных расстояний между тремя парами тел. Среди движений, определённых на всей вещественной оси и нарушающих циклический порядок, есть движение с наименьшей толщиной.",
     "zh-hans": "厚度 κ 是 |2/U − 1| 在全部时间上的上确界，其中 U 为三对天体间距离的倒数之和。在对所有实数时刻都有定义且打破循环顺序的运动中，有一个运动达到了最小厚度。"
   },
-  "At κ ≤ 0.18 the three bodies take turns in the middle in a fixed cyclic order. An orbit with fourteen alignments per return breaks that order at κ ≈ 0.5001902. The exact threshold is unknown.": {
-    "ru": "При κ ≤ 0,18 тела оказываются посередине в неизменном циклическом порядке. На орбите с четырнадцатью выстраиваниями за один возврат этот порядок нарушается при κ ≈ 0,5001902. Точный порог неизвестен.",
-    "zh-hans": "当 κ ≤ 0.18 时，三个天体按固定的循环顺序轮流居中。一条每次回归有十四次共线的轨道在 κ ≈ 0.5001902 时打破了这一顺序。确切的临界值仍未知。"
-  },
   "Up to κ = 0.501, no body can be in the middle twice in a row. A change of order therefore requires a sequence i, j, i. If the diameter stays at most 10, the middle body j at the second alignment must be closer to i than to the third body.": {
     "ru": "При κ ≤ 0,501 одно тело не может оказаться посередине два раза подряд. Значит, смена порядка требует тройки i, j, i. Если диаметр системы всё время не превышает 10, то в момент второго выстраивания тело j ближе к телу i, чем к третьему телу.",
     "zh-hans": "当 κ ≤ 0.501 时，同一天体不能连续两次居中。因此，顺序的改变必然包含 i、j、i 这一序列。若系统直径始终不超过 10，则在第二次共线时，居中的 j 离 i 比离第三个天体更近。"
@@ -3827,5 +3823,33 @@
   "How can the cycle break?": {
     "ru": "Как нарушается цикл?",
     "zh-hans": "循环如何打破？"
+  },
+  "Three bodies · Inverse problems": {
+    "ru": "Три тела · Обратные задачи",
+    "zh-hans": "三体 · 反问题"
+  },
+  "Reading three-body returns from the moment of inertia": {
+    "ru": "Как распознать возврат трёх тел по моменту инерции",
+    "zh-hans": "从转动惯量识别三体回归"
+  },
+  "At a known alignment, four combinations of the moment of inertia and its derivatives through fourth order determine the state up to rotation, reflection and relabelling. Two polynomial tests distinguish the onset of a change of order from the onset of approximate cycles carrying such a change.": {
+    "ru": "В момент выстраивания четыре комбинации момента инерции и его производных до четвёртого порядка определяют состояние системы с точностью до поворота, отражения и перенумерации тел. Два полиномиальных критерия позволяют раздельно исследовать нарушение порядка и его появление в приближённых циклах.",
+    "zh-hans": "在已知的共线时刻，转动惯量及其前四阶导数的四个组合可确定系统状态，至多相差旋转、反射和重新编号。两个多项式判据分别刻画顺序首次改变的临界值和含有这种改变的近似闭链首次出现的临界值。"
+  },
+  "Returns from inertia": {
+    "ru": "Возврат и момент инерции",
+    "zh-hans": "转动惯量与回归"
+  },
+  "Proof through 1/5": {
+    "ru": "Доказательство до 1/5",
+    "zh-hans": "厚度至 1/5 的证明"
+  },
+  "At κ ≤ 0.20 the three bodies take turns in the middle in a fixed cyclic order. An orbit with fourteen alignments per return breaks that order at κ ≈ 0.5001902. The exact threshold is unknown.": {
+    "ru": "При κ ≤ 0,20 тела оказываются посередине в неизменном циклическом порядке. На орбите с четырнадцатью выстраиваниями за один возврат этот порядок нарушается при κ ≈ 0,5001902. Точный порог неизвестен.",
+    "zh-hans": "当 κ ≤ 0.20 时，三个天体按固定的循环顺序轮流居中。一条每次回归有十四次共线的轨道在 κ ≈ 0.5001902 时打破了这一顺序。确切的临界值仍未知。"
+  },
+  "At a known alignment, the moment of inertia and its derivatives through fourth order determine the state up to symmetry. An exact match at a later alignment implies a return up to rotation.": {
+    "ru": "Если момент выстраивания известен, момент инерции и его производные до четвёртого порядка определяют состояние с точностью до симметрий. Точное совпадение этих данных при последующем выстраивании гарантирует возврат с точностью до поворота.",
+    "zh-hans": "在已知的共线时刻，转动惯量及其前四阶导数可以确定系统状态，至多相差对称变换。若这些数据在后续共线时刻完全一致，系统必将回归，至多相差一次旋转。"
   }
 }
