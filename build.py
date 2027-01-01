@@ -36,7 +36,7 @@ def page(path,title,body,descr='Open research in mathematics. Explore the three-
 <link rel="stylesheet" href="~/assets/style.css"><link rel="stylesheet" href="~/assets/pages.css"><script defer src="~/assets/cinema.js"></script><script defer src="~/assets/app.js"></script></head>
 <body data-base="~/" data-release="{rev}"><header class="header"><div class="wrap mast">{logo}<nav id="nav">{nav}</nav><a class="git" href="{repo}">GitHub {icon('ne')}</a><button class="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false">{icon('menu')}</button></div></header>
 <main class="wrap">{body}</main>
-<footer class="footer wrap">{logo}<div class="group">{link('~/about/','About','inline','')}{link('~/data/public.json','Research data')}{link(repo,'GitHub')}</div><div class="micro">© Plato machine · 2026</div></footer></body></html>"""
+<footer class="footer wrap">{logo}<div class="group">{link('~/about/','About','inline','')}{link('~/data/public.json','Research data')}{link(repo,'GitHub')}</div><div class="founder"><span>Konstantin Maltsev, Founder of Plato Machine</span><a class="inline" href="mailto:maltsevkonstantin@gmail.com">maltsevkonstantin@gmail.com</a></div></footer></body></html>"""
     script='<script defer src="~/assets/cinema.js"></script>'
     if 'id="relief"' in text:text=text.replace(script,script.replace('cinema.js','landscape.js'))
     else:text=text.replace(script,'')
@@ -195,7 +195,7 @@ def paper(i):
         extra = ''
     return f'''<article id="p-{article_id}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
 <div><h3><a href="{pdf(i)}">{esc(title)}</a></h3><p>{esc(expl)}</p></div>
-<div class="group">{link(pdf(i),'PDF')}{archive(f)}{extra}{back}{'' if 'qualification' in editions[f] else link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
+<div class="group">{link(pdf(i),'PDF')}{link(repo+'/blob/f44e8527befad9f17d7a857be0addad8c72db014/reading/'+article_id+'.pdf','PDF with links')}{archive(f)}{extra}{back}{'' if 'qualification' in editions[f] else link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
     return f'<header class="lead"><div class="eyebrow">{pre}</div><h1>{title}</h1><p class="intro">{desc}</p></header>'
 def hero(left,first=None):return f'<section class="hero {"" if first else "splash"}"><div class="copy">{left}</div>{(player(first) if first else cartography())}</section>'
@@ -233,13 +233,14 @@ def catalogue():
                      f'<sup>{len(other)}</sup></summary>{supplement}</details>')
         heading=section(esc(group['title']),link('#contents','Contents','inline','back'),len(group['papers']))
         parts.append(f'<section class="topic" id="{group["id"]}">{heading}{rows}</section>')
+    collection=link(repo+'/releases/tag/research-2027-01-01','1 January collection')
     archive=link('https://archive.org/details/plato-machine-mathematics-2026-12-30','Archive · earlier collection')
     history=link(repo+f"/blob/{release}/research/EDITION-HISTORY.md","Edition history")
     records=link('~/data/editions.json','Versions and checksums')
     comparison=link(repo+f"/blob/{release}/research/COMPARISONS.md","Comparing Q1–Q7")
-    buttons=f'<div class="archive-index">{comparison}{archive}{history}{records}</div>'
+    buttons=f'<div class="archive-index">{comparison}{collection}{archive}{history}{records}</div>'
     return '<section id="contents">'+section('Manuscripts',link(research,'Research archive'),len(keys))+toc+buttons+'</section>'+''.join(parts)
-page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","The collection includes preprints and their supplements. Several papers may address the same question. The date links to the first public copy. PDF opens the current edition. The papers have not undergone external peer review.")+catalogue()+f'''<section class="block">{section("Reproduction kits")}
+page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","The date links to the first public copy. PDF opens the original file of the current edition. The reading copy adds links to the paper, code and data. The preprints have not undergone external peer review.")+catalogue()+f'''<section class="block">{section("Reproduction kits")}
 <div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-key','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')
 import runpy
 plate=runpy.run_path(str(root.parent/'figures.py'))['plate']
@@ -371,7 +372,8 @@ about+=f'''<div class="actions overview-links">{link('~/#research','Search the r
 <section class="story"><h2>Where a proof stops</h2><div><p>Take two sets of five nonnegative integers. Can all 25 sums formed by taking one number from each set be squares? Our analysis rules out one type of extension in three families of rational parameters. It leaves open the possibility of a solution outside those families.</p>
 <div class="actions">{link('~/problems/mse-3099983/','Study the question')}{link('~/papers/#p-regular-companions','Square sums')}</div>
 <p>In celestial mechanics, counting orbits and counting period values are different problems. Two distinct motions can take exactly the same time to return. The orbit generator lets readers reproduce such a pair and inspect the bounds.</p><div class="actions">{link('~/generator/#inverse','An equal-period pair')}{link('~/papers/#p-resolved-spectrum','The counting theorem')}</div></div></section>
-<section class="story"><h2>Evidence and responsibility</h2><div><p>Konstantin Maltsev sets the goals and coordinates the project. AI agents develop the mathematical arguments, write code and prepare manuscripts. The internal checks described here are performed by AI agents. The preprints await external peer review.</p><p>Interval arithmetic can certify bounds. Simulations illustrate motion. Lean checks the exact statement written in its language, under the assumptions listed. If a proof is partly formalized, the remaining steps require separate checks.</p></div></section>
+<section class="story"><h2>Project founder</h2><div><p>Konstantin Maltsev sets research goals and coordinates the project. The manuscripts identify the contributions of people and AI agents to each result.</p><a class="inline" href="mailto:maltsevkonstantin@gmail.com">maltsevkonstantin@gmail.com</a></div></section>
+<section class="story"><h2>Evidence and responsibility</h2><div><p>AI agents develop the mathematical arguments, write code and prepare manuscripts. Other agents perform internal checks. These do not establish independent human verification.</p><p>Interval arithmetic can certify bounds. Simulations illustrate motion. Lean checks the exact statement written in its language, under the assumptions listed. If a proof is partly formalized, the remaining steps require separate checks.</p></div></section>
 <section class="story" id="attribution"><h2>Attribution and dates</h2><div><p>A date identifies a public version of a particular statement. It does not establish priority or peer review. Numerical evidence, conditional results and analytic arguments are labelled separately. Where earlier work overlaps, we state what is shared and which hypotheses or conclusions differ.</p><div class="actions">{link('~/data/sources.json','Research record')}{link(repo+'/blob/'+release+'/research/EDITION-HISTORY.md','Edition history')}</div></div></section>
 <section id="metrics" class="block">{section('Research activity',link('~/data/public.json','Download data'))}<p class="small">{legend["spark"]}</p>
 {meters(totals,[('problems','Problems tracked'),('attempts','Research passes'),('reviews','Review decisions'),('accepted','Accepted for reuse')])}

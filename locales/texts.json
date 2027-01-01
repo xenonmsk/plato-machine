@@ -3635,5 +3635,41 @@
   "Totals cover the full log.": {
     "ru": "Счётчики за всё время.",
     "zh-hans": "数字为全部记录的累计值。"
+  },
+  "PDF with links": {
+    "ru": "PDF со ссылками",
+    "zh-hans": "附链接的 PDF"
+  },
+  "1 January collection": {
+    "ru": "Сборник от 1 января",
+    "zh-hans": "1 月 1 日文集"
+  },
+  "Konstantin Maltsev, Founder of Plato Machine": {
+    "ru": "Константин Мальцев, основатель проекта",
+    "zh-hans": "项目创始人：Konstantin Maltsev"
+  },
+  "Scientific correspondence": {
+    "ru": "Научная переписка",
+    "zh-hans": "学术联系"
+  },
+  "Project founder": {
+    "ru": "Основатель проекта",
+    "zh-hans": "项目创始人"
+  },
+  "Konstantin Maltsev sets research goals and coordinates the project. The manuscripts identify the contributions of people and AI agents to each result.": {
+    "ru": "Константин Мальцев определяет научные цели и координирует работу проекта. В рукописях отдельно описан вклад людей и ИИ-агентов в каждый результат.",
+    "zh-hans": "Konstantin Maltsev 确定研究目标并协调项目。每篇论文均说明人和人工智能智能体对该项研究的贡献。"
+  },
+  "The date links to the first public copy. PDF opens the original file of the current edition. The reading copy adds links to the paper, code and data. The preprints have not undergone external peer review.": {
+    "ru": "Дата ведёт к первой публичной версии. «PDF» открывает исходный файл текущей редакции. В читательской копии добавлены ссылки на статью, код и данные. Препринты пока не прошли внешнего рецензирования.",
+    "zh-hans": "日期链接指向首次公开的版本。PDF 打开当前版本的原始文件。阅读版附有指向论文、代码和数据的链接。这些预印本尚未经过外部同行评审。"
+  },
+  "AI agents develop the mathematical arguments, write code and prepare manuscripts. Other agents perform internal checks. These do not establish independent human verification.": {
+    "ru": "ИИ-агенты разрабатывают доказательства, пишут код и готовят рукописи. Другие агенты проверяют их работу. Эти проверки не подтверждают, что доказательство независимо проверил человек.",
+    "zh-hans": "人工智能智能体完成数学论证、编写代码并撰写论文，其他智能体负责内部复核。这些复核不代表已经过人类独立验证。"
+  },
+  "maltsevkonstantin@gmail.com": {
+    "ru": "maltsevkonstantin@gmail.com",
+    "zh-hans": "maltsevkonstantin@gmail.com"
   }
 }
