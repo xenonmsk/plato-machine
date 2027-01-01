@@ -16,6 +16,10 @@ All decisive numerical comparisons use integer or rational arithmetic. The text 
 
 For the typeset file use Tectonic with a regular TeX Live bundle or compile Order.tex with a compatible LaTeX toolchain. The PDF has no dependency on repository access. Konstantin Maltsev set goals and coordinated the project. AI agents developed the proof, code and text and performed internal checks. No external peer review, proof-assistant certification or priority is claimed. The exact threshold for other raw words, general masses, nonzero angular momentum and uniqueness of a physical orbit remain separate questions.
 
+## Threshold supplement · 1 January 2027
+
+[The first defect is attained](Thresholds.md) proves existence of a minimizing complete trajectory. It also excludes equal successive labels up to thickness 1/3. The bound 1/3 does not rule out a return after one intervening label. Run `python3 -IB shift.py` for the rational estimates in Section 4. The original article and the archived PDF are unchanged.
+
 ## Independent checks and examples
 
 A [second implementation](independent/) gives separate rational bounds for the scalar inequalities. It starts from the comparison hypotheses in the paper. The [two certified motions](../../supplements/annulus-witnesses/) illustrate the distinction between a cyclic word inside the layer and a different word outside it. The theorem covers complete nonperiodic motions as well. Its proof does not depend on either numerical example.
