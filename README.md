@@ -8,6 +8,8 @@ This repository contains the public preprints, their sources and the computation
 
 ## Order of alignments · 2027-01-01
 
+[Threshold supplement](https://github.com/xenonmsk/plato-machine/blob/6eb28d3c6e1e184484246b581c06562839e771b8/research/annulus-order/Thresholds.md) · The first raw defect is attained. Equal consecutive labels are excluded up to thickness 1/3. The sharp threshold remains open.
+
 [The order of syzygies in a thin virial annulus](https://github.com/xenonmsk/plato-machine/blob/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/annulus-order/Order.pdf) · [Source and files](https://github.com/xenonmsk/plato-machine/tree/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/annulus-order) · [Research page](https://platomachine.ru/three-body/#virial)
 
 Three unit masses move under Newtonian gravity in the plane without collisions for all time. Take G = 1, energy −1 and zero angular momentum in the centre-of-mass frame. If the sum U of the three reciprocal distances stays in [20/11, 20/9], each body is in the middle exactly once in every three consecutive alignments. Of the [two certified orbits](https://github.com/xenonmsk/plato-machine/tree/645f5fbd95bdc25b9a337eaf531a091358eaccb9/supplements/annulus-witnesses), the figure eight is inside this layer and the fourteen-crossing return is outside it.

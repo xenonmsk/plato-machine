@@ -3747,5 +3747,13 @@
   "The date links to the first public copy. PDF opens the original file of the current edition. Where available, a reading copy adds links to sources and data. The preprints have not undergone external peer review.": {
     "ru": "Дата ведёт к первой публичной версии. Кнопка «PDF» открывает оригинал текущей редакции. У части работ есть читательская копия со ссылками на источники и данные. Препринты пока не прошли внешнего рецензирования.",
     "zh-hans": "日期链接指向首次公开的版本。PDF 打开当前版本的原件。部分论文另有附带来源和数据链接的阅读版。这些预印本尚未经过外部同行评审。"
+  },
+  "Define the thickness of a motion as the supremum of |2/U − 1| over all time. Among complete motions that break cyclic order, one attains the smallest thickness. At thickness at most 1/3, a body cannot be in the middle twice in a row. A return after one intervening alignment remains possible in principle. The exact threshold is unknown.": {
+    "ru": "Толщина кольца — это верхняя грань |2/U − 1| за всё время движения. Среди движений, нарушающих циклический порядок, есть движение с наименьшей толщиной кольца. При толщине не более 1/3 одно тело не может оказаться в середине дважды подряд. Эта оценка оставляет открытой возможность повтора через одну сизигию. Точный порог неизвестен.",
+    "zh-hans": "环域厚度定义为 |2/U − 1| 在所有时刻的上确界。在偏离循环次序的运动中，存在使环域厚度达到最小值的完整运动。厚度不超过 1/3 时，同一天体不可能连续两次居中。这一界限尚未排除隔一次共线后再次居中的情形。确切的临界厚度仍未知。"
+  },
+  "The first defect": {
+    "ru": "Первое нарушение порядка",
+    "zh-hans": "首次偏离循环次序"
   }
 }
