@@ -6,6 +6,18 @@
 
 This repository contains the public preprints, their sources and the computations used in the proofs. These are working papers without external peer review. [Corrections](https://github.com/xenonmsk/plato-machine/issues) are welcome. Please specify the edition, page and argument in question.
 
+## Order of alignments · 2027-01-01
+
+[The order of syzygies in a thin virial annulus](https://github.com/xenonmsk/plato-machine/blob/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/annulus-order/Order.pdf) · [Source and files](https://github.com/xenonmsk/plato-machine/tree/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/annulus-order) · [Research page](https://platomachine.ru/three-body/#virial)
+
+Three unit masses move under Newtonian gravity in the plane without collisions for all time. Take G = 1, energy −1 and zero angular momentum in the centre-of-mass frame. If the sum U of the three reciprocal distances stays in [20/11, 20/9], each body is in the middle exactly once in every three consecutive alignments. Of the [two certified orbits](https://github.com/xenonmsk/plato-machine/tree/645f5fbd95bdc25b9a337eaf531a091358eaccb9/supplements/annulus-witnesses), the figure eight is inside this layer and the fourteen-crossing return is outside it.
+
+## Green 72 · Curve length · 2027-01-01
+
+[Lattice points near a curve at all scales](https://github.com/xenonmsk/plato-machine/blob/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/lattice-length/Length.pdf) · [Source and files](https://github.com/xenonmsk/plato-machine/tree/645f5fbd95bdc25b9a337eaf531a091358eaccb9/research/lattice-length) · [Research page](https://platomachine.ru/problems/green-72/)
+
+Choose points of the integer lattice with no three on a line. Let N(h) count those within distance h of a rectifiable plane curve of length L ≥ 1. The integral of (N(h)/L)⁴ over 1 ≤ h ≤ L with respect to dh/h is at most 14⁴ log 4. The estimate holds even for curves that retrace their path. Green’s problem remains open.
+
 ## Periods and inverse design · 1 January 2027
 
 [Distinct least periods of hierarchical three-body motions](research/resolved-spectrum/) gives a quadratic counting law for selected families at any fixed positive masses, including a separation estimate for nearly equal periods.

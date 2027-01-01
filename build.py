@@ -162,8 +162,11 @@ papers=[
  ('marked-concentration/Concentration', 'Erdős #647 · Divisor counts', 'Lower tails for shifted divisor counts under simultaneous prime restrictions', 'How often do few of the divisor inequalities fail? Even among integers selected to suppress violations, the proportion is exponentially small in a power of log X. Exceptions remain possible.', 'Research preprint'),
  ('regular-companions/Companions', 'Square sums · Rational points', 'Regular companions on three rational parameter curves', 'The rational points on twelve covers rule out a square product af for the nonzero regular companion f in three families. The five-by-five square-sum problem allows other families.', 'Research preprint'),
  ('resolved-spectrum/Resolved', 'Three bodies · Periods', 'Distinct least periods of hierarchical three-body motions', 'For any fixed triple of positive masses, the number of distinct least periods up to T grows quadratically in T on fixed sectors of positive width in the selected families. This growth persists when nearly equal periods are counted together.', 'Research preprint'),
+ ('annulus-order/Order', 'Three bodies · Alignments', 'The order of syzygies in a thin virial annulus', 'Three unit masses move under Newtonian gravity in the plane without collisions for all time. Take G = 1, energy −1 and zero angular momentum in the centre-of-mass frame. If the sum U of the three reciprocal distances stays in [20/11, 20/9], each body is in the middle exactly once in every three consecutive alignments.', 'Working preprint'),
+ ('lattice-length/Length', 'Green 72 · Curve neighbourhoods', 'Lattice points near a curve at all scales', 'Choose points of the integer lattice with no three on a line. Let N(h) count those within distance h of a rectifiable plane curve of length L ≥ 1. The integral of (N(h)/L)⁴ over 1 ≤ h ≤ L with respect to dh/h is at most 14⁴ log 4. The estimate holds even for curves that retrace their path. Green’s problem remains open.', 'Research preprint'),
 ]
 editions=json.loads((root/'data/editions.json').read_text())
+reading_copies=json.loads((root.parent/'reading/inventory.json').read_text())
 paper_id={p[0]:i for i,p in enumerate(papers)}
 assert set(paper_id)==set(editions) and len(paper_id)==len(papers)
 def paper_revision(key):
@@ -173,8 +176,12 @@ def pdf(i):
     return f'https://raw.githubusercontent.com/xenonmsk/plato-machine/{paper_revision(key)}/research/{key}.pdf'
 def paper(i):
     f,ref,title,expl,kind=papers[i]
-    source_root=repo+'/tree/'+release+'/research/'
+    source_root=repo+'/tree/'+editions[f].get('sourceRevision',release)+'/research/'
     article_id=editions[f]['articleId']
+    copy=reading_copies.get(f)
+    reading_link=''
+    if copy and copy['originalSha256']==editions[f]['sha256'] and copy['articleId']==article_id:
+        reading_link=link(repo+'/blob/f44e8527befad9f17d7a857be0addad8c72db014/reading/'+article_id+'.pdf','PDF with links')
     target=editions[f]['problem']
     related = {
         "virial": ("~/three-body/#virial","Thin annuli"),
@@ -193,9 +200,11 @@ def paper(i):
         extra = link(source_root+f.rsplit('/',1)[0],'Scope of the estimate')
     else:
         extra = ''
+    if f=='annulus-order/Order':
+        extra+=link(repo+'/tree/'+editions[f]['sourceRevision']+'/supplements/annulus-witnesses','Two certified orbits')
     return f'''<article id="p-{article_id}" class="paper"><div class="micro">{ref}<br><span>{kind}</span><br><a href="{repo}/blob/{editions[f]['commit']}/research/{f}.pdf"><time>{editions[f]['date']}</time></a></div>
 <div><h3><a href="{pdf(i)}">{esc(title)}</a></h3><p>{esc(expl)}</p></div>
-<div class="group">{link(pdf(i),'PDF')}{link(repo+'/blob/f44e8527befad9f17d7a857be0addad8c72db014/reading/'+article_id+'.pdf','PDF with links')}{archive(f)}{extra}{back}{'' if 'qualification' in editions[f] else link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
+<div class="group">{link(pdf(i),'PDF')}{reading_link}{archive(f)}{extra}{back}{'' if 'qualification' in editions[f] else link(source_root+f.rsplit('/',1)[0],'Files')}</div></article>'''
 def lead(pre,title,desc):
     return f'<header class="lead"><div class="eyebrow">{pre}</div><h1>{title}</h1><p class="intro">{desc}</p></header>'
 def hero(left,first=None):return f'<section class="hero {"" if first else "splash"}"><div class="copy">{left}</div>{(player(first) if first else cartography())}</section>'
@@ -241,7 +250,7 @@ def catalogue():
     comparison=link(repo+f"/blob/{release}/research/COMPARISONS.md","Comparing Q1–Q7")
     buttons=f'<div class="archive-index">{comparison}{relations}{collection}{archive}{history}{records}</div>'
     return '<section id="contents">'+section('Manuscripts',link(research,'Research archive'),len(keys))+toc+buttons+'</section>'+''.join(parts)
-page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","The date links to the first public copy. PDF opens the original file of the current edition. The reading copy adds links to the paper, code and data. The preprints have not undergone external peer review.")+catalogue()+f'''<section class="block">{section("Reproduction kits")}
+page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","The date links to the first public copy. PDF opens the original file of the current edition. Where available, a reading copy adds links to sources and data. The preprints have not undergone external peer review.")+catalogue()+f'''<section class="block">{section("Reproduction kits")}
 <div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-key','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')
 import runpy
 plate=runpy.run_path(str(root.parent/'figures.py'))['plate']
@@ -325,7 +334,10 @@ tb+=f'''<section>{section('Two ways to tell orbits apart')}<div class="feature">
 </section><section class="block">{section('Formal verification',link(research+'q1/brake-key','Lean sources'))}
 <div class="feature"><p>Our public Lean module verifies the link between the first positive stop and the least period under its stated assumptions. The full Newtonian existence proof in Lean remains incomplete.</p>
 <p>The interval checks in the papers are separate calculations. The finite census uses computation. The asymptotic counting theorem is analytic. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.</p></div></section>'''
-tb+=f'''<section class="story" id="virial"><h2>Periods without a stop</h2><div><p>For any fixed triple of positive masses, the number of distinct least periods up to T grows quadratically in T on fixed sectors of positive width in the selected families. This growth persists when nearly equal periods are counted together.</p><div class="actions">{link('~/papers/#p-resolved-spectrum','Counting theorem')}{link(pdf(paper_id['resolved-spectrum/Resolved']),'PDF')}</div><p>For equal unit masses at energy −1, let U be the positive potential. We count orbits with least labelled period at most 10,000 and max |2/U − 1| at most 10⁻⁶. At a simultaneous stop U = 1. The second bound therefore excludes every orbit in Q1.</p><p>At energy −1, exactly 31,144 orbits of the chosen family meet both bounds on period and annulus thickness. Their least periods are all distinct. This gives a lower bound for the full system.</p><div class="actions">{link('~/papers/#p-period-spectrum','Period catalogue')}{link(pdf(paper_id['period-spectrum/Periods']),'PDF')}{link('https://arxiv.org/html/2603.18434v1#Thmoproblem3','Montgomery · Question 3')}</div></div></section>'''
+order_record=editions['annulus-order/Order']
+order_text={'label': 'Three bodies · Alignments', 'section': 'Order in a thin annulus', 'heading': 'Which body is in the middle next?', 'link': 'Order of alignments', 'generator': 'Two certified orbits', 'title': 'The order of syzygies in a thin virial annulus', 'summary': 'Three unit masses move under Newtonian gravity in the plane without collisions for all time. Take G = 1, energy −1 and zero angular momentum in the centre-of-mass frame. If the sum U of the three reciprocal distances stays in [20/11, 20/9], each body is in the middle exactly once in every three consecutive alignments.', 'story': 'At each alignment, record the number of the middle body. Starting with 1, the numbers follow one of two cycles, 123 or 132, indefinitely in both time directions. If the labelled motion returns up to a rotation, its word repeats the six letters of the figure eight, up to relabelling and reversal. This conclusion concerns the code alone. It does not establish equality of orbits or full braids.', 'review': 'The proof includes finite rational inequalities. A separate implementation checked the scalar bounds. This preprint has not undergone external peer review.'}
+tb+=f'''<section class="story" id="virial"><h2>{esc(order_text['section'])}</h2><div><h3 id="annulus-order">{esc(order_text['heading'])}</h3><p>{esc(order_text['summary'])}</p><p>{esc(order_text['story'])}</p><p class="small">{esc(order_text['review'])}</p><div class="actions">{link('~/papers/#p-annulus-order',order_text['link'])}{link(pdf(paper_id['annulus-order/Order']),'PDF')}{link(repo+'/tree/'+order_record['sourceRevision']+'/research/annulus-order','Files')}{link(repo+'/tree/'+order_record['sourceRevision']+'/supplements/annulus-witnesses',order_text['generator'])}</div></div></section>'''
+tb+=f'''<section class="story"><h2>Periods without a stop</h2><div><p>For any fixed triple of positive masses, the number of distinct least periods up to T grows quadratically in T on fixed sectors of positive width in the selected families. This growth persists when nearly equal periods are counted together.</p><div class="actions">{link('~/papers/#p-resolved-spectrum','Counting theorem')}{link(pdf(paper_id['resolved-spectrum/Resolved']),'PDF')}</div><p>For equal unit masses at energy −1, let U be the positive potential. We count orbits with least labelled period at most 10,000 and max |2/U − 1| at most 10⁻⁶. At a simultaneous stop U = 1. The second bound therefore excludes every orbit in Q1.</p><p>At energy −1, exactly 31,144 orbits of the chosen family meet both bounds on period and annulus thickness. Their least periods are all distinct. This gives a lower bound for the full system.</p><div class="actions">{link('~/papers/#p-period-spectrum','Period catalogue')}{link(pdf(paper_id['period-spectrum/Periods']),'PDF')}{link('https://arxiv.org/html/2603.18434v1#Thmoproblem3','Montgomery · Question 3')}</div></div></section>'''
 tb+=f'''<section class="story" id="map"><h2>{legend['mapTitle']}</h2><div>{starts()}<p>{legend['map1']}</p><p>{legend['map2']}</p>
 <div class="rest-eq"><i>r</i> = ½ + 1/√((<i>x</i> + 1)² + <i>y</i>²) + 1/√((<i>x</i> − 1)² + <i>y</i>²)</div>
 <p>{legend['map3']}</p><p>{legend['map4']}</p><div class="actions">{link(repo+'/blob/1e0125ea15a1ec1d8dc8fff91bc9c40974e5b31b/docs/assets/landscape.js#L8-L16','Surface equation and code')}{link(repo+'/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L82-L90','Q1 · E = −1')}{link('~/atlas/','Orbit atlas')}</div></div></section>

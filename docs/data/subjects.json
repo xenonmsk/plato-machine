@@ -3,6 +3,7 @@
     "id": "brakes",
     "title": "Three-body dynamics",
     "papers": [
+      "annulus-order/Order",
       "resolved-spectrum/Resolved",
       "period-spectrum/Periods",
       "q1/second/BrakeII",
@@ -24,6 +25,7 @@
       "trisolaris/Trisolaris"
     ],
     "lead": [
+      "annulus-order/Order",
       "resolved-spectrum/Resolved",
       "period-spectrum/Periods",
       "q1/second/BrakeII",
@@ -106,10 +108,12 @@
     "id": "geometry",
     "title": "Discrete geometry",
     "papers": [
+      "lattice-length/Length",
       "pins/ExceptionalPins",
       "row-moments/Moments"
     ],
     "lead": [
+      "lattice-length/Length",
       "pins/ExceptionalPins",
       "row-moments/Moments"
     ]

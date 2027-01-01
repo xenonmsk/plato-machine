@@ -3691,5 +3691,61 @@
   "Bounds and reproducible calculation": {
     "ru": "Оценки и воспроизведение расчёта",
     "zh-hans": "界限与可复现计算"
+  },
+  "Three bodies · Alignments": {
+    "ru": "Три тела · Сизигии",
+    "zh-hans": "三体 · 共线事件"
+  },
+  "Order in a thin annulus": {
+    "ru": "Порядок в тонком кольце",
+    "zh-hans": "薄环域中的共线次序"
+  },
+  "Which body is in the middle next?": {
+    "ru": "Кто следующим окажется в середине?",
+    "zh-hans": "下一个居中的是哪一个天体？"
+  },
+  "Order of alignments": {
+    "ru": "Порядок сизигий",
+    "zh-hans": "共线次序"
+  },
+  "Two certified orbits": {
+    "ru": "Две орбиты с сертификатами",
+    "zh-hans": "两条经严格验证的轨道"
+  },
+  "The order of syzygies in a thin virial annulus": {
+    "ru": "Порядок сизигий в тонком вириальном кольце",
+    "zh-hans": "薄维里环域中的三体共线次序"
+  },
+  "Three unit masses move under Newtonian gravity in the plane without collisions for all time. Take G = 1, energy −1 and zero angular momentum in the centre-of-mass frame. If the sum U of the three reciprocal distances stays in [20/11, 20/9], each body is in the middle exactly once in every three consecutive alignments.": {
+    "ru": "Три тела единичной массы движутся в плоскости под действием ньютоновского тяготения. Столкновений нет ни в прошлом, ни в будущем. В системе центра масс при G = 1 энергия равна −1, а момент импульса равен нулю. Если сумма U обратных расстояний между парами тел всегда лежит на отрезке [20/11, 20/9], то за каждые три последовательных выстраивания в ряд каждое тело ровно один раз оказывается в середине.",
+    "zh-hans": "三个单位质量的天体在牛顿引力作用下做平面运动，过去和未来始终没有碰撞。取 G = 1，在质心系中能量为 −1，角动量为零。若三对天体之间距离的倒数之和 U 始终在闭区间 [20/11, 20/9] 内，则任意连续三次共线时，每个天体都恰好居中一次。"
+  },
+  "At each alignment, record the number of the middle body. Starting with 1, the numbers follow one of two cycles, 123 or 132, indefinitely in both time directions. If the labelled motion returns up to a rotation, its word repeats the six letters of the figure eight, up to relabelling and reversal. This conclusion concerns the code alone. It does not establish equality of orbits or full braids.": {
+    "ru": "При каждом выстраивании в ряд запишем номер среднего тела. Если начать с единицы, получится один из двух циклов, 123 или 132, бесконечный в обе стороны по времени. При возврате меченых тел с точностью до поворота слово состоит из повторов шестибуквенного кода восьмёрки с точностью до перенумерации тел и обращения времени. Это ограничение на код само по себе не доказывает совпадения орбит или полных кос.",
+    "zh-hans": "每次三体共线时，记下居中天体的编号。如果从 1 开始，编号就按 123 或 132 的次序循环，向过去和未来无限延伸。若带标号的运动在相差一个旋转的意义下返回，则允许重新编号和时间反演后，共线序列由八字轨道的六个符号重复而成。这个结论只涉及编码，不能据此认定轨道或完整的辫子相同。"
+  },
+  "Working preprint": {
+    "ru": "Рабочий препринт",
+    "zh-hans": "工作预印本"
+  },
+  "The proof includes finite rational inequalities. A separate implementation checked the scalar bounds. This preprint has not undergone external peer review.": {
+    "ru": "Доказательство включает конечную проверку рациональных неравенств. Скалярные оценки проверены независимой программой. Внешнего научного рецензирования препринт пока не проходил.",
+    "zh-hans": "证明包含有限次有理数不等式检验。标量界已经由独立编写的程序核验。该预印本尚未经过外部同行评审。"
+  },
+  "Green 72 · Curve neighbourhoods": {
+    "ru": "Грин 72 · Окрестности кривых",
+    "zh-hans": "Green 72 · 曲线邻域"
+  },
+  "Lattice points near a curve at all scales": {
+    "ru": "Узлы решётки в окрестностях кривой на всех масштабах",
+    "zh-hans": "各个尺度下曲线附近的格点"
+  },
+  "Choose points of the integer lattice with no three on a line. Let N(h) count those within distance h of a rectifiable plane curve of length L ≥ 1. The integral of (N(h)/L)⁴ over 1 ≤ h ≤ L with respect to dh/h is at most 14⁴ log 4. The estimate holds even for curves that retrace their path. Green’s problem remains open.": {
+    "ru": "Выберем узлы целочисленной решётки так, чтобы никакие три из них не лежали на одной прямой. Пусть N(h) из этих узлов находятся на расстоянии не более h от плоской спрямляемой кривой длины L ≥ 1. Интеграл от (N(h)/L)⁴ по мере dh/h на отрезке [1, L] не превосходит 14⁴ log 4, даже если кривая проходит один участок несколько раз. Задача Грина остаётся открытой.",
+    "zh-hans": "在整数格点中选取一些点，使任意三点不共线。对长度 L ≥ 1 的平面可求长曲线，记与曲线距离不超过 h 的所选点数为 N(h)。即使曲线重复经过同一路段，(N(h)/L)⁴ 在 [1, L] 上关于测度 dh/h 的积分也不超过 14⁴ log 4。Green 的问题仍未解决。"
+  },
+  "The date links to the first public copy. PDF opens the original file of the current edition. Where available, a reading copy adds links to sources and data. The preprints have not undergone external peer review.": {
+    "ru": "Дата ведёт к первой публичной версии. Кнопка «PDF» открывает оригинал текущей редакции. У части работ есть читательская копия со ссылками на источники и данные. Препринты пока не прошли внешнего рецензирования.",
+    "zh-hans": "日期链接指向首次公开的版本。PDF 打开当前版本的原件。部分论文另有附带来源和数据链接的阅读版。这些预印本尚未经过外部同行评审。"
   }
 }

@@ -863,5 +863,27 @@
       "track": "alphaXiv AI Track",
       "status": "public"
     }
+  },
+  "annulus-order/Order": {
+    "commit": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
+    "date": "2027-01-01",
+    "sha256": "c6e3960898caaabafb3d7b2520a8b598539aa03f56dd4e54fb44e22dfedd9f93",
+    "firstSha256": "c6e3960898caaabafb3d7b2520a8b598539aa03f56dd4e54fb44e22dfedd9f93",
+    "revision": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
+    "sourceRevision": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
+    "problem": "virial",
+    "articleId": "annulus-order",
+    "relation": "lead"
+  },
+  "lattice-length/Length": {
+    "commit": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
+    "date": "2027-01-01",
+    "sha256": "2b1a01babb5ef5e150f8bd4e3229cb3965eb04f987d4d1002718f847e448742b",
+    "firstSha256": "2b1a01babb5ef5e150f8bd4e3229cb3965eb04f987d4d1002718f847e448742b",
+    "revision": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
+    "sourceRevision": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
+    "problem": "green-72",
+    "articleId": "lattice-length",
+    "relation": "lead"
   }
 }
