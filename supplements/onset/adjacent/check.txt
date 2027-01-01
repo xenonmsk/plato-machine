@@ -1,0 +1,4 @@
+small interval |j| < .231 and binary constants verified
+shape count, worst terminal |j|, strip index, strip min |w|, S 123 327478402359 227 841083362643 1200000000000
+global shape bound for u>=0.4 4404993668013 / 1200000000000
+dual count 41405 details [((0, 'loss'), 7991), ((0, 'low-U'), 1276), ((0, 'radial'), 31760), ((1, 'loss'), 330), ((1, 'low-U'), 9), ((2, 'loss'), 29), ((3, 'loss'), 9), ((3, 'low-U'), 1)]

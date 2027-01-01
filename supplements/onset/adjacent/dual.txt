@@ -1,0 +1,2 @@
+17002 leaves
+[((0, 'deficit'), 3224), ((0, 'floor'), 533), ((0, 'initial'), 12623), ((1, 'deficit'), 374), ((1, 'floor'), 15), ((2, 'deficit'), 128), ((3, 'deficit'), 58), ((3, 'floor'), 1), ((4, 'deficit'), 18), ((4, 'floor'), 4), ((5, 'deficit'), 14), ((5, 'floor'), 10)]
