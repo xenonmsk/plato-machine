@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "asOf": "2027-01-01T15:58:28Z",
+  "asOf": "2027-01-01T16:29:17Z",
   "totals": {
     "problems": 13,
-    "attempts": 6001,
-    "lemmas": 4987,
-    "reviews": 5290,
+    "attempts": 6005,
+    "lemmas": 4988,
+    "reviews": 5292,
     "accepted": 38
   },
   "problems": [
@@ -387,13 +387,13 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 13,
+          "attempts": 14,
           "lemmas": 10,
           "reviews": 17,
           "accepted": 0
         }
       ],
-      "attempts": 563,
+      "attempts": 564,
       "lemmas": 533,
       "reviews": 543,
       "accepted": 3
@@ -728,15 +728,15 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 13,
-          "lemmas": 12,
-          "reviews": 14,
+          "attempts": 14,
+          "lemmas": 13,
+          "reviews": 15,
           "accepted": 0
         }
       ],
-      "attempts": 1306,
-      "lemmas": 939,
-      "reviews": 965,
+      "attempts": 1307,
+      "lemmas": 940,
+      "reviews": 966,
       "accepted": 17
     },
     {
@@ -881,13 +881,13 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 12,
+          "attempts": 13,
           "lemmas": 7,
           "reviews": 17,
           "accepted": 0
         }
       ],
-      "attempts": 597,
+      "attempts": 598,
       "lemmas": 507,
       "reviews": 568,
       "accepted": 1
@@ -1194,13 +1194,13 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 12,
+          "attempts": 13,
           "lemmas": 9,
           "reviews": 16,
           "accepted": 0
         }
       ],
-      "attempts": 669,
+      "attempts": 670,
       "lemmas": 602,
       "reviews": 614,
       "accepted": 3
@@ -1342,13 +1342,13 @@
           "date": "2027-01-01",
           "attempts": 14,
           "lemmas": 11,
-          "reviews": 17,
+          "reviews": 18,
           "accepted": 0
         }
       ],
       "attempts": 290,
       "lemmas": 250,
-      "reviews": 271,
+      "reviews": 272,
       "accepted": 0
     },
     {

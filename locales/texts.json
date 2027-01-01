@@ -3851,5 +3851,9 @@
   "Central gap and earlier bound": {
     "ru": "Расстояния и прежняя оценка",
     "zh-hans": "中间时刻的间距与先前界限"
+  },
+  "Why two flights miss the peak": {
+    "ru": "Почему двух пролётов недостаточно",
+    "zh-hans": "为何两段飞行会错过峰值"
   }
 }

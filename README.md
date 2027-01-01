@@ -12,7 +12,7 @@ This repository contains the public preprints, their sources and the computation
 
 [Global order through one fifth](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/supplements/first-fifth) · A two-sided radial estimate and a stronger angular comparison raise the lower bound for a first defect to strictly above 1/5.
 
-[Reading three-body returns from the moment of inertia](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/research/inertia-returns) · Four observables recover the state at a known alignment up to symmetry. Theorems 2 and 3 give separate tests for complete motions and closed chains on the same section.
+[Reading three-body returns from the moment of inertia](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/research/inertia-returns) · Four observables recover the state at a known alignment up to symmetry. Theorems 2 and 3 give separate tests for complete motions and closed chains on the same section. The [window test on the fourteen-event orbit](https://github.com/xenonmsk/plato-machine/tree/7da9553e98335261a43dcddea9f8e7f27acc333c/supplements/flight-window) explains why checking two flights on either side can reject the witness itself.
 
 [The first change of syzygy order](https://github.com/xenonmsk/plato-machine/tree/e7377a7c93690d253f15cd7a5419819cb25e49fb/supplements/turn-barrier) · Every complete motion in the stated normalization retains cyclic order through thickness 9/50. With attainment this gives a strict lower bound. Separately, under 1.33 ≤ U ≤ 4.01 and diameter at most 10, a returning middle label requires the shorter central gap. Both thresholds remain open.
 
