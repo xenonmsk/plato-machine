@@ -3748,10 +3748,6 @@
     "ru": "Дата ведёт к первой публичной версии. Кнопка «PDF» открывает оригинал текущей редакции. У части работ есть читательская копия со ссылками на источники и данные. Препринты пока не прошли внешнего рецензирования.",
     "zh-hans": "日期链接指向首次公开的版本。PDF 打开当前版本的原件。部分论文另有附带来源和数据链接的阅读版。这些预印本尚未经过外部同行评审。"
   },
-  "Define the thickness of a motion as the supremum of |2/U − 1| over all time. Among complete motions that break cyclic order, one attains the smallest thickness. At thickness at most 1/3, a body cannot be in the middle twice in a row. A return after one intervening alignment remains possible in principle. The exact threshold is unknown.": {
-    "ru": "Толщина кольца — это верхняя грань |2/U − 1| за всё время движения. Среди движений, нарушающих циклический порядок, есть движение с наименьшей толщиной кольца. При толщине не более 1/3 одно тело не может оказаться в середине дважды подряд. Эта оценка оставляет открытой возможность повтора через одну сизигию. Точный порог неизвестен.",
-    "zh-hans": "环域厚度定义为 |2/U − 1| 在所有时刻的上确界。在偏离循环次序的运动中，存在使环域厚度达到最小值的完整运动。厚度不超过 1/3 时，同一天体不可能连续两次居中。这一界限尚未排除隔一次共线后再次居中的情形。确切的临界厚度仍未知。"
-  },
   "The first defect": {
     "ru": "Первое нарушение порядка",
     "zh-hans": "首次偏离循环次序"
@@ -3759,14 +3755,6 @@
   "The first change of order": {
     "ru": "Первое изменение порядка",
     "zh-hans": "次序的首次改变"
-  },
-  "Where can a competing motion go?": {
-    "ru": "Где искать другое движение?",
-    "zh-hans": "还能在哪里找到竞争轨道？"
-  },
-  "The fourteen-event orbit has a different order of alignments. A complete motion with smaller thickness must avoid a whole neighbourhood of that orbit. Nor can a body escape to infinity. For thickness at most 0.501 the largest distance between bodies stays below 501 in the same normalization. Throughout this layer the same body cannot be in the middle twice in a row. The first change must therefore be a return to the same middle body after exactly one intervening alignment. Its threshold is unknown.": {
-    "ru": "У орбиты с четырнадцатью сизигиями порядок уже другой. Чтобы получить меньшую толщину, полное движение должно обходить целую окрестность этой орбиты. Уход на бесконечность тоже исключён. При толщине не более 0,501 в той же нормировке расстояние между любыми двумя телами всегда меньше 501. Во всём этом диапазоне одно и то же тело не может оказаться в середине дважды подряд. Значит, впервые порядок нарушается при повторе через одну сизигию. Точный порог неизвестен.",
-    "zh-hans": "有十四次共线的轨道已经呈现不同的次序。若某个完整运动的厚度更小，它就必须避开这条轨道的整个邻域。天体也不可能逃向无穷远。在同样的归一化下，若厚度不超过 0.501，则任意两天体的距离始终小于 501。在这一范围内，同一天体不可能连续两次居中。因此，次序的首次改变只能是隔一次共线后同一天体再次居中。确切的临界值仍未知。"
   },
   "Bounds and proofs": {
     "ru": "Оценки и доказательства",
@@ -3819,5 +3807,25 @@
   "Block counts and thickness": {
     "ru": "Частоты блоков и толщина кольца",
     "zh-hans": "短块频数与环域厚度"
+  },
+  "The thickness κ is the supremum of |2/U − 1| over all time, where U is the sum of the three reciprocal distances. Among complete motions that break cyclic order, one attains the smallest thickness.": {
+    "ru": "Толщина κ — точная верхняя грань |2/U − 1| за всё время движения. Здесь U — сумма обратных расстояний между тремя парами тел. Среди движений, определённых на всей вещественной оси и нарушающих циклический порядок, есть движение с наименьшей толщиной.",
+    "zh-hans": "厚度 κ 是 |2/U − 1| 在全部时间上的上确界，其中 U 为三对天体间距离的倒数之和。在对所有实数时刻都有定义且打破循环顺序的运动中，有一个运动达到了最小厚度。"
+  },
+  "At κ ≤ 0.18 the three bodies take turns in the middle in a fixed cyclic order. An orbit with fourteen alignments per return breaks that order at κ ≈ 0.5001902. The exact threshold is unknown.": {
+    "ru": "При κ ≤ 0,18 тела оказываются посередине в неизменном циклическом порядке. На орбите с четырнадцатью выстраиваниями за один возврат этот порядок нарушается при κ ≈ 0,5001902. Точный порог неизвестен.",
+    "zh-hans": "当 κ ≤ 0.18 时，三个天体按固定的循环顺序轮流居中。一条每次回归有十四次共线的轨道在 κ ≈ 0.5001902 时打破了这一顺序。确切的临界值仍未知。"
+  },
+  "Up to κ = 0.501, no body can be in the middle twice in a row. A change of order therefore requires a sequence i, j, i. If the diameter stays at most 10, the middle body j at the second alignment must be closer to i than to the third body.": {
+    "ru": "При κ ≤ 0,501 одно тело не может оказаться посередине два раза подряд. Значит, смена порядка требует тройки i, j, i. Если диаметр системы всё время не превышает 10, то в момент второго выстраивания тело j ближе к телу i, чем к третьему телу.",
+    "zh-hans": "当 κ ≤ 0.501 时，同一天体不能连续两次居中。因此，顺序的改变必然包含 i、j、i 这一序列。若系统直径始终不超过 10，则在第二次共线时，居中的 j 离 i 比离第三个天体更近。"
+  },
+  "Proof and code · 1 Jan 2027": {
+    "ru": "Доказательство и код · 1 янв. 2027",
+    "zh-hans": "证明与代码 · 2027 年 1 月 1 日"
+  },
+  "How can the cycle break?": {
+    "ru": "Как нарушается цикл?",
+    "zh-hans": "循环如何打破？"
   }
 }

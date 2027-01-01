@@ -8,6 +8,8 @@ This repository contains the public preprints, their sources and the computation
 
 ## Order of alignments · 2027-01-01
 
+[The first change of syzygy order](https://github.com/xenonmsk/plato-machine/tree/e7377a7c93690d253f15cd7a5419819cb25e49fb/supplements/turn-barrier) · Every complete motion in the stated normalization retains cyclic order through thickness 9/50. With attainment this gives a strict lower bound. Separately, under 1.33 ≤ U ≤ 4.01 and diameter at most 10, a returning middle label requires the shorter central gap. Both thresholds remain open.
+
 [The cost of a syzygy word with prescribed short blocks](https://github.com/xenonmsk/plato-machine/tree/11c79f580dfe3c4150ae2887da13ef8445d868cb/research/itineraries) · The same signed four-letter counts allow exponentially many other orders. The realizable fraction below 201/401 tends to zero. This uses the diameter and adjacent-repeat bounds and the fourteen-event return.
 
 [Where to search for the first change of order](https://github.com/xenonmsk/plato-machine/tree/c2cc886336bd342f73005ad0136559910e13db45/supplements/onset) · A uniform diameter bound confines the search. An explicit two-sided estimate isolates the fourteen-event solution. [Twenty-two certified returns](https://github.com/xenonmsk/plato-machine/tree/c2cc886336bd342f73005ad0136559910e13db45/supplements/onset/catalogue) from an external list all exceed its thickness. Adjacent repeats cannot occur anywhere in the competing layer. The sharp threshold remains open.
