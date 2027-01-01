@@ -32,7 +32,7 @@ def page(path,title,body,descr='Open research in mathematics. Explore the three-
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} · Plato machine</title>
 <meta name="description" content="{esc(descr)}"><link rel="canonical" href="https://platomachine.ru/{path}">
-<link rel="icon" type="image/svg+xml" sizes="any" href="~/assets/favicon.svg"><link rel="preload" as="font" type="font/woff2" href="~/fonts/newsreader-latin-wght-normal.woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="~/assets/tab.png"><link rel="icon" type="image/svg+xml" sizes="any" href="~/assets/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="~/assets/touch.png"><link rel="preload" as="font" type="font/woff2" href="~/fonts/newsreader-latin-wght-normal.woff2" crossorigin>
 <link rel="stylesheet" href="~/assets/style.css"><link rel="stylesheet" href="~/assets/pages.css"><script defer src="~/assets/cinema.js"></script><script defer src="~/assets/app.js"></script></head>
 <body data-base="~/" data-release="{rev}"><header class="header"><div class="wrap mast">{logo}<nav id="nav">{nav}</nav><a class="git" href="{repo}">GitHub {icon('ne')}</a><button class="menu" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false">{icon('menu')}</button></div></header>
 <main class="wrap">{body}</main>
@@ -421,7 +421,7 @@ for path in sorted(root.rglob('*')):
     if path.is_symlink():raise ValueError(path)
     if not path.is_file() or path.name=='MANIFEST.json' or 'replay' in path.parts:continue
     name=path.relative_to(root).as_posix()
-    if path.suffix not in {'.html','.css','.js','.json','.svg','.woff2','.txt','.png','.csv','.xml'} and name!='.nojekyll':continue
+    if path.suffix not in {'.html','.css','.js','.json','.svg','.woff2','.txt','.png','.csv','.xml','.ico'} and name!='.nojekyll':continue
     # Original replay files stay in Git. Transfer the browser copy only.
     if name in resources or name=='assets/cinema.js':continue
     manifest['files'][name]=hashlib.sha256(path.read_bytes()).hexdigest()

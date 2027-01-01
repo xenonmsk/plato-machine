@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "asOf": "2027-01-01T08:50:19Z",
+  "asOf": "2027-01-01T08:57:48Z",
   "totals": {
     "problems": 13,
-    "attempts": 5960,
+    "attempts": 5961,
     "lemmas": 4963,
     "reviews": 5264,
     "accepted": 38
@@ -1340,13 +1340,13 @@
         },
         {
           "date": "2027-01-01",
-          "attempts": 8,
+          "attempts": 9,
           "lemmas": 8,
           "reviews": 13,
           "accepted": 0
         }
       ],
-      "attempts": 284,
+      "attempts": 285,
       "lemmas": 247,
       "reviews": 267,
       "accepted": 0
