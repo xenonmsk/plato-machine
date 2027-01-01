@@ -4,6 +4,7 @@
     "title": "Three-body dynamics",
     "papers": [
       "annulus-order/Order",
+      "itineraries/Itineraries",
       "resolved-spectrum/Resolved",
       "period-spectrum/Periods",
       "q1/second/BrakeII",
@@ -26,6 +27,7 @@
     ],
     "lead": [
       "annulus-order/Order",
+      "itineraries/Itineraries",
       "resolved-spectrum/Resolved",
       "period-spectrum/Periods",
       "q1/second/BrakeII",

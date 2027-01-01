@@ -3795,5 +3795,29 @@
   "Threshold problem": {
     "ru": "Задача о пороге",
     "zh-hans": "临界值问题"
+  },
+  "Three bodies · Symbolic dynamics": {
+    "ru": "Три тела · Символическая динамика",
+    "zh-hans": "三体 · 符号动力学"
+  },
+  "The cost of a syzygy word with prescribed short blocks": {
+    "ru": "Толщина вириального кольца при заданных частотах коротких блоков сизигий",
+    "zh-hans": "指定短块频数的共线序列所需的维里环域厚度"
+  },
+  "For repetitions of 21231232321321, the counts of four-letter blocks leave many possible orders, even when crossing directions are recorded. As the number of repeats grows, the fraction realizable below thickness 201/401 tends to zero exponentially. Five-letter counts determine the repeated word up to a cyclic shift.": {
+    "ru": "При повторении слова 21231232321321 частоты четвёрок допускают множество других порядков даже с учётом направления пересечений. С ростом числа повторов доля слов, реализуемых при толщине меньше 201/401, убывает экспоненциально. Частоты пятёрок определяют повторённое слово с точностью до циклического сдвига.",
+    "zh-hans": "对于序列 21231232321321 的重复，即使记录穿越方向，四字母块的出现次数仍允许许多不同的排列。随着重复次数增加，能在厚度小于 201/401 的环域中实现的序列比例指数趋于零。五字母块的出现次数则能确定整个重复序列，至多相差一个循环移位。"
+  },
+  "What short blocks miss": {
+    "ru": "Что теряется при подсчёте коротких блоков",
+    "zh-hans": "短块计数遗漏的信息"
+  },
+  "The comparison allows repeated traversals. It does not determine the first thickness at which the order changes.": {
+    "ru": "В сравнении допускается повторный обход орбиты. Точное значение порога первого изменения порядка из этой оценки не следует.",
+    "zh-hans": "比较允许重复绕行。这一估计并未确定次序首次改变时的确切厚度。"
+  },
+  "Block counts and thickness": {
+    "ru": "Частоты блоков и толщина кольца",
+    "zh-hans": "短块频数与环域厚度"
   }
 }

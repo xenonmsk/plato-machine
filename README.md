@@ -8,6 +8,8 @@ This repository contains the public preprints, their sources and the computation
 
 ## Order of alignments · 2027-01-01
 
+[The cost of a syzygy word with prescribed short blocks](https://github.com/xenonmsk/plato-machine/tree/11c79f580dfe3c4150ae2887da13ef8445d868cb/research/itineraries) · The same signed four-letter counts allow exponentially many other orders. The realizable fraction below 201/401 tends to zero. This uses the diameter and adjacent-repeat bounds and the fourteen-event return.
+
 [Where to search for the first change of order](https://github.com/xenonmsk/plato-machine/tree/c2cc886336bd342f73005ad0136559910e13db45/supplements/onset) · A uniform diameter bound confines the search. An explicit two-sided estimate isolates the fourteen-event solution. [Twenty-two certified returns](https://github.com/xenonmsk/plato-machine/tree/c2cc886336bd342f73005ad0136559910e13db45/supplements/onset/catalogue) from an external list all exceed its thickness. Adjacent repeats cannot occur anywhere in the competing layer. The sharp threshold remains open.
 
 [Threshold supplement](https://github.com/xenonmsk/plato-machine/blob/6eb28d3c6e1e184484246b581c06562839e771b8/research/annulus-order/Thresholds.md) · The first raw defect is attained. Equal consecutive labels are excluded up to thickness 1/3. The sharp threshold remains open.

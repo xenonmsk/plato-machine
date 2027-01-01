@@ -123,7 +123,7 @@ def main():
         check(re.fullmatch(r'[A-Za-z0-9-]+', edition['articleId']), (key, 'invalid article ID'))
         problem = edition['problem']
         check(key in reading[problem] if problem in reading else
-              (problem=='virial' and key in {'period-spectrum/Periods','resolved-spectrum/Resolved','annulus-order/Order'}) or
+              (problem=='virial' and key in {'period-spectrum/Periods','resolved-spectrum/Resolved','annulus-order/Order','itineraries/Itineraries'}) or
               (problem in {'q2-q5', 'q6', 'q7', 'trisolaris'} and key.startswith(problem+'/')),
               (key, 'problem mismatch'))
         check(edition['relation'] in ('lead', 'companion', 'incorporated')

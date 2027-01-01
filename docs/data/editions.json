@@ -901,5 +901,16 @@
       "track": "alphaXiv AI Track",
       "status": "public"
     }
+  },
+  "itineraries/Itineraries": {
+    "commit": "11c79f580dfe3c4150ae2887da13ef8445d868cb",
+    "date": "2027-01-01",
+    "sha256": "2e91df6447c20e6cd48d8e992e62ce11651ce06334a3875475c469cbc3f98231",
+    "firstSha256": "2e91df6447c20e6cd48d8e992e62ce11651ce06334a3875475c469cbc3f98231",
+    "revision": "11c79f580dfe3c4150ae2887da13ef8445d868cb",
+    "sourceRevision": "11c79f580dfe3c4150ae2887da13ef8445d868cb",
+    "problem": "virial",
+    "articleId": "itineraries",
+    "relation": "lead"
   }
 }
