@@ -3675,5 +3675,21 @@
   "How the results fit together": {
     "ru": "Связи между результатами",
     "zh-hans": "研究成果之间的关系"
+  },
+  "Eight periods, three masses": {
+    "ru": "Восемь периодов, три массы",
+    "zh-hans": "八个周期，三个质量"
+  },
+  "Can we distinguish three masses if two of eight measured periods are wrong? Under the derivative bounds for eight labelled S2 branches, any three exact readings determine at most one mass triple. Two explanations that each discard two readings still share at least four.": {
+    "ru": "Можно ли отличить одну тройку масс от другой, если два из восьми периодов измерены неверно? При заданных границах производных для восьми ветвей S2 любые три точных показания определяют не более одной тройки масс. Если для каждой из двух троек отбросить по два показания, останется не менее четырёх общих.",
+    "zh-hans": "八个周期读数中若有两个出错，能否辨别三体的质量？在 S2 八个标记分支给定的导数界下，任意三个准确读数至多对应一组质量。两种解释各排除两个读数后，仍至少有四个共同读数。"
+  },
+  "The error bounds are sharp when the rows of the interval matrix vary independently. Application to physical orbits assumes the derivative bounds throughout an extremely narrow range of mass ratios. Arbitrary readings may have no solution.": {
+    "ru": "В модели с независимым выбором строк интервальной матрицы получены точные границы ошибки. Для переноса на физические орбиты нужны оценки производных во всём рассматриваемом диапазоне отношений масс. Этот диапазон крайне узок. Произвольный набор показаний может не иметь решения.",
+    "zh-hans": "在各行独立选取的区间矩阵模型中，误差界是精确的。用于实际轨道时，须假定导数界在极窄的质量比范围内处处成立。任意给定的测量数据未必有解。"
+  },
+  "Bounds and reproducible calculation": {
+    "ru": "Оценки и воспроизведение расчёта",
+    "zh-hans": "界限与可复现计算"
   }
 }
