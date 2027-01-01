@@ -3855,5 +3855,13 @@
   "Why two flights miss the peak": {
     "ru": "Почему двух пролётов недостаточно",
     "zh-hans": "为何两段飞行会错过峰值"
+  },
+  "Two alignments and a false return": {
+    "ru": "Два выстраивания и ложный возврат",
+    "zh-hans": "两次共线与虚假回归"
+  },
+  "There is another way to recover a flight. At two consecutive alignments, record the three labelled distances and the magnitudes of their rates of change. These data determine the motion between the alignments up to rotation, reflection and a shift in time. Matching the data at only one alignment can produce a false return.": {
+    "ru": "Есть и другой способ восстановить движение. При двух последовательных выстраиваниях запишем для каждой пары тел расстояние и модуль скорости его изменения. Эти данные определяют движение между выстраиваниями с точностью до поворота, отражения и сдвига во времени. Совпадение данных в одной точке может создать иллюзию возврата.",
+    "zh-hans": "还可以用另一种方法重建运动。在连续两次共线时，分别记录每对天体之间的距离及其变化率的绝对值。这些数据可以确定两次共线之间的运动，至多相差旋转、反射和时间平移。仅在一次共线时匹配数据可能产生虚假回归。"
   }
 }

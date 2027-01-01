@@ -6,6 +6,8 @@ The index covers 51 manuscripts. The linked collection contains the earlier 47. 
 
 ## Order of alignments · 2027-01-01
 
+[When do measured three-body flights join?](https://github.com/xenonmsk/plato-machine/tree/5bd98c318c0f5ffd3875b46780a8c07bb4f5b93a/supplements/unsigned-returns) · Two consecutive unsigned distance and rate records recover a physical flight. The supplement to the inertia paper classifies complete components and shows how a cheaper finite segment can mimic the fourteen-event return.
+
 [Cyclic order through 11/50](https://github.com/xenonmsk/plato-machine/tree/acac14316eae9321b4b6fee20ecd0646fa0b7232/supplements/logarithmic-peak) · The logarithmic change in inertia gives a stronger bound on the same physical flight. This supersedes 1/5 for the lower bound. The exact cost of the first change remains unknown.
 
 [Global order through one fifth](https://github.com/xenonmsk/plato-machine/tree/d21c6f737053ab2da07f65321dabf8f368346419/supplements/first-fifth) · A two-sided radial estimate and a stronger angular comparison raise the lower bound for a first defect to strictly above 1/5.
