@@ -1,0 +1,41 @@
+index 0 radius 45 middle 2
+axis 0 -8833fbff0fcb54877909 -4d 0 0
+axis 1 0 0 0 0
+axis 2 -c437eb780f133d8977e2b -52 0 0
+axis 3 0 0 0 0
+axis 4 0 0 0 0
+axis 5 9fe62da66018bf1e92cc5 -55 0 0
+axis 6 0 0 0 0
+axis 7 -74184e1da830ce52b27e1 -53 0 0
+error [8.51799231294653e-14 +/- 4.42e-29]
+index 1 radius 50 middle 1
+axis 0 -a56b0c8f8600ae07abc29 -52 0 0
+axis 1 -8aac9a83f500d1d3536b5 -54 0 0
+axis 2 -3748a34a6e0ea7c2d521d -50 0 0
+axis 3 -b9620f0cda467a5e7288f -54 0 0
+axis 4 b8a3fd60dbc6c01bae0a9 -54 0 0
+axis 5 -4203a54d4f2f65dcbd847 -52 0 0
+axis 6 e584cf0fc2a4628527a3f -55 0 0
+axis 7 9004397f4ecd898b0cd7 -50 0 0
+error [6.44032093026346e-14 +/- 3.65e-29]
+index 2 radius 50 middle 2
+axis 0 -d830567e08233e819c8e5 -53 0 0
+axis 1 -128bd4937728d593507f3 -50 0 0
+axis 2 -2eae1257a198f1d5f37a5 -52 0 0
+axis 3 -80252f434d54cf00617d3 -54 0 0
+axis 4 970ab3c0092ba91f02afd -53 0 0
+axis 5 a79f9e8b0a70267948aeb -54 0 0
+axis 6 8fc20ae42db57cf45a7b5 -52 0 0
+axis 7 -f8186b0302113925be7c5 -56 0 0
+error [8.71153244866353e-14 +/- 3.76e-29]
+index 3 radius 51 middle 3
+axis 0 -ca9dc763ab28c47962755 -54 0 0
+axis 1 -1045f03b1b9fff55bed99 -52 0 0
+axis 2 47b46813ff8a66b7946af -53 0 0
+axis 3 5c24d046787392bd74d27 -55 0 0
+axis 4 56a1ad2155cc8533a57fd -52 0 0
+axis 5 9f5e5eea9f0d3904fb501 -52 0 0
+axis 6 d7d68e012eefe9b6f6201 -54 0 0
+axis 7 a4c8cfe40f32b71664ffd -52 0 0
+error [6.36164703840273e-14 +/- 1.09e-29]
+PASS

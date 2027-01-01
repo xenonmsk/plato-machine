@@ -1,0 +1,1 @@
+All cells excluded. H = 2000/499 max depth 8 leaves 2308 Counter({'deficit': 1943, 'radial': 329, 'virial': 26, 'energy': 10})

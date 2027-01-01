@@ -1,0 +1,3 @@
+strict speed square margin 71101/1331000000
+counts [('fall', 208), ('integral', 753), ('slope', 12), ('spin', 8)] leaves 981 depth 17
+area 147829/50000 digest 385a335abbb7f9f4950e5032d9269add2448dd6053436dc8343d6fea5383e250
