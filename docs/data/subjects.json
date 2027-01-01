@@ -3,6 +3,7 @@
     "id": "brakes",
     "title": "Three-body dynamics",
     "papers": [
+      "resolved-spectrum/Resolved",
       "period-spectrum/Periods",
       "q1/second/BrakeII",
       "q1/first/BrakeI",
@@ -23,6 +24,7 @@
       "trisolaris/Trisolaris"
     ],
     "lead": [
+      "resolved-spectrum/Resolved",
       "period-spectrum/Periods",
       "q1/second/BrakeII",
       "q7/Q7",

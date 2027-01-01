@@ -3411,5 +3411,57 @@
   "Preprint · 30 December 2026": {
     "ru": "Препринт · 30 декабря 2026",
     "zh-hans": "预印本 · 2026 年 12 月 30 日"
+  },
+  "Distinct least periods of hierarchical three-body motions": {
+    "ru": "Различные наименьшие периоды иерархических движений трёх тел",
+    "zh-hans": "分层三体运动的不同最小周期"
+  },
+  "For any fixed triple of positive masses, the number of distinct least periods up to T grows quadratically in T on fixed sectors of positive width in the selected families. This growth persists when nearly equal periods are counted together.": {
+    "ru": "При любой фиксированной тройке положительных масс число различных наименьших периодов до T растёт как T² в выбранных семействах на фиксированных секторах положительной ширины. Такой рост сохраняется и при объединении достаточно близких периодов.",
+    "zh-hans": "对任意固定的三个正质量，在所选轨道族中固定正宽度的扇区内，不超过 T 的不同最小周期数按 T² 增长。即使合并足够接近的周期，增长阶也不变。"
+  },
+  "Counting theorem": {
+    "ru": "Теорема о числе периодов",
+    "zh-hans": "计数定理"
+  },
+  "The finite census uses computation. The asymptotic counting theorem is analytic.": {
+    "ru": "Для конечного подсчёта нужны вычисления. Асимптотическая теорема доказана аналитически.",
+    "zh-hans": "有限计数使用计算，渐近计数定理则采用解析证明。"
+  },
+  "Two orbits, one period": {
+    "ru": "Две орбиты с одним периодом",
+    "zh-hans": "两条轨道，同一周期"
+  },
+  "Fix the inner masses at 3 and 1. Which third mass gives two motions with opposite outer winding and the same least period? For 435 inner turns and two outer turns, the crossing lies near mass 2.0031860362 and period 2757.38286. Uniqueness concerns the two selected branches within the stated rectangle.": {
+    "ru": "Пусть массы внутренней пары равны 3 и 1. При какой массе третьего тела совпадут наименьшие периоды двух движений с противоположными направлениями внешнего вращения? Для 435 внутренних и двух внешних оборотов получаем массу около 2,0031860362 и период около 2757,38286. Единственность доказана для выбранных ветвей в указанном прямоугольнике.",
+    "zh-hans": "固定内侧两天体的质量为 3 和 1。第三个天体的质量取何值时，外侧绕行方向相反的两个运动具有相同的最小周期？内侧绕行 435 圈、外侧绕行两圈时，交点对应的质量约为 2.0031860362，周期约为 2757.38286。唯一性限于给定矩形内的两条选定分支。"
+  },
+  "Source release": {
+    "ru": "Выпуск с исходниками",
+    "zh-hans": "源代码"
+  },
+  "Repeat the experiment": {
+    "ru": "Повторить эксперимент",
+    "zh-hans": "复现实验"
+  },
+  "Atlas code": {
+    "ru": "Код атласа",
+    "zh-hans": "图集代码"
+  },
+  "Inverse design": {
+    "ru": "Обратная задача",
+    "zh-hans": "逆向设计"
+  },
+  "Trisolaris 1.9.0rc1": {
+    "ru": "Trisolaris 1.9.0rc1",
+    "zh-hans": "Trisolaris 1.9.0rc1"
+  },
+  "python lab.py transition 3 1 435 2 --mass 2": {
+    "ru": "python lab.py transition 3 1 435 2 --mass 2",
+    "zh-hans": "python lab.py transition 3 1 435 2 --mass 2"
+  },
+  "The interval checks in the papers are separate calculations. The finite census uses computation. The asymptotic counting theorem is analytic. The claim about counting collisions once is analytic. No manuscript has been externally peer reviewed.": {
+    "ru": "Интервальные расчёты в статьях выполнены отдельно. Для конечного подсчёта нужны вычисления. Асимптотическая теорема и результат об однократном учёте столкновений доказаны аналитически. Работы пока не прошли внешнее рецензирование.",
+    "zh-hans": "各篇论文的区间验证分别计算。有限计数使用计算，渐近计数定理和碰撞只计一次的结论采用解析证明。论文尚未经外部同行评审。"
   }
 }

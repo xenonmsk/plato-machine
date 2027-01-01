@@ -830,5 +830,14 @@
     "problem": "mse-3099983",
     "articleId": "regular-companions",
     "relation": "lead"
+  },
+  "resolved-spectrum/Resolved": {
+    "commit": "c15e41aee9787ad8a1209a0bb28955e0d86d45ef",
+    "date": "2027-01-01",
+    "sha256": "4c852bdc86369135723627f13012adb6a1e46bf823fd3f624d7d5f4bc1ec649f",
+    "firstSha256": "4c852bdc86369135723627f13012adb6a1e46bf823fd3f624d7d5f4bc1ec649f",
+    "problem": "virial",
+    "articleId": "resolved-spectrum",
+    "relation": "lead"
   }
 }
