@@ -1,0 +1,6 @@
+Block construction and small exact counts verified.
+Polynomial bound and duration comparisons verified.
+All cells excluded. H = 401/100 max depth 8 leaves 2347 Counter({'deficit': 1980, 'radial': 333, 'virial': 24, 'energy': 10})
+strict speed square margin 71101/1331000000
+counts [('fall', 209), ('integral', 788), ('slope', 12), ('spin', 8)] leaves 1017 depth 17
+area 147829/50000 digest 73a89ac10bb4caa94f8b9519ff1ba019db5a3e67d80ca6812bfd57b97db3613f

@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,booktabs,microtype}
+\usepackage[width=156mm,top=24mm,bottom=23mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={The cost of a syzygy word with prescribed short blocks},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}Syzygy words with prescribed short blocks}
+\fancyhead[R]{\small\color{quiet}Plato machine\quad / \quad Celestial mechanics}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\parthead}[1]{\par\noindent{\color{ink}\Large\bfseries #1}\par\medskip}
+\newcommand{\minor}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\refD}[2]{\href{https://github.com/Dubrzr/three-body-proofs/tree/07b929bbfec9252e0aea8bb8d87207e82b9ccc6c/results/#1}{#2}}
+\newcommand{\refP}[2]{\href{https://github.com/xenonmsk/plato-machine/tree/c2cc886336bd342f73005ad0136559910e13db45/#1}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 1 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{23}{28}\selectfont\bfseries\color{ink}The cost of a syzygy word with\\prescribed short blocks\par}
+\medskip
+\noindent
+Consider three labelled unit masses moving in the plane under Newtonian gravity. At a collinearity record the label of the middle body. How much does the cost of realizing a cyclic sequence depend on information that is lost when we count short blocks? We answer this for the word
+\[
+                        W=21231232321321.
+\]
+We take $G=1$, energy $-1$, zero angular momentum and centre of mass at rest at the origin. Write $U=\sum_{i<j}|q_i-q_j|^{-1}$. The cost of a complete collision-free motion is its thickness
+\[
+              \kappa=\sup_{t\in\mathbb R}|2/U(t)-1|.
+\]
+For an even cyclically reduced word $v$, let $\kk(v)$ be the infimum of $\kappa$ over motions returning after positive time up to a common proper rotation, without permutation, whose reduced word is $v$. Permit a multiple of the least return time. Reduction deletes equal neighbours, including across the seam. Take the infimum of the empty set to be infinity.
+
+\minor{Theorem} Mark the direction of each crossing by alternating signs. Fix $m\ge1$. Let $\mc_m$ consist of words with the same cyclic counts of signed four-letter blocks as $W^m$, rooted at a positive occurrence of $2123$. Occurrences of identical edges are indistinguishable. Then
+\[
+ \left|\mc_m\right|=\binom{2m-1}{m-1}^{\!2},\qquad
+ \frac{\#\{v\in\mc_m:\kk(v)<201/401\}}{|\mc_m|}
+       \le 16m\left(1-2^{-10^9}\right)^{2m}.
+\]
+Yet $W^m$ has cost at most $k_*<0.500190202320476069$. The exponentially small fraction persists after forgetting the root or taking spatial and time symmetries. Matching cyclic five-letter counts, even without signs, forces $W^m$ up to cyclic shift.
+
+\minor{Scope} The exponent displayed here is very conservative. The result is asymptotic and gives no useful frequency estimate at modest lengths. The argument does not identify the first noncyclic word or the minimum cost of $W$. It uses earlier computer-assisted bounds and a separate exact coefficient calculation. The authorship and numerical inputs are specified on page 5.
+\newpage
+\parthead{1\quad A uniform limit on missing letters}
+
+Put $c_0=201/401$. In the closed layer $\kappa\le c_0$ we have
+\[
+           1.33=:L\le401/301\le U\le 401/100=:H .
+\]
+We use the following inputs.
+
+\smallskip
+\noindent
+(i) The \refP{supplements/onset/adjacent}{shortest-pair theorem} \cite{fall} excludes adjacent repeats in this range. Every syzygy is transverse. Indeed, at a tangent event the zero angular momentum and zero centre velocity force collinear velocities. A collision-free collinear solution cannot persist on the whole line since the positive outer span is strictly concave.
+
+\smallskip
+\noindent
+(ii) Every mutual distance is below 501. We give the precise change of constants and arithmetic checks for this input in Section 4.
+
+\smallskip
+\noindent
+(iii) A \refP{supplements/annulus-witnesses}{certified return} \cite{witness} realizes $W$ at cost $k_*$ strictly between 0.500190202320476068 and 0.500190202320476069. Its occurrence at any multiple of that period explains our convention about periods. A reflection can fix the sign convention.
+
+\minor{Qualitative argument} There exists an integer $N$ such that every $N$ consecutive events of every complete motion in the layer contain all three labels. Otherwise centre time at the middle of successively longer blocks omitting a fixed label. The upper distance bound, the floor $1/H$ and the kinetic energy $K=U-1$ give compactness of the phases. The central times recede from the ends by the inter-event bound below. A subsequence converges on every finite interval to a complete bounded solution. An event of the missing label would persist by transversality. This contradicts the bounded-motion part of \refD{01-nobody-is-forgotten}{Dubiel I} \cite{dub}. The periodic statement alone would not justify this step.
+
+\minor{Inter-event bound} Write $I=\sum|q_i|^2$, $n$ for the oriented double area divided by $I$, and $y=\sqrt I\,n$. The normalized area equation \cite[Eq.~(5)]{order}, written in physical time with $I''=2(U-2)$, gives
+\[
+ y''+\left(2\sum_{i<j}r_{ij}^{-3}
+       +\frac{5U-6}{I}-\frac{3(I')^2}{4I^2}\right)y=0,\qquad
+ r_{ij}=|q_i-q_j|.
+\]
+As $I\ge9/U^2$, the coefficient is at most $2H^3+(5H-6)H^2/9<13^2$. Integrating against $y$ between consecutive zeros and applying the interval Poincaré inequality gives a separation of at least $\pi/13$.
+
+\minor{A numerical choice} Section 2 proves that $N=2\,000\,000\,001$ works. The counting argument needs only a finite $N$. The explicit value makes clear which constants enter the rate.
+\newpage
+\parthead{2\quad A quantitative use of the no-omission function}
+
+Suppose a block of consecutive events omits body 3. Use the notation of \cite{dub}, with $s$ the semiperimeter, $t_i=s-r_{jk}$, and $P_i$ the momenta conjugate to the $t_i$ after reduction at zero angular momentum. Put
+\[
+ D=r_{12}r_{13}r_{23},\quad
+ b_i=r_{jk}^2(r_{ij}^2+r_{ik}^2),\quad B=\sum_i n_i b_i ,
+\]
+where $D$ denotes a product on this page. We use the coefficients
+\begin{align*}
+ n_1&=-t_1(12 t_2s+20t_1t_2+9t_1^2),\qquad
+ n_2=-t_2(12 t_1s+20t_1t_2+9t_2^2),\\
+ n_3&=s(6s^2-3r_{12}s+18t_1t_2+2t_1^2+2t_2^2).
+\end{align*}
+The function $F=\sqrt{s/t_3}\sum n_i P_i/s^3$ of \cite{dub} is smooth across events of types 1 and 2. At a noncollinear configuration its negative derivative is the sum of a homogeneous quadratic in the momenta and the term $C=\sqrt{s/t_3}\,B/(s^3D^2)$. The sign theorem of \cite[Section 3]{dub} holds also at $K=U$. Scale the velocities at the given configuration by $\sqrt{U/K}$ and apply that sign theorem. On returning to $K=U-1>0$, homogeneity gives
+\[
+                -\dot F\ \ge\ C(1-K/U)=C/U .
+\]
+
+\minor{Polynomial bound} We have $B^2\ge36s\,t_3D^4$. By symmetry set $t_1=x+y$, $t_2=y$, $t_3=z$ with $x,y,z\ge0$. Every coefficient of $B^2-36s zD^4$ in these variables is nonnegative. The included program \texttt{check.py} verifies this statement by multiplication of integer polynomials and also checks the sign of $B$. Thus
+\[
+         -\dot F\ge\frac{6}{s^2 U}>\frac{1}{170000}.
+\]
+Indeed $s\le501+3/(2L)<503$, since some side has length at most $3/L$.
+
+\minor{Endpoint bound} At an event of type 1 or 2, the incenter coincides with the middle body. By the incenter identity in \cite[Section 2]{dub}, its $t_iP_i$ vanishes and each remaining $P_j$ has modulus at most the corresponding speed. The two coefficients $|n_j|/s^3$ are bounded by 9 and 6. Here $s<501$ and $t_3>1/H$. Each speed is at most $\sqrt{4(H-1)/3}$ by the centre condition. Hence $|F|<1400$ at the endpoints. Integrating between them, with only isolated syzygies in between, gives a duration below $476\,000\,000$. Two billion consecutive gaps would require at least $2\cdot10^9\pi/13$ units of time, which is larger. This proves the claimed choice of $N$.
+\newpage
+\parthead{3\quad An exact count with the seam included}
+
+A signed block is a block together with the sign at its first position, given by the derivative of oriented area. Subsequent signs alternate. Use a directed graph whose vertices are signed triples. A four-letter block gives an edge from its prefix to its suffix, reversing the sign. This is the usual overlap construction for block counts, related to $k$-abelian equivalence \cite{words}. Here all positions are cyclic.
+
+In $W$ the only repeated signed triples are $A=212^+$ and $B=232^-$. Each occurs twice. At $A$ the circuit can first take the two-edge loop through $121^-$. At $B$ it can take the two-edge loop through $323^+$. Removing these loops leaves the single directed cycle
+\[
+\begin{array}{c}
+212^+\to123^-\to231^+\to312^-\to123^+\to232^-\\
+{}\to321^+\to213^-\to132^+\to321^-\to212^+ .
+\end{array}
+\]
+Every displayed edge and every loop edge occurs exactly once in $W$.
+
+In the type of $W^m$ each edge has multiplicity $m$. Start at the specified departure from A on the ten-cycle. On each of the $m$ circuits specify the number of loops at B and then at A before the next departure. At the final A this count ends at the distinguished root. The two lists are independent weak compositions of $m$ into $m$ parts. Conversely the lists spell one rooted word, and reading the rooted word recovers both lists, even in the presence of rotational stabilizers. This gives the asserted binomial square.
+
+A part of size $j$ forces $2j+3$ consecutive letters on just two symbols. For $\kk(v)<c_0$ an actual return exists below $c_0$, regardless of whether the infimum is attained. Its raw cyclic word equals the reduced word by Section 1. We can repeat the return when the test block crosses a seam. Therefore every part is at most $h=10^9-1$ (a deliberately loose bound). For one composition the number left is at most
+\[
+ [x^m](1+x+\cdots+x^h)^m
+       \le 4^m(1-2^{-(h+1)})^m
+\]
+by evaluating at $x=1/2$. Since $\binom{2m-1}{m-1}\ge4^m/(4\sqrt m)$ by induction, squaring the ratio proves the theorem.
+
+Forgetting the root loses a factor of at most $m$. The further symmetry group has bounded order. The cost is invariant under these symmetries, so polynomial factors leave the exponential conclusion unchanged. Finally, all fourteen unsigned cyclic four-letter blocks of $W$ are distinct. Their allowed fifth letters are prescribed uniquely. The graph of this higher order is a single cycle and forces $W^m$. Forgetting signs in this last assertion leaves the choice of initial sign free.
+\newpage
+\parthead{4\quad Inputs, checks and interpretation}
+
+\minor{The diameter input}
+The earlier \refP{supplements/onset/diameter}{radial argument} \cite{fall} used $H=2000/499$ and $L=2000/1501$. For the present result use $H=4.01$ and $L=1.33$ instead, with $h_0=1/H$ and $I_*=9/H^2$. Both rational comparisons are included with these replacements. The initial geometric test $2/(501-3/L)<1/6$ still holds. The speed bounds follow from $4(H-1)<3.5^2$ and $3(H-1)<3.01^2$. In particular these numerical caps are not inherited by rounding the previous values.
+
+For clarity, the first part of the argument takes a short pair of length $a$ at diameter at least 501 and descends in outer Jacobi radius to $R=2.2$. Here $a\le1.2$ and the squared radial speed exceeds $1.573^2$. After reversing time, the known outward leg is long enough to exclude excessive binary contraction. In the other direction the exact upper virial parabola loses the nonnegative integral
+\[
+           2\int_0^1 (1-t)(H-U(-t))\,\dd t .
+\]
+The two tests and the energy constraint exclude every box for the same pair at $R=2.2$. The derivation and the directed rounding rules are those of \cite{fall}. The scripts \texttt{radius.py} and \texttt{squared.py} implement different covers, in separation and squared separation respectively. They use the actual $H$ in every energy, floor and deficit test. Both terminate with every closed box excluded. Integer arithmetic and rational inequalities are required, not the printed decimal diagnostics.
+
+\minor{Interpretation}
+A single list of four-block counts admits both a word of cost below $0.500191$ and, for all sufficiently large $m$, words with infimum cost at least $201/401$. In fact almost every word in this list has the latter property in the counting sense of the theorem. This does not imply nonexistence at larger thickness. \refD{35-every-dance-at-a-safe-distance}{Dubiel XXXV} \cite{dub} supplies a common layer of thickness strictly below one for the realization of all reduced classes. The local statistics considered here can distinguish neither the low-cost part of that spectrum nor the position of its first transition. The five-letter reconstruction applies to this particular reference word.
+
+\minor{Reproduction and authorship}
+Run the three Python programs in the accompanying directory with assertions enabled. The physical inputs require the separate replays specified in \cite{fall,witness}. This is a computer-assisted preprint. Konstantin Maltsev set goals and coordinated the Plato machine project. AI agents developed the arguments, code and text and performed internal checks. No external peer review, proof-assistant verification of this paper or priority is claimed.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{dub} J. Dubiel, publisher, and Claude, \refD{01-nobody-is-forgotten/paper}{Three equal masses with zero angular momentum: no letter can be omitted}, and \refD{35-every-dance-at-a-safe-distance}{Every dance, without ever grazing}, project revision 07b929bb.
+\bibitem{order} Plato machine, \href{https://www.alphaxiv.org/abs/2701.syzygies-thin-virial-annulus}{The order of syzygies in a thin virial annulus} (2027).
+\bibitem{fall} Plato machine, \refP{supplements/onset}{Locating the first change of syzygy order}, sections on diameter and adjacent repeats, revision c2cc8863 (2027).
+\bibitem{witness} Plato machine, \refP{supplements/annulus-witnesses}{Two certified motions in virial annuli}, including the fourteen-event relative return, revision c2cc8863 (2027).
+\bibitem{words} J. Karhumäki, S. Puzynina, M. Rao and M. A. Whiteland, \href{https://arxiv.org/abs/1605.03319}{On cardinalities of $k$-abelian equivalence classes} (2016).
+\end{thebibliography}
+\endgroup
+\end{document}
