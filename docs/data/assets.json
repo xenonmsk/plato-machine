@@ -36,8 +36,6 @@
     "orbits/s1367_5_2_1.json": "orbits/s1367_5_2_1-34bc0decff38.json",
     "orbits/s1367_5_2_1.svg": "orbits/s1367_5_2_1-42cef8461197.svg"
   },
-  "previous": [
-    "assets/pages-e70cce83e9f5.css"
-  ],
-  "revision": 49
+  "previous": [],
+  "revision": 50
 }

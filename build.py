@@ -233,12 +233,13 @@ def catalogue():
                      f'<sup>{len(other)}</sup></summary>{supplement}</details>')
         heading=section(esc(group['title']),link('#contents','Contents','inline','back'),len(group['papers']))
         parts.append(f'<section class="topic" id="{group["id"]}">{heading}{rows}</section>')
+    relations=link(repo+'/blob/main/RELATIONS.md','How the results fit together')
     collection=link(repo+'/releases/tag/research-2027-01-01','1 January collection')
     archive=link('https://archive.org/details/plato-machine-mathematics-2026-12-30','Archive · earlier collection')
     history=link(repo+f"/blob/{release}/research/EDITION-HISTORY.md","Edition history")
     records=link('~/data/editions.json','Versions and checksums')
     comparison=link(repo+f"/blob/{release}/research/COMPARISONS.md","Comparing Q1–Q7")
-    buttons=f'<div class="archive-index">{comparison}{collection}{archive}{history}{records}</div>'
+    buttons=f'<div class="archive-index">{comparison}{relations}{collection}{archive}{history}{records}</div>'
     return '<section id="contents">'+section('Manuscripts',link(research,'Research archive'),len(keys))+toc+buttons+'</section>'+''.join(parts)
 page("papers/","Papers and data",lead("Publications","Papers <em>&amp; data</em>","The date links to the first public copy. PDF opens the original file of the current edition. The reading copy adds links to the paper, code and data. The preprints have not undergone external peer review.")+catalogue()+f'''<section class="block">{section("Reproduction kits")}
 <div class="actions">{link(research+'q1/flights','Interval flights')}{link(research+'q1/brake-key','Lean · return periods')}{link(research+'generator','Orbit generator')}{link('~/data/orbits.csv','100 orbits · CSV')}{link('~/data/public.json','Research counts · JSON')}</div></section>''')
