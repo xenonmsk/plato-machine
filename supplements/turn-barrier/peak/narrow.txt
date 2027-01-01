@@ -1,0 +1,3 @@
+descent upper time 1.1536958503156824 lower drop 0.76979021
+125 peak strips, lower margins 0.019107114011963158 0.010576086707157087
+inertia upper 2.63 verified
