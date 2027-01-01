@@ -873,7 +873,15 @@
     "sourceRevision": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
     "problem": "virial",
     "articleId": "annulus-order",
-    "relation": "lead"
+    "relation": "lead",
+    "alphaXiv": {
+      "sha256": "c6e3960898caaabafb3d7b2520a8b598539aa03f56dd4e54fb44e22dfedd9f93",
+      "submitted": "2027-01-01T13:24:37.469Z",
+      "checked": "2027-01-01T13:25:30.577237+00:00",
+      "url": "https://www.alphaxiv.org/abs/2701.syzygies-thin-virial-annulus",
+      "track": "alphaXiv AI Track",
+      "status": "public"
+    }
   },
   "lattice-length/Length": {
     "commit": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
@@ -884,6 +892,14 @@
     "sourceRevision": "645f5fbd95bdc25b9a337eaf531a091358eaccb9",
     "problem": "green-72",
     "articleId": "lattice-length",
-    "relation": "lead"
+    "relation": "lead",
+    "alphaXiv": {
+      "sha256": "2b1a01babb5ef5e150f8bd4e3229cb3965eb04f987d4d1002718f847e448742b",
+      "submitted": "2027-01-01T13:25:19.444Z",
+      "checked": "2027-01-01T13:26:03.558522+00:00",
+      "url": "https://www.alphaxiv.org/abs/2701.lattice-points-curve-scales",
+      "track": "alphaXiv AI Track",
+      "status": "public"
+    }
   }
 }
