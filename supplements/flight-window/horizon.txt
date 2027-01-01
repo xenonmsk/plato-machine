@@ -1,0 +1,4 @@
+active flights [2, 4, 9, 11] defect centres [0, 1, 6, 7, 8, 13]
+radius 1 missed [0, 1, 6, 7, 8, 13]
+radius 2 missed [0, 7]
+radius 3 missed []

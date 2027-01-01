@@ -35,7 +35,7 @@ $$
 $$
  g(y)=\frac{2}{y}\left(\frac{1+2y}{(1+y/2)^{3/2}}-\frac1{\sqrt{1-y}}\right).
 $$
-Indeed, the sum of the inverse three-halves powers of the other squares at mean $m=1+y/2$ exceeds $2m^{-3/2}$ by at least $5(f-f_0(y))/m$. The coefficient ratio in even degree $2j$ is $(4j+1)/m$ for $j\ge1$. The last term uses the decreasing coefficient of $R(f-f_0)$ and $f\ge LR$. The first line before that correction is concave up to the kink $R=f_0(\alpha)/L$ and increasing thereafter by the checked derivative. Take the smaller lower estimate at d and the clipped kink. Denote the result by $K(d)$. Positivity already holds with $d=D$. Thus y strictly decreases after launch and reaches the radius cutoff in finite time, still with $y>c$. Otherwise the uniform negative second derivative would force y below c.
+The function $g$ decreases because $yg(y)/2$ is concave by differentiation and vanishes at zero. This justifies taking the right strip endpoint. The sum of the inverse three-halves powers of the other squares at mean $m=1+y/2$ exceeds $2m^{-3/2}$ by at least $5(f-f_0(y))/m$. The coefficient ratio in even degree $2j$ is $(4j+1)/m$ for $j\ge1$. The last term uses the decreasing coefficient of $R(f-f_0)$ and $f\ge LR$. The first line before that correction is concave up to the kink $R=f_0(\alpha)/L$ and increasing thereafter by the checked derivative. Take the smaller lower estimate at d and the clipped kink. Denote the result by $K(d)$. Positivity already holds with $d=D$. Thus y strictly decreases after launch and reaches the radius cutoff in finite time, still with $y>c$. Otherwise the uniform negative second derivative would force y below c.
 
 ## Retaining the size in the angular clock
 
