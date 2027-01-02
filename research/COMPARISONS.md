@@ -17,3 +17,8 @@ A brake orbit starts with all three velocities zero. A syzygy is an alignment of
 These comparisons cite the stated results and assumptions of the linked works. We make no claim of priority for infinitude, exponential orbit counts, positive area of the closure at the indicated unequal masses or the forced fifth symbol. A published formal statement and an independent replay of its proof are different forms of evidence.
 
 [Trisolaris](trisolaris/) reports finite, individually certified orbits. The [atlas](https://platomachine.ru/atlas/) illustrates these examples. No finite sample establishes an asymptotic count or an area estimate.
+
+
+## 2 January 2027 · Scope of the new results
+
+The five new papers address global virial minima, alignment waiting times in the invariant isosceles class, spatial hyperbolic dynamics, and two distinct singular mass limits. See the [edition history](EDITION-HISTORY.md). The first-defect threshold remains open. In the normalization E = −1, a true stop has U = 1 and thickness at least one, so ordinary thin-motion estimates do not establish results on the rest locus. Ordinary section volume is not area on the plane of rest; a spatial hyperbolic subsystem is not a planar brake-orbit solution. The [generator successor](trisolaris-1.9.0rc3/) distinguishes labelled inertial periodicity and proper-relative periodicity. Neither finite orbit packets nor the new scoped theorems are asserted to resolve Q1–Q7 jointly.

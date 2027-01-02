@@ -1,8 +1,20 @@
-# Research editions · 1 January 2027
+# Research editions · 2 January 2027
 
 [Previous public snapshot](https://github.com/xenonmsk/plato-machine/tree/b4ebd7d58294a16ece29cb26cba05cde4f0878c1/research) · [Research index](https://platomachine.ru/papers/)
 
 This collection includes preprints, preliminary notes and supplements. The same theorem can occur in a preliminary note and in a later synthesis. The number of files does not count independent discoveries. The dates in the repository record public versions, not priority or independent peer review.
+
+## 2 January 2027 · Global bounds and mechanisms
+
+Five new, independently checked scoped preprints are added; earlier editions remain unchanged.
+
+* [The figure-eight minimum](figure-eight-minimum/) determines the equal-mass minimum in the stated normalized complete-motion problem and its local mass/angular-momentum variation. This is not the first-defect threshold.
+* [The longest wait](longest-wait/) locates the mass crossing and proves the precise invariant-isosceles waiting supremum for masses (1,1,2). The unrestricted nonisosceles maximum is open.
+* [Spatial entropy](spatial-entropy/) certifies a compact spatial hyperbolic subsystem in the specified mass/momentum region. It is not a classification of all spatial or planar trajectories.
+* [Two-light masses](double-light/) proves joint all-time lower bounds and matching orders for the stated nonzero transition and separated regimes. The equal-light matching upper is open in this edition.
+* [One-light masses](one-light/) proves the sharp uniform crossover in the one-light singular limit; it does not extend the asymptotic formula to arbitrary fixed triples.
+
+[Trisolaris 1.9.0rc3](trisolaris-1.9.0rc3/) includes independently checked physical orbit packets, portability and continuation instructions. Relative closure and exact inertial closure remain distinct. All five papers have source, checksums and a reproduction archive. Internal checks do not constitute external peer review or a world-priority claim.
 
 ## 1 January 2027 · Hierarchical periods and inverse design
 

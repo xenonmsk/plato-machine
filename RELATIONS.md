@@ -2,7 +2,17 @@
 
 [Research collection, 1 January 2027](https://github.com/xenonmsk/plato-machine/releases/tag/research-2027-01-01) · [Comparing Q1–Q7](research/COMPARISONS.md) · [Revision history](research/EDITION-HISTORY.md)
 
-The index covers 51 manuscripts. The linked collection contains the earlier 47. The arrows compare selected statements, including results from supplements and earlier accounts. Each arrow points from a stronger statement to a particular consequence under the specified hypotheses. A paper can still contain other arguments of independent interest.
+The index covers 56 manuscripts. The linked collection contains the earlier 47. The arrows compare selected statements, including results from supplements and earlier accounts. Each arrow points from a stronger statement to a particular consequence under the specified hypotheses. A paper can still contain other arguments of independent interest.
+
+## Global bounds and mechanisms · 2027-01-02
+
+[Figure-eight minimum](research/figure-eight-minimum/) → minimal thickness in the stated equal-mass complete-motion class → local joint variation in masses and angular momentum. The [cyclic-order theorem](research/annulus-order/) addresses a different boundary (first defect). Neither the minimum nor its continuation identifies that boundary. The local section-volume statement concerns an ordinary section, not the plane of rest.
+
+[Longest wait](research/longest-wait/) → exact comparison of Euler and noncollinear waiting clocks in the specified family → full invariant-isosceles supremum at masses (1,1,2). The nonisosceles problem remains open.
+
+[One-light](research/one-light/) and [two-light](research/double-light/) are complementary singular mass limits with distinct hypotheses. They do not imply a formula at arbitrary fixed masses. The [versioned generator](research/trisolaris-1.9.0rc3/) supplies physical witnesses and independent checks; finite examples alone imply no global exclusion.
+
+[Spatial entropy](research/spatial-entropy/) establishes a compact spatial subsystem under its explicit hypotheses. It is not a planar brake-orbit theorem and does not resolve the seven questions.
 
 ## Order of alignments · 2027-01-01
 
