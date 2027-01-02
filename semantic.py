@@ -109,7 +109,7 @@ def audit(root=ROOT):
             return ['problems/'+group+'/']
         if group == 'trisolaris':
             return ['generator/']
-        if group in questions or group=='virial':
+        if group in questions or group in {'virial','syzygy-time','spatial-entropy'}:
             return ['three-body/#'+group]
         match=re.fullmatch(r'q(\d+)-q(\d+)',group)
         check(match,('orphan paper',group))
@@ -160,7 +160,7 @@ def audit(root=ROOT):
             links=catalogue.cards[cards[k]]
             owner=targets(e['problem'])
             back={u for u in links if u.startswith(HOST) and
-                  re.search(r'/(problems/[^/]+/|three-body/#(?:q\d+|virial)|generator/)$',u)}
+                  re.search(r'/(problems/[^/]+/|three-body/#(?:q\d+|virial|syzygy-time|spatial-entropy)|generator/)$',u)}
             if e['problem']=='three-body-brake-infinity':
                 owner.append('three-body/#q1')
             check(back and back<={base+t for t in owner},('paper backlink',prefix,k,sorted(back)))
@@ -215,9 +215,9 @@ def audit(root=ROOT):
             check(row['source'] in links and any(current(k) in links or base+node(k) in links for k in leads),
                   ('question paper',prefix,q))
         for k,e in editions.items():
-            if e['problem']=='virial':
+            if e['problem'] in {'virial','syzygy-time','spatial-entropy'}:
                 view=pages[prefix+'three-body/']
-                check('virial' in view.ids and current(k) in view.links and base+node(k) in view.links,('annulus paper',prefix,k))
+                check(e['problem'] in view.ids and current(k) in view.links and base+node(k) in view.links,('scoped three-body paper',prefix,k))
             if e['problem']=='trisolaris':
                 links=pages[prefix+'generator/'].links
                 check(current(k) in links or base+node(k) in links,('generator paper',prefix,k))

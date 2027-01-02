@@ -939,5 +939,60 @@
       "track": "alphaXiv AI Track",
       "status": "public"
     }
+  },
+  "figure-eight-minimum/FigureEightMinimum": {
+    "commit": "c3d45d746ed6d501001cacd6ef96b86bd90e06a4",
+    "date": "2027-01-02",
+    "sha256": "e865e5732edca35db974d18f2d36d204a5e5cd632994dc8befa0152719f2d658",
+    "firstSha256": "e865e5732edca35db974d18f2d36d204a5e5cd632994dc8befa0152719f2d658",
+    "revision": "c3d45d746ed6d501001cacd6ef96b86bd90e06a4",
+    "sourceRevision": "c3d45d746ed6d501001cacd6ef96b86bd90e06a4",
+    "problem": "virial",
+    "articleId": "figure-eight-minimum",
+    "relation": "lead"
+  },
+  "longest-wait/LongestWait": {
+    "commit": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+    "date": "2027-01-02",
+    "sha256": "95b1478a4ad11962421a1d9f360595c71eee1a3627e510e6af4525fa852517d7",
+    "firstSha256": "95b1478a4ad11962421a1d9f360595c71eee1a3627e510e6af4525fa852517d7",
+    "revision": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+    "sourceRevision": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+    "problem": "syzygy-time",
+    "articleId": "longest-wait",
+    "relation": "lead"
+  },
+  "spatial-entropy/Entropy": {
+    "commit": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+    "date": "2027-01-02",
+    "sha256": "8cba1de9b33def0866a54ee09fa4d68fe0e5f0cbf0785e4c33cc7d6a16f65360",
+    "firstSha256": "8cba1de9b33def0866a54ee09fa4d68fe0e5f0cbf0785e4c33cc7d6a16f65360",
+    "revision": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+    "sourceRevision": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+    "problem": "spatial-entropy",
+    "articleId": "spatial-entropy",
+    "relation": "lead"
+  },
+  "double-light/DoubleLight": {
+    "commit": "79ed49d8f220bbd41315ae678bc9d5313030296f",
+    "date": "2027-01-02",
+    "sha256": "7bd59dcde282d1c54cbc088f15088bc8fb80827a365a5d6646a28618ed82c6df",
+    "firstSha256": "7bd59dcde282d1c54cbc088f15088bc8fb80827a365a5d6646a28618ed82c6df",
+    "revision": "79ed49d8f220bbd41315ae678bc9d5313030296f",
+    "sourceRevision": "79ed49d8f220bbd41315ae678bc9d5313030296f",
+    "problem": "virial",
+    "articleId": "mass-asymptotics",
+    "relation": "lead"
+  },
+  "one-light/OneLight": {
+    "commit": "200dd14be2537ef2351537a6beacc44f69977aac",
+    "date": "2027-01-02",
+    "sha256": "668ff93af26cd694f7c8f42ef564fcf07a3b21901b8cd3b982dc66c08fa1ff3a",
+    "firstSha256": "668ff93af26cd694f7c8f42ef564fcf07a3b21901b8cd3b982dc66c08fa1ff3a",
+    "revision": "200dd14be2537ef2351537a6beacc44f69977aac",
+    "sourceRevision": "200dd14be2537ef2351537a6beacc44f69977aac",
+    "problem": "virial",
+    "articleId": "one-light-limit",
+    "relation": "lead"
   }
 }

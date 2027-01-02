@@ -6,6 +6,19 @@
 
 This repository contains the public preprints, their sources and the computations used in the proofs. These are working papers without external peer review. [Corrections](https://github.com/xenonmsk/plato-machine/issues) are welcome. Please specify the edition, page and argument in question.
 
+
+## 2 January 2027 · Boundaries of possible motion
+
+* [The minimum thickness of three-body motions](research/figure-eight-minimum/FigureEightMinimum.pdf) — At energy −1 and zero angular momentum, the figure eight uniquely minimizes virial thickness among all complete collision-free planar motions of three unit masses. The minimum extends to nearby masses and small signed angular momentum. [Source](research/figure-eight-minimum/FigureEightMinimum.tex).
+* [The longest wait for a syzygy](research/longest-wait/LongestWait.pdf) — A unique mass crossing is established in a specified family. For masses 1, 1, 2 the maximum waiting-time supremum is determined in the entire invariant isosceles class; the unrestricted problem remains open. [Source](research/longest-wait/LongestWait.tex).
+* [Positive entropy in the spatial isosceles three-body problem](research/spatial-entropy/Entropy.pdf) — For an explicit parameter interval of the compact reduced spatial isosceles problem we certify a hyperbolic period-four orbit and a transverse homoclinic intersection, giving positive topological entropy in physical time. [Source](research/spatial-entropy/Entropy.tex).
+* [Thin motions near the two-light mass limit](research/double-light/DoubleLight.pdf) — For two small masses, the joint lower bound and constructive upper witnesses match in order across the stated separated and nonzero transition regimes. The equal-light quantitative upper remains open in this edition. [Source](research/double-light/DoubleLight.tex).
+* [Thin motions near the one-light mass limit](research/one-light/OneLight.pdf) — The sharp virial-thickness law near one small mass combines two distinct mass scales, with lower bounds for every complete collision-free trajectory and matching proper-relative-periodic witnesses. [Source](research/one-light/OneLight.tex).
+
+Internal independent checks support these scoped preprints. They have not undergone external peer review and make no priority claim. None is presented as a solution of all seven questions.
+
+[Trisolaris 1.9.0rc3](research/trisolaris-1.9.0rc3/) — versioned research snapshot, reproduction and continuation guide; earlier releases unchanged.
+
 ## Order of alignments · 2027-01-01
 
 [When do measured three-body flights join?](https://github.com/xenonmsk/plato-machine/tree/5bd98c318c0f5ffd3875b46780a8c07bb4f5b93a/supplements/unsigned-returns) · Two consecutive unsigned distance and rate records recover a physical flight. The supplement to the inertia paper classifies complete components and shows how a cheaper finite segment can mimic the fourteen-event return.

@@ -3,6 +3,11 @@
     "id": "brakes",
     "title": "Three-body dynamics",
     "papers": [
+      "figure-eight-minimum/FigureEightMinimum",
+      "longest-wait/LongestWait",
+      "spatial-entropy/Entropy",
+      "double-light/DoubleLight",
+      "one-light/OneLight",
       "annulus-order/Order",
       "inertia-returns/Inertia",
       "itineraries/Itineraries",
@@ -27,6 +32,11 @@
       "trisolaris/Trisolaris"
     ],
     "lead": [
+      "figure-eight-minimum/FigureEightMinimum",
+      "longest-wait/LongestWait",
+      "spatial-entropy/Entropy",
+      "double-light/DoubleLight",
+      "one-light/OneLight",
       "annulus-order/Order",
       "inertia-returns/Inertia",
       "itineraries/Itineraries",

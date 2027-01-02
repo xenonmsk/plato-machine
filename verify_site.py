@@ -123,7 +123,9 @@ def main():
         check(re.fullmatch(r'[A-Za-z0-9-]+', edition['articleId']), (key, 'invalid article ID'))
         problem = edition['problem']
         check(key in reading[problem] if problem in reading else
-              (problem=='virial' and key in {'period-spectrum/Periods','resolved-spectrum/Resolved','annulus-order/Order','itineraries/Itineraries','inertia-returns/Inertia'}) or
+              (problem=='virial' and key in {'period-spectrum/Periods','resolved-spectrum/Resolved','annulus-order/Order','itineraries/Itineraries','inertia-returns/Inertia','figure-eight-minimum/FigureEightMinimum','double-light/DoubleLight','one-light/OneLight'}) or
+              (problem=='syzygy-time' and key=='longest-wait/LongestWait') or
+              (problem=='spatial-entropy' and key=='spatial-entropy/Entropy') or
               (problem in {'q2-q5', 'q6', 'q7', 'trisolaris'} and key.startswith(problem+'/')),
               (key, 'problem mismatch'))
         check(edition['relation'] in ('lead', 'companion', 'incorporated')
@@ -195,6 +197,18 @@ def main():
             check('ref-'+slug in pages[name].ids, (prefix,slug))
             check(all(url in pages[name].links for label,url in record['links']), (name, 'sources'))
             check((ROOT/name).read_text().count('data-record="'+record['id']+'"') == 1, name)
+    frontier=json.loads((ROOT/'data/frontier.json').read_bytes())
+    check(len(frontier)==len({r['id'] for r in frontier})==len({r['section'] for r in frontier}), 'duplicate frontier identity')
+    for r in frontier:
+        k=r['paper']; e=editions[k]; st=r['statement']; full=ROOT.parent/st['file']; x,y=st['lines']
+        check(r['id']==e['articleId'] and st['commit']==e['revision'] and re.fullmatch('[0-9a-f]{40}',st['commit']), (k,'frontier provenance'))
+        check(st['file']=='research/'+k+'.tex' and full.is_file() and 0<x<=y<=len(full.read_text().splitlines()), (k,'frontier lines'))
+        check(r['credit']=={'origin':'project','method':'exact','review':'preprint','priority':'not_claimed'}, (k,'frontier credit'))
+        for prefix in ('','en/','ru/','zh-hans/'):
+            name=prefix+'three-body/index.html'; view=pages[name]
+            check(r['section'] in view.ids and (ROOT/name).read_text().count('data-frontier="'+r['id']+'"')==1, (k,prefix,'frontier section'))
+            check(all(url in view.links for _,url in r['links']), (k,prefix,'frontier exact sources'))
+            check(any(url.endswith('/blob/'+st['commit']+'/'+st['file']+'#L'+str(x)+'-L'+str(y)) for url in view.links), (k,prefix,'frontier claim'))
     subprocess.run([sys.executable, '-IB', ROOT.parent/'semantic.py'], check=True)
     subprocess.run([sys.executable, '-IB', ROOT/'data/validate_public.py',
                     ROOT/'data/public.json'], check=True)

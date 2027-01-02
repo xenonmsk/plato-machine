@@ -82,5 +82,11 @@
     "label": "29 Dec · Closure of periodic starts",
     "text": "For masses 8, 12 and 15, Julien Dubiel reports a Coq proof that the periodic starts and their limits together have positive area. Our conditional estimate measures the area missed near a particular start.",
     "url": "https://github.com/Dubrzr/three-body-proofs/blob/2f06fe71cc1b3982dd1fc7d034fda5ecd09e3039/results/39-a-corner-full-of-refrains/coq/Total39.v#L5-L7"
+  },
+  {
+    "year": "2027",
+    "label": "2 Jan · Boundaries of possible motion",
+    "text": "New results concern global virial minima, quantitative onset, alignment times and compact spatial dynamics. Each has a separate statement and scope.",
+    "url": "https://github.com/xenonmsk/plato-machine/tree/76c6d62a2f1efe95f89e7888377209b4506dc6a5/research"
   }
 ]

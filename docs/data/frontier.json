@@ -1,0 +1,167 @@
+[
+  {
+    "id": "figure-eight-minimum",
+    "section": "minimum-thickness",
+    "paper": "figure-eight-minimum/FigureEightMinimum",
+    "date": "2027-01-02",
+    "heading": "The thinnest possible motion",
+    "body": "Below thickness 0.030230959759 no such complete motion exists. The exact minimum lies below 0.030230959760. In a qualitative neighbourhood of equal masses and zero angular momentum we identify the unique continued minimizer, modulo the stated physical symmetries. Above it the measure of complete nonrelative-periodic motions on the reduced ordinary syzygy section grows on the fourth-power scale. The full phase volume and the measure on the rest plane are different questions.",
+    "status": "Independent internal checks; not externally peer reviewed.",
+    "statement": {
+      "commit": "c3d45d746ed6d501001cacd6ef96b86bd90e06a4",
+      "file": "research/figure-eight-minimum/FigureEightMinimum.tex",
+      "lines": [
+        32,
+        53
+      ]
+    },
+    "links": [
+      [
+        "Read the theorem and assumptions",
+        "https://github.com/xenonmsk/plato-machine/blob/c3d45d746ed6d501001cacd6ef96b86bd90e06a4/research/figure-eight-minimum/FigureEightMinimum.tex#L32-L53"
+      ],
+      [
+        "Proof and code",
+        "https://github.com/xenonmsk/plato-machine/tree/c3d45d746ed6d501001cacd6ef96b86bd90e06a4/research/figure-eight-minimum"
+      ]
+    ],
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "review": "preprint",
+      "priority": "not_claimed"
+    }
+  },
+  {
+    "id": "longest-wait",
+    "section": "syzygy-time",
+    "paper": "longest-wait/LongestWait",
+    "date": "2027-01-02",
+    "heading": "How long can the bodies avoid a line?",
+    "body": "For two unit masses and a third mass M, the critical crossing occurs at 1.41090 < M < 1.41092. At masses 1, 1, 2 the exact invariant-isosceles waiting supremum equals twice the limiting Euler-family time; the supremum for release from rest is that time itself. Neither is attained. Arbitrarily shaped nonisosceles flows are not covered by this upper bound.",
+    "status": "Independent internal checks; not externally peer reviewed.",
+    "statement": {
+      "commit": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+      "file": "research/longest-wait/LongestWait.tex",
+      "lines": [
+        37,
+        52
+      ]
+    },
+    "links": [
+      [
+        "Read the theorem and assumptions",
+        "https://github.com/xenonmsk/plato-machine/blob/1f6942f3720e3f9103d58d200d6e2db3064611d6/research/longest-wait/LongestWait.tex#L37-L52"
+      ],
+      [
+        "Proof and code",
+        "https://github.com/xenonmsk/plato-machine/tree/1f6942f3720e3f9103d58d200d6e2db3064611d6/research/longest-wait"
+      ]
+    ],
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "review": "preprint",
+      "priority": "not_claimed"
+    }
+  },
+  {
+    "id": "spatial-entropy",
+    "section": "spatial-entropy",
+    "paper": "spatial-entropy/Entropy",
+    "date": "2027-01-02",
+    "heading": "A certified region of chaotic motion",
+    "body": "The theorem applies at beta = 0.03 and eccentricity between 0.98699999 and 0.98700001 in the stated reduced Hamiltonian model. A separate computation replayed all 896 physical maps. This does not establish positive entropy for every parameter value or for the unrestricted planar problem.",
+    "status": "Independent internal checks; not externally peer reviewed.",
+    "statement": {
+      "commit": "1f6942f3720e3f9103d58d200d6e2db3064611d6",
+      "file": "research/spatial-entropy/Entropy.tex",
+      "lines": [
+        33,
+        49
+      ]
+    },
+    "links": [
+      [
+        "Read the theorem and assumptions",
+        "https://github.com/xenonmsk/plato-machine/blob/1f6942f3720e3f9103d58d200d6e2db3064611d6/research/spatial-entropy/Entropy.tex#L33-L49"
+      ],
+      [
+        "Proof and code",
+        "https://github.com/xenonmsk/plato-machine/tree/1f6942f3720e3f9103d58d200d6e2db3064611d6/research/spatial-entropy"
+      ]
+    ],
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "review": "preprint",
+      "priority": "not_claimed"
+    }
+  },
+  {
+    "id": "mass-asymptotics",
+    "section": "mass-asymptotics",
+    "paper": "double-light/DoubleLight",
+    "date": "2027-01-02",
+    "heading": "What changes when masses become small?",
+    "body": "In the two-light scaling, every complete motion obeys a lower bound of order at least min(μ^(1/3), μ/|Δ|) in the stated mass range. A constructive family gives the matching order for nonzero transition ratios and the separated regime. One explicit proper-relative periodic witness has thickness below 0.00389, with no claim of inertial closure. The equal-light quantitative upper is not established in this edition.",
+    "status": "Independent internal checks; not externally peer reviewed.",
+    "statement": {
+      "commit": "79ed49d8f220bbd41315ae678bc9d5313030296f",
+      "file": "research/double-light/DoubleLight.tex",
+      "lines": [
+        34,
+        68
+      ]
+    },
+    "links": [
+      [
+        "Read the theorem and assumptions",
+        "https://github.com/xenonmsk/plato-machine/blob/79ed49d8f220bbd41315ae678bc9d5313030296f/research/double-light/DoubleLight.tex#L34-L68"
+      ],
+      [
+        "Proof and code",
+        "https://github.com/xenonmsk/plato-machine/tree/79ed49d8f220bbd41315ae678bc9d5313030296f/research/double-light"
+      ]
+    ],
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "review": "preprint",
+      "priority": "not_claimed"
+    }
+  },
+  {
+    "id": "one-light-limit",
+    "section": "one-light-limit",
+    "paper": "one-light/OneLight",
+    "date": "2027-01-02",
+    "heading": "One small mass: a sharp asymptotic law",
+    "body": "Two nonvanishing masses remain in a compact positive parameter range while the third mass tends to zero. A sharp lower and upper asymptotic law separates the equal-heavy and unequal-heavy contributions. The law concerns the specified limit, not a formula at arbitrary fixed masses.",
+    "status": "Independent internal checks; not externally peer reviewed.",
+    "statement": {
+      "commit": "200dd14be2537ef2351537a6beacc44f69977aac",
+      "file": "research/one-light/OneLight.tex",
+      "lines": [
+        32,
+        53
+      ]
+    },
+    "links": [
+      [
+        "Read the theorem and assumptions",
+        "https://github.com/xenonmsk/plato-machine/blob/200dd14be2537ef2351537a6beacc44f69977aac/research/one-light/OneLight.tex#L32-L53"
+      ],
+      [
+        "Proof and code",
+        "https://github.com/xenonmsk/plato-machine/tree/200dd14be2537ef2351537a6beacc44f69977aac/research/one-light"
+      ]
+    ],
+    "credit": {
+      "origin": "project",
+      "method": "exact",
+      "review": "preprint",
+      "priority": "not_claimed"
+    }
+  }
+]

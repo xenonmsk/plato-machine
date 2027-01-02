@@ -3863,5 +3863,177 @@
   "There is another way to recover a flight. At two consecutive alignments, record the three labelled distances and the magnitudes of their rates of change. These data determine the motion between the alignments up to rotation, reflection and a shift in time. Matching the data at only one alignment can produce a false return.": {
     "ru": "Есть и другой способ восстановить движение. При двух последовательных выстраиваниях запишем для каждой пары тел расстояние и модуль скорости его изменения. Эти данные определяют движение между выстраиваниями с точностью до поворота, отражения и сдвига во времени. Совпадение данных в одной точке может создать иллюзию возврата.",
     "zh-hans": "还可以用另一种方法重建运动。在连续两次共线时，分别记录每对天体之间的距离及其变化率的绝对值。这些数据可以确定两次共线之间的运动，至多相差旋转、反射和时间平移。仅在一次共线时匹配数据可能产生虚假回归。"
+  },
+  "Independent internal checks; not externally peer reviewed.": {
+    "ru": "Независимые внутренние проверки; внешняя научная рецензия не проводилась.",
+    "zh-hans": "已进行独立的内部核查；尚未经过外部同行评审。"
+  },
+  "Read the theorem and assumptions": {
+    "ru": "Теорема и предпосылки",
+    "zh-hans": "阅读定理及其假设"
+  },
+  "Proof and code": {
+    "ru": "Доказательство и код",
+    "zh-hans": "证明与代码"
+  },
+  "New research results": {
+    "ru": "Новые научные результаты",
+    "zh-hans": "新增研究成果"
+  },
+  "The minimum thickness of three-body motions": {
+    "ru": "Минимальная толщина движений трёх тел",
+    "zh-hans": "三体运动的最小厚度"
+  },
+  "Three bodies · Global minimum": {
+    "ru": "Три тела · Глобальный минимум",
+    "zh-hans": "三体问题 · 全局最小值"
+  },
+  "At energy −1 and zero angular momentum, the figure eight uniquely minimizes virial thickness among all complete collision-free planar motions of three unit masses. The minimum extends to nearby masses and small signed angular momentum.": {
+    "ru": "При энергии −1 и нулевом угловом моменте восьмёрка единственным образом минимизирует вириальную толщину среди всех полных плоских бесстолкновительных движений трёх единичных масс. Результат обобщён на близкие массы и малый знаковый угловой момент.",
+    "zh-hans": "在能量 −1、角动量为零时，八字形轨道在三颗单位质量天体的所有完整无碰撞平面运动中唯一地极小化位力厚度。该极小值推广至相近质量和小的有符号角动量。"
+  },
+  "The thinnest possible motion": {
+    "ru": "Самое тонкое возможное движение",
+    "zh-hans": "最薄的可能运动"
+  },
+  "Below thickness 0.030230959759 no such complete motion exists. The exact minimum lies below 0.030230959760. In a qualitative neighbourhood of equal masses and zero angular momentum we identify the unique continued minimizer, modulo the stated physical symmetries. Above it the measure of complete nonrelative-periodic motions on the reduced ordinary syzygy section grows on the fourth-power scale. The full phase volume and the measure on the rest plane are different questions.": {
+    "ru": "При толщине ниже 0,030230959759 таких полных движений нет. Точный минимум меньше 0,030230959760. В некоторой окрестности равных масс и нулевого углового момента установлен единственный продолженный минимизатор с точностью до указанных физических симметрий. Выше минимума мера полных движений, непериодических даже с точностью до вращения, на редуцированном обычном сечении сизигий растёт по закону четвёртой степени. Полный фазовый объём и мера на плоскости покоя — другие вопросы.",
+    "zh-hans": "厚度低于 0.030230959759 时，不存在此类完整运动。精确极小值小于 0.030230959760。在等质量、零角动量的某个邻域内，我们确定了在指定物理对称性意义下唯一延拓的极小轨道。高于极小值时，约化普通共线截面上完整且即使计入旋转仍非周期的运动之测度按四次幂尺度增长。完整相空间的体积与静止初值平面上的测度是不同的问题。"
+  },
+  "The longest wait for a syzygy": {
+    "ru": "Наибольшее время до сизигии",
+    "zh-hans": "共线事件的最长等待时间"
+  },
+  "Three bodies · Waiting times": {
+    "ru": "Три тела · Время до сизигии",
+    "zh-hans": "三体问题 · 共线等待时间"
+  },
+  "In a specified isosceles family, the limiting time to the first alignment crosses the Lagrange comparison exactly once, at a mass between 1.41090 and 1.41092. This is a result for a family, not the unrestricted three-body maximum.": {
+    "ru": "В заданном равнобедренном семействе предельное время до первого выстраивания пересекает лагранжево время ровно один раз при массе между 1,41090 и 1,41092. Это результат для семейства, а не для произвольных трёх тел.",
+    "zh-hans": "在指定的等腰构型族中，首次共线的极限时间与拉格朗日比较时间恰好相交一次，临界质量位于 1.41090 与 1.41092 之间。此结论针对该构型族，并非无限制三体问题的全局最大值。"
+  },
+  "How long can the bodies avoid a line?": {
+    "ru": "Как долго три тела могут не выстраиваться в линию?",
+    "zh-hans": "三颗天体能在多久内避免共线？"
+  },
+  "For two unit masses and a third mass M, the critical crossing is proved by a first-zero comparison on the entire stated mass ray. Strict inequalities transfer to small positive heights, so the limiting collinear configuration is not itself used as a physical witness. The unrestricted maximum at masses 1, 1, 2 remains open.": {
+    "ru": "Для двух единичных масс и третьей массы M критическое пересечение доказано сравнением первого нуля на всей указанной полуоси масс. Строгие неравенства переносятся на малые положительные высоты; предельная коллинеарная конфигурация сама по себе не считается физическим свидетелем. Неограниченный максимум при массах 1, 1, 2 остаётся открытым.",
+    "zh-hans": "对两颗单位质量天体与第三颗质量为 M 的天体，通过首个零点的比较，在指定的整条质量射线上证明了临界交叉。严格不等式可转移至小的正高度，因此极限共线构型本身不是物理见证。质量为 1、1、2 的无限制最大值仍是开放问题。"
+  },
+  "A unique mass crossing is established in a specified family. For masses 1, 1, 2 the maximum waiting-time supremum is determined in the entire invariant isosceles class; the unrestricted problem remains open.": {
+    "ru": "В заданном семействе установлено единственное пересечение времён при изменении массы. Для масс 1, 1, 2 найден точный супремум времени ожидания во всём инвариантном равнобедренном классе; неограниченная задача остаётся открытой.",
+    "zh-hans": "在指定构型族中确定了质量变化时唯一的时间交叉点。对质量 1、1、2 的完整不变等腰构型类，确定了等待时间的精确上确界；无限制问题仍未解决。"
+  },
+  "For two unit masses and a third mass M, the critical crossing occurs at 1.41090 < M < 1.41092. At masses 1, 1, 2 the exact invariant-isosceles waiting supremum equals twice the limiting Euler-family time; the supremum for release from rest is that time itself. Neither is attained. Arbitrarily shaped nonisosceles flows are not covered by this upper bound.": {
+    "ru": "Для двух единичных масс и третьей массы M критическое пересечение происходит при 1,41090 < M < 1,41092. При массах 1, 1, 2 точный супремум ожидания в инвариантном равнобедренном классе равен удвоенному предельному времени семейства Эйлера, а супремум для старта из покоя равен этому времени. Оба не достигаются. Произвольные неравнобедренные движения этим верхним ограничением не охвачены.",
+    "zh-hans": "对两颗单位质量天体与第三颗质量为 M 的天体，临界交叉发生在 1.41090 < M < 1.41092。质量为 1、1、2 时，不变等腰构型类的等待时间精确上确界为欧拉构型族极限时间的两倍；从静止释放的上确界即为该极限时间。两者均不取到。此上界不涵盖任意非等腰运动。"
+  },
+  "Positive entropy in the spatial isosceles three-body problem": {
+    "ru": "Положительная энтропия пространственной равнобедренной задачи трёх тел",
+    "zh-hans": "空间等腰三体问题中的正熵"
+  },
+  "Three bodies · Chaotic dynamics": {
+    "ru": "Три тела · Хаотическая динамика",
+    "zh-hans": "三体问题 · 混沌动力学"
+  },
+  "For an explicit parameter interval of the compact reduced spatial isosceles problem we certify a hyperbolic period-four orbit and a transverse homoclinic intersection, giving positive topological entropy in physical time.": {
+    "ru": "Для явного интервала параметров компактной редуцированной пространственной равнобедренной задачи сертифицированы гиперболическая орбита периода четыре и трансверсальное гомоклиническое пересечение, дающие положительную топологическую энтропию физического потока.",
+    "zh-hans": "在紧致约化空间等腰三体问题的一个显式参数区间内，认证了双曲四周期轨道和横截同宿交点，由此得到物理时间流的正拓扑熵。"
+  },
+  "A certified region of chaotic motion": {
+    "ru": "Проверенная область хаотических движений",
+    "zh-hans": "经认证的混沌运动区域"
+  },
+  "The theorem applies at beta = 0.03 and eccentricity between 0.98699999 and 0.98700001 in the stated reduced Hamiltonian model. A separate computation replayed all 896 physical maps. This does not establish positive entropy for every parameter value or for the unrestricted planar problem.": {
+    "ru": "Теорема справедлива при beta = 0,03 и эксцентриситете от 0,98699999 до 0,98700001 в указанной редуцированной гамильтоновой модели. Отдельная программа воспроизвела все 896 физических отображений. Вывод не устанавливает положительную энтропию для всех параметров либо для неограниченной плоской задачи.",
+    "zh-hans": "在所述约化哈密顿模型中，定理适用于 beta = 0.03 且偏心率介于 0.98699999 与 0.98700001 之间。独立计算复现了全部 896 个物理映射。该结论并不证明所有参数或无限制平面问题都具有正熵。"
+  },
+  "Thin motions near the two-light mass limit": {
+    "ru": "Тонкие движения в пределе двух малых масс",
+    "zh-hans": "双小质量极限下的薄层运动"
+  },
+  "Three bodies · Mass limits": {
+    "ru": "Три тела · Предельные отношения масс",
+    "zh-hans": "三体问题 · 质量极限"
+  },
+  "We compare lower bounds valid for all complete motions with actual constructive upper witnesses when one or two masses become small. The precise hypotheses and unmatched regimes are stated separately.": {
+    "ru": "Сопоставлены нижние оценки для всех полных движений и конструктивные верхние свидетели при стремлении одной или двух масс к нулю. Точные предпосылки и режимы с незакрытым разрывом указаны отдельно.",
+    "zh-hans": "比较一颗或两颗质量趋于零时，适用于所有完整运动的下界与实际构造的上界见证。精确假设及尚未匹配的参数区间分别给出。"
+  },
+  "What changes when masses become small?": {
+    "ru": "Что меняется при малых массах?",
+    "zh-hans": "质量变小时会发生什么？"
+  },
+  "The asymptotic statements concern different mass scalings and cannot be substituted into the equal-mass theorem. The paper separates upper witnesses from lower bounds over all complete motions. No exact general first-defect threshold is claimed.": {
+    "ru": "Асимптотические утверждения относятся к различным масштабам масс и не подставляются в равномассовую теорему. В рукописи верхние свидетели отделены от нижних оценок для всех полных движений. Точный общий порог первого дефекта не заявляется.",
+    "zh-hans": "渐近结论针对不同的质量缩放，不能直接代入等质量定理。论文区分构造性上界见证与所有完整运动的下界，并未宣称给出普遍的首个缺陷阈值。"
+  },
+  "For two small masses, the joint lower bound and constructive upper witnesses match in order across the stated separated and nonzero transition regimes. The equal-light quantitative upper remains open in this edition.": {
+    "ru": "Для двух малых масс совместная нижняя оценка и конструктивные верхние свидетели совпадают по порядку в указанных раздельных и ненулевых переходных режимах. При равных малых массах количественная верхняя оценка в данной редакции остаётся открытой.",
+    "zh-hans": "对于两颗小质量天体，联合下界与构造性上界见证在所述分离区间和非零过渡区间内同阶。本文仍未解决两颗小质量相等时的定量上界。"
+  },
+  "In the two-light scaling, every complete motion obeys a lower bound of order at least min(μ^(1/3), μ/|Δ|) in the stated mass range. A constructive family gives the matching order for nonzero transition ratios and the separated regime. One explicit proper-relative periodic witness has thickness below 0.00389, with no claim of inertial closure. The equal-light quantitative upper is not established in this edition.": {
+    "ru": "В масштабе двух малых масс каждое полное движение удовлетворяет нижней оценке порядка не менее min(μ^(1/3), μ/|Δ|) в указанной области масс. Конструктивное семейство даёт совпадающий порядок при ненулевых переходных отношениях и в раздельном режиме. Один явный относительный периодический свидетель имеет толщину меньше 0,00389; инерциальное замыкание не утверждается. Количественная верхняя оценка при равных малых массах в этой редакции не установлена.",
+    "zh-hans": "在双小质量缩放下，所述质量范围内的所有完整运动均满足至少为 min(μ^(1/3), μ/|Δ|) 量级的下界。一个构造性轨道族在非零过渡比及分离区间给出同阶上界。一个显式的保向相对周期轨道厚度小于 0.00389，并不宣称其在惯性系闭合。本文尚未建立两颗小质量相等时的定量上界。"
+  },
+  "Thin motions near the one-light mass limit": {
+    "ru": "Тонкие движения в пределе одной малой массы",
+    "zh-hans": "单小质量极限下的薄层运动"
+  },
+  "Three bodies · One-light limit": {
+    "ru": "Три тела · Предел одной малой массы",
+    "zh-hans": "三体问题 · 单小质量极限"
+  },
+  "The sharp virial-thickness law near one small mass combines two distinct mass scales, with lower bounds for every complete collision-free trajectory and matching proper-relative-periodic witnesses.": {
+    "ru": "Точный закон вириальной толщины в пределе одной малой массы объединяет два масштаба, с нижними оценками для всех полных бесстолкновительных движений и совпадающими верхними относительными периодическими свидетелями.",
+    "zh-hans": "单小质量极限下的精确位力厚度规律结合两个不同质量尺度，给出所有完整无碰撞运动的下界以及匹配的保向相对周期见证。"
+  },
+  "One small mass: a sharp asymptotic law": {
+    "ru": "Одна малая масса: точный асимптотический закон",
+    "zh-hans": "一颗小质量天体：精确渐近规律"
+  },
+  "Two nonvanishing masses remain in a compact positive parameter range while the third mass tends to zero. A sharp lower and upper asymptotic law separates the equal-heavy and unequal-heavy contributions. The law concerns the specified limit, not a formula at arbitrary fixed masses.": {
+    "ru": "Две ненулевые массы остаются в заданном компактном положительном диапазоне, а третья стремится к нулю. Точный асимптотический закон верхней и нижней границ разделяет вклады равных и неравных тяжёлых масс. Закон относится к указанному пределу, а не к произвольным фиксированным массам.",
+    "zh-hans": "两颗非零质量天体保持在给定紧致正参数范围内，第三颗质量趋于零。精确的上下界渐近规律区分相等与不等的大质量贡献。该规律针对指定极限，并非任意固定质量下的公式。"
+  },
+  "2 Jan · Boundaries of possible motion": {
+    "ru": "2 янв. · Границы возможных движений",
+    "zh-hans": "1月2日 · 可能运动的边界"
+  },
+  "New results concern global virial minima, quantitative onset, alignment times and compact spatial dynamics. Each has a separate statement and scope.": {
+    "ru": "Новые результаты касаются глобального вириального минимума, количественного описания появления движений, времени до сизигии и компактной пространственной динамики. Для каждого указаны отдельные предпосылки и границы.",
+    "zh-hans": "新成果涉及全局位力极小值、运动出现的定量规律、共线时间及紧致空间动力学。各结论均有独立的定理陈述和适用范围。"
+  },
+  "Alignment times": {
+    "ru": "Время до сизигии",
+    "zh-hans": "共线时间"
+  },
+  "Spatial dynamics": {
+    "ru": "Пространственная динамика",
+    "zh-hans": "空间动力学"
+  },
+  "No new resolution of an original question in this activity index is claimed in this release. The new scoped theorems have their own statements. These counts measure activity. They give no percentage of a proof.": {
+    "ru": "В этом выпуске не заявляется новое решение исходной задачи из указателя активности. У новых теорем есть собственные точные формулировки. Эти числа измеряют активность, а не процент доказательства.",
+    "zh-hans": "本次发布并未宣称解决活跃任务索引中的某个原始问题。新增定理各有独立的精确陈述。这些数字衡量活动量，并非证明的完成百分比。"
+  },
+  "Only a subset is accepted for reuse within a precise scope. No new resolution of an original question in this activity index is claimed in this release. The new scoped theorems have their own statements. These counts measure activity. They give no percentage of a proof.": {
+    "ru": "Только часть результатов принимается к повторному использованию в точных границах. В этом выпуске не заявляется новое решение исходной задачи из указателя активности. У новых теорем есть собственные точные формулировки. Эти числа измеряют активность, а не процент доказательства.",
+    "zh-hans": "只有部分结果可在精确适用范围内复用。本次发布并未宣称解决活跃任务索引中的某个原始问题。新增定理各有独立的精确陈述。这些数字衡量活动量，并非证明的完成百分比。"
+  },
+  "Trisolaris 1.9.0rc3": {
+    "ru": "Trisolaris 1.9.0rc3",
+    "zh-hans": "Trisolaris 1.9.0rc3"
+  },
+  "A new versioned research snapshot links the previous source release to exact physical return data, new verification programs and a continuation guide. The old atlas and its original counts remain unchanged. Candidate trajectories are kept distinct from certified complete motions.": {
+    "ru": "Новый версионированный исследовательский выпуск дополняет прежние исходники точными данными физических возвратов, новыми проверяющими программами и инструкцией продолжения. Старый атлас и его исходные числа не меняются. Траектории-кандидаты отделены от сертифицированных полных движений.",
+    "zh-hans": "新版研究快照在旧版源代码的基础上补充了精确的物理返回数据、新验证程序及延续研究指南。旧图集及其原始数量保持不变。候选轨迹与已认证的完整运动明确区分。"
+  },
+  "Theory-guided generation": {
+    "ru": "Генерация на основе теории",
+    "zh-hans": "理论指导的轨道生成"
+  },
+  "Source and continuation guide": {
+    "ru": "Исходники и инструкция продолжения",
+    "zh-hans": "源代码与后续研究指南"
   }
 }

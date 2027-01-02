@@ -8,7 +8,7 @@ problems=info['problems']
 totals=info['totals']
 asof=info['asOf'].replace('T',' ')[:16]+' UTC'
 repo='https://github.com/xenonmsk/plato-machine'
-release="c15e41aee9787ad8a1209a0bb28955e0d86d45ef"
+release="76c6d62a2f1efe95f89e7888377209b4506dc6a5"
 research=repo+f"/tree/{release}/research/"
 survey='https://arxiv.org/html/2612.31057v1#S4'
 dub='https://github.com/Dubrzr/three-body-proofs/blob/f164c54a080da9324e95b47043c8e85a886d0136/results/'
@@ -166,6 +166,11 @@ papers=[
  ('lattice-length/Length', 'Green 72 · Curve neighbourhoods', 'Lattice points near a curve at all scales', 'Choose points of the integer lattice with no three on a line. Let N(h) count those within distance h of a rectifiable plane curve of length L ≥ 1. The integral of (N(h)/L)⁴ over 1 ≤ h ≤ L with respect to dh/h is at most 14⁴ log 4. The estimate holds even for curves that retrace their path. Green’s problem remains open.', 'Research preprint'),
  ('itineraries/Itineraries', 'Three bodies · Symbolic dynamics', 'The cost of a syzygy word with prescribed short blocks', 'For repetitions of 21231232321321, the counts of four-letter blocks leave many possible orders, even when crossing directions are recorded. As the number of repeats grows, the fraction realizable below thickness 201/401 tends to zero exponentially. Five-letter counts determine the repeated word up to a cyclic shift.', 'Research preprint'),
  ('inertia-returns/Inertia', 'Three bodies · Inverse problems', 'Reading three-body returns from the moment of inertia', 'At a known alignment, four combinations of the moment of inertia and its derivatives through fourth order determine the state up to rotation, reflection and relabelling. Two polynomial tests distinguish the onset of a change of order from the onset of approximate cycles carrying such a change.', 'Research preprint'),
+ ('figure-eight-minimum/FigureEightMinimum', 'Three bodies · Global minimum', 'The minimum thickness of three-body motions', 'At energy −1 and zero angular momentum, the figure eight uniquely minimizes virial thickness among all complete collision-free planar motions of three unit masses. The minimum extends to nearby masses and small signed angular momentum.', 'Computer-assisted preprint'),
+ ('longest-wait/LongestWait', 'Three bodies · Waiting times', 'The longest wait for a syzygy', 'A unique mass crossing is established in a specified family. For masses 1, 1, 2 the maximum waiting-time supremum is determined in the entire invariant isosceles class; the unrestricted problem remains open.', 'Computer-assisted preprint'),
+ ('spatial-entropy/Entropy', 'Three bodies · Chaotic dynamics', 'Positive entropy in the spatial isosceles three-body problem', 'For an explicit parameter interval of the compact reduced spatial isosceles problem we certify a hyperbolic period-four orbit and a transverse homoclinic intersection, giving positive topological entropy in physical time.', 'Computer-assisted preprint'),
+ ('double-light/DoubleLight', 'Three bodies · Mass limits', 'Thin motions near the two-light mass limit', 'For two small masses, the joint lower bound and constructive upper witnesses match in order across the stated separated and nonzero transition regimes. The equal-light quantitative upper remains open in this edition.', 'Computer-assisted preprint'),
+ ('one-light/OneLight', 'Three bodies · One-light limit', 'Thin motions near the one-light mass limit', 'The sharp virial-thickness law near one small mass combines two distinct mass scales, with lower bounds for every complete collision-free trajectory and matching proper-relative-periodic witnesses.', 'Computer-assisted preprint'),
 ]
 editions=json.loads((root/'data/editions.json').read_text())
 reading_copies=json.loads((root.parent/'reading/inventory.json').read_text())
@@ -187,6 +192,8 @@ def paper(i):
     target=editions[f]['problem']
     related = {
         "virial": ("~/three-body/#virial","Thin annuli"),
+        "syzygy-time": ("~/three-body/#syzygy-time","Alignment times"),
+        "spatial-entropy": ("~/three-body/#spatial-entropy","Spatial dynamics"),
         "q2-q5": ("~/three-body/#q2","Q2–Q5"),
         "q6": ("~/three-body/#q6","Q6"),
         "q7": ("~/three-body/#q7","Q7"),
@@ -221,7 +228,7 @@ overview=hero(f'''<div class="eyebrow">An independent research project</div>
 <h1>Charting the<br>mathematical<br><em>unknown.</em></h1><p class="intro">We study open problems in mathematics and publish proofs, numerical experiments and the data needed to reproduce them.</p>
 <div class="actions">{link('#research','Explore research','action','down')}{link('~/atlas/','Orbit atlas')}</div>''')
 focus=f'''<section class="block focus">{section("Selected research",link('~/papers/','All papers','inline','arrow'))}
-{paper(paper_id['resolved-spectrum/Resolved'])}{paper(paper_id['marked-concentration/Concentration'])}{paper(paper_id['regular-companions/Companions'])}</section>'''
+{paper(paper_id['figure-eight-minimum/FigureEightMinimum'])}{paper(paper_id['marked-concentration/Concentration'])}{paper(paper_id['regular-companions/Companions'])}</section>'''
 feature=f'''<section class="block">{section("Scientific tools",link("~/atlas/","Open the atlas","inline","arrow"))}<div class="feature">
 <a href="~/atlas/#catalogue"><h3>Trisolaris</h3><p>Inspect 100 periodic motions from 26 starting orbits, compare their periods and test their certificates.</p></a>
 <a href="~/about/"><h3>Research methods</h3><p>Research reports are dated by their public versions. The activity counts below record work on a question and cannot measure how close it is to a proof.</p></a></div></section>'''
@@ -347,6 +354,10 @@ tb+=f'''<section class="story" id="map"><h2>{legend['mapTitle']}</h2><div>{start
 <div class="rest-eq"><i>r</i> = ½ + 1/√((<i>x</i> + 1)² + <i>y</i>²) + 1/√((<i>x</i> − 1)² + <i>y</i>²)</div>
 <p>{legend['map3']}</p><p>{legend['map4']}</p><div class="actions">{link(repo+'/blob/1e0125ea15a1ec1d8dc8fff91bc9c40974e5b31b/docs/assets/landscape.js#L8-L16','Surface equation and code')}{link(repo+'/blob/40428a09d8c3ce8cb5a4230b6dc252d3263e050c/research/q1/second/BrakeII.tex#L82-L90','Q1 · E = −1')}{link('~/atlas/','Orbit atlas')}</div></div></section>
 '''
+frontier=json.loads((root/'data/frontier.json').read_text())
+for item in frontier:
+    key=item['paper']; source=item['statement']; x,y=source['lines']
+    tb+=f'''<section class="story" id="{esc(item['section'])}" data-frontier="{esc(item['id'])}"><h2>{esc(item['heading'])}</h2><div><p>{esc(item['body'])}</p><p class="small">{esc(item['status'])}</p><div class="actions">{link('~/papers/#p-'+editions[key]['articleId'],'Paper')}{link(pdf(paper_id[key]),'PDF')}{''.join(link(url,label) for label,url in item['links'])}</div></div></section>'''
 page("three-body/","The seven questions",tb)
 sub="""<p class="caption">Labels 1, 2 and 3 follow the bodies. Fading trails record earlier positions. Marker sizes are illustrative. The camera moves only outside flat view. Drag the time control to move all three at once.</p>"""
 gallery=''.join(f'''<button data-track="{k}" aria-pressed="false"><img src="~/orbits/{k}.svg" alt="" loading="lazy"><span class="num">{esc(traj[k]["name"])}</span><small>T = {traj[k]["period"]:.5f}</small></button>''' for k in tracks)
@@ -397,7 +408,7 @@ about+=f'''<div class="actions overview-links">{link('~/#research','Search the r
 {meters(totals,[('problems','Problems tracked'),('attempts','Research passes'),('reviews','Review decisions'),('accepted','Accepted for reuse')])}
 <div class="footnote">Snapshot · {asof}</div>
 <div class="feature"><div><h3>Reading the numbers</h3>
-<p>{esc(info['definitions']['attempts'])}</p><p>{esc(info['definitions']['lemmas'])}</p><p>Only a subset is accepted for reuse within a precise scope. This release claims no independently accepted original solution of a full starting problem. These counts measure activity. They give no percentage of a proof.</p></div>
+<p>{esc(info['definitions']['attempts'])}</p><p>{esc(info['definitions']['lemmas'])}</p><p>Only a subset is accepted for reuse within a precise scope. No new resolution of an original question in this activity index is claimed in this release. The new scoped theorems have their own statements. These counts measure activity. They give no percentage of a proof.</p></div>
 <div><h3>Reading the status</h3><p>Active means that a project is still in scope. A hold pauses new research pending a source check. Archived entries remain available. A pilot predates the current process. An external result credits work outside this project.</p><p>Only dated summaries and reviewed releases appear here. All published versions can be inspected on GitHub.</p></div></div>
 <div class="actions">{link(repo+'/blob/main/docs/data/METHODOLOGY.md','Counting method')}{link(repo+'/issues','Report a correction')}</div></section>'''
 about+=f'''<div id="map" class="actions">{link('~/three-body/#map','The opening illustration','inline','arrow')}</div>'''
@@ -446,6 +457,7 @@ tool+=f'''<!-- generator-evidence-7acb5dcb254bfa705c2da4e7ba9f85c8401064fb -->
 python3 -IB encounters/count.py</pre><div class="actions">{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/trisolaris/README.md#L15-L31','Reproduction record')}{link('https://github.com/xenonmsk/plato-machine/blob/7acb5dcb254bfa705c2da4e7ba9f85c8401064fb/research/trisolaris/Trisolaris.tex#L284-L298','Reference intervals')}</div></div></section>
 '''
 tool+=section('Research paper')+paper(next(i for i,x in enumerate(papers) if x[0]=='trisolaris/Trisolaris'))
+tool+=f'''<section class="story" id="generator-release"><h2>Theory-guided generation</h2><div><h3>Trisolaris 1.9.0rc3</h3><p>A new versioned research snapshot links the previous source release to exact physical return data, new verification programs and a continuation guide. The old atlas and its original counts remain unchanged. Candidate trajectories are kept distinct from certified complete motions.</p><div class="actions">{link(repo+'/tree/76c6d62a2f1efe95f89e7888377209b4506dc6a5/research/trisolaris-1.9.0rc3','Source and continuation guide')}{link('~/three-body/#minimum-thickness','Read the theorem and assumptions')}</div></div></section>'''
 page('generator/','Orbit generator',tool)
 page('tools/','Scientific tools',lead('Scientific tools','Explore the <em>data.</em>','Use the same data to watch a motion, run a search or check a certificate.')+f"""<div class="story"><h2>Orbit atlas</h2><div><p>Follow three masses together or compare the 100 records by period. Move the clock back and forth to see the two stops.</p>{link('~/atlas/','Launch viewer','action')}</div></div>
 <div class="story"><h2>Trisolaris</h2><div><p>Generate a numerical return from an integer pair, then check the interval bounds and test equivalence under symmetries.</p>{link('~/generator/','Explore the generator','action')}</div></div>
