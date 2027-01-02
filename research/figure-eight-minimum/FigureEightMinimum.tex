@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[width=155mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={The minimum thickness of three-body motions},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}The minimum thickness of three-body motions}
+\fancyhead[R]{\small\color{quiet}Plato machine}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}\linespread{1.035}\raggedbottom
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kk}{\kappa}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 2 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}The minimum thickness of\\three-body motions\par}
+\vspace{7pt}
+\noindent{\large Global optimality of the figure eight, its continuation and the measure of near-minimal motions\par}
+\vspace{7pt}
+For a complete planar Newtonian trajectory write $U=\sum_{i<j}m_i m_j/r_{ij}$ and $\kk=\sup_{t\in\RR}|2/U(t)-1|$ at energy $-1$ and gravitational constant one. The infimum is taken over all collision-free classical solutions on the whole real line in the mass centre-of-mass frame with zero total momentum. There is no assumption of periodicity, boundedness or a prescribed word of syzygies.
+
+\topic{Theorem 1 (global minimum)}
+For three unit masses and zero angular momentum, $\kk$ is minimized uniquely by the classical figure eight, up to common orthogonal spatial transformation, relabelling, time shift and reversal. Its exact full-time cost $\kk_8$ satisfies
+\[
+             \boxed{0.030230959759<\kk_8<0.030230959760.}
+\]
+The lower bound holds for every complete collision-free motion, not only choreographies or recurrent solutions.
+
+\topic{Theorem 2 (nearby parameters)}
+In an open neighborhood of $(m,J)=((1,1,1),0)$ the minimum at fixed masses and signed angular momentum $J$ is the analytic six-syzygy proper-relative continuation of the figure eight, unique modulo the physical symmetries preserving the masses and signed $J$. At $J=0$ it is inertially periodic. With $\delta=m-(1,1,1)$ its minimum value $k(m,J)$ satisfies uniformly
+\[
+ k(m,J)=\kk_8+c(3\max_i\delta_i-\textstyle\sum_i\delta_i)+d|J|
+             +O((\|\delta\|+|J|)^2),
+\]
+\[
+ 73.30948<c<73.33846,\qquad 1.865958<d<1.865966 .
+\]
+This is a qualitative open neighborhood; no numerical radius is asserted.
+
+\topic{Theorem 3 (near-minimal motions)}
+On the ordinary labelled collinear section modulo proper rotations, with both crossing signs retained, the four-dimensional Liouville volume of complete trajectories with cost at most $k(m,J)+\epsilon$ is of order $\epsilon^4$. The leading coefficient is given by the action-region formula in Section 6, uniformly including tied maxima. Nonrelative-periodic trajectories have positive measure arbitrarily close to the minimum and account for all but $o(\epsilon^4)$ of this section volume.
+
+\topic{Status} The global exclusion uses outward interval integration and a complete finite rational partition. Independent internal reviewers replayed its certificates and checked the analytic implications. The continuations and volume law use the indicated exact finite checks and the published normal-form result of Kapela and Simó. This is a working paper, not an external peer-review or proof-assistant certificate. No worldwide priority is claimed.
+
+\section*{\color{ink}1 \quad Setting and earlier results}
+A syzygy is an ordinary collinearity of three bodies; the middle label is kept without cancellation. Montgomery's syzygy theorem and virial-annulus question motivate the optimization. Chenciner and Montgomery proved existence of the figure eight; Kapela and Simó later proved its local KAM stability by a computer-assisted normal-form calculation. A comparison restricted to trajectories with figure-eight symmetries would not establish Theorem 1.
+
+Let $K=\frac12\sum m_i|\dot q_i|^2$, $I=\sum m_i|q_i|^2$. The Newton equations imply
+\[
+ K-U=-1,\qquad I''=4K-2U=2(U-2).
+\]
+Our earlier thin-annulus theorem, with a proof and reproducible scalar calculations in \emph{The order of syzygies in a thin virial annulus} (1 January 2027), gives ordinary syzygies in both directions and $I<4.034$ for every complete equal-unit-mass $J=0$ solution in the layer $\kk\le1/10$. The earlier \emph{Two certified orbits} supplement gives an actual collision-free periodic figure eight in precisely the normalization here, not just a decimal approximate root. Both dependencies are needed below.
+
+The certified figure-eight ordinary section state in the coordinates of Section 2 lies within $2^{-41}$ in maximum norm of
+\[
+ c_*=2^{-48}(140737488355328,\ 546705370631009,\ 0,\ 210949223279606).
+\]
+Its one-half-flight duration $t_*=T_8/12$ is in
+$[846411495738,846411495739]/2^{40}$. A whole-tube check of $U''>0$ near the initial stationarity, $U'>0$ in the middle, and $U''<0$ near the final stationarity, with the exact reversers, proves that this is the high contact. The high absolute-cost branch exceeds the low one. The exact witness and local checks are reproduced in the kit.
+
+\section*{\color{ink}2 \quad A compact section containing every competitor}
+Set $\bar c=30231/10^6$, $L=2/(1+\bar c)$, $H=2/(1-\bar c)$, $S=2017/500$, $I_0=9/H^2$. Any hypothetical competitor of cost at most $\kk_8$ lies entirely in $L\le U\le H$. Jensen's inequality gives $I\ge I_0$. Applying the two scalar inequalities $I''\le2(H-2)$ and $I''\ge-2(2-L)$ in both time directions and completing the squares yields
+\[
+ (I')^2\le4\min\{(H-2)(I-I_0),(2-L)(S-I)\}.                 \tag{1}
+\]
+This is an all-time necessary condition; a single finite arc need not obey it.
+
+At a syzygy choose ordered left, middle and right labels, gaps $a=\lambda D$, $b=(1-\lambda)D$, $D=a+b$ and $\lambda\le1/2$. Then
+\[
+ D=\frac{1+1/[\lambda(1-\lambda)]}{U},\quad
+ x=\frac{1}{3}(-2a-b,a-b,a+2b),\quad I=(a^2+b^2+D^2)/3.
+\]
+Let $e=x/\sqrt I$ and $f=(b,-D,a)/\sqrt{3I}$. The actual velocities have longitudinal $\alpha e+\beta f$ and transverse $\mu f$, where $\mu^2=2(U-1)-\alpha^2-\beta^2$. Reflection makes $\mu>0$; time reversal together with reflection makes $\beta\ge0$, leaving $\alpha$ signed. At a tie either ordering is retained. Equation (1) gives $|\alpha|<.138$. Substitution of the exact gaps into $IU^2$ gives $\lambda>.305$. Jensen on the other two squared sides and $I<S$ shows that every pair distance throughout the complete trajectory is $>.81$.
+
+For the strengthened transverse restriction let $v$ be the largest vertical velocity difference at the syzygy. Its square is $\mu^2(2-\lambda)^2/[2(1-\lambda+\lambda^2)]$. If $v\le1$, equation (1) and the kinetic identity give a direction in which the short horizontal gap decreases initially faster than $1.24233$. The vertical graph Laplacian has diagonal at most $H/.81^2<9$. The nonnegative sine kernel for the vertical equation $y''+9y=9(1-\mathcal L/9)y$, with the right matrix row-stochastic, bounds the vertical span by $vt$ up to $t=.465$. Throughout that window the ordering is preserved. The smaller horizontal gap $m$ satisfies
+\[
+ m''\le -[1-3(t/.81)^2]/m^2 .
+\]
+At gap switches the minimum has the same concavity (one-sided derivatives jump down). Since $m(0)\le5/(2L)$, integration makes its upper bound at $.465$ strictly smaller than $\sqrt{.81^2-.465^2}$, a contradiction. Hence $v>1$, which implies $\mu^2>.5485681$ and $\beta<1.257$. All strict comparisons are rational or use outward square-root bounds in the kit.
+
+Consequently the following \emph{closed} rectangle contains a representative syzygy state of every complete competitor, including equality candidates:
+\[
+ [39/128,1/2]\times[1987/1024,2113/1024]
+ \times[-9/64,9/64]\times[0,81/64].                         \tag{2}
+\]
+No special launch or choice of an invariant component is used.
+
+\section*{\color{ink}3 \quad Exact global exclusion}
+An actual interval flow is integrated in the inertial relative vectors $q_R-q_L$ and $q_M-(q_L+q_R)/2$. For the physical initial velocities reconstructed from (2) Newton's equations are used literally. We enclose the entire parameter rectangle by affine source arithmetic, strict Picard inclusion, Taylor time coefficients of order six and a seventh-order remainder on the full tube. Failed arithmetic or wrapping gives no exclusion. A positive inverse-distance guard is compulsory. The precise implementation, section estimates, force derivative inequalities and receipt checks are in the kit.
+
+The initial $16^4$ closed rectangles subdivide by exact dyadic cuts. The final tree has 65,536 roots, 80,824 nodes and 73,180 leaves. Every boundary point is included. Its classification is:
+\begin{center}
+\begin{tabular}{@{}lrp{88mm}@{}}
+\toprule
+Type & Count & Evidence for the whole closed leaf\\
+\midrule
+S & 34,356 & A complete-motion necessary inequality fails; uses size, virial, potential and pair stopping estimates.\\
+E & 38,785 & Actual fixed physical time regular flight exits the wider rational cost layer.\\
+G & 33 & Actual common time violates (1); not called a direct potential exit.\\
+V & 4 & Independent centered polynomial fixed-time contacts outside the layer.\\
+P & 2 & Whole leaf lies in the local strict comparison cube.\\
+Unknown & 0 & No undecided leaf.\\
+\bottomrule
+\end{tabular}
+\end{center}
+In E and V the comparison layer uses the rational upper cost $.030230959760$, strictly greater than the exact $\kk_8$. Thus it excludes equality as well as a strict improvement. A separate exact checker reconstructs every split and all endpoint coordinates. All 73,176 non-V leaf replays returned strict valid decisions, with the G subtype separately checked from actual inertia and slope. The four V leaves use their own entire-box polynomial enclosures, not approximate phase splices.
+
+The P comparison is central to equality. At the true positive high contacts $t_*,3t_*,5t_*$ and their reversals, actual cost is a lower bound for each of the six contact functions of the source. Their signed directional linear terms positively span the four-dimensional section. On the inner cube of radius $2^{-28}$ about $c_*$ a certified derivative cone gives strict linear growth away from the \emph{exact} root. To extend to radius $2^{-8}$ we enclose the degree-four source polynomial and its fifth-order vanishing error; constant roundoff/time error is transported separately using correlated zonotope generators. For each of eight signed maximum-norm faces, a nonnegative rational contact combination gives
+\[
+ \kk-.030230959760\ \ge\ c+m q-\sum_{j=2}^{5} b_j q^j
+ \quad(q=\|z-c_*\|_\infty/2^{-8}),
+\]
+with $b_j\ge0$, strict positive endpoints on $[2^{-20},1]$; concavity bounds the whole interval. The inner inequality, not the numerical center, controls the origin. No invariance of the cube is assumed.
+
+Every complete competitor has a source in (2). Types S,E,G,V contradict complete survival; type P forces the exact figure-eight state up to the stated symmetries. Actual Newtonian uniqueness extends equality over all real time. Existence of the certified witness now gives Theorem 1.
+
+\section*{\color{ink}4 \quad True relative continuation at mass and angular parameters}
+For ordered masses $m_L,m_M,m_R$ and total mass $M$, put
+\[
+ D=(m_Lm_M/\lambda+m_Mm_R/(1-\lambda)+m_Lm_R)/U,\quad
+ x_L=-(m_Ma+m_RD)/M,
+\]
+with $x_M=x_L+a$ and $x_R=x_L+D$. In the mass metric set
+\[ e=x/\sqrt I,\qquad f=\frac{(b/m_L,-D/m_M,a/m_R)}{\sqrt{b^2/m_L+D^2/m_M+a^2/m_R}}. \]
+The velocity components are $\alpha e+\beta f$ and $Je/\sqrt I+w f$ with
+$w^2=2(U-1)-\alpha^2-\beta^2-J^2/I>0$. This chart is at signed physical angular momentum, not an angle-normalized substitute.
+
+The actual next event map cycles the ordered masses $(L,M,R)\mapsto(R,L,M)$ and changes sign of $J$ only in a reflection gauge; six events restore the original ordered system and a proper spatial gauge. The base derivative of this return is $A=M_1^6$ with $M_1$ the first-event derivative. Exact physical variational integrations, with time correction from the simple area zero, prove $A-1$ invertible. The implicit function theorem produces the analytic fixed branch. At $J=0$ the three-event improper closure repeated twice is a true labelled inertial period. For nonzero $J$ the return is proper-relative, and regularity of all intervening arcs gives a complete collision-free trajectory.
+
+For nearby parameters each actual high peak persists; the six peak functions are analytic and dominate lower contacts by strict separation. The exact interval derivatives and permutation/reflection identities give the largest-mass and absolute-$J$ chamber law and the coefficients in Theorem 2. In particular at fixed $J=0$ equal normalized ratios are a strict local minimum of the optimized cost, with a uniform positive one-sided mass-ray slope. Proper angular holonomy $\Theta(m,0)=0$ and
+\[
+             -14.364089<\partial_J\Theta(1,0)<-14.364013 .
+\]
+Thus for each fixed nearby mass tuple the rational $\Theta/(2\pi)$ values give a countable dense set of $J$ with true inertial periodicity. Other $J$ still give a complete bounded relative orbit. This statement concerns the minimizing branch only.
+
+\section*{\color{ink}5 \quad Why the nearby relative orbit is globally minimizing}
+The following compact-core argument excludes escape of a potentially better complete competitor. For $1/2\le m_i\le2$, $|J|\le1$ and cost at most $1/2$, one has $4/3\le U\le4$, all distances at least $1/16$, speeds $<4$, and a pair distance $\le9$ at every time. If the diameter always exceeded $100000$, exactly one pair would remain the close pair by continuity. Jacobi angular momentum decomposition bounds outer angular momentum by $219$; the distant body's relative radius $R$ would then satisfy a strictly negative radial acceleration, using
+\[
+ R''\le 219^2/R^3-M(R-9)/(R+9)^3<0
+\]
+on that region. A positive concave function cannot have strictly negative second derivative on the entire real line. Thus some actual finite core phase has bounded diameter. This is not a uniform all-time diameter assertion at unequal masses.
+
+If competitors of smaller cost existed arbitrarily near the equal zero-$J$ parameter, rebase each to its bounded core phase and extract an actual limiting complete equal-mass motion using the uniform speed and clearance bounds on every compact time interval. The limit has cost $\le\kk_8$, hence by Theorem 1 is the figure eight. A true transverse syzygy transfers nearby; at unequal masses this uses proper rotation and, if necessary, the combined reflection/time reversal preserving signed $J$, not a prohibited relabelling.
+
+The individual high-peak derivative rows around the six-return derivative satisfy cyclicity and the strict positive contact-cone certificate. At the same active peak use its finitely many actual continued comparison contacts over bounded returns; their positive annihilating combinations and derivative span imply, uniformly in a small parameter neighborhood,
+\[
+           \kk(z)\ge k(m,J)+\gamma\|z-z_b(m,J)\| .
+\]
+This inequality uses the corresponding active contact even on a tie, not a smoothly selected maximum across all chambers. Together with compact-core transfer it excludes a cheaper competitor and forces equality at the actual continued phase. This proves global uniqueness near the base. The same cone applied after each actual forward and backward six-event return confines every near-minimal complete competitor to an $O(\epsilon)$ reduced tube. Induction uses the true cap at all physical times, not an invariant numerical cube. All intermediate regular flights persist, with their actual cyclic language.
+
+\section*{\color{ink}6 \quad Sharp volume law on the actual section}
+Write $p=(m,J)$ and let $K_j(p)$, $j=0,\ldots,5$, be the six high peak costs of the continued branch. Put $\Delta_j(p)=k(p)-K_j(p)\ge0$. At least one $\Delta_j=0$. In canonical Birkhoff coordinates $w=(w_1,w_2)$ at a prescribed labelled section, each $w_i\in\RR^2$, let $\ell_{ji}(p)$ be the derivative of the $j$th actual high block peak restricted to plane $i$, and put $C_{ji}=\sqrt2\|\ell_{ji}\|$. Cyclicity makes each norm nonzero uniformly near the equal base. Define the bounded region in the nonnegative action plane
+\[
+ D(p,\epsilon)=\{u_i\ge0:\ 
+    C_{j1}\sqrt{u_1}+C_{j2}\sqrt{u_2}
+    \le 1+\Delta_j(p)/\epsilon,\quad j=0,\ldots,5\}.
+\]
+On a sufficiently small fixed compact parameter neighborhood, the positive Liouville volume $\nu$ of all complete section survivors satisfies, uniformly,
+\[
+ \boxed{\nu(S_p(\epsilon))=
+ 12(2\pi)^2\,\epsilon^4\,\operatorname{area}(D(p,\epsilon))
+       +o(\epsilon^4).}                                      \tag{3}
+\]
+The same leading term holds for survivors without a proper labelled relative period. The coefficient uses ordinary action-area, not area in square-root variables. For one uniquely active peak it reduces to
+$2\pi^2/(\|\ell_{j1}\|^2\|\ell_{j2}\|^2)$; at simultaneous active peaks the full intersection is necessary. No numerical leading coefficient is claimed.
+
+Here are the main details. The true reduced symplectic section form is canonical in $(D,a,p_{Rx},p_{Mx})$. Both crossing signs are retained. The six labelled branch hits and six distinct images under combined reflection/time reversal give twelve disjoint equivalent section pieces (separation by middle label, sign and longitudinal coefficient). True event maps preserve absolute Liouville volume and all-time cost; the combined symmetry preserves signed $J$. This establishes the factor twelve, with no quotient by those pieces.
+
+The published rigorous cubic normal form for the figure eight (Kapela--Simó) is linked to exactly the same certified physical root by energy similarity, the actual six-event return and a preconditioned-mean uniqueness test on the connecting segment (replay in the kit). Its two simple elliptic pairs, finite nonresonances and nonsingular action twist persist on small parameters. In a fixed positive scaled action rectangle, writing $I_i=r^2u_i$, the actual symplectic map in action-angle variables has the uniform form
+\[
+ (u,\theta)\longmapsto
+ (u+O(r^3),\ \theta+\omega(p)+r^2 B(p)u+O(r^3)),
+\]
+with nonsingular $B(p)$. Take $n=\lfloor a/r^2\rfloor$ with small fixed $a>0$. On a common larger complex domain all intermediate iterates exist, action drift is $O(r)$, and after any convergent parameter/translation subsequence this true power converges to a fixed nonsingular twist. The fixed-domain analytic twist-map KAM theorem via the Kuksin--Pöschel interpolation provides tori covering all but $o(1)$ scaled measure, with whole-torus $o(1)$ deformation from trivial action tori. Integer powers need not form an analytic parameter family. Intermediate actual six-event trajectories remain in the regular tube.
+
+For $w=\epsilon z$, $u_i=\|z_i\|^2/2$, the six true peaks give uniformly
+\[
+ \frac{\kk-k(p)}{\epsilon}
+ =\max_j \{C_{j1}\sqrt{u_1}+C_{j2}\sqrt{u_2}
+              -\Delta_j(p)/\epsilon\}+o(1)
+\]
+on the good tori; density of their power iterates supplies the angular maxima, and intermediate steps supply the upper control. All good tori are nonrelative-periodic and yield real complete trajectories, not numerical survivors. The comparison cone confines \emph{every} complete survivor to bounded scaled actions. Away from the axes the unclassified scaled measure is $o(1)$; removing strips of action width $\eta$ costs $O(\eta)$. In square-root actions the boundary of each inequality has a uniformly bounded strip area, even if a gap ratio diverges or ties. Hence classification of the good tori sandwiches the scaled measure by the region $D(p,\epsilon)$ up to $o(1)$. Two actions scaled by $\epsilon^2$ supply $\epsilon^4$, and the angle measure is $(2\pi)^2$. This proves (3). At the equal base all six plane-norm rows coincide by the commuting actual first-event rotation; thus arbitrary joint approaches to that base yield the same limiting leading coefficient. Positive-measure nonrelative-periodic trajectories already occur at every thickness strictly above the minimum.
+
+\section*{\color{ink}7 \quad Reproduction and limits}
+The accompanying README and \texttt{reproduction.tar.gz} contain the exact deterministic proof tree, local contact programs and rational consumers, recorded mathematical receipts, and technical proof notes for all three theorems. The earlier witness certificate and thin-annulus proof are available in the same public collection. A quick check verifies the entire closed partition, all stored strict decisions and the numerical algebra; the full replay computes the actual interval enclosures. A failed runtime or compiler guard is not a proof. The code is not an assertion of formal verification in Lean.
+
+The result does not give the threshold of the first change of cyclic order, the longest-wait problem for unequal masses, a global minimizer far from the equal zero-$J$ parameters, or a full answer to the questions on release from rest. The positive-measure and volume results concern the four-dimensional ordinary labelled section, not the unreduced flow measure.
+
+\begin{thebibliography}{9}\small
+\bibitem{mont} R. Montgomery, \emph{Halfway between Heaven and Hell}, Section 1.2, Question 3, \href{https://arxiv.org/abs/2603.18434}{arXiv:2603.18434}; and \emph{The zero angular momentum, three-body problem: all but one solution has syzygies}, \href{https://doi.org/10.1017/S0143385707000338}{DOI 10.1017/S0143385707000338}.
+\bibitem{eight} A. Chenciner and R. Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann. of Math. 152 (2000), 881--901, \href{https://annals.math.princeton.edu/articles/12364}{journal}.
+\bibitem{ks} T. Kapela and C. Simó, \emph{Computer assisted proofs for nonsymmetric planar choreographies and for stability of the figure eight}, \href{https://arxiv.org/abs/1105.3235}{arXiv:1105.3235}; final rigorous stability paper \href{https://doi.org/10.1088/1361-6544/aa4ff3}{DOI 10.1088/1361-6544/aa4ff3}.
+\bibitem{kp} S. Kuksin and J. Pöschel, \emph{On the inclusion of analytic symplectic maps in analytic Hamiltonian flows and its applications}, in \emph{Seminar on Dynamical Systems} (1994), \href{https://webusers.imj-prg.fr/~sergei.kuksin/p/94_withPoschel.pdf}{primary text}.
+\bibitem{dub} J. Dubiel, \emph{Three-body proofs}, \href{https://github.com/Dubrzr/three-body-proofs/tree/d2e71e47a36ac25fa40c8e0116cf372f153b3962/results/18-only-one-figure-eight}{Result XVIII} and related work. Symmetry-restricted claims are distinct from the unrestricted minimum.
+\bibitem{plato1} Plato machine, \emph{The order of syzygies in a thin virial annulus}, 1 January 2027; and \emph{Two certified orbits of the planar three-body problem}, exact public witness supplement.
+\end{thebibliography}
+\noindent\small Research direction and coordination: Konstantin Maltsev. Mathematical exploration, implementation and internal checking were AI-assisted. See the accompanying licences and exact reproduction instructions.
+\end{document}
