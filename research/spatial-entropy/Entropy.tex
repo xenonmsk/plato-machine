@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[width=155mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Positive entropy in the spatial isosceles three-body problem},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}Positive entropy in the spatial isosceles three-body problem}
+\fancyhead[R]{\small\color{quiet}Plato machine}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}\linespread{1.035}\raggedbottom
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kk}{\kappa}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 2 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}Positive entropy in the spatial\\isosceles three-body problem\par}
+\vspace{7pt}
+\noindent{\large An explicit compact energy-shell interval with physical transverse homoclinics\par}
+\vspace{6pt}
+
+Consider the reduced spatial-isosceles Hamiltonian
+\[
+H=\tfrac12(p_r^2+p_z^2)+\frac{\varpi^2}{2r^2}
+-\frac1r-\frac4{\alpha\sqrt{r^2+(1+2\alpha)z^2}},
+\qquad r>0 .
+\]
+This is the normalization used by Hu, Liu, Ou, Qiao and Salomão \cite{hlu}. Set $H=-1$, $\beta=(1+4/\alpha)^{-1}$ and $e=(1-2\varpi^2\beta^2)^{1/2}$.
+
+\topic{Theorem}
+For $\beta=3/100$ and every parameter
+\[
+\boxed{\quad \frac{98699999}{100000000}\le e\le
+\frac{98700001}{100000000}\quad}
+\]
+the actual compact collision-free Hamiltonian flow has strictly positive topological entropy. There is a hyperbolic period-four orbit for the true first physical periapsis map and a transverse homoclinic to the same periodic orbit considered as a set. A compact suspended horseshoe exists in physical time.
+
+\topic{Status} This is an independently reproduced computer-assisted existence theorem on the entire displayed closed interval. It is not a solution of Marco's problem on all compact parameters, nor a statement about planar equal-mass zero-angular-momentum brake orbits. We credit the parameter point and proposal of Liu and Salomão \cite{ls}. The proof below uses a different analytic energy-shell clock and actual multiple shooting; it does not depend on assuming their conditional numerical inequalities.
+
+\section*{\color{ink}1 \quad Exact energy-shell dynamics}
+Let $c=1+2\alpha$, $J=\beta^2\varpi^2=(1-e^2)/2$, and write
+\[
+R=\beta r,\quad y=\sqrt c\,z/r,\quad u=Rp_r,\quad v=Rp_z,
+\qquad \dd s=\beta\,\dd t/R^2.
+\]
+Hamilton's equations give
+\begin{align*}
+ R_s&=Ru, &y_s&=\sqrt c\,v-yu,\\
+ u_s&=u^2+J-R\left[\beta+\frac{1-\beta}{(1+y^2)^{3/2}}\right],&
+ v_s&=uv-\frac{(1-\beta)\sqrt c\,Ry}{(1+y^2)^{3/2}} .
+\end{align*}
+The original energy equation, with $A=\beta+(1-\beta)/\sqrt{1+y^2}$, reads
+\[
+u^2+v^2+J=2AR-2R^2.
+\]
+Define $d^2=A^2-2(J+v^2)$ and on the paid domain $R,d>0$ use
+\[
+R=\tfrac12(A-d\cos\phi),\qquad u=d\sin\phi/\sqrt2.
+\]
+Differentiation gives
+\[
+\phi_s=
+\frac{\sqrt2\cos\phi\,u_s-\sin\phi(A_y y_s-2Ru)}d .
+\]
+All numerical flight tubes certify $\phi_s>0$. Thus using the rational half-angle patches $\tau=\tan((\phi-k\pi)/2)$ is an exact change of independent variable. In a patch,
+\[
+\cos\phi=(-1)^k\frac{1-\tau^2}{1+\tau^2},\quad
+\sin\phi=(-1)^k\frac{2\tau}{1+\tau^2},\quad
+\frac{\dd\phi}{\dd\tau}=\frac2{1+\tau^2}.
+\]
+The two-dimensional equation in $(y,w)=(y,4v)$ is regular on the verified domain. Physical time is recovered through $\dd t/\dd s=R^2/\beta>0$. Periapsis and apoapsis are respectively the consecutive even and odd multiples of $\pi$. The sign of $\dot p_r$ there follows from $u_s=\pm d\phi_s/\sqrt2$. All maps therefore run to the indicated \emph{actual first} event, not to an arbitrary later return.
+
+The full reduced energy surface is compact and smooth for these parameters. Indeed $\varpi^2>1/2$ and the potential is bounded in magnitude by $1/(\beta r)$, so centrifugal repulsion excludes $r=0$ and negative energy bounds $r$ above. As $|z|\to\infty$ the minimum of the remaining effective potential is $-1/(2\varpi^2)>-1$, excluding this escape. Momenta are bounded. The only possible critical energy is $-1/(1-e^2)<-1$. Compactness and positive pair separations yield the complete physical flow.
+
+\section*{\color{ink}2 \quad Validated first-return maps}
+The included interval producers use exact dyadic clock ticks and strict Picard whole-tube inclusion. The Taylor polynomial has order 12 and a whole-tube order-13 remainder. Each state enclosure retains affine dependence on the common parameter and transported symbol columns in a reconditioned coordinate frame. A floating-point basis is only a proposal; its inverse is interval-enclosed.
+
+For the derivative remainder, augment the state by the constant parameter. On a tube where the derivative row norm is at most $L$ and the clock step is $h$ with $hL<1/2$, the integral variational equation gives $\|\Phi-I\|\le hL/(1-hL)$. Differentiating the integral Taylor remainder bounds its derivative by the actual order-13 coefficient derivative on the full tube times this actual $\Phi$. This avoids treating a coefficient as constant along the flow. Finite, signed divisors, square roots, whole-tube clock orientation and outward arithmetic are checked on every accepted step. The finite dyadic cover contains the requested closed interval exactly.
+
+\section*{\color{ink}3 \quad Actual hyperbolic period-four orbit}
+On periapsis, time reversal $T$ changes $w$ to $-w$ and vertical reflection $C$ changes both $y,w$ to their negatives. Put $S=CT$. Both $T$ and $S$ reverse the first-periapsis map $P$, and $C$ commutes with it. An actual root $q_0=(0,w_*)$ of $P_w(q_0)=0$ yields $q_1=Pq_0$ fixed by $T$. Then $q_2=-q_0,q_3=-q_1,P^4q_0=q_0$. The certified $w_*>0$ and $q_1.y>0$ separate these four points.
+
+For each of 16 closed parameter cells and its three root tests, the actual endpoint signs and positive derivative isolate the selected root. A second family of paid maps transports four full phase boxes in invertible exact dyadic moving bases. On the rectangle $[-U_0,U_0]\times[-aU_0,aU_0]$ about the exact $q_0$, take $U_0=2^{-22},a=1/5$. Let $M$ enclose the derivative of $F=P^4$ there and define
+\[
+g=\inf M_{11}-a\sup|M_{12}|,\quad
+s=\sup|M_{21}|+a\sup|M_{22}|,\quad
+c_0=\sup|M_{22}|+a\sup|M_{12}|.
+\]
+Independent exact verification gives $g>5.5145$, $s<.09704$, $c_0<.19249$ and $\operatorname{tr}M>5.6914$. At the periodic orbit determinant one follows from the actual symplectic first return. The fixed point is hyperbolic.
+
+Vertical trapping and horizontal expansion, with the actual fixed center, give a graph transform on Lipschitz graphs $w=h_\eta(u)$ through that center. Here $\eta$ is the fixed parameter in the affine cells, not a time coordinate. The horizontal inverse is unique on the output interval, derivatives preserve the slope bound, and the graph transform contracts by at most $c_0$. Its unique graph is a genuine local unstable manifold: backward horizontal coordinates contract to zero. Five iterations of the derivative cone yield $|h_\eta'|<1/80$. This construction does not assert invariance of the full rectangle.
+
+\section*{\color{ink}4 \quad Transverse homoclinic by physical multiple shooting}
+Take 36 consecutive true first periapsis maps and one true next apoapsis map, with 38 nodes represented in affine moving centers and invertible dyadic bases. The initial node is constrained to the genuine unstable graph, with $0<u<U_0$, and the terminal apoapsis to $y=0$. Each of the 37 vector recurrences uses its actual physical map at the \emph{same} parameter. Together with the two scalar boundary conditions this gives $76$ unknowns and $76$ equations. No seam is joined by symbolic similarity.
+
+Write this actual system as $G(\delta)=0$. For an exact dyadic approximate inverse $B$, a closed radius rectangle $r$, and a full derivative enclosure $\mathcal J$, set
+\[
+K=\operatorname{mag}(I-B\mathcal J),\qquad d_0=\operatorname{mag}(BG(0)).
+\]
+The strict componentwise inequality $d_0+Kr<r$ guarantees that $\delta-BG(\delta)$ maps the rectangle strictly into itself and is a contraction in its weighted maximum norm. It also guarantees $DG$ invertible. This inequality holds on all 16 cells for the actual graph bounds and map enclosures. There is an actual nontrivial orbit from the unstable graph to the next indicated apoapsis, with all physical phases matched.
+
+Vary the terminal constraint to $y=t$. The implicit derivative $\xi$ solves $DG\,\xi=e_{\rm last}$. With $E_0=I-BDG$ and $v_0=B e_{\rm last}$, enclosure of $\xi=v_0+E_0\xi$ follows from the exact inequality
+\[
+\operatorname{mag}(E_0v_0)+K\epsilon<\epsilon.
+\]
+A positive weighted tail allowance bounds the iteration and is checked componentwise. The true terminal tangent is $(1,w_y)$ with
+\[
+                     -.254425<w_y<-.067910.
+\]
+The terminal point is fixed by the actual reversor $S$ at apoapsis. Reflecting the unstable arc gives the stable arc of the same periodic orbit as a set, and their tangents $(1,w_y),(-1,w_y)$ are transverse. Pulling back via the true regular section maps yields a transverse connection for the period-four orbit. Equivalently, its $P$ translates give the corresponding cyclic heteroclinic connections between phases of $F$. The periodic-orbit form of the Smale--Birkhoff theorem gives a compact horseshoe on an iterate of $P$.
+
+Every arc used in that argument has positive physical clock. The compact horseshoe and its intervening true finite flow arcs have a continuous return-time roof bounded above and bounded away from zero. Suspension, with positive invariant symbolic entropy divided by the positive finite roof integral, proves positive entropy in the original physical time.
+
+\section*{\color{ink}5 \quad Exact replay and scope}
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Actual physical map stage&Receipts&Accepted steps\\
+\midrule
+Selected period-four root&48&39,552\\
+Full phase-box graph&256&211,456\\
+Actual 76-dimensional BVP&592&506,832\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete source, parameter and phase inputs, exact receipt archives and a separate rational consumer are in the reproduction supplement. Fresh interval producer runs were independently byte-matched; the independent exact consumer checks root signs, predictor bounds, parameter-cell coverage, phase transitions, graph bounds and every strict Krawczyk and inverse-tangent inequality. Maximum weighted Krawczyk bound is less than $.444190$. Whole-tube lower guards are $R>.0063307$, $d>.680759$ and $\phi_s>.00051975$. Corrupting a root sign or widening a BVP derivative supplies separate negative controls.
+
+Marco's question concerns all compact regular collision-free isosceles energy manifolds \cite{acs}. Hu et al.\ proved infinitely many periodic orbits on the corresponding compact domain and describe this as a first step toward the entropy problem \cite{hlu}. Our conclusion is actual entropy on a specific full interval and remains restricted to that interval. It is not a general resolution of the original question or a world-priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{acs} A. Albouy, H. Cabral and A. Santos, \emph{\href{https://arxiv.org/abs/1305.3191}{Some problems on the classical n-body problem}}, Problem 6 (Jean-Pierre Marco).
+\bibitem{hlu} Hu, Liu, Ou, Qiao and Salomão, \href{https://arxiv.org/html/2602.24025v1}{arXiv:2602.24025v1}, Theorem 1.2 and Corollary 1.3.
+\bibitem{ls} Liu and Salomão, \emph{\href{https://github.com/psalomao-code/si3bp-capd/tree/af5f67adea5c0c47f196fce4223ca8e87da911b2}{Spatial isosceles three-body problem: CAPD computations}}, version af5f67a; point $(\beta,e)=(.03,.987)$ and conditional certificate.
+\end{thebibliography}
+\noindent\small Research direction and coordination: Konstantin Maltsev, Plato machine. AI-assisted research with independent internal checking. No external peer-review or worldwide priority is claimed.
+\end{document}
+

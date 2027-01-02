@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[width=155mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={The longest wait for a syzygy},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}The longest wait for a syzygy}
+\fancyhead[R]{\small\color{quiet}Plato machine}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}\linespread{1.035}\raggedbottom
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kk}{\kappa}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 2 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}The longest wait for a syzygy\par}
+\vspace{7pt}
+\noindent{\large Unequal masses: an exact mass transition and the sharp invariant isosceles class\par}
+\vspace{7pt}
+For Newtonian masses $(1,1,M)$ in the plane with $G=1$, energy $-h<0$, barycentre fixed and zero angular momentum, let $S(M,h)$ be the supremum of lengths of collision-free, noncollinear intervals and $B(M,h)$ the supremum of first position-syzygy or collision times from rest. Exact time reversal gives $S\ge2B$; no reverse inequality is assumed. The equilateral rest-fall duration is
+\[
+ L(M,h)=\frac{\pi(1+2M)^{3/2}}{2\sqrt{2(M+2)}\,h^{3/2}}.
+\]
+
+\topic{Theorem 1 (mass transition)}
+For every finite $M\ge1$ let $T_\varepsilon(M,h)$ be the first event from the true isosceles rest start of Section 2 with relative height $\varepsilon>0$. Its limit $T_0(M,h)$ exists and is approached through ordinary collision-free first syzygies. There is a unique
+\[
+                 \boxed{1.41090<M_E<1.41092}
+\]
+with $T_0(M_E,h)=L(M_E,h)$. Below it this family's limit is shorter than Lagrange's fall and above it longer. The strict comparison holds for positive sufficiently small height at each fixed $M\ne M_E$. The crossing is transverse and a local even analytic curve $M_E(\varepsilon)=M_E+O(\varepsilon^2)$ of actual first-event equalities exists.
+
+\topic{Theorem 2 (sharp restricted optimum)}
+At $M=2$, restrict to actual invariant isosceles motions with the two unit masses mirrored, not merely an instantaneous isosceles configuration. For all admissible phases (including nonrest and nonsymmetric trajectories), the sharp suprema are
+\[
+ S_{\rm iso}(2,h)=2T_0(2,h),\qquad B_{\rm iso}(2,h)=T_0(2,h),
+\]
+neither attained. At $h=1$ the certified ratio satisfies
+\[\begin{gathered}1.027237644874318862266061\le T_0(2,1)/L(2,1)\\
+\le1.027237644874318891550980.\end{gathered}\]
+
+\topic{Status} The mass transition uses a scalar analytic comparison and exact rational brackets. The entire invariant class proof uses actual interval enclosures, every collision-endpoint type and a complete derivative cover. Independent internal reviewers reproduced the computations and checked the arguments. These results disprove equilateral optimality for all $M>M_E$, but do not determine unrestricted $S(2,h)$ or $B(2,h)$ for nonsymmetric motions. No external peer-review or worldwide priority is claimed.
+
+\section*{\color{ink}1 \quad Earlier bounds and an explicit finite-height construction}
+Tsygvintsev established a general-mass time bound for the occurrence of syzygies. Dubiel's result XVII gives the sharp equality $S=2B$ at three equal masses and reports unequal-mass numerical excess over the equilateral fall (about 2.7 percent at $M=2$ and 3.4 percent at $M=10$), explicitly without an unequal-mass proof. We distinguish the family transition from the unrestricted optimization.
+
+The following elementary, explicit positive-height construction was obtained before the subsequent mass-limit calculation, and checked independently afterwards. At $h=1$, let
+\[
+ A=M+\tfrac14,\quad \delta=\frac7{4M+1},\quad
+ \varepsilon=\delta/2000,\quad x_0=\tfrac12+\frac{2M}{\sqrt{1+\varepsilon^2}} .
+\]
+For every $M\ge353/250$, the actual rest start of Section 2 survives beyond $L(M,1)$; in particular $B(2,1)>1.0272L(2,1)$ and $B(10,1)>1.0345L(10,1)$. This is a finite-height certificate, not a collinear trajectory counted as admissible.
+
+Indeed $x''\ge-A/x^2$, so $x(t)\ge X(t)>0$ for the scalar rest fall $X''=-A/X^2$, $X(0)=x_0$, before its collapse. Write $z=1-X/x_0$ and $\nu=(M+2)/A=1+\delta$. If $P(0)=1$, $P>0$ and
+\[
+  2z(1-z)^2 P''+(1-z)P'+\nu P\le0
+\]
+on $[0,z_0]$, then $p(t)=P(z(t))$ satisfies $p''+(M+2)p/X^3\le0$, $p'(0)=0$. While $y>0$, $(y'p-yp')'\ge0$, so $y\ge y_0p>0$. A first event before $z_0$ is impossible. The explicit time formula and polynomial inequalities are given in the A0 certificate in the reproduction kit: for $0<\delta\le1/5$ a linear $P$ suffices; eleven closed rational intervals cover the remaining $\delta\le1.053$. Two separate polynomial checks give the displayed strict numerical lower bounds. The finite-height assertion was not a theorem about the limit family.
+
+\section*{\color{ink}2 \quad Actual first event and simple transverse root}
+At rest let the unrecentered positions be $(-x_0,0),(x_0,0),(0,y_0)$,
+where $y_0=\varepsilon x_0$ and
+\[
+  x_0=\tfrac12+\frac{2M}{\sqrt{1+\varepsilon^2}} .
+\]
+Subtract the mass barycentre. The Newton equations preserve the invariant isosceles geometry. The true half-base $x$ and height $y$ obey
+\[
+ x''=-\frac1{4x^2}-\frac{Mx}{(x^2+y^2)^{3/2}},\qquad
+ y''=-\frac{(M+2)y}{(x^2+y^2)^{3/2}}.                         \tag{1}
+\]
+All three distances are positive while $x>0$. Put $h=1$; general $h$ follows by dividing lengths and times by $h$ and $h^{3/2}$ respectively.
+
+At $\varepsilon=0$, $X''=-A/X^2$, $X_0=2A$, with rest initially. Define $s=\sqrt{X_0/X-1}$. Exact energy integration yields
+\[
+ X=\frac{2A}{1+s^2},\qquad t=2A\left(\arctan s+\frac{s}{1+s^2}\right).
+\]
+Linearize the odd height in $\varepsilon$. For $v= (\partial_\varepsilon y)/X$ the actual derivative equation and regular initial data reduce to
+\[
+ v_{ss}+\frac{2\delta}{1+s^2}v=0,\qquad v(0)=1,\quad v_s(0)=0 .       \tag{2}
+\]
+For every $\delta>0$, while $v>0$ its second derivative is strictly negative. At some $s_0>0$ before the first zero $v_s(s_0)<0$; if $v$ stayed positive forever its upper supporting line would eventually be negative. Thus the first root $s_*$ is finite and simple. This is valid even in the Euler nonoscillatory regime; no claim about later roots is needed.
+
+The corresponding $t(s_*)$ is strictly before the collinear collapse $\pi A$. On any compact window spanning that simple root and before collapse the actual Newton field is analytic; $x_\varepsilon\to X>0$, $y_\varepsilon/\varepsilon\to Xv$ uniformly with first derivatives. Positivity on the earlier compact interval and a negative derivative at the simple root prove existence and continuity of the true first ordinary event for sufficiently small positive heights without collision. This establishes $T_0=t(s_*)$ rather than assigning a fictitious syzygy time to the collinear trajectory.
+
+\section*{\color{ink}3 \quad The unique mass crossing}
+Set
+\[
+ F(s)=\frac2\pi\left(\arctan s+\frac{s}{1+s^2}\right),\quad
+ f(\delta)=\sqrt{\frac{(1+\delta/7)^3}{1+\delta}} .
+\]
+Then $L/(\pi A)=f$ and $T_0/(\pi A)=F(s_*)$. Let $a=s_L(\delta)$ be the unique positive solution $F(a)=f(\delta)$; $a$ decreases with $\delta$. Rescale $s=ar$ on $[0,1]$. The coefficient of the regular first-root equation is
+\[
+ q_\delta(r)=\frac{2\delta a^2}{1+a^2r^2}.
+\]
+It is strictly increasing with $\delta$ on the entire interval $0<\delta\le7/5$. Indeed differentiation reduces this to $aF'(a)>-2\delta f'$. The tail integral gives
+\[
+ \frac{sF'(s)}{1-F(s)}\ge \frac{3s^2}{1+s^2},\qquad
+ \frac{-2\delta f'}{1-f}=
+ \frac{686 f(1+f)(2-\delta)}{(7+\delta)(196-21\delta-\delta^2)}.
+\]
+For $\delta\le2/5$ the second expression is $<2$ whereas $a>\sqrt2$. For $\delta\ge2/5$ it is $<1.43592$ whereas $a>1$. These comparisons follow from the exact rational bounds for $\pi$ and $\sqrt2$ and monotonicity of $F,f$ detailed in the kit. Thus the displayed strict inequality holds globally.
+
+For a rigorous bracket put $z=s^2/(1+s^2)$ and $P(z)=(1-z)v(s)$. The exact regular branch satisfies
+\[
+ 2z(1-z)^2P''+(1-z)P'+(1+\delta)P=0.
+\]
+Starting $a_0=1$, $a_1=-(1+\delta)$, the series coefficients obey
+\[
+ (n+1)(2n+1)a_{n+1}=(4n(n-1)+n-\nu)a_n-2(n-1)(n-2)a_{n-1}.
+\]
+The equivalent cumulative recurrence bounds every $|a_n|\le12/5$; the exact infinite tail after degree $N$ at $z\le z_h<1$ is bounded by $(12/5)z_h^{N+1}/(1-z_h)$. Exact rational interval Horner evaluation and Machin/alternating arctangent bounds at $s_L$ give
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$M$ & sign & certified enclosure of $P(z_L)$\\
+\midrule
+$1.41090$ & $-$ & $[-.000001150946125255507,-.000001150946125255496]$\\
+$1.41092$ & $+$ & $[ .000001606661997300101, .000001606661997300113]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two consecutive-zero spacing of (2) is at least $\pi/\sqrt{2\delta}>\sqrt3$. Throughout this bracket $s_L<\sqrt3$, so the negative and positive signs truly determine the first zero. By the Wronskian comparison for the strictly ordered coefficients $q_\delta$, a first zero moves strictly earlier when $\delta$ increases across any root on $[0,1]$. The sign bracket and continuity produce exactly one crossing over the whole mass axis. At the crossing differentiation of the Wronskian in $\delta$ gives a nonzero root derivative, since $\int_0^1 (\partial_\delta q_\delta)u^2\,\dd r>0$. Thus $\partial_M(T_0-L)>0$ there. The analytic first-root implicit function for the even divided height gives the stated local curve $M_E(\varepsilon)$. This proves Theorem 1 and the strict unrestricted \emph{lower} bounds $S\ge2B>2L$ for every $M>M_E$.
+
+\section*{\color{ink}4 \quad Complete invariant isosceles class at \(M=2\)}
+The next proof concerns actual invariant motions, not a restriction on one starting shape. The two mass-Jacobi directions are perpendicular, with common spatial rotation ruled out by $J=0$. In a fixed orthogonal gauge (1) holds for arbitrary admissible velocities and $x,y>0$. Energy gives $x\le4.5$ and strict concavity of both $x,y$; each maximal positive interval is finite. Endpoint limits are finite, and extension is possible if both are positive. Thus end types exhaust light binary $(x=0,y>0)$, ordinary heavy-middle $(y=0,x>0)$, or total $(x=y=0)$. At ordinary endpoints the crossing is transverse, by uniqueness.
+
+Define $u=y/x$ and $\ell=x^2u'$. Exactly
+\[
+ \ell'=\frac{u}{x}\left(\frac14-\frac2{(1+u^2)^{3/2}}\right).
+\]
+Its sign is that of $u-\sqrt3$. At a total endpoint $I=2x^2+y^2\to0$, $I+t^2$ is convex and nonnegative; measured from that endpoint $I=O(t)$ and $\int K\,\dd t<\infty$. Hence along a sequence tending to the endpoint $\ell^2\le2IK\to0$. If both ends are total, any connected part above or below the equilateral ratio would force $\ell$ and $u$ monotonically further in that direction, contradicting the second zero-flux sequence. Thus total-to-total is exactly equilateral, with width $2L<2T_0$.
+
+For light-light, total-light, total-ordinary and light-ordinary endpoints, this sign rule determines the admissible ratio directions. The remaining two-dimensional source domains can be bounded by cooperative comparison. For example, light-light and total-light have ratio $\ge\sqrt3$ throughout; both ends have $x=0$. At the unique maximum $R$ of $x$ the scalar acceleration inequality
+\[
+ x''\le-a(x)/x^2,\qquad a(x)=1/4+\max(x-.5,0)^3/32
+\]
+and its energy integral give full width $<51/4$ if $R\le9/4$. The other states are in $R\in[9/4,5/2]$ and vertical speed (choose time orientation) in $[0,1/2]$. Eleven exact closed comparator boxes close them.
+
+For total-ordinary or light-ordinary, divide the raw height by its positive source ratio $b$, setting $x=z=1$ at the marked height or area maximum respectively. The raw equations in $x,z,P=x',H=z'/z$ are cooperative on their positive domain:
+\[
+ x'=P,\quad z'=Hz,\quad
+ P'=-.25/x^2-\frac{2x}{(x^2+b^2z^2)^{3/2}},\quad
+ H'=-H^2-\frac{4}{(x^2+b^2z^2)^{3/2}} .
+\]
+The parameter $b$ increases the two accelerations. Each closed box has a rigorously ordered upper solution obtained at the upper coordinates, with the appropriate two time senses. Physical times are scaled by the exact maximum permissible $h_{\rm raw}^{3/2}$. Its first loss of positive $x,z$ bounds the true interval; the terminal concavity tails are rigorously bounded without extrapolating through a collision. A lower scalar radial comparison can separately rule out a prescribed binary or total endpoint. The exact closed source covers give
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class & Width pass & Endpoint excluded & Unknown\\
+\midrule
+light-light or total-light, remaining boxes & 11&0&0\\
+total-ordinary &731&51&0\\
+light-ordinary &660&45&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+One additional total-ordinary source box is entirely infeasible by its ratio restriction. The strict width bound of every width leaf is $51/4<2T_0(2,1)$. The exact source reductions and all finite Taylor/Picard comparison certificates are in the kit; the endpoint-excluded leaves are not misused in the ordinary class.
+
+If both ends ordinary, $u=0$ at each endpoint and its interior maximum must be $<\sqrt3$ (otherwise the sign equation contradicts a strict maximum, or gives the invariant equilateral ratio). At the true positive area maximum, $x'/x+y'/y=0$. Normalize the raw source $x=1,y=b$ and choose time reversal so $x'=c\ge0,y'=-bc$. Its energy magnitude is
+\[
+ h_{\rm raw}=.5+4/\sqrt{1+b^2}-(1+b^2/2)c^2>0.
+\]
+Every such state belongs to the preceding mixed-class source rectangle. Its 660 actual width passes apply unchanged regardless of the ending type. All remaining 45 boxes fall inside $\beta=b^2\le3/20,\ 0\le c\le1/5$. They need a new argument.
+
+On this whole residual rectangle the divided-height system is
+\[
+ x''=-1/(4x^2)-2x/(x^2+\beta z^2)^{3/2},\quad
+ z''=-4z/(x^2+\beta z^2)^{3/2}
+\]
+from $x=z=1,(x',z')=(\pm c,\mp c)$. The actual normalized width is
+$T(\beta,c)=h_{\rm raw}^{3/2}(t_++t_-)$, where $t_\pm$ are first zeros of $z$ with $x>0$. At $\beta=0$ this is the analytic divided-height first-root limit, not a physical noncollinear state.
+
+We propagate the actual value and its $\beta$ derivative by outward Taylor/Picard integration, with exact dyadic time ticks; each first event is isolated by positive starting sign, strict negative crossing derivative, no earlier zero, and actual negative final sign. The implicit derivative is $-z_\beta/z'$ at the actual root, with the energy scale differentiated too. The full rectangle is covered by 7,605 closed dyadic derivative leaves, zero undecided. Every upper derivative bound is strictly negative (largest exact bound $-4894885551800319/295147905179352825856$). Thus $T(\beta,c)<T(0,c)$ for all $\beta>0$ there, including arbitrarily small heights.
+
+Finally at $\beta=0$ the physical radius $r=2x/9$ solves $r''=-(2/81)/r^2$, $r\le1$, and the divided-height oscillator has coefficient $(32/729)r^{-3}$. Comparing from the maximum radius to the centered rest profile bounds $r$ above by the translated centered profile. Its reciprocal-cube coefficient is even and strictly convex. Translating the centered positive Dirichlet ground state onto any longer interval gives strictly negative quadratic form (pair symmetric test points) against that larger coefficient, contradicting positivity of the actual oscillator. Hence $T(0,c)\le2T_0(2,1)$; this argument is about a limiting first positive component only. The strict derivative now pays the entire ordinary class. Combined with the preceding endpoint cases every actual invariant-isosceles width is strictly below $2T_0$. The true small-positive-height rest sequence approaches it, giving both sharp suprema and nonattainment.
+
+\section*{\color{ink}5 \quad Reproduction and what remains}
+The explicit finite-height check, the independent exact scalar bracket and the entire interval certificate (all collision-class partitions and 7,605 ordinary derivative leaves) are supplied in \texttt{reproduction.tar.gz}. No trajectory with $\varepsilon=0$ counts as noncollinear. The independent replays matched the proof receipts and the strict comparisons. The unrestricted problem still includes symmetry-breaking ordinary flights and heavy-light or generic collision endpoints. No inference that every maximizer is isosceles is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{tsyg} A. Tsygvintsev, \href{https://arxiv.org/abs/2211.02512}{On some collinear configurations in the planar three-body problem}, Theorem 2.1.
+\bibitem{dub} J. Dubiel, \href{https://github.com/Dubrzr/three-body-proofs/tree/6212ce8475b67623eabc835b3723c9931c551903/results/17-the-longest-wait}{Result XVII: The wait has a limit}, especially its recorded unequal-mass numerical comparisons.
+\bibitem{mmv} R. Moeckel, R. Montgomery and A. Venturelli, \href{https://arxiv.org/abs/1109.1089}{From Brake to Syzygy}.
+\end{thebibliography}
+\noindent\small Research direction and coordination: Konstantin Maltsev, Plato machine. AI-assisted research and independent internal checking. The explicit finite-height construction preceded the mass-limit and complete invariant-class computations; no external priority claim.
+\end{document}
