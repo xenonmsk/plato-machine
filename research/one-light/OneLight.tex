@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[width=155mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Thin motions near the one-light mass limit},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}Thin motions near the one-light mass limit}
+\fancyhead[R]{\small\color{quiet}Plato machine}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}\linespread{1.035}\raggedbottom
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kk}{\kappa}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 2 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}Thin motions near the\\one-light mass limit\par}
+\vspace{7pt}
+\noindent{\large Sharp global virial thickness and the uniform heavy-mass crossover\par}
+\vspace{6pt}
+For planar Newtonian masses $(A,B,\mu)$, with $G=1,E=-1,J=0$ and positive $A,B$ in a fixed compact rectangle, put
+\[
+  \kappa=\sup_{t\in\mathbb R}|2/U(t)-1|,\quad S=A+B,\quad P=AB.
+\]
+Let $m_*$ be the infimum over all complete collision-free classical trajectories, $d$ the corresponding infimum with a raw repeated-neighbor syzygy defect, and $b_{\rm rel}$ the infimum for labelled proper-relative periodic such motions. Thus the competitors for $m_*$ need not be periodic, symmetric, bounded or recurrent a priori.
+
+\topic{Theorem (sharp uniform crossover)}
+Uniformly on every fixed positive compact heavy-mass rectangle, as $\mu\downarrow0$,
+\[
+\boxed{\quad m_*\sim d\sim b_{\rm rel}\sim
+       \frac{7S^5}{4P^6}\mu^7+
+       \frac{15 S^3 |A-B|}{16P^5}\mu^6 .\quad}
+\]
+Moreover $m_*=d$ is attained for every sufficiently small fixed positive mass triple on the rectangle. There exists an actual collision-free labelled proper-relative periodic upper witness for each such triple, with the displayed leading cost.
+
+In particular, at equal heavy masses $A=B=1$, $m_*/\mu^7\to56$. For $A,B\to1$ and $(A-B)/\mu\to\lambda\in\mathbb R$,
+\[
+                          \frac{m_*}{\mu^7}\longrightarrow56+\frac{15}2|\lambda|.
+\]
+For fixed unequal heavy masses the $\mu^6$ term dominates. The result is a joint mass limit, not a combination of two iterated limits. Both forcing contributions enter additively in the peak thickness.
+
+\topic{Status} The proof consists of all-time compactness and actual slow-fast estimates, the exact fast-waveform and weighted virial comparison, and a real reversible half-turn implicit-function construction. The technical supplement contains full mathematical arguments and exact rational controls, independently reviewed. There is no assumed lowest inertial-periodic trajectory, finite-$\mu$ sharp coefficient, equal-three-mass threshold, or external priority claim.
+
+\section*{\color{ink}1 \quad Actual hierarchy from the thin bound}
+Let $x=q_2-q_1$, $y=q_3-(Aq_1+Bq_2)/S$, $r=|x|$, $R=|y|$, $\rho=P/S$, $\nu=S\mu/(S+\mu)$, and $\ell=x\wedge\dot x$. In mass-centred coordinates,
+\begin{align*}
+ I&=\rho r^2+\nu R^2,\qquad J=\rho\ell+\nu y\wedge\dot y=0,\\
+ U&=P/r+\mu\left[\frac{A}{|y+(B/S)x|}+
+                    \frac{B}{|y-(A/S)x|}\right],\qquad I''=2(U-2).
+\end{align*}
+At any actual complete thin survivor the band on $U$ bounds $I''$ and all mass-normalized velocities. Nonnegativity of $I$ on the whole real line gives $|(\sqrt I)'|\le\sqrt{2\kappa/(1-\kappa)}$ by the optimal one-sided quadratic bound.
+
+The global hierarchy lemma in the supplement shows that if $\mu\to0$, $\kappa\to0$, then $\inf_t I\to\infty$ and the only persistent close pair is the pair of heavy masses, with $r\to r_0=P/2$ and $\ell^2\to Sr_0$ uniformly. The argument excludes bounded configurations, light-heavy as the close pair and nonzero light kinetic concentration using actual finite-time projection impulses and the radial equation. It does not impose a hierarchical ansatz on all competitors.
+
+On a candidate sequence with cost of the relevant order, rebase at an actual outer minimum $R(0)=R_0$ in the time-translation closure if necessary; fixed positive $\mu$, collision clearance and local state compactness justify that actual limit. The true $J=0$ relation, outer radial equation, virial and slow scaling $T=R_0^{3/2}$ then give
+\[
+                 \mu^2R_0\to\rho_0^2r_0 .
+\]
+On each compact slow window the normalized outer path converges in $C^1$ to a rotating unit circle, by the true ODE and the virial bound, not by prescribing circular osculating elements. With $A,B\to1$ and $\kappa=O(h)$ for $h=\mu^7$, the limit is $r_0=1/2,\ \mu^2R_0\to1/8$ and $\ell\to\pm1$.
+
+The dipole-free expansion yields $r-r_*=O(h)$ with $r_*=P/(2-S\mu/R)$. Testing the actual radial equation on bounded fast windows controls $\dot r$ and $\ell^2-Sr_*$. At the physical outer minimum this estimate strengthens; integration of the virial and the exact moment derivative then gives, on each compact slow window,
+\[
+  \dot R=O(\mu^5),\quad R-R_0=O(\mu^2),\qquad
+  \dot r,\ddot r,\ell^2-Sr_*=O(h).
+\]
+These derivative estimates are obtained from the equations and fixed-window tests, not by differentiating a uniform error term. In particular
+\[
+                       I(t)-I(0)\ge-O(h)
+\]
+on every fixed compact slow window. This lower constraint is essential in the sharp peak estimate.
+
+\section*{\color{ink}2 \quad Two-period secular control and the fast waveform}
+Write $\delta=(A-B)/S$, $\epsilon=\mu/R^3$, $\gamma=\mu/R^4$, $\psi=\arg x-\arg y$, $n_\psi=(\cos\psi,\sin\psi)$ and $c=\cos\psi$. The exact perturbing inner force has the Taylor expansion
+\begin{align*}
+ F_p={}&\epsilon r\,\operatorname{Rot}(\theta_y)Q(\psi)
+       +\tfrac12\delta\gamma r^2\operatorname{Rot}(\theta_y)O(\psi)
+       +O(\mu/R^5),\\
+ Q(\psi)&=3c(1,0)-n_\psi,\qquad
+ O(\psi)=-6c n_\psi+(15c^2-3)(1,0).
+\end{align*}
+The exact eccentricity vector
+\[
+ {\bf e}=\left(\frac{\ell^2}{Sr}-1\right)n
+              -\frac{\ell\dot r}{S}J_{90}n
+\]
+obeys, with $t_{\rm in}=J_{90}n$,
+\[
+ {\bf e}'=\frac{\ell}{S}[2(F_p\cdot t_{\rm in})n-(F_p\cdot n)t_{\rm in}]
+                   -\frac{r\dot r}{S}(F_p\cdot t_{\rm in})t_{\rm in}.
+\]
+The two forcing rows $q,o$ after factoring the rotation have exact means $0$ and $(0,-15/8)$ respectively. These identities are checked by rational trigonometric moments in the supplement.
+
+Choose successive periodic zero-mean primitives $q_0'=q$, $q_1'=q_0$. Subtract
+\[
+ A_Qq_0(\psi),\qquad A_Q=\frac{\ell r\epsilon}{S\psi'}\operatorname{Rot}(\theta_y)
+\]
+from the true eccentricity, and denote the result by $\mathbf e_c$. The first integration by parts removes the direct leading quadrupole. The remaining zero-mean derivative term has $A_Q'=O(\mu^{10}),A_Q''=O(\mu^{13})$ by actual derivatives of the dynamical variables and $\psi'$ bounded away from zero. The second integration by parts bounds it by $O(\mu^{10})=o(h)$ over time $O(T)$. The nonconstant octupole term has the same negligible bound for $\delta=O(\mu)$. Its mean is exactly a multiple of the true outer direction derivative, with coefficient
+\[
+ C_{\rm sec}=\frac{15\delta\mu\nu r^2}{16S\rho R^2}.
+\]
+For $(A-B)/\mu\to\lambda$, $C_{\rm sec}/h\to D=15\lambda/2$. Consequently on compact slow windows,
+\[
+             {\bf e}_c(T\tau)/h\longrightarrow C_{\rm free}+D p(\tau),
+\]
+where $p$ rotates on the unit circle at nonzero frequency and $C_{\rm free}$ is an arbitrary constant vector. No free eccentricity or mean is set to zero in the lower-bound argument.
+
+For translated actual fast centers the normalized radial and angular variations have compact fast limits. Put $f=(r-r_*)/h$, $g=(\ell^2-Sr_*)/h$. Since $\epsilon/h\to512$ and $\psi'\to\pm4$, the equations give
+\begin{align*}
+ g&=g_0+48\cos2\psi,\qquad
+ f''+16f=8g_0+128+768\cos2\psi,\\
+ f&=f_0+A_f\cos\psi+B_f\sin\psi-16\cos2\psi .
+\end{align*}
+The true potential expansion
+$U=P/r+S\mu/R+\rho\epsilon r^2(3\cos^2\psi-1)/2+o(h)$
+therefore yields the normalized limiting waveform
+\[
+ (U-2)/h\longrightarrow M_0+112\cos2\psi
+                    +2(C_{\rm free}+D p)\cdot n .
+\]
+The first harmonic is identified by averaging the exact eccentricity formula on a full limiting fast turn. The mean $M_0$ is allowed to vary with the slow center.
+
+\section*{\color{ink}3 \quad Global peak from the same-orbit virial}
+Let $\kappa/h\to K<\infty$ along a minimizing subsequence. Write $M_\mu(\tau)$ for the sliding mean of $(U(T\tau+s)-2)/h$ over a physical fast window of length $\pi/2$. The potential band and the compact fast limits imply uniformly on compact slow intervals
+\[
+ 2K\ge M_\mu(\tau)+112+2|D+C_{\rm free}\cdot p(\tau)|+o(1).
+\]
+Indeed, in an actual limiting fast turn evaluate the waveform at either $\psi=0$ or $\pi$. The second harmonic is $+112$ at both, while the sign of the first can be chosen by these two actual phases. Uniformity follows by compactness of every violating fast-center subsequence.
+
+For $w_L(\tau)=(L-|\tau|)_+$, the exact virial identity gives
+\[
+ 2hT^2\int_{-L}^L w_L(\tau)\frac{U(T\tau)-2}{h}\,\dd\tau
+     = I(TL)+I(-TL)-2I(0)\ge-O(h).
+\]
+Replacing the normalized $U$ by its actual sliding fast mean changes the weighted integral by $o(1)$ for fixed $L$: the translation error in the integrable triangular weight is at most $2L|s|/T$. Taking the small-mass limit first and only then $L\to\infty$, the weighted mean of $M_\mu$ is nonnegative, whereas the rotating $p$ has zero mean. Convexity of absolute value yields
+\[
+                 2K\ge112+2|D|,\qquad K\ge56+15|\lambda|/2.
+\]
+Thus an independently selected slow offset cannot cancel the two forced contributions across the actual full orbit.
+
+\section*{\color{ink}4 \quad Actual upper, unbounded crossover and attainment}
+The upper follows from the real analytic half-turn construction using the true heavy relative vector and distant outer vector, initially aligned, both velocities perpendicular to their line. In the exact normalized shooting chart a small auxiliary parameter $\xi$ determines inverse outer scale of order $\xi^2$ and relative angular rate $-\xi^3$. The five divided physical endpoint residuals extend analytically to the isolated circular limit. Their limiting triangular Jacobian has diagonal
+\[
+                          (-2\pi,-1,\pi,-3\pi,-1).
+\]
+The implicit-function theorem gives a real analytic solution and locally invertible positive light mass $\mu=\xi m$ for each fixed sufficiently small triple in its full compact heavy neighborhood. Both actual endpoints are fixed by their respective time reversal plus spatial reflection. Composition advances time by the entire true half-turn double and rotates the labelled state by a proper spatial rotation. Uniform finite-flight clearance then makes the motion genuinely complete and collision-free; ordinary similarity puts its energy at $-1$ without changing $\kappa$.
+
+The quadrupole apsis transverse derivative integrates to zero on the circular half-period. In the regime $|A-B|=O(\mu)$, the actual half-turn final apsis condition therefore improves the initial speed correction to $O(\xi^7)$, giving all-time $\kappa=O(h)$. Its relative rotation is of order $\xi^3$ per fast period. Propagating the exact eccentricity covariance over an integer number of periods with accumulated rotation tending to a half-turn forces $C_{\rm free}=0$. The exact relative-period virial then gives $M_0=0$. The peak of $112\cos2\psi+2D\cos\psi$ is precisely $112+2|D|$ in absolute value. Thus the real branch attains the limiting lower coefficient.
+
+If $\Delta=|A-B|\to0$ and $\Delta/\mu\to\infty$, use instead $h_*=\Delta\mu^6$. The quadrupole is $o(h_*)$ after integration by parts; the same octupole mean forces the first harmonic with normalized coefficient $15/2$. The actual shooting apsis correction is $O(\xi^7+\Delta\xi^6)$, which gives matching upper cost by the same covariance and virial. For unequal positive limiting heavy masses the coefficient is the general octupole coefficient $15S^3\Delta/(16P^5)$. For equal limiting heavy masses other than one, common scaling of all masses by $c$, positions by $c^2$ and times by $c^{5/2}$ preserves energy and thickness. Both displayed coefficient terms have this exact invariance. Compactness of the heavy rectangle and these subsequential alternatives prove the uniform ratio convergence.
+
+Every sufficiently thin survivor has the persistent close heavy pair and strict ordinary syzygies alternating the two heavy labels. The actual all-phase outer-radius bound and clearance give a compact complete survivor sublevel for each sufficiently small fixed mass triple. An actual minimizing sequence has a complete diagonal limit, and every such minimizer contains a raw defect. Hence $m_*=d$ is attained. The constructed proper-relative periodic upper has the same leading coefficient; it need not have rational holonomy.
+
+\section*{\color{ink}5 \quad Reproduction and prior literature}
+The supplement includes the complete physical hierarchy/compactness proof, the unequal-heavy mean-force proof and exact rational moment check, actual five-equation half-turn IFT, and the full joint crossover proof. Every lower constraint applies to the actual same orbit; no catalogue sample is used to infer a global minimum.
+
+Jackman's thesis \cite{jackman}, Theorem 4, already establishes qualitative zero-angular-momentum hierarchical periodic solutions with alternating two-symbol syzygy words. Georgakarakos \cite{geo} derives the perturbative rotating octupole coefficient in eccentricity generation on nearly circular hierarchical Kepler approximations; its magnitude agrees at the rigid scale derived here. The present theorem is the all-complete sharp infimum, the actual fixed-positive-mass relative upper, and the uniform additive crossover, not a priority claim for the alternating hierarchy or perturbative octupole. The two-small-mass regime is a distinct singular limit treated separately. The theorem does not settle the three-equal-mass defect threshold or global classification of arbitrary mass triples.
+
+\begin{thebibliography}{9}
+\bibitem{jackman} C. Jackman, \emph{\href{https://peopleweb.prd.web.aws.ucsc.edu/~rmont/theses/Jackman_2018.pdf}{Free Homotopy Classes in Some N-Body Problems}}, thesis (2018), Theorem 4.
+\bibitem{geo} N. Georgakarakos, \emph{\href{https://arxiv.org/abs/1408.5462}{Eccentricity generation in hierarchical triple systems with coplanar and initially circular orbits}}, MNRAS 337 (2002), Section 2.1.
+\end{thebibliography}
+\noindent\small Research direction and coordination: Konstantin Maltsev, Plato machine. AI-assisted research with independent internal checking. No external peer-review or worldwide priority is claimed.
+\end{document}
