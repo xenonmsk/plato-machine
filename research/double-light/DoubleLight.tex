@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathpazo,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[width=155mm,top=25mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364A}
+\definecolor{accent}{HTML}{00645E}
+\definecolor{quiet}{HTML}{455D69}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Thin motions near the two-light mass limit},pdfauthor={Plato machine}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{quiet}Thin motions near the two-light mass limit}
+\fancyhead[R]{\small\color{quiet}Plato machine}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{2em}\linespread{1.035}\raggedbottom
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\kk}{\kappa}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{accent} PLATO MACHINE \quad CELESTIAL MECHANICS \hfill PREPRINT \quad 2 JAN 2027}\par
+\noindent{\color{accent}\rule{\linewidth}{.8pt}}\par\vspace{7pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}Thin motions near the\\two-light mass limit\par}
+\vspace{7pt}
+\noindent{\large Sharp separated-ratio asymptotics, the joint cubic-root transition, and actual equal-light existence\par}
+\vspace{6pt}
+Consider planar Newtonian masses $(1,\mu A,\mu B)$, $G=1,E=-1,J=0$, with $A,B$ in a fixed compact positive rectangle and $\mu\downarrow0$. Write $\Delta=|A-B|$, $a=(A+B)/2$ and $\kappa=\sup_{\mathbb R}|2/U-1|$. Let $m_*$ be the infimum over actual complete collision-free motions; $d$ restricts to motions with a repeated neighbor across an ordinary syzygy, and $b_{\rm rel}$ to labelled proper-relative periodic such motions.
+
+\topic{Theorem 1 (separated ratios)} Uniformly on compact positive comparative rectangles separated from $A=B$,
+\[
+                 m_*\sim d\sim b_{\rm rel}\sim\mu C(A,B),
+\]
+with explicit strictly positive coefficient $C$ in Section 2. In particular
+\[
+             .05085738322768<C(1,2)<.05085738322771 .
+\]
+When $A,B\to a_0>0$ and $\Delta\gg\mu^{1/3}$, the joint sharp law is $m_*\sim a_0^2\mu/(4\Delta)$.
+
+\topic{Theorem 2 (near equality)} For any fixed $C_\Delta>0$, there are positive uniform constants giving the necessary all-motion bound
+\[
+ \boxed{\quad m_*\ \gtrsim\ \min\{\mu^{1/3},\mu/\Delta\},
+                   \quad \Delta\le C_\Delta\mu^{1/3}\quad}
+\]
+with $\mu/0=+\infty$. For $\mu^{3/4}\ll\Delta=O(\mu^{2/3})$ there are actual labelled proper-relative periodic witnesses with
+\[
+                 \kappa=(a^2/4+o(1))\mu/\Delta .
+\]
+Together with the separated upper, this gives matched order $m_*\asymp\mu/\Delta$ for every approaching unequal ratio $\Delta\ge c_*\mu^{2/3}$ with fixed $c_*>0$. It is not a sharp coefficient for the entire transition.
+
+\topic{Theorem 3 (qualitative existence through equality)}
+Uniformly across the compact comparative rectangle,
+\[
+           m_*=d\ \text{ is attained for small }\mu>0,\qquad
+           m_*,d,b_{\rm rel}\longrightarrow0 .
+\]
+This includes exact comparative equality. The lower at equality is of cubic-root order; the matching upper rate remains open.
+
+\topic{Explicit orbit}
+At $\mu=2^{-18}$, $A=1$, $B=4095/4096$, an actual proper-relative periodic orbit satisfies
+\[
+ \kappa\le\frac{36011956424907475}{9259550514771788683}<.00389 .
+\]
+Its complete cap, unique source root and actual physical continuation are certified by 495 interval steps. It is not an inertial-periodicity claim.
+
+\section*{\color{ink}1 \quad Exact scaling and complete-motion constraints}
+Scale positions by $1/\mu$ and time by $\mu^{-3/2}$. The effective masses are $(1/\mu,A,B)$, with gravitational constant $\mu$ and the same energies and thickness. Let $x,y$ be the two star-centric vectors, $r=|x|,s=|y|,d_{12}=|x-y|$. The physical equations are
+\begin{align*}
+ \ddot x&=-x/r^3+\mu[-x/r^3+B((y-x)/d_{12}^3-y/s^3)],\\
+ \ddot y&=-y/s^3+\mu[-B y/s^3+((x-y)/d_{12}^3-x/r^3)].
+\end{align*}
+With $\iota=\mu/(1+\mu(A+B))$, barycentric energy and angular momentum are obtained from
+\begin{align*}
+ U&=A/r+B/s+\mu AB/d_{12},\\
+ K&=(A|\dot x|^2+B|\dot y|^2-\iota|A\dot x+B\dot y|^2)/2,\\
+ J&=A x\wedge\dot x+B y\wedge\dot y
+               -\iota(Ax+By)\wedge(A\dot x+B\dot y).
+\end{align*}
+The analytic supplement proves uniform all-time compactness, collision clearance and ordinary event guards for the thin sublevel. No periodicity or time-rebased orbit bound is assumed. The limiting star-centric motions are oppositely rotating circles of radii $r_*=(A+B)^2/(2A^2)$ and $s_*=(A+B)^2/(2B^2)$. In the thin complete limit, consecutive same-ray and opposite-ray events force actual repeated-neighbor defects. The event bounds and compactness make this a closed marked condition below the established cap for fixed positive masses.
+
+\section*{\color{ink}2 \quad First-order coefficient at separated ratios}
+Relabel if necessary so $r_*>s_*$, abbreviate these radii by $r,s$ here, and put $\alpha_0=s/r$, $q_1=\alpha_0^{3/2}/(1+\alpha_0^{3/2})$, $q_2=1-q_1$. Let
+\begin{align*}
+ b_j&=4^{-j}\binom{2j}{j},\\
+ c_k&=r^{-1}\sum_{j\ge0}b_{j+k}b_j\alpha_0^{2j+k},\\
+ d_k&=r^{-1}\sum_{j\ge0}(2j+k)b_{j+k}b_j\alpha_0^{2j+k},\\
+ L_{i,k}&=q_i^2/(k^2-q_i^2).
+\end{align*}
+The radial forced-oscillator comparison at the two independent circular frequencies, including energy and angular constraints, gives the complex Fourier coefficients
+\begin{align*}
+ H_k/(AB)={}&[1+(2q_1-1)L_{1,k}+2q_2L_{2,k}]c_k\\
+ &+(L_{2,k}-L_{1,k})d_k\\
+ &-\mathbf 1_{k=1}
+       [L_{1,k}r(1+2q_1)/(2s^2)+L_{2,k}s(1+2q_2)/(2r^2)] .
+\end{align*}
+They are all strictly positive: at $k=1$ the $j=0$ direct term cancels the reflex term exactly. Consequently the zero-mean potential modulation has maximum absolute value at conjunction and
+\[
+                        C(A,B)=\sum_{k\ge1}H_k .
+\]
+The supplement contains the full true complete-motion lower comparison and the actual normal conjunction-to-opposition upper via a four-variable implicit-function argument. The exact coefficient calculation at $(1,2)$ truncates to $k\le24,j\le32$ and bounds omitted terms by rational geometric sums. The iterated divergence $C(A,B)\sim a^2/(4\Delta)$ does not itself justify a joint limit; the joint sharp separated assertion uses additional finite-encounter estimates.
+
+\section*{\color{ink}3 \quad Joint near-coorbital lower and actual compensated upper}
+The earlier signed two-conjunction comparison yields the necessary $\min(\mu^{2/5},\mu/\Delta)$ scale. The stronger lower in Theorem 2 uses exact canonical Kepler variables regular at zero eccentricity, with the actual heliocentric Hamiltonian $H=H_0+\mu a(T+V)$ in the equal case. The proof extends the same observable to nearby unequal masses.
+
+In the notation of the full canonical proof, set $e_*=\sqrt\kappa$ and take $F=2XY-4ZW$. The all-time thin constraints control eccentricity and frequency detuning. The Hamiltonian generator of $F$ fixes the common fast variables and acts diagonally on the eccentricity coordinates. The unperturbed derivative cancels to $O(e_*^6)$; the unequal comparative correction is $O(\Delta e_*^2)$. The interaction derivative is integrated over each actual opposition cell, with the exact positive encounter gap and an integration-by-parts bound on the angular term. Under contrary joint assumptions
+\[
+                   e_*^6=o(\mu),\qquad \Delta e_*^2=o(\mu),
+\]
+the strict signed drift decreases the globally bounded $F$ by at least $c\mu>0$ per cell with errors $o(\mu)$. The infinite actual sequence is impossible. The appendix gives the exact canonical chart, gap expansion and uniform remainder estimates; it does not replace the true long-time orbit with a Kepler trajectory.
+
+For the unequal-ratio constructive upper put $h=\mu/\Delta$ and $b=h^3+\mu(1+|\log\Delta|)$. In the regime $\Delta\le Ch^2$, $h\to0$, $b=o(\Delta)$, use an aligned normal source and true first opposition $\psi=\pi$ with $\psi=\arg x-\arg y$. Compensate the common one-sided angular impulse before imposing the two radial endpoint equations. A common residual $S$ and radial difference residual $D'$ have strict opposite signs on respective opposite faces of a full continuous two-parameter source rectangle. The full physical clear family, monotone angular clock and sign remainders are proved in the supplement. Poincaré--Miranda produces an actual simultaneous zero. Both true normal endpoints admit reflection plus time reversal, whose composition is a proper spatial rotation, yielding a complete actual solution. The all-arc potential computation gives $(a^2/4+o(1))\mu/\Delta$.
+
+\section*{\color{ink}4 \quad Actual equal-light upper by resonant Kepler poles}
+At exact comparative equality normalize $A=B=1$ by rewriting $\mu$. Fix coprime integers $m=n+1$ odd and $n$ even, with $n\ge400$. Let $e_1=e<0$, $h=\sqrt{1+e}$, $k=(m/n)^{2/3}$,
+\[
+ a_1=(1-e)^{-1},\quad a_2=ka_1,\quad
+ e_2=-\sqrt{1-(1-e^2)/k},\quad p=h^2 .
+\]
+At $\mu=0$ these are oppositely rotating uncoupled Kepler ellipses with equal semilatus rectum $p$, start at aligned apoapses, and reach a normal opposition at time $T_0=m\pi a_1^{3/2}=n\pi a_2^{3/2}$. This limiting solution is not itself the claimed actual motion.
+
+For the positive-mass problem use the normal source $x=(1,0),y=(s,0)$ and velocities $(0,h),(0,-v_2)$, where the exact angular equation gives
+\[
+ v_2=\frac{h[1-\iota(1+s)]}{s-\iota(1+s)} .
+\]
+On every compact collision-clear limiting parameter bracket, the actual lifted angle event $\psi=(m+n)\pi$ is analytic and its derivative is positive. The second radial endpoint equation has nonzero $s$-derivative at $\mu=0$, so determines jointly analytic $s(e,\mu)$. The first radial residual divided by $\mu$ extends analytically through $\mu=0$. Differentiating the true Laplace--Runge--Lenz vectors with perturbed acceleration $\mu F_i$ shows this divided residual equals $e/h$ times the signed limiting apsidal difference
+\[
+ {\cal M}(e)=\delta\varpi_1-\delta\varpi_2,\qquad
+ \delta\varpi_i=-\frac1{e_i}\int_0^{T_0}
+     [h_i(F_i)_x+(\dot x_i)_x(x_i\wedge F_i)]\,\dd t .
+\]
+Here $h_1=h,h_2=-h$. The fixed lifted event and solved second radial velocity give this exact derivative, with no omitted endpoint-time correction.
+
+Mutual collision in the Kepler family is possible only at the two quadratures. Define
+\[
+ q(e)=\frac{\arccos e-e\sqrt{1-e^2}}{2\pi},\qquad
+ W(e)=nq(e_1)+mq(e_2).
+\]
+The quadrature timings agree exactly when $W$ is an integer; coprimality yields exactly one collision in the normal half-period. $W'<0$. At each pole $e_c$, about the moving actual conjunction time, relative position is
+\[
+                    x-y=b(e-e_c)+w t+O((|e-e_c|+|t|)^2).
+\]
+The vectors $b,w$ are independent. If $\ell$ is the singular-force linear row in the integrand of $\mathcal M$, its pole value is $(2h(1/e_1-1/e_2),0)$. Both quadratures give $\ell\cdot b_\perp>0$, where $b_\perp$ is the projection perpendicular to $w$. The signed dilation of the local singular integral yields
+\[
+            \lim_{e\to e_c}(e-e_c){\cal M}(e)
+                     =\frac{2\ell\cdot b_\perp}{|w||b_\perp|^2}>0 .
+\]
+This follows by rescaling $t=|e-e_c|u$ and dominated convergence with integrable bound $C/(1+u^2)$. Contributions away from the single collision are bounded. Hence between adjacent poles, there are strictly opposite signs on one compact clear subinterval; no discontinuity is crossed.
+
+Take $e\in[-2/\sqrt n,-1/\sqrt n]$. On this interval $|e_i|\le3/\sqrt n$, and $W$ decreases by more than three, so adjacent poles exist strictly inside. Choose the clear compact bracket first, fix $n$, then apply the analytic second equation and intermediate value to the actual divided first residual for every sufficiently small positive $\mu$. The result is a true positive-mass normal-to-normal half-flight. The real endpoint reflections give complete collision-free proper-relative periodic motion, and the true syzygies at $\psi=j\pi$ give the raw repeated-neighbor defect. The Kepler cap is at most $3/\sqrt n$, so on that fixed bracket the continued actual upper is $<4/\sqrt n$ for all sufficiently small $\mu$ after energy normalization. Choosing $n$ first establishes the qualitative limit without assuming any uniform cutoff in growing $n$.
+
+The same fixed-denominator signs persist in a comparative neighborhood of equality; away from equality the separated compact upper applies. Compactness then yields Theorem 3. No equality $b_{\rm rel}=d$ is asserted at a fixed mass triple.
+
+\section*{\color{ink}5 \quad Actual interval checks and remaining scope}
+The supplementary fixed $9:8$ example independently checks a complete clear Kepler bracket $e\in[-1/32,-1/64]$: 194 clearance leaves and two exact quadratures (7,490 and 7,767 leaves), strict opposite apsidal signs and limiting cap $<.17$. Reflection and analytic continuation give $<.18$ for sufficiently small actual $\mu$. The general pole proof is analytic and is not inferred from that finite sample.
+
+The explicit nonzero transition orbit uses an aligned source $r=(1+B^3)/2$ and two unknowns $(s,H)$ in a dyadic cube of radius $2^{-32}$. Both actual first opposition radial equations are zero by a strict interval Krawczyk calculation. A rational half-angle clock covers the two charts of $0\le\psi\le\pi$, with actual full-tube positive clearance and positive angular derivative. The cap is bounded over the entire tube, not just at syzygies. The normalized launch intervals and exact defining root are provided in the generator packet; their midpoints are not exact initial states.
+
+The reproduction archive contains the full mathematical proofs, exact coefficient source, interval sources, exact inputs and replay instructions. Counter-rotating planetary families and Kepler continuation are established research topics \cite{vm,cs}. Our conclusion is restricted to the stated all-motion lower and actual upper scopes. The matching quantitative upper at exact equality and arbitrary vanishing comparative gap remains open.
+
+\begin{thebibliography}{9}
+\bibitem{vm} G. Voyatzis and A. Mourtetzikoglou, \emph{\href{https://doi.org/10.3389/fspas.2018.00049}{Periodic motion and stability of gravitational planar triple systems}}, Frontiers in Astronomy and Space Sciences 5 (2018).
+\bibitem{cs} G. A. Caritá, A. C. Signor and M. H. M. Morais, \emph{\href{https://arxiv.org/abs/2206.04526}{A numerical study of the 1/2, 2/1 and 1/1 retrograde mean motion resonances in planetary systems}} (2022).
+\end{thebibliography}
+\noindent\small Research direction and coordination: Konstantin Maltsev, Plato machine. AI-assisted research with independent internal checking. No external peer-review or worldwide priority is claimed.
+\end{document}
