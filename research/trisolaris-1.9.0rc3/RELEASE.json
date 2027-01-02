@@ -1,0 +1,29 @@
+{
+  "version": "1.9.0rc3",
+  "type": "reproducible public research extension",
+  "base": {
+    "version": "1.9.0rc1",
+    "public_repository": "https://github.com/xenonmsk/plato-machine",
+    "commit": "03d1354e5902db03653d02e001ed5d3dba762233",
+    "path": "research/trisolaris-1.9.0rc1"
+  },
+  "new_records": [
+    {
+      "file": "inertial/R-resonant-orbit.json",
+      "kind": "actual inertial periodic",
+      "verified": true,
+      "primitive_events": 1610612736,
+      "root_not_midpoint": true
+    },
+    {
+      "file": "relative/R-EXPLICIT-ORBIT.json",
+      "kind": "actual proper-relative periodic",
+      "verified": true,
+      "inertial_periodic_claim": false,
+      "root_not_midpoint": true
+    }
+  ],
+  "existing_catalogue": "unchanged",
+  "private_repository": "Separate reviewed development handoff; not part of this public base snapshot.",
+  "version_note": "The internal development series already used rc2. This public overlay assembles rc3 from the exact published rc1 base and adds the new independently checked phase records. It does not expose the separate private history."
+}
